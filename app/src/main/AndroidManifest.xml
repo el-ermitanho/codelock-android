@@ -39,7 +39,7 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:launchMode="singleTask"
-            android:taskAffinity="com.codelock.app.question" />
+            android:taskAffinity="io.github.el_ermitanho.codelock.app.question" />
 
         <service
             android:name=".unlock.UnlockService"
@@ -61,12 +61,12 @@
 
         <!-- Registro (log) de la app: arranca solo con el proceso; se comparte desde el atajo del ícono. -->
         <provider
-            android:name="com.codelock.app.registro.RegistroInicio"
+            android:name="io.github.el_ermitanho.codelock.app.registro.RegistroInicio"
             android:authorities="${applicationId}.registro"
             android:exported="false"
             android:initOrder="1000" />
         <activity
-            android:name="com.codelock.app.registro.EnviarRegistroActivity"
+            android:name="io.github.el_ermitanho.codelock.app.registro.EnviarRegistroActivity"
             android:exported="true"
             android:excludeFromRecents="true"
             android:noHistory="true"

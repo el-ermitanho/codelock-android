@@ -5,4 +5,6 @@ build/
 captures/
 local.properties
 *.iml
+*.jks
+*.keystore
 .DS_Store

@@ -136,7 +136,7 @@ que las falladas salgan más seguido).
 ## Estructura (MVVM, guía oficial de arquitectura)
 
 ```
-app/src/main/java/com/codelock/app/
+app/src/main/java/io/github/el_ermitanho/codelock/app/
   domain/        reglas puras: frecuencia y elección de la siguiente pregunta
   data/
     db/          Room: temas, preguntas, historial de respuestas
@@ -156,3 +156,8 @@ app/src/main/java/com/codelock/app/
 - Repetición espaciada más completa usando la dificultad.
 - Preguntas de respuesta escrita o de completar código, además de opción múltiple.
 - Sincronizar preguntas desde un servidor (WorkManager).
+
+## Instalar y actualizar
+
+APK OTA: [CodeLock](https://github.com/el-ermitanho/el-ermitanho.github.io/releases/download/codelock-ultima/codelock.apk).
+Detalles de firma y publicación en [docs/ota.md](docs/ota.md).

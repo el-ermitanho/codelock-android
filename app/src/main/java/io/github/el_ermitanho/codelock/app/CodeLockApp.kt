@@ -21,6 +21,8 @@ class CodeLockApp : Application() {
     lateinit var appScope: CoroutineScope
 
     override fun onCreate() {
+        // Antes que nada: traer los datos de la app vieja si migrar-apps.bat los dejó listos.
+        Migracion.importar(this)
         super.onCreate()
         Notifications.createChannels(this)
         syncSeed()

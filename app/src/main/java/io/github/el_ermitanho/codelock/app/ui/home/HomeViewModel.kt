@@ -16,6 +16,8 @@ import io.github.el_ermitanho.codelock.app.data.QuestionImporter
 import io.github.el_ermitanho.codelock.app.data.QuestionRepository
 import io.github.el_ermitanho.codelock.app.data.SettingsRepository
 import io.github.el_ermitanho.codelock.app.data.db.CategoryWithCount
+import io.github.el_ermitanho.codelock.app.domain.ImportLimitException
+import io.github.el_ermitanho.codelock.app.domain.ImportLimits
 import io.github.el_ermitanho.codelock.app.unlock.UnlockService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -92,16 +94,24 @@ class HomeViewModel @Inject constructor(
 
     fun importFrom(uri: Uri) {
         viewModelScope.launch {
-            val json = withContext(Dispatchers.IO) {
-                runCatching {
-                    context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-                }.getOrNull()
+            // Lectura con tope de 2 MB, fuera del hilo principal; si se pasa, no se importa nada.
+            val leido = withContext(Dispatchers.IO) {
+                try {
+                    context.contentResolver.openInputStream(uri)
+                        ?.use { ImportLimits.readLimited(it) }
+                } catch (e: ImportLimitException) {
+                    message.value = e.message
+                    return@withContext null
+                } catch (e: Exception) {
+                    null
+                }
             }
-            if (json == null) {
-                message.value = "No se pudo leer el archivo."
+            if (leido == null) {
+                if (message.value == null) message.value = "No se pudo leer el archivo."
                 return@launch
             }
-            val result = importer.importJson(json)
+            // importJson ya analiza el JSON en Dispatchers.Default.
+            val result = importer.importJson(leido)
             message.value = buildString {
                 append(result.summary)
                 result.errors.take(3).forEach { append("\n• ").append(it) }

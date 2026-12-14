@@ -68,12 +68,37 @@ enum class AnswerResult(val code: Int) {
     SKIPPED(-1),
 }
 
-/** El enlace para "Ver documentación": el de la pregunta, o una búsqueda si no tiene. */
+/**
+ * El enlace para "Ver documentación": el de la pregunta, o una búsqueda si no tiene.
+ * Solo se aceptan enlaces https:// (sin http, sin otros esquemas), sin caracteres de control
+ * ni espacios, sin usuario@ en la dirección y con un dominio ASCII legible.
+ */
 object SourceLinks {
-    fun isWebUrl(url: String?): Boolean =
-        url != null && (url.startsWith("https://") || url.startsWith("http://")) && url.length > 10 && ' ' !in url
+    private const val PREFIX = "https://"
+    private const val MAX_LENGTH = 2048
+    private val CONTROL = Regex("\\p{Cntrl}")
+    private val HOST = Regex("[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*")
 
+    fun isWebUrl(url: String?): Boolean = url != null && domainOf(url) != null
+
+    /** Recorta los espacios de los extremos y devuelve el enlace solo si es válido. */
     fun cleanUrl(url: String?): String? = url?.trim()?.takeIf { isWebUrl(it) }
+
+    /**
+     * El dominio al que abre el enlace (en minúsculas), o null si el enlace no es válido.
+     * Es lo que se muestra bajo el botón: "Abre: dominio".
+     */
+    fun domainOf(url: String?): String? {
+        if (url == null || url.length > MAX_LENGTH) return null
+        if (!url.startsWith(PREFIX)) return null
+        if (CONTROL.containsMatchIn(url) || url.any { it.isWhitespace() || it.isISOControl() }) return null
+        val authority = url.substring(PREFIX.length).substringBefore('/').substringBefore('?').substringBefore('#')
+        if ('@' in authority || '\\' in authority) return null
+        val host = authority.substringBefore(':').lowercase()
+        val port = authority.substringAfter(':', "")
+        if (port.isNotEmpty() && (port.length > 5 || !port.all { it in '0'..'9' })) return null
+        return host.takeIf { it.length <= 253 && HOST.matches(it) }
+    }
 
     fun linkFor(statement: String, category: String, sourceUrl: String?): String =
         cleanUrl(sourceUrl) ?: ("https://www.google.com/search?q=" +

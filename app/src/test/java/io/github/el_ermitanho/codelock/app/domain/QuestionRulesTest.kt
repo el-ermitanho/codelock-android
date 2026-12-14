@@ -118,7 +118,7 @@ class QuestionRulesTest {
 
     @Test
     fun `sin enlace valido busca la pregunta en la web`() {
-        for (malo in listOf(null, "", "kotlinlang.org", "javascript:alert(1)", "https://a b.com/x")) {
+        for (malo in listOf(null, "", "kotlinlang.org", "javascript:alert(1)", "https://a b.com/x", "http://kotlinlang.org/docs")) {
             val link = SourceLinks.linkFor("¿Qué hace git stash?", "Git", malo)
             assertTrue(link, link.startsWith("https://www.google.com/search?q="))
             assertTrue(link, link.contains("Git+%C2%BFQu%C3%A9+hace+git+stash%3F"))
@@ -129,5 +129,71 @@ class QuestionRulesTest {
     fun `limpia espacios del enlace y rechaza los que no son web`() {
         assertEquals("https://git-scm.com/book/es/v2", SourceLinks.cleanUrl("  https://git-scm.com/book/es/v2 "))
         assertNull(SourceLinks.cleanUrl("file:///sdcard/x.html"))
+    }
+
+    // ------------------------------------------------ enlaces: solo https y seguros
+    @Test
+    fun `exige https y rechaza http y otros esquemas`() {
+        assertTrue(SourceLinks.isWebUrl("https://kotlinlang.org/docs/home.html"))
+        for (malo in listOf(
+            "http://kotlinlang.org/docs", "ftp://kotlinlang.org", "file:///sdcard/x.html",
+            "intent://scan/#Intent;scheme=zxing;end", "content://com.x/y", "javascript:alert(1)",
+            "HTTP://kotlinlang.org", "https://", "https:///docs", "//kotlinlang.org",
+        )) {
+            assertFalse(malo, SourceLinks.isWebUrl(malo))
+            assertNull(malo, SourceLinks.cleanUrl(malo))
+        }
+    }
+
+    @Test
+    fun `rechaza caracteres de control y espacios dentro del enlace`() {
+        for (c in listOf('\u0000', '\u0007', '\n', '\r', '\t', '\u001b', '\u007f', '\u0085', ' ')) {
+            val url = "https://kotlinlang.org/a${c}b"
+            assertFalse("código ${c.code}", SourceLinks.isWebUrl(url))
+            assertNull("código ${c.code}", SourceLinks.cleanUrl(url))
+        }
+        assertFalse(SourceLinks.isWebUrl("https://kotlin\nlang.org/"))
+    }
+
+    @Test
+    fun `cleanUrl recorta solo los extremos`() {
+        assertEquals("https://kotlinlang.org/", SourceLinks.cleanUrl("\n  https://kotlinlang.org/\t"))
+        assertNull(SourceLinks.cleanUrl("   "))
+        assertNull(SourceLinks.cleanUrl(null))
+    }
+
+    @Test
+    fun `rechaza el truco de usuario arroba que disfraza el dominio`() {
+        assertFalse(SourceLinks.isWebUrl("https://kotlinlang.org@malo.example/docs"))
+        assertFalse(SourceLinks.isWebUrl("https://kotlinlang.org\\@malo.example/"))
+    }
+
+    @Test
+    fun `rechaza dominios raros y enlaces enormes`() {
+        for (malo in listOf(
+            "https://-malo.com/", "https://malo..com/", "https://malo.com./x/..", "https://mál.com/",
+            "https://exa_mple.com/", "https://kotlinlang.org:abc/", "https://kotlinlang.org:123456/",
+        )) {
+            assertFalse(malo, SourceLinks.isWebUrl(malo))
+        }
+        assertFalse(SourceLinks.isWebUrl("https://kotlinlang.org/" + "a".repeat(2048)))
+    }
+
+    @Test
+    fun `muestra el dominio al que abre el enlace`() {
+        assertEquals("kotlinlang.org", SourceLinks.domainOf("https://kotlinlang.org/docs/data-classes.html"))
+        assertEquals("developer.android.com", SourceLinks.domainOf("https://Developer.Android.com/guide?x=1#y"))
+        assertEquals("git-scm.com", SourceLinks.domainOf("https://git-scm.com:443/book"))
+        assertEquals("kotlinlang.org", SourceLinks.domainOf("https://kotlinlang.org?q=1"))
+        assertNull(SourceLinks.domainOf("http://kotlinlang.org"))
+        assertNull(SourceLinks.domainOf(null))
+    }
+
+    @Test
+    fun `el dominio mostrado es el del enlace que realmente se abre`() {
+        val propio = SourceLinks.linkFor("¿Qué es val?", "Kotlin", "https://kotlinlang.org/docs/basic-syntax.html")
+        assertEquals("kotlinlang.org", SourceLinks.domainOf(propio))
+        val busqueda = SourceLinks.linkFor("¿Qué es val?", "Kotlin", "http://kotlinlang.org/")
+        assertEquals("www.google.com", SourceLinks.domainOf(busqueda))
     }
 }

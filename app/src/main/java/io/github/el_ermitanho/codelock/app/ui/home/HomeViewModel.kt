@@ -95,19 +95,19 @@ class HomeViewModel @Inject constructor(
     fun importFrom(uri: Uri) {
         viewModelScope.launch {
             // Lectura con tope de 2 MB, fuera del hilo principal; si se pasa, no se importa nada.
-            val leido = withContext(Dispatchers.IO) {
+            // Resultado: el texto leído, o el motivo para no importar (un solo lugar asigna el mensaje).
+            val (leido, motivo) = withContext(Dispatchers.IO) {
                 try {
-                    context.contentResolver.openInputStream(uri)
-                        ?.use { ImportLimits.readLimited(it) }
+                    val texto = context.contentResolver.openInputStream(uri)?.use { ImportLimits.readLimited(it) }
+                    if (texto == null) null to "No se pudo leer el archivo." else texto to null
                 } catch (e: ImportLimitException) {
-                    message.value = e.message
-                    return@withContext null
+                    null to (e.message ?: "El archivo es demasiado grande.")
                 } catch (e: Exception) {
-                    null
+                    null to "No se pudo leer el archivo."
                 }
             }
             if (leido == null) {
-                if (message.value == null) message.value = "No se pudo leer el archivo."
+                message.value = motivo
                 return@launch
             }
             // importJson ya analiza el JSON en Dispatchers.Default.

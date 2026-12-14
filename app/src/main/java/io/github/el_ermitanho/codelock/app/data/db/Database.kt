@@ -144,6 +144,10 @@ interface QuestionDao {
     @Delete
     suspend fun deleteQuestion(question: QuestionEntity)
 
+    /** Borra una pregunta por id (la que no se puede leer: nunca se muestra, así que no se podría borrar desde la UI). */
+    @Query("DELETE FROM questions WHERE id = :id")
+    suspend fun deleteQuestionById(id: Long)
+
     @Query("SELECT COUNT(*) FROM questions")
     suspend fun questionCount(): Int
 

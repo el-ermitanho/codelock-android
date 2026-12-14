@@ -40,7 +40,10 @@ class QuestionRepository @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Registro.error("CODELOCK", e, "detalle" to "No se pudo leer la pregunta $id; se salta")
+                // Una fila que no se puede leer (p. ej. más de 2 MB en el CursorWindow) nunca se muestra, así que
+                // tampoco se podría borrar desde la pantalla: se borra aquí para que no vuelva a salir en el sorteo.
+                Registro.error("CODELOCK", e, "detalle" to "No se pudo leer la pregunta $id; se borra")
+                runCatching { dao.deleteQuestionById(id) }
             }
             danadas += id
         }

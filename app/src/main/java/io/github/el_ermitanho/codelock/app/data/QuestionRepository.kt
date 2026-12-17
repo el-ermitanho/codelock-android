@@ -3,6 +3,7 @@ package io.github.el_ermitanho.codelock.app.data
 import io.github.el_ermitanho.codelock.app.data.db.AnswerLogEntity
 import io.github.el_ermitanho.codelock.app.data.db.CategoryWithCount
 import io.github.el_ermitanho.codelock.app.data.db.QuestionDao
+import io.github.el_ermitanho.codelock.app.data.db.QuestionEntity
 import io.github.el_ermitanho.codelock.app.data.db.QuestionWithCategory
 import io.github.el_ermitanho.codelock.app.data.db.StatsRow
 import io.github.el_ermitanho.codelock.app.domain.AnswerResult
@@ -10,6 +11,8 @@ import io.github.el_ermitanho.codelock.app.domain.QuestionPicker
 import io.github.el_ermitanho.codelock.app.domain.QuestionStats
 import javax.inject.Inject
 import javax.inject.Singleton
+import io.github.el_ermitanho.codelock.app.registro.Registro
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 
 @Singleton
@@ -28,8 +31,30 @@ class QuestionRepository @Inject constructor(
             QuestionStats(it.questionId, it.timesAsked, it.timesWrong, it.lastAskedAt)
         }
         val recent = dao.recentQuestionIds(QuestionPicker.RECENT_WINDOW)
-        val id = QuestionPicker.pick(candidates, recent, now) ?: return null
-        return dao.questionWithCategory(id)
+        // Si una pregunta no se puede leer (fila dañada), se salta y se prueba con otra.
+        val danadas = mutableSetOf<Long>()
+        repeat(MAX_READ_ATTEMPTS) {
+            val id = QuestionPicker.pick(candidates.filter { it.questionId !in danadas }, recent, now) ?: return null
+            try {
+                dao.questionWithCategory(id)?.let { return it }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Una fila que no se puede leer (p. ej. más de 2 MB en el CursorWindow) nunca se muestra, así que
+                // tampoco se podría borrar desde la pantalla: se borra aquí para que no vuelva a salir en el sorteo.
+                Registro.error("CODELOCK", e, "detalle" to "No se pudo leer la pregunta $id; se borra")
+                runCatching { dao.deleteQuestionById(id) }
+            }
+            danadas += id
+        }
+        return null
+    }
+
+    /** Borra una pregunta (y su historial). */
+    suspend fun deleteQuestion(question: QuestionEntity) = dao.deleteQuestion(question)
+
+    private companion object {
+        const val MAX_READ_ATTEMPTS = 5
     }
 
     suspend fun recordAnswer(questionId: Long, result: AnswerResult, responseMs: Long) {

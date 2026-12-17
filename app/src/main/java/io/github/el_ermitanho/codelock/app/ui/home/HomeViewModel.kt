@@ -16,6 +16,8 @@ import io.github.el_ermitanho.codelock.app.data.QuestionImporter
 import io.github.el_ermitanho.codelock.app.data.QuestionRepository
 import io.github.el_ermitanho.codelock.app.data.SettingsRepository
 import io.github.el_ermitanho.codelock.app.data.db.CategoryWithCount
+import io.github.el_ermitanho.codelock.app.domain.ImportLimitException
+import io.github.el_ermitanho.codelock.app.domain.ImportLimits
 import io.github.el_ermitanho.codelock.app.unlock.UnlockService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -92,16 +94,24 @@ class HomeViewModel @Inject constructor(
 
     fun importFrom(uri: Uri) {
         viewModelScope.launch {
-            val json = withContext(Dispatchers.IO) {
-                runCatching {
-                    context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-                }.getOrNull()
+            // Lectura con tope de 2 MB, fuera del hilo principal; si se pasa, no se importa nada.
+            // Resultado: el texto leído, o el motivo para no importar (un solo lugar asigna el mensaje).
+            val (leido, motivo) = withContext(Dispatchers.IO) {
+                try {
+                    val texto = context.contentResolver.openInputStream(uri)?.use { ImportLimits.readLimited(it) }
+                    if (texto == null) null to "No se pudo leer el archivo." else texto to null
+                } catch (e: ImportLimitException) {
+                    null to (e.message ?: "El archivo es demasiado grande.")
+                } catch (e: Exception) {
+                    null to "No se pudo leer el archivo."
+                }
             }
-            if (json == null) {
-                message.value = "No se pudo leer el archivo."
+            if (leido == null) {
+                message.value = motivo
                 return@launch
             }
-            val result = importer.importJson(json)
+            // importJson ya analiza el JSON en Dispatchers.Default.
+            val result = importer.importJson(leido)
             message.value = buildString {
                 append(result.summary)
                 result.errors.take(3).forEach { append("\n• ").append(it) }

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -27,6 +28,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -72,6 +76,7 @@ fun QuestionScreen(onClose: () -> Unit, viewModel: QuestionViewModel = hiltViewM
                         onDontKnow = viewModel::dontKnow,
                         onSkip = close,
                         onAnother = viewModel::loadNext,
+                        onDelete = viewModel::deleteCurrent,
                         onDone = onClose,
                     )
                 }
@@ -90,8 +95,10 @@ private fun QuestionContent(
     onDontKnow: () -> Unit,
     onSkip: () -> Unit,
     onAnother: () -> Unit,
+    onDelete: () -> Unit,
     onDone: () -> Unit,
 ) {
+    var confirmDelete by remember { mutableStateOf(false) }
     val answered = selected != null || dontKnow
     val q = question.question
     Column(
@@ -141,12 +148,40 @@ private fun QuestionContent(
                 explanation = q.explanation,
             )
             SourceCard(question)
+            TextButton(onClick = { confirmDelete = true }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                Text("Borrar esta pregunta", color = MaterialTheme.colorScheme.error)
+            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedButton(onClick = onAnother, modifier = Modifier.weight(1f)) { Text("Otra pregunta") }
                 Button(onClick = onDone, modifier = Modifier.weight(1f)) { Text("Listo") }
             }
         }
     }
+    if (confirmDelete) {
+        DeleteDialog(
+            onConfirm = {
+                confirmDelete = false
+                onDelete()
+            },
+            onDismiss = { confirmDelete = false },
+        )
+    }
+}
+
+@Composable
+private fun DeleteDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("¿Borrar esta pregunta?") },
+        text = {
+            Text(
+                "Se borra de tu banco junto con su historial. Si viene incluida en la app, " +
+                    "puede volver a aparecer al reiniciar CodeLock.",
+            )
+        },
+        confirmButton = { TextButton(onClick = onConfirm) { Text("Borrar") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } },
+    )
 }
 
 private enum class OptionState { IDLE, CORRECT, WRONG, DIMMED }
@@ -220,6 +255,7 @@ private fun SourceCard(question: QuestionWithCategory) {
     val q = question.question
     val uriHandler = LocalUriHandler.current
     val hasUrl = SourceLinks.isWebUrl(q.sourceUrl)
+    val link = SourceLinks.linkFor(q.statement, question.categoryName, q.sourceUrl)
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Text("De dónde sale", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
@@ -231,9 +267,14 @@ private fun SourceCard(question: QuestionWithCategory) {
             Spacer(Modifier.height(8.dp))
             OutlinedButton(onClick = {
                 // Sin navegador instalado, openUri falla: no cerramos la pantalla por eso.
-                runCatching { uriHandler.openUri(SourceLinks.linkFor(q.statement, question.categoryName, q.sourceUrl)) }
+                runCatching { uriHandler.openUri(link) }
             }) {
                 Text(if (hasUrl) "Ver documentación" else "Buscar en la web")
+            }
+            // Para saber a dónde va el enlace antes de tocarlo.
+            SourceLinks.domainOf(link)?.let {
+                Spacer(Modifier.height(4.dp))
+                Text("Abre: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

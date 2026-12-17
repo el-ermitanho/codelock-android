@@ -2,6 +2,7 @@ package io.github.el_ermitanho.codelock.app.data.db
 
 import androidx.room.ColumnInfo
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Database
 import androidx.room.Embedded
 import androidx.room.Entity
@@ -138,6 +139,14 @@ interface QuestionDao {
         """,
     )
     suspend fun fillSource(categoryId: Long, statement: String, source: String, sourceUrl: String?)
+
+    /** Borra una pregunta; su historial de respuestas se borra con ella (ON DELETE CASCADE). */
+    @Delete
+    suspend fun deleteQuestion(question: QuestionEntity)
+
+    /** Borra una pregunta por id (la que no se puede leer: nunca se muestra, así que no se podría borrar desde la UI). */
+    @Query("DELETE FROM questions WHERE id = :id")
+    suspend fun deleteQuestionById(id: Long)
 
     @Query("SELECT COUNT(*) FROM questions")
     suspend fun questionCount(): Int

@@ -50,7 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.el_ermitanho.codelock.app.R
 import io.github.el_ermitanho.codelock.app.data.db.CategoryWithCount
 import io.github.el_ermitanho.codelock.app.ui.question.QuestionActivity
-import io.github.el_ermitanho.codelock.app.ui.theme.AnswerColors
+import io.github.el_ermitanho.codelock.app.ui.tema.AnswerColors
 
 private val INTERVALS = listOf(0 to "Siempre", 5 to "5 min", 15 to "15 min", 30 to "30 min", 60 to "1 hora")
 

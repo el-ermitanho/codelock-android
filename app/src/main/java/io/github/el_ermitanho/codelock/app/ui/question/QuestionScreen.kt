@@ -42,7 +42,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.el_ermitanho.codelock.app.data.db.QuestionWithCategory
 import io.github.el_ermitanho.codelock.app.domain.SourceLinks
-import io.github.el_ermitanho.codelock.app.ui.theme.AnswerColors
+import io.github.el_ermitanho.codelock.app.ui.tema.AnswerColors
 
 private val LETTERS = listOf("A", "B", "C", "D", "E", "F")
 

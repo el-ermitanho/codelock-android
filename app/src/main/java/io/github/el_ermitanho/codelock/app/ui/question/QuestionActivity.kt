@@ -6,10 +6,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import io.github.el_ermitanho.codelock.app.ui.theme.CodeLockTheme
 import io.github.el_ermitanho.codelock.app.unlock.Notifications
 import io.github.el_ermitanho.codelock.app.unlock.QuestionLauncher
 import dagger.hilt.android.AndroidEntryPoint
+import io.github.el_ermitanho.arcanos.ui.ArcanosTema
+import io.github.el_ermitanho.arcanos.ui.arcanosFamiliasGoogle
+import io.github.el_ermitanho.codelock.app.R
+
+private val familias by lazy { arcanosFamiliasGoogle(R.array.arcanos_fuentes_certs) }
 
 /** Pantalla que aparece al desbloquear (o al tocar la notificación de pregunta). */
 @AndroidEntryPoint
@@ -21,7 +25,7 @@ class QuestionActivity : ComponentActivity() {
         enableEdgeToEdge()
         Notifications.cancelQuestionPrompt(this)
         setContent {
-            CodeLockTheme {
+            ArcanosTema(familias = familias) {
                 QuestionScreen(onClose = { finish() })
             }
         }

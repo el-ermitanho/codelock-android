@@ -4,8 +4,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import io.github.el_ermitanho.codelock.app.ui.theme.CodeLockTheme
 import dagger.hilt.android.AndroidEntryPoint
+import io.github.el_ermitanho.arcanos.ui.ArcanosTema
+import io.github.el_ermitanho.arcanos.ui.arcanosFamiliasGoogle
+import io.github.el_ermitanho.codelock.app.R
+
+private val familias by lazy { arcanosFamiliasGoogle(R.array.arcanos_fuentes_certs) }
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -13,7 +17,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            CodeLockTheme {
+            ArcanosTema(familias = familias) {
                 HomeScreen()
             }
         }

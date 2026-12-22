@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "titulo": "validar preguntas duplicadas y con diferente respuesta",
+  "caso": "validar preguntas duplicadas y con diferente respuesta",
+  "creado": "2026-11-09T20:21:21.686Z",
+  "actualizado": "2026-11-09T20:21:21.686Z",
+  "fuente": "plantilla",
+  "responsable": "davidsant7e",
+  "e2e": {
+    "url": "",
+    "appId": ""
+  },
+  "escenarios": [
+    {
+      "id": "E01",
+      "titulo": "Flujo principal: validar preguntas duplicadas y con diferente respuesta",
+      "tipo": "feliz",
+      "prioridad": "alta",
+      "precondiciones": "Datos y entorno listos para el caso.",
+      "pasos": [
+        "Preparar los datos necesarios",
+        "Realizar el flujo descrito en el caso",
+        "Revisar el resultado"
+      ],
+      "esperado": "El resultado es el descrito en el caso, sin errores.",
+      "estado": "pendiente",
+      "observacion": "",
+      "adjuntos": [],
+      "automatizacion": null
+    },
+    {
+      "id": "E02",
+      "titulo": "Repetir la acción rápido (doble clic o doble envío)",
+      "tipo": "borde",
+      "prioridad": "media",
+      "precondiciones": "",
+      "pasos": [
+        "Ejecutar la acción del caso",
+        "Pulsar el botón dos veces seguidas o reenviar enseguida"
+      ],
+      "esperado": "La acción se aplica una sola vez; no quedan registros duplicados.",
+      "estado": "pendiente",
+      "observacion": "",
+      "adjuntos": [],
+      "automatizacion": null
+    },
+    {
+      "id": "E03",
+      "titulo": "Cancelar a mitad del proceso",
+      "tipo": "borde",
+      "prioridad": "baja",
+      "precondiciones": "",
+      "pasos": [
+        "Empezar la acción del caso",
+        "Cancelar, cerrar o volver atrás antes de terminar"
+      ],
+      "esperado": "No queda nada a medias y se puede empezar otra vez sin errores.",
+      "estado": "pendiente",
+      "observacion": "",
+      "adjuntos": [],
+      "automatizacion": null
+    },
+    {
+      "id": "E04",
+      "titulo": "Lo que ya funcionaba sigue igual",
+      "tipo": "regresion",
+      "prioridad": "media",
+      "precondiciones": "",
+      "pasos": [
+        "Identificar las pantallas o funciones cercanas al cambio",
+        "Usarlas con normalidad"
+      ],
+      "esperado": "Siguen funcionando como antes del cambio.",
+      "estado": "pendiente",
+      "observacion": "",
+      "adjuntos": [],
+      "automatizacion": null
+    }
+  ]
+}

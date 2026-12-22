@@ -8,3 +8,10 @@ local.properties
 *.jks
 *.keystore
 .DS_Store
+
+# Pruebas de demostración de El Sol: se quedan en el PC (adjuntos personales y trazas del navegador)
+/pruebas/2026-11-06-archiv-1-caso-1/
+/pruebas/2026-11-09-buscar-en-google/
+/node_modules/
+/package.json
+/package-lock.json

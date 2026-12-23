@@ -1,0 +1,1640 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Redes desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "¿En qué capa del modelo TCP/IP está HTTP?",
+          "options": [
+            "Aplicación",
+            "Enlace",
+            "Internet",
+            "Transporte"
+          ],
+          "correct": 0,
+          "explanation": "TCP está en transporte e IP en internet.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 01 Modelo de capas y de internet"
+        },
+        {
+          "statement": "¿Qué direcciones usa la capa de enlace en Ethernet?",
+          "options": [
+            "Puertos",
+            "MAC",
+            "IP",
+            "Nombres DNS"
+          ],
+          "correct": 1,
+          "explanation": "Identifican a la interfaz dentro de la red local.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 01 Modelo de capas y de internet"
+        },
+        {
+          "statement": "Pasas de Wi-Fi a cable y tu código sigue igual. ¿Por qué?",
+          "options": [
+            "HTTP detecta el cable",
+            "El DNS lo adapta",
+            "Solo cambia la capa de enlace",
+            "TCP se desactiva"
+          ],
+          "correct": 2,
+          "explanation": "Las capas superiores no dependen del medio.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 01 Modelo de capas y de internet"
+        },
+        {
+          "statement": "Un mensaje lleva 20 bytes de datos y 40 de cabeceras TCP e IP. ¿Qué parte son datos?",
+          "options": [
+            "66 %",
+            "20 %",
+            "50 %",
+            "33 %"
+          ],
+          "correct": 3,
+          "explanation": "20 de 60 bytes.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 01 Modelo de capas y de internet"
+        },
+        {
+          "statement": "¿Qué es la encapsulación?",
+          "options": [
+            "Dividir la red en subredes",
+            "Cifrar todo el paquete",
+            "Guardar respuestas en caché",
+            "Cada capa agrega su cabecera"
+          ],
+          "correct": 3,
+          "explanation": "Al recibir se quitan en orden inverso.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 01 Modelo de capas y de internet"
+        },
+        {
+          "statement": "¿Cuántas direcciones tiene un /27?",
+          "options": [
+            "64",
+            "32",
+            "27",
+            "16"
+          ],
+          "correct": 1,
+          "explanation": "2^(32 − 27).",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 02 Direccionamiento IPv4 y CIDR",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+        },
+        {
+          "statement": "¿Qué máscara corresponde a /20?",
+          "options": [
+            "255.255.240.0",
+            "255.255.224.0",
+            "255.255.255.0",
+            "255.240.0.0"
+          ],
+          "correct": 0,
+          "explanation": "20 bits en uno.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 02 Direccionamiento IPv4 y CIDR",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+        },
+        {
+          "statement": "¿Cuántas direcciones utilizables deja AWS en una subred /28?",
+          "options": [
+            "13",
+            "14",
+            "11",
+            "16"
+          ],
+          "correct": 2,
+          "explanation": "AWS reserva 5 por subred.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 02 Direccionamiento IPv4 y CIDR",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+        },
+        {
+          "statement": "¿Cuál es la última dirección de 198.51.100.128/25?",
+          "options": [
+            "198.51.100.192",
+            "198.51.100.255",
+            "198.51.101.0",
+            "198.51.100.254"
+          ],
+          "correct": 1,
+          "explanation": "Un /25 abarca 128 direcciones.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 02 Direccionamiento IPv4 y CIDR",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+        },
+        {
+          "statement": "¿Cuál de estas direcciones es privada?",
+          "options": [
+            "10.20.30.40",
+            "172.40.0.1",
+            "198.51.100.7",
+            "8.8.8.8"
+          ],
+          "correct": 0,
+          "explanation": "El rango privado 172 va de 172.16 a 172.31.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 02 Direccionamiento IPv4 y CIDR",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+        },
+        {
+          "statement": "¿Cuántas subredes /26 caben en un /24?",
+          "options": [
+            "2",
+            "26",
+            "8",
+            "4"
+          ],
+          "correct": 3,
+          "explanation": "Se toman 2 bits más.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 03 Subredes y planificación de bloques"
+        },
+        {
+          "statement": "Necesitas al menos 30 direcciones utilizables en AWS. ¿Qué prefijo eliges?",
+          "options": [
+            "/30",
+            "/28",
+            "/26",
+            "/27"
+          ],
+          "correct": 2,
+          "explanation": "Un /27 deja 27; un /26, 59.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 03 Subredes y planificación de bloques"
+        },
+        {
+          "statement": "Repartes 10.0.0.0/20 en 6 subredes iguales. ¿Cuál es el mayor tamaño posible?",
+          "options": [
+            "/23",
+            "/24",
+            "/21",
+            "/22"
+          ],
+          "correct": 0,
+          "explanation": "Un /20 contiene ocho /23, pero solo cuatro /22.",
+          "difficulty": 3,
+          "source": "Redes desde cero · Cap. 03 Subredes y planificación de bloques"
+        },
+        {
+          "statement": "En VLSM, ¿por qué se asignan primero los bloques grandes?",
+          "options": [
+            "Para ahorrar rutas",
+            "Porque se usan más",
+            "Porque AWS lo exige",
+            "Para no dejar huecos por alineación"
+          ],
+          "correct": 3,
+          "explanation": "Un bloque empieza en un múltiplo de su tamaño.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 03 Subredes y planificación de bloques"
+        },
+        {
+          "statement": "¿Por qué dejar espacio libre al planificar una VPC?",
+          "options": [
+            "Para ocultar equipos",
+            "Para crecer sin rehacerla",
+            "Para que sea más rápida",
+            "Para pagar menos"
+          ],
+          "correct": 1,
+          "explanation": "Cambiar bloques después es costoso.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 03 Subredes y planificación de bloques"
+        },
+        {
+          "statement": "¿Cuántos bits tiene una dirección IPv6?",
+          "options": [
+            "32",
+            "64",
+            "128",
+            "256"
+          ],
+          "correct": 2,
+          "explanation": "IPv4 tiene 32.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 04 IPv6"
+        },
+        {
+          "statement": "¿Cuál es la forma corta de 2001:0db8:0:0:0:0:0:1?",
+          "options": [
+            "2001:db8:1",
+            "2001:db8::1",
+            "2001::db8::1",
+            "2001:db80::1"
+          ],
+          "correct": 1,
+          "explanation": "Solo se permite un ::.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 04 IPv6"
+        },
+        {
+          "statement": "¿Por qué no es válida 2001:db8::5::1?",
+          "options": [
+            "Falta el puerto",
+            "Tiene letras",
+            "Es muy corta",
+            "Usa :: dos veces"
+          ],
+          "correct": 3,
+          "explanation": "No se sabría cuántos ceros van en cada lado.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 04 IPv6"
+        },
+        {
+          "statement": "En una VPC, ¿qué da salida IPv6 sin permitir entrada?",
+          "options": [
+            "Una puerta de solo salida",
+            "Una zona DNS",
+            "Un balanceador",
+            "Un NAT gateway público"
+          ],
+          "correct": 0,
+          "explanation": "Egress-only internet gateway.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 04 IPv6"
+        },
+        {
+          "statement": "Un sitio con A y AAAA tarda a veces 10 s en conectar. ¿Qué sospechas?",
+          "options": [
+            "El certificado venció",
+            "Falta un CNAME",
+            "El camino IPv6 está roto",
+            "El TTL es muy largo"
+          ],
+          "correct": 2,
+          "explanation": "El cliente espera a IPv6 antes de probar IPv4.",
+          "difficulty": 3,
+          "source": "Redes desde cero · Cap. 04 IPv6"
+        },
+        {
+          "statement": "¿Cuál es la ruta por defecto en IPv4?",
+          "options": [
+            "127.0.0.1/8",
+            "0.0.0.0/0",
+            "10.0.0.0/8",
+            "255.255.255.255/32"
+          ],
+          "correct": 1,
+          "explanation": "Coincide con cualquier destino.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 05 Enrutamiento y NAT",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+        },
+        {
+          "statement": "Dos rutas coinciden con el destino. ¿Cuál gana?",
+          "options": [
+            "La más barata",
+            "La primera creada",
+            "La de prefijo más largo",
+            "La de prefijo más corto"
+          ],
+          "correct": 2,
+          "explanation": "/24 es más específica que /16.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 05 Enrutamiento y NAT",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+        },
+        {
+          "statement": "¿Para qué cambia NAT el puerto de origen?",
+          "options": [
+            "Para distinguir conexiones que comparten IP",
+            "Para saltar el firewall",
+            "Para cifrar",
+            "Para acelerar"
+          ],
+          "correct": 0,
+          "explanation": "Varios equipos salen con la misma IP pública.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 05 Enrutamiento y NAT",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+        },
+        {
+          "statement": "La primera consulta tras minutos de inactividad falla con ECONNRESET. ¿Qué pasó?",
+          "options": [
+            "El DNS venció",
+            "La base se apagó",
+            "Falta memoria",
+            "El NAT olvidó la conexión"
+          ],
+          "correct": 3,
+          "explanation": "Usa keep-alive por debajo del plazo de inactividad.",
+          "difficulty": 3,
+          "source": "Redes desde cero · Cap. 05 Enrutamiento y NAT",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+        },
+        {
+          "statement": "¿Qué ve la aplicación cuando no hay ruta de salida?",
+          "options": [
+            "Normalmente un timeout",
+            "Un error de certificado",
+            "Un 404",
+            "Un 401"
+          ],
+          "correct": 0,
+          "explanation": "Los paquetes se descartan sin aviso.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 05 Enrutamiento y NAT",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+        },
+        {
+          "statement": "¿Qué registro DNS asocia un nombre con una IPv4?",
+          "options": [
+            "MX",
+            "TXT",
+            "AAAA",
+            "A"
+          ],
+          "correct": 3,
+          "explanation": "AAAA es para IPv6.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 06 DNS: de un nombre a una dirección"
+        },
+        {
+          "statement": "¿Qué es un servidor DNS autoritativo?",
+          "options": [
+            "El que guarda caché",
+            "El de tu proveedor",
+            "El que tiene la respuesta oficial de una zona",
+            "El más rápido"
+          ],
+          "correct": 2,
+          "explanation": "Los recursivos preguntan por ti.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 06 DNS: de un nombre a una dirección"
+        },
+        {
+          "statement": "Vas a cambiar la IP de un servicio con TTL de un día. ¿Qué haces antes?",
+          "options": [
+            "Cambiar el certificado",
+            "Bajar el TTL con un día de antelación",
+            "Subir el TTL",
+            "Borrar el registro"
+          ],
+          "correct": 1,
+          "explanation": "Hay que esperar a que venza el TTL viejo.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 06 DNS: de un nombre a una dirección"
+        },
+        {
+          "statement": "Un nombre interno resuelve en tu equipo, pero no en una Lambda de la VPC. ¿Qué revisas?",
+          "options": [
+            "La zona privada asociada a la VPC",
+            "El método HTTP",
+            "La hora del servidor",
+            "El tamaño de la función"
+          ],
+          "correct": 0,
+          "explanation": "También las reglas hacia el DNS.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 06 DNS: de un nombre a una dirección"
+        },
+        {
+          "statement": "¿Qué indica ENOTFOUND?",
+          "options": [
+            "Que la página no existe",
+            "Que el puerto está cerrado",
+            "Que el certificado falló",
+            "Que el nombre no se resolvió"
+          ],
+          "correct": 3,
+          "explanation": "El problema es anterior a la conexión.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 06 DNS: de un nombre a una dirección"
+        },
+        {
+          "statement": "¿Cuántos mensajes tiene el saludo de apertura de TCP?",
+          "options": [
+            "1",
+            "4",
+            "3",
+            "2"
+          ],
+          "correct": 2,
+          "explanation": "SYN, SYN-ACK y ACK.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 07 TCP y UDP"
+        },
+        {
+          "statement": "¿Qué caracteriza a UDP?",
+          "options": [
+            "Retransmite lo perdido",
+            "Envía datagramas sin conexión ni orden",
+            "Cifra por defecto",
+            "Garantiza la entrega"
+          ],
+          "correct": 1,
+          "explanation": "También permite multidifusión.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 07 TCP y UDP"
+        },
+        {
+          "statement": "¿Qué error sugiere un grupo de seguridad que bloquea?",
+          "options": [
+            "ENOTFOUND",
+            "ETIMEDOUT",
+            "EADDRINUSE",
+            "ECONNREFUSED"
+          ],
+          "correct": 1,
+          "explanation": "Descarta sin responder; el rechazo sí contesta.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 07 TCP y UDP"
+        },
+        {
+          "statement": "Tu servicio acumula conexiones en CLOSE_WAIT. ¿Quién no está cerrando?",
+          "options": [
+            "El router",
+            "El DNS",
+            "El cliente",
+            "Tu aplicación"
+          ],
+          "correct": 3,
+          "explanation": "El otro lado ya envió su FIN.",
+          "difficulty": 3,
+          "source": "Redes desde cero · Cap. 07 TCP y UDP"
+        },
+        {
+          "statement": "¿Para qué existe TIME_WAIT?",
+          "options": [
+            "Para no confundir paquetes rezagados",
+            "Para cifrar el cierre",
+            "Para esperar al usuario",
+            "Para reintentar"
+          ],
+          "correct": 0,
+          "explanation": "Protege a una conexión nueva con los mismos puertos.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 07 TCP y UDP"
+        },
+        {
+          "statement": "¿Cuántas direcciones utilizables tiene un /23 en AWS?",
+          "options": [
+            "510",
+            "512",
+            "507",
+            "251"
+          ],
+          "correct": 2,
+          "explanation": "512 menos 5.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 08 Proyecto integrador 1: plan de red validado"
+        },
+        {
+          "statement": "Tu VPC y la red de la oficina usan 10.0.0.0/16. ¿Qué ocurre al unirlas?",
+          "options": [
+            "Funciona con más ancho de banda",
+            "Hay solape y no se puede enrutar bien",
+            "Solo falla el DNS",
+            "Se fusionan"
+          ],
+          "correct": 1,
+          "explanation": "Planifica los bloques antes de conectar.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 08 Proyecto integrador 1: plan de red validado"
+        },
+        {
+          "statement": "¿Qué revisa un validador de planes de red?",
+          "options": [
+            "Versión de TLS",
+            "Colores y nombres",
+            "Solapes, alineación y rutas",
+            "Precio del dominio"
+          ],
+          "correct": 2,
+          "explanation": "Son reglas que se pueden automatizar.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 08 Proyecto integrador 1: plan de red validado"
+        },
+        {
+          "statement": "¿Qué ruta por defecto tiene una subred privada con salida?",
+          "options": [
+            "Hacia un NAT de su zona",
+            "Ninguna",
+            "Hacia otra subred privada",
+            "Hacia el internet gateway"
+          ],
+          "correct": 0,
+          "explanation": "El NAT vive en una subred pública.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 08 Proyecto integrador 1: plan de red validado"
+        },
+        {
+          "statement": "¿Por qué repartir subredes en varias zonas?",
+          "options": [
+            "Para evitar el DNS",
+            "Para usar IPv6",
+            "Para tener más nombres",
+            "Para resistir la caída de una"
+          ],
+          "correct": 3,
+          "explanation": "Cada zona es un centro de datos separado.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 08 Proyecto integrador 1: plan de red validado"
+        }
+      ]
+    },
+    {
+      "name": "Redes desde cero · Nivel 2 HTTP, TLS y servicios",
+      "questions": [
+        {
+          "statement": "¿Qué separa las cabeceras del cuerpo en HTTP/1.1?",
+          "options": [
+            "Un punto",
+            "Un guion",
+            "Una línea vacía",
+            "La palabra BODY"
+          ],
+          "correct": 2,
+          "explanation": "Es la secuencia CRLF CRLF.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 09 HTTP/1.1 por dentro",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Status"
+        },
+        {
+          "statement": "¿Qué significa un 504?",
+          "options": [
+            "La página no existe",
+            "Falta autenticación",
+            "La petición está mal escrita",
+            "El intermediario no recibió respuesta a tiempo"
+          ],
+          "correct": 3,
+          "explanation": "El destino tardó más de lo permitido.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 09 HTTP/1.1 por dentro",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Status"
+        },
+        {
+          "statement": "¿Para qué sirve la cabecera Host?",
+          "options": [
+            "Para servir varios sitios en una IP",
+            "Para indicar el navegador",
+            "Para cifrar",
+            "Para identificar al usuario"
+          ],
+          "correct": 0,
+          "explanation": "Es obligatoria en HTTP/1.1.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 09 HTTP/1.1 por dentro",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Status"
+        },
+        {
+          "statement": "¿Qué causa el contrabando de peticiones?",
+          "options": [
+            "Un TTL corto",
+            "Proxy y servidor delimitan distinto el mensaje",
+            "Un DNS falso",
+            "Una clave débil"
+          ],
+          "correct": 1,
+          "explanation": "Se previene rechazando mensajes ambiguos.",
+          "difficulty": 3,
+          "source": "Redes desde cero · Cap. 09 HTTP/1.1 por dentro",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Status"
+        },
+        {
+          "statement": "¿Qué ahorra una conexión persistente?",
+          "options": [
+            "Usar DNS",
+            "Validar datos",
+            "Enviar cabeceras",
+            "Repetir los saludos TCP y TLS"
+          ],
+          "correct": 3,
+          "explanation": "Varias peticiones usan la misma conexión.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 09 HTTP/1.1 por dentro",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Status"
+        },
+        {
+          "statement": "¿Sobre qué protocolo funciona HTTP/3?",
+          "options": [
+            "ICMP",
+            "QUIC, sobre UDP",
+            "TCP",
+            "FTP"
+          ],
+          "correct": 1,
+          "explanation": "HTTP/1.1 y HTTP/2 usan TCP.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 10 HTTP/2 y HTTP/3",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Evolution_of_HTTP"
+        },
+        {
+          "statement": "¿Qué permite la multiplexación de HTTP/2?",
+          "options": [
+            "Varias IP por servidor",
+            "Varios certificados",
+            "Varias peticiones a la vez en una conexión",
+            "Enviar sin cabeceras"
+          ],
+          "correct": 2,
+          "explanation": "Cada petición usa su propio flujo.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 10 HTTP/2 y HTTP/3",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Evolution_of_HTTP"
+        },
+        {
+          "statement": "Se pierde un paquete. ¿Por qué sufre más HTTP/2 que HTTP/3?",
+          "options": [
+            "TCP detiene todos los flujos",
+            "HTTP/3 ignora la pérdida",
+            "HTTP/2 usa UDP",
+            "HTTP/2 no retransmite"
+          ],
+          "correct": 0,
+          "explanation": "QUIC solo frena el flujo afectado.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 10 HTTP/2 y HTTP/3",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Evolution_of_HTTP"
+        },
+        {
+          "statement": "¿Qué debes permitir en el firewall para HTTP/3?",
+          "options": [
+            "TCP 8080",
+            "UDP 443",
+            "TCP 80",
+            "UDP 53"
+          ],
+          "correct": 1,
+          "explanation": "Si se bloquea, el cliente vuelve a HTTP/2.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 10 HTTP/2 y HTTP/3",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Evolution_of_HTTP"
+        },
+        {
+          "statement": "Un móvil pasa de Wi-Fi a datos sin cortar la descarga. ¿Qué lo permite en QUIC?",
+          "options": [
+            "El puerto fijo",
+            "La dirección MAC",
+            "El TTL",
+            "El identificador de conexión"
+          ],
+          "correct": 3,
+          "explanation": "La conexión no depende de la IP.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 10 HTTP/2 y HTTP/3",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Evolution_of_HTTP"
+        },
+        {
+          "statement": "En una red, ¿qué protege TLS?",
+          "options": [
+            "Confidencialidad, integridad e identidad del servidor",
+            "El código fuente",
+            "La base de datos",
+            "La velocidad de la red"
+          ],
+          "correct": 0,
+          "explanation": "Identidad gracias al certificado.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 11 TLS y certificados"
+        },
+        {
+          "statement": "¿Qué versiones de TLS se consideran vigentes?",
+          "options": [
+            "SSL 3.0 y 1.0",
+            "Solo 1.1",
+            "1.2 y 1.3",
+            "1.0 y 1.1"
+          ],
+          "correct": 2,
+          "explanation": "Las anteriores están retiradas.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 11 TLS y certificados"
+        },
+        {
+          "statement": "El navegador abre el sitio, pero Node.js da UNABLE_TO_VERIFY_LEAF_SIGNATURE. ¿Qué falta?",
+          "options": [
+            "La clave privada en el cliente",
+            "El certificado intermedio",
+            "El puerto 80",
+            "El DNS"
+          ],
+          "correct": 1,
+          "explanation": "El servidor debe enviar la cadena.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 11 TLS y certificados"
+        },
+        {
+          "statement": "¿Cubre *.example.test a a.b.example.test?",
+          "options": [
+            "Sí: si es TLS 1.3",
+            "No: los comodines no existen",
+            "Sí: cubre todas",
+            "No: solo una etiqueta"
+          ],
+          "correct": 3,
+          "explanation": "Haría falta otro nombre en el certificado.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 11 TLS y certificados"
+        },
+        {
+          "statement": "¿Qué comprueba el cliente en el SAN?",
+          "options": [
+            "Que incluya el nombre al que se conecta",
+            "La fecha de compra",
+            "La IP del DNS",
+            "El tamaño de la clave"
+          ],
+          "correct": 0,
+          "explanation": "Si no coincide, la conexión falla.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 11 TLS y certificados"
+        },
+        {
+          "statement": "¿Para qué sirve SNI?",
+          "options": [
+            "Para renovar certificados",
+            "Para cifrar el DNS",
+            "Para que el servidor elija el certificado",
+            "Para acortar la clave"
+          ],
+          "correct": 2,
+          "explanation": "El cliente envía el nombre en el saludo.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 12 SNI, caducidad y mTLS"
+        },
+        {
+          "statement": "¿Qué agrega mTLS?",
+          "options": [
+            "Una contraseña",
+            "Más velocidad",
+            "Un segundo cifrado",
+            "El cliente también presenta certificado"
+          ],
+          "correct": 3,
+          "explanation": "Se autentican los dos lados.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 12 SNI, caducidad y mTLS"
+        },
+        {
+          "statement": "Renovaste el certificado y los clientes ven el viejo. ¿Qué revisas?",
+          "options": [
+            "Si el servicio lo recargó",
+            "Si el cliente usa IPv6",
+            "Si cambió el puerto",
+            "Si el DNS tiene MX"
+          ],
+          "correct": 0,
+          "explanation": "También un CDN o balanceador con su propio certificado.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 12 SNI, caducidad y mTLS"
+        },
+        {
+          "statement": "¿Qué error da conectarse por IP a un servidor con certificado por nombre?",
+          "options": [
+            "Puerto cerrado",
+            "404",
+            "El nombre no coincide",
+            "DNS no encontrado"
+          ],
+          "correct": 2,
+          "explanation": "Conecta por nombre.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 12 SNI, caducidad y mTLS"
+        },
+        {
+          "statement": "¿Qué conviene monitorear para evitar caducidades?",
+          "options": [
+            "El archivo en el repositorio",
+            "El certificado que se sirve realmente",
+            "El código de la app",
+            "La factura"
+          ],
+          "correct": 1,
+          "explanation": "El archivo puede ser nuevo y el servido, viejo.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 12 SNI, caducidad y mTLS"
+        },
+        {
+          "statement": "¿Qué entiende un balanceador de capa 7?",
+          "options": [
+            "Solo ICMP",
+            "Solo direcciones MAC",
+            "El contenido HTTP",
+            "Solo IP y puerto"
+          ],
+          "correct": 2,
+          "explanation": "Puede decidir por ruta o cabecera.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 13 Proxies, balanceadores y CDN",
+          "sourceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+        },
+        {
+          "statement": "En un ALB, todos los destinos registrados están no sanos. ¿Qué hace por defecto?",
+          "options": [
+            "Responde siempre 404",
+            "Envía tráfico a todos",
+            "Se apaga",
+            "Crea destinos nuevos"
+          ],
+          "correct": 1,
+          "explanation": "«Falla abierto»; sin destinos registrados responde 503.",
+          "difficulty": 3,
+          "source": "Redes desde cero · Cap. 13 Proxies, balanceadores y CDN",
+          "sourceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+        },
+        {
+          "statement": "El balanceador corta a los 60 s y tu app tarda 90. ¿Qué ve el cliente?",
+          "options": [
+            "Un 504",
+            "Un 401",
+            "Un 301",
+            "Un 200 tardío"
+          ],
+          "correct": 0,
+          "explanation": "La app puede seguir trabajando sin que nadie espere.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 13 Proxies, balanceadores y CDN",
+          "sourceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+        },
+        {
+          "statement": "¿Qué debe verificar una comprobación de salud?",
+          "options": [
+            "El uso de disco del cliente",
+            "Todas las dependencias opcionales",
+            "La versión del navegador",
+            "Lo imprescindible para atender"
+          ],
+          "correct": 3,
+          "explanation": "Si no, un servicio secundario tumba toda la flota.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 13 Proxies, balanceadores y CDN",
+          "sourceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+        },
+        {
+          "statement": "¿Dónde ve tu aplicación la IP del cliente detrás de un ALB?",
+          "options": [
+            "En Host",
+            "En ETag",
+            "En X-Forwarded-For",
+            "En Accept"
+          ],
+          "correct": 2,
+          "explanation": "Solo es fiable si la escribe tu propio proxy.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 13 Proxies, balanceadores y CDN",
+          "sourceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+        },
+        {
+          "statement": "¿Qué código HTTP confirma el paso a WebSocket?",
+          "options": [
+            "204",
+            "101",
+            "200",
+            "301"
+          ],
+          "correct": 1,
+          "explanation": "Switching Protocols.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 14 WebSockets y gRPC",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/API/WebSockets_API"
+        },
+        {
+          "statement": "Un WebSocket se cae cada pocos minutos sin errores. ¿Qué causa es probable?",
+          "options": [
+            "Un intermediario cierra por inactividad",
+            "El JSON es inválido",
+            "CORS lo bloquea",
+            "El DNS cambia"
+          ],
+          "correct": 0,
+          "explanation": "Envía ping y reconecta con espera creciente.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 14 WebSockets y gRPC",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/API/WebSockets_API"
+        },
+        {
+          "statement": "¿Qué necesita gRPC de los intermediarios?",
+          "options": [
+            "Solo UDP",
+            "HTTP/1.0",
+            "Un CDN",
+            "Soporte de HTTP/2 completo"
+          ],
+          "correct": 3,
+          "explanation": "También los trailers.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 14 WebSockets y gRPC",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/API/WebSockets_API"
+        },
+        {
+          "statement": "¿Quién mantiene la conexión en una arquitectura con Lambda?",
+          "options": [
+            "La función",
+            "La base de datos",
+            "Un servicio gestionado",
+            "El navegador solo"
+          ],
+          "correct": 2,
+          "explanation": "La función se invoca por cada evento.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 14 WebSockets y gRPC",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/API/WebSockets_API"
+        },
+        {
+          "statement": "¿Cifra los datos la máscara de WebSocket?",
+          "options": [
+            "Sí: si la clave es larga",
+            "No: solo evita malas interpretaciones",
+            "Sí: como TLS",
+            "No: los comprime"
+          ],
+          "correct": 1,
+          "explanation": "Para cifrar se usa wss.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 14 WebSockets y gRPC",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/API/WebSockets_API"
+        },
+        {
+          "statement": "¿Qué define un origen web?",
+          "options": [
+            "Solo el dominio",
+            "La ruta",
+            "La IP del cliente",
+            "Esquema, host y puerto"
+          ],
+          "correct": 3,
+          "explanation": "Cambiar el puerto ya es otro origen.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 15 CORS desde la red",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/CORS"
+        },
+        {
+          "statement": "¿Quién aplica CORS?",
+          "options": [
+            "El navegador",
+            "El balanceador",
+            "El servidor DNS",
+            "curl"
+          ],
+          "correct": 0,
+          "explanation": "Por eso curl funciona donde el navegador falla.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 15 CORS desde la red",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/CORS"
+        },
+        {
+          "statement": "¿Por qué un POST con application/json genera un preflight?",
+          "options": [
+            "Lleva cookies siempre",
+            "No es un tipo de contenido simple",
+            "Es muy grande",
+            "POST está prohibido"
+          ],
+          "correct": 1,
+          "explanation": "El navegador pregunta antes con OPTIONS.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 15 CORS desde la red",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/CORS"
+        },
+        {
+          "statement": "El navegador dice «CORS» y curl muestra 504. ¿Cuál es el problema real?",
+          "options": [
+            "El navegador",
+            "La lista de orígenes",
+            "El certificado",
+            "El tiempo de espera del servidor"
+          ],
+          "correct": 3,
+          "explanation": "La respuesta 504 no trae cabeceras CORS.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 15 CORS desde la red",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/CORS"
+        },
+        {
+          "statement": "Aceptas dos orígenes con cookies. ¿Qué devuelves?",
+          "options": [
+            "El origen exacto y Vary: Origin",
+            "Nada",
+            "Los dos separados por coma",
+            "Un asterisco"
+          ],
+          "correct": 0,
+          "explanation": "Con credenciales no se admite *.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 15 CORS desde la red",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/CORS"
+        },
+        {
+          "statement": "¿Puede un grupo de seguridad tener reglas que denieguen?",
+          "options": [
+            "Sí: siempre",
+            "Sí: solo de salida",
+            "No: solo permiten",
+            "Solo en IPv6"
+          ],
+          "correct": 2,
+          "explanation": "Lo que no se permite queda denegado.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 16 Firewalls, grupos de seguridad y seguridad de red defensiva",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+        },
+        {
+          "statement": "¿Qué significa que un filtro tenga estado?",
+          "options": [
+            "La respuesta pasa sin regla extra",
+            "Se apaga de noche",
+            "Cifra la conexión",
+            "Guarda el contenido"
+          ],
+          "correct": 0,
+          "explanation": "Una ACL de red no tiene estado.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 16 Firewalls, grupos de seguridad y seguridad de red defensiva",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+        },
+        {
+          "statement": "La base solo debe aceptar a tus Lambdas. ¿Qué origen pones en la regla?",
+          "options": [
+            "0.0.0.0/0",
+            "La IP de tu casa",
+            "La VPC de otro equipo",
+            "El grupo de seguridad de las Lambdas"
+          ],
+          "correct": 3,
+          "explanation": "Solo en el puerto de la base.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 16 Firewalls, grupos de seguridad y seguridad de red defensiva",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+        },
+        {
+          "statement": "¿Por qué una ACL debe permitir puertos altos de retorno?",
+          "options": [
+            "Los usa el DNS",
+            "Son más seguros",
+            "No recuerda la conexión",
+            "AWS los reserva"
+          ],
+          "correct": 2,
+          "explanation": "Las respuestas van a puertos efímeros.",
+          "difficulty": 3,
+          "source": "Redes desde cero · Cap. 16 Firewalls, grupos de seguridad y seguridad de red defensiva",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+        },
+        {
+          "statement": "¿Qué riesgo tiene abrir el puerto 3306 a 0.0.0.0/0?",
+          "options": [
+            "Ninguno si hay clave",
+            "Expone la base a internet",
+            "Rompe el DNS",
+            "Hace lenta la base"
+          ],
+          "correct": 1,
+          "explanation": "La red es la primera barrera.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 16 Firewalls, grupos de seguridad y seguridad de red defensiva",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+        }
+      ]
+    },
+    {
+      "name": "Redes desde cero · Nivel 3 Redes en la nube",
+      "questions": [
+        {
+          "statement": "¿Qué mide el RTT?",
+          "options": [
+            "El tiempo de ida y vuelta",
+            "El tamaño del paquete",
+            "El ancho de banda",
+            "La pérdida"
+          ],
+          "correct": 0,
+          "explanation": "No depende solo de la velocidad del enlace.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 17 Latencia, ancho de banda y retransmisión"
+        },
+        {
+          "statement": "¿Para qué se agrega jitter a los reintentos?",
+          "options": [
+            "Para contar errores",
+            "Para que sean más rápidos",
+            "Para cifrarlos",
+            "Para que no lleguen todos juntos"
+          ],
+          "correct": 3,
+          "explanation": "Evita picos al recuperarse el servicio.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 17 Latencia, ancho de banda y retransmisión"
+        },
+        {
+          "statement": "Cuatro capas hacen 2 intentos cada una y todo falla. ¿Cuántas llamadas recibe el destino?",
+          "options": [
+            "8",
+            "6",
+            "16",
+            "4"
+          ],
+          "correct": 2,
+          "explanation": "2^4: reintenta en una sola capa.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 17 Latencia, ancho de banda y retransmisión"
+        },
+        {
+          "statement": "¿Cuántos datos en vuelo llenan un enlace de 500 Mbps con RTT de 40 ms?",
+          "options": [
+            "500 KB",
+            "2,5 MB",
+            "25 MB",
+            "20 MB"
+          ],
+          "correct": 1,
+          "explanation": "500 000 000 / 8 × 0,04.",
+          "difficulty": 3,
+          "source": "Redes desde cero · Cap. 17 Latencia, ancho de banda y retransmisión"
+        },
+        {
+          "statement": "¿Qué condición hace seguro un reintento?",
+          "options": [
+            "Que la operación sea idempotente",
+            "Que sea un POST",
+            "Que haya caché",
+            "Que use HTTP/2"
+          ],
+          "correct": 0,
+          "explanation": "La primera pudo haberse ejecutado.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 17 Latencia, ancho de banda y retransmisión"
+        },
+        {
+          "statement": "En curl -w, ¿cómo obtienes lo que tardó TLS?",
+          "options": [
+            "time_total − time_connect",
+            "time_appconnect − time_connect",
+            "time_starttransfer",
+            "time_namelookup"
+          ],
+          "correct": 1,
+          "explanation": "Las marcas son acumuladas.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 18 Proyecto integrador 2: ¿dónde se fue el tiempo?",
+          "sourceUrl": "https://curl.se/docs/manpage.html"
+        },
+        {
+          "statement": "¿Qué indica time_starttransfer?",
+          "options": [
+            "Cuándo se cerró la conexión",
+            "Cuándo se resolvió el nombre",
+            "Cuándo llegó el primer byte",
+            "Cuándo terminó la descarga"
+          ],
+          "correct": 2,
+          "explanation": "Es el TTFB.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 18 Proyecto integrador 2: ¿dónde se fue el tiempo?",
+          "sourceUrl": "https://curl.se/docs/manpage.html"
+        },
+        {
+          "statement": "DNS tarda 2,5 s y lo demás es normal. ¿Qué revisas?",
+          "options": [
+            "La consulta SQL",
+            "El certificado",
+            "El tamaño de la respuesta",
+            "El resolvedor"
+          ],
+          "correct": 3,
+          "explanation": "Quizá el primer servidor DNS no responde.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 18 Proyecto integrador 2: ¿dónde se fue el tiempo?",
+          "sourceUrl": "https://curl.se/docs/manpage.html"
+        },
+        {
+          "statement": "El primer byte tarda 5 s y las fases de red son rápidas. ¿Dónde buscas?",
+          "options": [
+            "En el cable",
+            "En la aplicación",
+            "En el DNS",
+            "En el certificado"
+          ],
+          "correct": 1,
+          "explanation": "Mide dentro de la función.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 18 Proyecto integrador 2: ¿dónde se fue el tiempo?",
+          "sourceUrl": "https://curl.se/docs/manpage.html"
+        },
+        {
+          "statement": "¿Por qué medir cada fase por separado?",
+          "options": [
+            "Suman más",
+            "curl lo exige",
+            "Para evitar caché",
+            "Cada una apunta a una causa distinta"
+          ],
+          "correct": 3,
+          "explanation": "La fase dominante indica dónde actuar.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 18 Proyecto integrador 2: ¿dónde se fue el tiempo?",
+          "sourceUrl": "https://curl.se/docs/manpage.html"
+        },
+        {
+          "statement": "¿Qué hace pública a una subred?",
+          "options": [
+            "Tener una base de datos",
+            "Su nombre",
+            "Una ruta a un internet gateway",
+            "Tener un /24"
+          ],
+          "correct": 2,
+          "explanation": "El recurso necesita además una IP pública.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 19 VPC en AWS: subredes públicas y privadas",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+        },
+        {
+          "statement": "¿Dónde se coloca un NAT gateway público?",
+          "options": [
+            "En una subred pública",
+            "En la base",
+            "En una subred privada",
+            "Fuera de la VPC"
+          ],
+          "correct": 0,
+          "explanation": "Con una IP elástica.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 19 VPC en AWS: subredes públicas y privadas",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+        },
+        {
+          "statement": "Una EC2 en una subred pública no sale a internet. ¿Qué falta con frecuencia?",
+          "options": [
+            "Un certificado",
+            "Un NAT",
+            "Una IP pública",
+            "Un dominio"
+          ],
+          "correct": 2,
+          "explanation": "También puede bloquearla una regla.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 19 VPC en AWS: subredes públicas y privadas",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+        },
+        {
+          "statement": "¿Qué indica REJECT en los registros de flujo?",
+          "options": [
+            "Que una regla bloqueó el tráfico",
+            "Que la app devolvió 500",
+            "Que falló el DNS",
+            "Que venció el TLS"
+          ],
+          "correct": 0,
+          "explanation": "Grupo de seguridad o ACL.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 19 VPC en AWS: subredes públicas y privadas",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+        },
+        {
+          "statement": "¿Por qué usar un NAT por zona en producción?",
+          "options": [
+            "Es más barato",
+            "Si cae una zona, las otras siguen",
+            "Reduce el DNS",
+            "Lo exige Lambda"
+          ],
+          "correct": 1,
+          "explanation": "En desarrollo puede bastar uno.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 19 VPC en AWS: subredes públicas y privadas",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+        },
+        {
+          "statement": "¿Qué servicios usan puntos de enlace de tipo gateway?",
+          "options": [
+            "RDS y EC2",
+            "Lambda y SES",
+            "SQS y SNS",
+            "S3 y DynamoDB"
+          ],
+          "correct": 3,
+          "explanation": "Los demás usan puntos de enlace de interfaz.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 20 Puntos de enlace, peering, VPN y conectividad entre redes",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+        },
+        {
+          "statement": "A tiene peering con B, y B con C. ¿Se comunican A y C?",
+          "options": [
+            "Sí: a través de B",
+            "No: el peering no es transitivo",
+            "Sí: si usan DNS",
+            "Solo por IPv6"
+          ],
+          "correct": 1,
+          "explanation": "Hace falta otro peering o un hub.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 20 Puntos de enlace, peering, VPN y conectividad entre redes",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+        },
+        {
+          "statement": "Dos VPC usan 10.0.0.0/16. ¿Pueden hacer peering?",
+          "options": [
+            "Sí: siempre",
+            "Sí: con TLS",
+            "No: los rangos se solapan",
+            "Solo en la misma cuenta"
+          ],
+          "correct": 2,
+          "explanation": "Una alternativa es exponer un servicio con PrivateLink.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 20 Puntos de enlace, peering, VPN y conectividad entre redes",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+        },
+        {
+          "statement": "Debes conectar 12 VPC y una oficina. ¿Qué conviene?",
+          "options": [
+            "Un Transit Gateway",
+            "66 conexiones de peering",
+            "Un CDN",
+            "Un NAT compartido"
+          ],
+          "correct": 0,
+          "explanation": "Actúa como centro de conexiones.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 20 Puntos de enlace, peering, VPN y conectividad entre redes",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+        },
+        {
+          "statement": "¿Qué ventaja da un punto de enlace para S3 desde una subred privada?",
+          "options": [
+            "Acelera la base",
+            "Evita IAM",
+            "Hace público el bucket",
+            "El tráfico no pasa por el NAT"
+          ],
+          "correct": 3,
+          "explanation": "Suele reducir costos.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 20 Puntos de enlace, peering, VPN y conectividad entre redes",
+          "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+        },
+        {
+          "statement": "¿Crea Lambda una interfaz de red por cada invocación?",
+          "options": [
+            "Sí: dos",
+            "Sí: una nueva",
+            "Solo en Node.js",
+            "No: las comparte por subred y grupo"
+          ],
+          "correct": 3,
+          "explanation": "La concurrencia ya no agota las direcciones así.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 21 Lambdas en VPC y timeouts en cascada",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+        },
+        {
+          "statement": "API Gateway corta a los 29 s. ¿Qué timeout das a la Lambda?",
+          "options": [
+            "15 min",
+            "60 s",
+            "Uno menor, como 25 s",
+            "29 s exactos"
+          ],
+          "correct": 2,
+          "explanation": "Así puede responder un error controlado.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 21 Lambdas en VPC y timeouts en cascada",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+        },
+        {
+          "statement": "3 intentos de 8 s, 2 s de esperas y 2 s de margen. ¿Caben en 25 s?",
+          "options": [
+            "No: suman 34 s",
+            "No: suman 28 s",
+            "Sí: suman 20 s",
+            "Sí: suman 24 s"
+          ],
+          "correct": 1,
+          "explanation": "Reduce intentos o tiempos.",
+          "difficulty": 3,
+          "source": "Redes desde cero · Cap. 21 Lambdas en VPC y timeouts en cascada",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+        },
+        {
+          "statement": "¿Qué ventaja tiene un timeout de conexión corto?",
+          "options": [
+            "Falla pronto y señala la red",
+            "Acelera la respuesta",
+            "Evita usar NAT",
+            "Reduce el DNS"
+          ],
+          "correct": 0,
+          "explanation": "Distingue red de aplicación lenta.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 21 Lambdas en VPC y timeouts en cascada",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+        },
+        {
+          "statement": "¿Cómo se ordenan los timeouts de una cadena?",
+          "options": [
+            "Crecen hacia adentro",
+            "Sin límite",
+            "Todos iguales",
+            "Decrecen hacia adentro"
+          ],
+          "correct": 3,
+          "explanation": "Quien llama siempre espera un poco más.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 21 Lambdas en VPC y timeouts en cascada",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+        },
+        {
+          "statement": "¿Qué herramienta resuelve un nombre?",
+          "options": [
+            "tracert -d",
+            "nslookup",
+            "ping -t",
+            "netstat"
+          ],
+          "correct": 1,
+          "explanation": "También dig o Resolve-DnsName.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 22 Diagnóstico: ping, traceroute, curl, nslookup, openssl y netstat"
+        },
+        {
+          "statement": "ping falla, pero curl funciona. ¿Qué concluyes?",
+          "options": [
+            "ICMP está filtrado",
+            "El servidor está caído",
+            "curl miente",
+            "El DNS falla"
+          ],
+          "correct": 0,
+          "explanation": "Prueba siempre el puerto real.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 22 Diagnóstico: ping, traceroute, curl, nslookup, openssl y netstat"
+        },
+        {
+          "statement": "En traceroute aparece * * * en un salto. ¿Qué prueba?",
+          "options": [
+            "Que el DNS falló",
+            "Que ahí se cortó la red",
+            "Solo que ese salto no respondió",
+            "Que hay un ataque"
+          ],
+          "correct": 2,
+          "explanation": "Muchos routers no contestan.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 22 Diagnóstico: ping, traceroute, curl, nslookup, openssl y netstat"
+        },
+        {
+          "statement": "¿Desde dónde se diagnostica un fallo de una Lambda en VPC?",
+          "options": [
+            "Desde esa misma red",
+            "Desde el navegador",
+            "Desde otra cuenta",
+            "Desde tu portátil"
+          ],
+          "correct": 0,
+          "explanation": "Las rutas y reglas son distintas.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 22 Diagnóstico: ping, traceroute, curl, nslookup, openssl y netstat"
+        },
+        {
+          "statement": "¿Qué orden de diagnóstico es más útil?",
+          "options": [
+            "Reiniciar y esperar",
+            "Nombre, puerto, TLS y HTTP",
+            "Certificado, ping y código",
+            "HTTP, TLS y nombre"
+          ],
+          "correct": 1,
+          "explanation": "Detente en el primer eslabón roto.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 22 Diagnóstico: ping, traceroute, curl, nslookup, openssl y netstat"
+        },
+        {
+          "statement": "¿Cuál es la MTU habitual de Ethernet?",
+          "options": [
+            "64 KB",
+            "9000 bytes",
+            "1500 bytes",
+            "512 bytes"
+          ],
+          "correct": 2,
+          "explanation": "9001 es la de tramas gigantes en AWS.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 23 Captura y lectura de paquetes, MTU y fragmentación"
+        },
+        {
+          "statement": "En una captura ves SYN y luego RST. ¿Qué pasó?",
+          "options": [
+            "Se perdió el paquete",
+            "Venció el certificado",
+            "Falló el DNS",
+            "El destino rechazó la conexión"
+          ],
+          "correct": 3,
+          "explanation": "No hay nada escuchando en ese puerto.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 23 Captura y lectura de paquetes, MTU y fragmentación"
+        },
+        {
+          "statement": "El saludo funciona, pero las descargas grandes se cuelgan. ¿Qué sospechas?",
+          "options": [
+            "Un problema de MTU",
+            "Un 404",
+            "Un certificado vencido",
+            "Un DNS lento"
+          ],
+          "correct": 0,
+          "explanation": "Los paquetes grandes se descartan.",
+          "difficulty": 3,
+          "source": "Redes desde cero · Cap. 23 Captura y lectura de paquetes, MTU y fragmentación"
+        },
+        {
+          "statement": "¿Qué tráfico no debes bloquear para descubrir la MTU del camino?",
+          "options": [
+            "TCP 25",
+            "ARP de otra red",
+            "UDP 53",
+            "ICMP de fragmentación necesaria"
+          ],
+          "correct": 3,
+          "explanation": "Sin ese aviso, el emisor no reduce el tamaño.",
+          "difficulty": 3,
+          "source": "Redes desde cero · Cap. 23 Captura y lectura de paquetes, MTU y fragmentación"
+        },
+        {
+          "statement": "¿Qué cuidado exige una captura de paquetes?",
+          "options": [
+            "Borra los logs",
+            "Apaga la red",
+            "Puede contener datos sensibles",
+            "Cambia las rutas"
+          ],
+          "correct": 2,
+          "explanation": "Captura lo mínimo y con filtros.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 23 Captura y lectura de paquetes, MTU y fragmentación"
+        },
+        {
+          "statement": "¿Qué sugiere un timeout en la fase de conexión?",
+          "options": [
+            "Un 404",
+            "Filtro, ruta o NAT",
+            "Una consulta lenta",
+            "Un JSON inválido"
+          ],
+          "correct": 1,
+          "explanation": "Un puerto cerrado respondería con rechazo.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 24 Fallas comunes y proyecto integrador 3: el manual de diagnóstico"
+        },
+        {
+          "statement": "El cliente recibe 504 y la Lambda sigue corriendo. ¿Qué corriges?",
+          "options": [
+            "La MTU",
+            "El certificado",
+            "El DNS",
+            "El orden de los timeouts"
+          ],
+          "correct": 3,
+          "explanation": "Los plazos deben decrecer hacia adentro.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 24 Fallas comunes y proyecto integrador 3: el manual de diagnóstico"
+        },
+        {
+          "statement": "¿Por qué un clasificador de fallas debe poder decir «sin regla»?",
+          "options": [
+            "Para ahorrar memoria",
+            "Para terminar antes",
+            "Para no inventar una causa",
+            "Para ocultar errores"
+          ],
+          "correct": 2,
+          "explanation": "Pide más datos cuando no alcanzan.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 24 Fallas comunes y proyecto integrador 3: el manual de diagnóstico"
+        },
+        {
+          "statement": "¿Qué se hace con el manual tras cada incidente?",
+          "options": [
+            "Agregar lo aprendido",
+            "Nada",
+            "Reescribirlo entero",
+            "Archivarlo"
+          ],
+          "correct": 0,
+          "explanation": "Un manual vivo evita repetir.",
+          "difficulty": 2,
+          "source": "Redes desde cero · Cap. 24 Fallas comunes y proyecto integrador 3: el manual de diagnóstico"
+        },
+        {
+          "statement": "¿Qué pregunta conviene hacer al empezar un diagnóstico?",
+          "options": [
+            "Quién tuvo la culpa",
+            "Qué cambió hace poco",
+            "Qué opina el usuario",
+            "Cuánto cuesta"
+          ],
+          "correct": 1,
+          "explanation": "Muchos fallos siguen a un cambio.",
+          "difficulty": 1,
+          "source": "Redes desde cero · Cap. 24 Fallas comunes y proyecto integrador 3: el manual de diagnóstico"
+        }
+      ]
+    }
+  ]
+}

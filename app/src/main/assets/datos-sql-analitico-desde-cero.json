@@ -1,0 +1,1645 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Datos y SQL desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "¿Qué define por completo una métrica?",
+          "options": [
+            "Tabla, índice y motor",
+            "Nombre, color y gráfico",
+            "Numerador, denominador, grano y filtros",
+            "Autor, fecha y versión"
+          ],
+          "correct": 2,
+          "explanation": "Sin alguno de ellos, dos personas pueden calcular números distintos.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 01 De la pregunta de negocio a la métrica"
+        },
+        {
+          "statement": "¿Qué es el grano de una tabla?",
+          "options": [
+            "El tipo de su clave",
+            "El número de columnas",
+            "Su tamaño en disco",
+            "Lo que representa cada fila"
+          ],
+          "correct": 3,
+          "explanation": "Por ejemplo, una fila por factura.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 01 De la pregunta de negocio a la métrica"
+        },
+        {
+          "statement": "El valor promedio por factura y el promedio por cliente no coinciden. ¿Por qué?",
+          "options": [
+            "Uno de los dos está mal calculado",
+            "El primero pesa más a quien tiene muchas facturas",
+            "AVG redondea distinto por tabla",
+            "El segundo ignora los nulos"
+          ],
+          "correct": 1,
+          "explanation": "Son métricas distintas: hay que decir cuál se reporta.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 01 De la pregunta de negocio a la métrica"
+        },
+        {
+          "statement": "Dos áreas reportan distinto número de «clientes activos». ¿Qué revisas primero?",
+          "options": [
+            "La definición que usa cada una",
+            "La versión de MySQL",
+            "El tamaño de la tabla",
+            "El formato del reporte"
+          ],
+          "correct": 0,
+          "explanation": "Activo puede significar «emitió factura» o «recibió desembolso».",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 01 De la pregunta de negocio a la métrica"
+        },
+        {
+          "statement": "¿Dónde conviene documentar la definición de una métrica?",
+          "options": [
+            "En el nombre del archivo",
+            "En un comentario del chat",
+            "En un diccionario con responsable",
+            "En la memoria del analista"
+          ],
+          "correct": 2,
+          "explanation": "Y con fecha de revisión.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 01 De la pregunta de negocio a la métrica"
+        },
+        {
+          "statement": "¿Qué cuenta COUNT(pagador_id)?",
+          "options": [
+            "Las filas con pagador_id mayor que 0",
+            "Los pagadores distintos",
+            "Todas las filas",
+            "Las filas donde pagador_id no es NULL"
+          ],
+          "correct": 3,
+          "explanation": "COUNT(*) cuenta todas las filas.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 02 Conocer los datos: perfilado y muestreo acotado",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html"
+        },
+        {
+          "statement": "¿Por qué LIMIT 20 sin ORDER BY no es reproducible?",
+          "options": [
+            "El motor puede devolver cualquier subconjunto",
+            "Devuelve menos de 20 filas",
+            "MySQL lo prohíbe",
+            "LIMIT elige filas al azar siempre"
+          ],
+          "correct": 0,
+          "explanation": "Sin orden definido, el resultado puede cambiar entre ejecuciones.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 02 Conocer los datos: perfilado y muestreo acotado",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html"
+        },
+        {
+          "statement": "¿Qué condición toma una muestra estable de cerca del 1 % si los ids son numéricos?",
+          "options": [
+            "RAND() < 0.01",
+            "MOD(id, 100) = 0",
+            "id < 100",
+            "LIMIT 1"
+          ],
+          "correct": 1,
+          "explanation": "Elige siempre las mismas filas; RAND() cambia en cada ejecución.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 02 Conocer los datos: perfilado y muestreo acotado",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html"
+        },
+        {
+          "statement": "¿Cuánto ocupan, más o menos, 20 millones de filas de 120 bytes?",
+          "options": [
+            "24 MB",
+            "240 MB",
+            "2,4 GB",
+            "24 GB"
+          ],
+          "correct": 2,
+          "explanation": "Mejor agregar en la base o procesar por lotes que traerlas a memoria.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 02 Conocer los datos: perfilado y muestreo acotado",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html"
+        },
+        {
+          "statement": "¿Qué se hace antes de analizar una tabla nueva?",
+          "options": [
+            "Perfilarla: filas, distintos, nulos y extremos",
+            "Crear un gráfico",
+            "Borrar los nulos",
+            "Copiarla completa a Excel"
+          ],
+          "correct": 0,
+          "explanation": "Así aparecen los problemas antes que las conclusiones.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 02 Conocer los datos: perfilado y muestreo acotado",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html"
+        },
+        {
+          "statement": "¿Qué devuelve AVG sobre los valores 10, 20 y NULL?",
+          "options": [
+            "NULL",
+            "30",
+            "10",
+            "15"
+          ],
+          "correct": 3,
+          "explanation": "Las agregaciones ignoran los NULL: promedia dos valores.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 03 Calidad de datos I: nulos, vacíos y formatos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html"
+        },
+        {
+          "statement": "¿Cómo se filtran las filas sin pagador?",
+          "options": [
+            "WHERE pagador = ''",
+            "WHERE pagador IS NULL",
+            "WHERE pagador = NULL",
+            "WHERE NOT pagador"
+          ],
+          "correct": 1,
+          "explanation": "Comparar con = NULL nunca da verdadero.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 03 Calidad de datos I: nulos, vacíos y formatos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html"
+        },
+        {
+          "statement": "¿Por qué es peor convertir un monto inválido en 0 que en NULL?",
+          "options": [
+            "El 0 ocupa más espacio",
+            "El 0 rompe los índices",
+            "El 0 entra en las cuentas como dato real",
+            "NULL se convierte solo después"
+          ],
+          "correct": 2,
+          "explanation": "El nulo se puede contar y excluir.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 03 Calidad de datos I: nulos, vacíos y formatos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html"
+        },
+        {
+          "statement": "Llega la fecha 03/04/2026 sin saber el formato de origen. ¿Qué haces?",
+          "options": [
+            "Rechazarla o resolverla según su origen",
+            "Suponer mes/día",
+            "Suponer día/mes",
+            "Cambiarla por la fecha de hoy"
+          ],
+          "correct": 0,
+          "explanation": "Adivinar produce errores que nadie nota.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 03 Calidad de datos I: nulos, vacíos y formatos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html"
+        },
+        {
+          "statement": "Descartaste filas inválidas al limpiar. ¿Qué debe decir el informe?",
+          "options": [
+            "Solo el total final",
+            "Nada, para no alarmar",
+            "Que los datos eran perfectos",
+            "Cuántas fueron y por qué"
+          ],
+          "correct": 3,
+          "explanation": "El descarte puede cambiar la conclusión.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 03 Calidad de datos I: nulos, vacíos y formatos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html"
+        },
+        {
+          "statement": "Todas las filas tienen id distinto. ¿Garantiza eso que no haya duplicados?",
+          "options": [
+            "Solo si hay un índice",
+            "No: la misma entidad puede repetirse",
+            "Sí, siempre",
+            "Sí, si el id es numérico"
+          ],
+          "correct": 1,
+          "explanation": "La entidad se identifica por su clave de negocio.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 04 Calidad de datos II: duplicados y claves de negocio",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html"
+        },
+        {
+          "statement": "¿Qué hace PARTITION BY dentro de ROW_NUMBER()?",
+          "options": [
+            "Reinicia la numeración en cada grupo",
+            "Elimina los duplicados",
+            "Divide la tabla en archivos",
+            "Ordena el resultado final"
+          ],
+          "correct": 0,
+          "explanation": "El orden dentro del grupo lo da el ORDER BY de la ventana.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 04 Calidad de datos II: duplicados y claves de negocio",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html"
+        },
+        {
+          "statement": "¿Qué impide que se vuelvan a insertar duplicados?",
+          "options": [
+            "Un SELECT DISTINCT en el reporte",
+            "Un ORDER BY al insertar",
+            "Un índice UNIQUE en la clave de negocio",
+            "Un id autoincremental"
+          ],
+          "correct": 2,
+          "explanation": "DISTINCT solo los oculta al leer.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 04 Calidad de datos II: duplicados y claves de negocio",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html"
+        },
+        {
+          "statement": "Para la negociación más reciente ordenas por fecha descendente. ¿Por qué agregar id DESC?",
+          "options": [
+            "Para incluir los nulos",
+            "Para desempatar fechas iguales",
+            "Para que vaya más rápido",
+            "Porque es obligatorio"
+          ],
+          "correct": 1,
+          "explanation": "Sin desempate, el resultado puede cambiar entre ejecuciones.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 04 Calidad de datos II: duplicados y claves de negocio",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html"
+        },
+        {
+          "statement": "¿Cómo detectas duplicados de forma rápida?",
+          "options": [
+            "Mirando las primeras 10 filas",
+            "Ordenando por id",
+            "Revisando el tamaño del archivo",
+            "Comparando filas con claves distintas"
+          ],
+          "correct": 3,
+          "explanation": "Si COUNT(*) supera a COUNT(DISTINCT clave), hay repetidos (o claves nulas).",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 04 Calidad de datos II: duplicados y claves de negocio",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html"
+        },
+        {
+          "statement": "¿Qué tipo conviene para dinero en MySQL?",
+          "options": [
+            "VARCHAR",
+            "DOUBLE",
+            "DECIMAL",
+            "FLOAT"
+          ],
+          "correct": 2,
+          "explanation": "Es exacto; los de punto flotante acumulan errores.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 05 Dinero y fechas: DECIMAL, redondeo y zonas horarias",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/fixed-point-types.html"
+        },
+        {
+          "statement": "¿Qué hora es 2026-06-01 03:20 UTC en UTC-5?",
+          "options": [
+            "2026-05-31 22:20",
+            "2026-06-01 22:20",
+            "2026-06-01 08:20",
+            "2026-05-31 20:20"
+          ],
+          "correct": 0,
+          "explanation": "Cambia de día y también de mes.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 05 Dinero y fechas: DECIMAL, redondeo y zonas horarias",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/fixed-point-types.html"
+        },
+        {
+          "statement": "Dos reportes del mismo mes no cuadran y los datos son iguales. ¿Qué causa es típica?",
+          "options": [
+            "Uno se ejecutó de noche",
+            "Uno agrupa en UTC y otro en hora local",
+            "Uno usa mayúsculas",
+            "Uno tiene más columnas"
+          ],
+          "correct": 1,
+          "explanation": "Los registros cercanos a medianoche cambian de mes.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 05 Dinero y fechas: DECIMAL, redondeo y zonas horarias",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/fixed-point-types.html"
+        },
+        {
+          "statement": "¿Cómo filtras junio en una columna con fecha y hora?",
+          "options": [
+            "MONTH(fecha) = '2026-06'",
+            "fecha LIKE '06'",
+            "BETWEEN '2026-06-01' AND '2026-06-30'",
+            "fecha >= '2026-06-01' AND fecha < '2026-07-01'"
+          ],
+          "correct": 3,
+          "explanation": "BETWEEN deja fuera casi todo el día 30.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 05 Dinero y fechas: DECIMAL, redondeo y zonas horarias",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/fixed-point-types.html"
+        },
+        {
+          "statement": "¿En qué zona conviene guardar las marcas de tiempo?",
+          "options": [
+            "En la del analista",
+            "En UTC",
+            "En la del servidor de turno",
+            "En la de cada cliente"
+          ],
+          "correct": 1,
+          "explanation": "Se convierten a la zona del negocio al consultar.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 05 Dinero y fechas: DECIMAL, redondeo y zonas horarias",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/fixed-point-types.html"
+        },
+        {
+          "statement": "¿Qué diferencia a WHERE de HAVING?",
+          "options": [
+            "WHERE filtra filas; HAVING filtra grupos",
+            "WHERE es más moderno",
+            "Son iguales",
+            "HAVING solo admite texto"
+          ],
+          "correct": 0,
+          "explanation": "WHERE actúa antes de agrupar.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 06 Agregaciones: GROUP BY, HAVING y el promedio que engaña",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/group-by-handling.html"
+        },
+        {
+          "statement": "¿Qué obtiene SUM(CASE WHEN estado = 'PAGADA' THEN valor ELSE 0 END)?",
+          "options": [
+            "La última pagada",
+            "El número de pagadas",
+            "El valor de todas",
+            "El valor de las pagadas"
+          ],
+          "correct": 3,
+          "explanation": "Permite varias métricas condicionales en una sola pasada.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 06 Agregaciones: GROUP BY, HAVING y el promedio que engaña",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/group-by-handling.html"
+        },
+        {
+          "statement": "¿Por qué el promedio de los promedios por cliente no es el promedio global?",
+          "options": [
+            "AVG no admite subconsultas",
+            "Los promedios se redondean a enteros",
+            "Cada cliente aporta distinto número de filas",
+            "El global ignora clientes"
+          ],
+          "correct": 2,
+          "explanation": "Hay que ponderar por el número de facturas.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 06 Agregaciones: GROUP BY, HAVING y el promedio que engaña",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/group-by-handling.html"
+        },
+        {
+          "statement": "¿Cómo compruebas que un reporte agrupado no perdió filas?",
+          "options": [
+            "Comparando su total con la tabla base",
+            "Contando sus columnas",
+            "Ejecutándolo dos veces",
+            "Ordenándolo por nombre"
+          ],
+          "correct": 0,
+          "explanation": "Con el mismo filtro, SUM y COUNT deben coincidir.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 06 Agregaciones: GROUP BY, HAVING y el promedio que engaña",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/group-by-handling.html"
+        },
+        {
+          "statement": "El promedio de plazo es 12 días, pero hay quejas de demoras de 60. ¿Qué te falta mirar?",
+          "options": [
+            "La suma",
+            "La distribución",
+            "El número de columnas",
+            "El motor de la tabla"
+          ],
+          "correct": 1,
+          "explanation": "El promedio esconde la cola.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 06 Agregaciones: GROUP BY, HAVING y el promedio que engaña",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/group-by-handling.html"
+        },
+        {
+          "statement": "Unes facturas con sus pagos y sumas el valor de la factura. ¿Qué puede salir mal?",
+          "options": [
+            "Los pagos se vuelven NULL",
+            "El JOIN ordena mal",
+            "Se suma una vez por cada pago",
+            "Se pierden todas las facturas"
+          ],
+          "correct": 2,
+          "explanation": "Agrega los pagos por factura antes de unir.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 07 JOIN sin multiplicar y conciliación entre fuentes",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        },
+        {
+          "statement": "¿Cómo encuentras filas de A que no están en B?",
+          "options": [
+            "INNER JOIN y WHERE b.clave IS NULL",
+            "UNION ALL",
+            "CROSS JOIN",
+            "LEFT JOIN y WHERE b.clave IS NULL"
+          ],
+          "correct": 3,
+          "explanation": "NOT EXISTS también sirve.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 07 JOIN sin multiplicar y conciliación entre fuentes",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        },
+        {
+          "statement": "En una conciliación, ¿qué suma debe dar el tamaño de A?",
+          "options": [
+            "Coinciden + difieren + solo en A",
+            "Solo en A + solo en B",
+            "Coinciden + solo en B",
+            "Difieren + solo en B"
+          ],
+          "correct": 0,
+          "explanation": "Si no cuadra, se perdió o repitió algún elemento.",
+          "difficulty": 3,
+          "source": "Datos y SQL desde cero · Cap. 07 JOIN sin multiplicar y conciliación entre fuentes",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        },
+        {
+          "statement": "Una fuente trae varios renglones por referencia. ¿Qué haces antes de comparar?",
+          "options": [
+            "Borrar los repetidos",
+            "Agregar por referencia en ambas",
+            "Tomar el primer renglón",
+            "Comparar solo los conteos"
+          ],
+          "correct": 1,
+          "explanation": "Después se comparan totales por referencia.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 07 JOIN sin multiplicar y conciliación entre fuentes",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        },
+        {
+          "statement": "MySQL da el error 1267, «Illegal mix of collations». ¿Dónde está el problema?",
+          "options": [
+            "En el orden del JOIN",
+            "En la falta de memoria",
+            "En la red",
+            "En el esquema: columnas con cotejos distintos"
+          ],
+          "correct": 3,
+          "explanation": "Conviene alinear los cotejos de las columnas que se unen.",
+          "difficulty": 3,
+          "source": "Datos y SQL desde cero · Cap. 07 JOIN sin multiplicar y conciliación entre fuentes",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        },
+        {
+          "statement": "¿Para qué lleva BOM un CSV destinado a Excel?",
+          "options": [
+            "Para ordenar columnas",
+            "Para comprimirlo",
+            "Para que lea bien las tildes",
+            "Para protegerlo con clave"
+          ],
+          "correct": 2,
+          "explanation": "Le indica que el archivo es UTF-8.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 08 Proyecto integrador 1: reporte de cartera con validaciones"
+        },
+        {
+          "statement": "¿Qué orden es correcto para un reporte?",
+          "options": [
+            "Calcular, exportar y validar",
+            "Exportar, validar y calcular",
+            "Validar, calcular, reconciliar y exportar",
+            "Reconciliar, exportar y calcular"
+          ],
+          "correct": 2,
+          "explanation": "Solo se entrega lo que ya cuadró.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 08 Proyecto integrador 1: reporte de cartera con validaciones"
+        },
+        {
+          "statement": "Un nombre de cliente empieza por = en el CSV. ¿Cuál es el riesgo?",
+          "options": [
+            "Que Excel lo ejecute como fórmula",
+            "Ninguno",
+            "Que se pierda la fila",
+            "Que cambie el separador"
+          ],
+          "correct": 0,
+          "explanation": "Es la inyección de fórmulas; hay que neutralizar esos valores.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 08 Proyecto integrador 1: reporte de cartera con validaciones"
+        },
+        {
+          "statement": "¿Qué hace que un total de control sea útil?",
+          "options": [
+            "Que use la misma consulta",
+            "Que se calcule por otra vía",
+            "Que lo revise otra persona",
+            "Que esté redondeado"
+          ],
+          "correct": 1,
+          "explanation": "Si repite el mismo camino, repite el mismo error.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 08 Proyecto integrador 1: reporte de cartera con validaciones"
+        },
+        {
+          "statement": "¿Qué dato debe acompañar siempre a un reporte de cartera?",
+          "options": [
+            "El plan de ejecución",
+            "El nombre del servidor",
+            "El tamaño del archivo",
+            "La fecha de corte"
+          ],
+          "correct": 3,
+          "explanation": "Sin ella no se sabe a qué momento corresponde.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 08 Proyecto integrador 1: reporte de cartera con validaciones"
+        }
+      ]
+    },
+    {
+      "name": "Datos y SQL desde cero · Nivel 2 Análisis con SQL",
+      "questions": [
+        {
+          "statement": "¿Qué partes tiene una CTE recursiva?",
+          "options": [
+            "Un INSERT y un SELECT",
+            "Un ancla y un paso recursivo",
+            "Dos tablas temporales",
+            "Un índice y una clave"
+          ],
+          "correct": 1,
+          "explanation": "Se unen con UNION ALL o UNION.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 09 CTE y CTE recursivas",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/with.html"
+        },
+        {
+          "statement": "¿Cuál es el límite de recursión por defecto en MySQL?",
+          "options": [
+            "No tiene",
+            "100",
+            "10 000",
+            "1000"
+          ],
+          "correct": 3,
+          "explanation": "Lo controla cte_max_recursion_depth.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 09 CTE y CTE recursivas",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/with.html"
+        },
+        {
+          "statement": "Una jerarquía tiene un ciclo. ¿Qué evita que la consulta siga hasta el límite?",
+          "options": [
+            "Una condición de profundidad",
+            "Un índice",
+            "Un DISTINCT final",
+            "Un ORDER BY"
+          ],
+          "correct": 0,
+          "explanation": "Por ejemplo WHERE prof < 20, más un tiempo máximo.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 09 CTE y CTE recursivas",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/with.html"
+        },
+        {
+          "statement": "Para listar descendientes con su nivel, ¿qué hace el paso recursivo?",
+          "options": [
+            "Resta 1 al id",
+            "Vuelve a leer solo el ancla",
+            "Une por padre_id y suma 1 a la profundidad",
+            "Borra los ya visitados"
+          ],
+          "correct": 2,
+          "explanation": "El ancla empieza con profundidad 0.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 09 CTE y CTE recursivas",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/with.html"
+        },
+        {
+          "statement": "¿Para qué sirve sobre todo una CTE no recursiva?",
+          "options": [
+            "Para nombrar pasos y leer mejor",
+            "Para guardar resultados en caché",
+            "Para saltarse permisos",
+            "Para crear una tabla"
+          ],
+          "correct": 0,
+          "explanation": "No es un caché entre consultas.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 09 CTE y CTE recursivas",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/with.html"
+        },
+        {
+          "statement": "¿Qué diferencia hay entre GROUP BY y PARTITION BY?",
+          "options": [
+            "Ninguna",
+            "GROUP BY solo sirve con texto",
+            "GROUP BY colapsa filas; PARTITION BY las conserva",
+            "PARTITION BY colapsa filas"
+          ],
+          "correct": 2,
+          "explanation": "La ventana calcula sin perder el detalle.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 10 Funciones de ventana: rankings y top-N por grupo",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html"
+        },
+        {
+          "statement": "Para los valores 100, 100 y 90, ¿qué da DENSE_RANK en orden descendente?",
+          "options": [
+            "1, 2, 2",
+            "1, 1, 2",
+            "1, 1, 3",
+            "1, 2, 3"
+          ],
+          "correct": 1,
+          "explanation": "RANK daría 1, 1, 3 y ROW_NUMBER 1, 2, 3.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 10 Funciones de ventana: rankings y top-N por grupo",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html"
+        },
+        {
+          "statement": "¿Por qué falla WHERE rn <= 2 en el mismo SELECT que calcula rn?",
+          "options": [
+            "Falta un índice",
+            "rn es palabra reservada",
+            "Las ventanas devuelven texto",
+            "WHERE se evalúa antes que las ventanas"
+          ],
+          "correct": 3,
+          "explanation": "Se filtra desde una CTE o subconsulta.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 10 Funciones de ventana: rankings y top-N por grupo",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html"
+        },
+        {
+          "statement": "Quieres exactamente los 3 mejores por grupo, sin importar empates. ¿Qué función usas?",
+          "options": [
+            "ROW_NUMBER",
+            "DENSE_RANK",
+            "NTILE(3)",
+            "RANK"
+          ],
+          "correct": 0,
+          "explanation": "RANK y DENSE_RANK pueden devolver más filas si hay empates.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 10 Funciones de ventana: rankings y top-N por grupo",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html"
+        },
+        {
+          "statement": "¿Qué necesita un top-N para dar siempre las mismas filas?",
+          "options": [
+            "Un LIMIT mayor",
+            "Una tabla pequeña",
+            "Un desempate explícito",
+            "Una CTE recursiva"
+          ],
+          "correct": 2,
+          "explanation": "Agrega una columna única al orden.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 10 Funciones de ventana: rankings y top-N por grupo",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html"
+        },
+        {
+          "statement": "¿Qué calcula SUM(x) OVER (ORDER BY mes)?",
+          "options": [
+            "El total general",
+            "El acumulado hasta esa fila",
+            "El valor del mes siguiente",
+            "El promedio móvil"
+          ],
+          "correct": 1,
+          "explanation": "Sin ORDER BY daría el total en todas las filas.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 11 Acumulados y ventanas móviles",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions-frames.html"
+        },
+        {
+          "statement": "¿Qué marco usa MySQL si hay ORDER BY y no escribes ninguno?",
+          "options": [
+            "Toda la partición",
+            "ROWS hasta la fila actual",
+            "Solo la fila actual",
+            "RANGE hasta la fila actual"
+          ],
+          "correct": 3,
+          "explanation": "RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.",
+          "difficulty": 3,
+          "source": "Datos y SQL desde cero · Cap. 11 Acumulados y ventanas móviles",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions-frames.html"
+        },
+        {
+          "statement": "Hay fechas repetidas. ¿Qué hace RANGE que no hace ROWS?",
+          "options": [
+            "Ignora las repetidas",
+            "Incluye juntas las filas empatadas",
+            "Reinicia la suma",
+            "Ordena por id"
+          ],
+          "correct": 1,
+          "explanation": "ROWS avanza fila por fila.",
+          "difficulty": 3,
+          "source": "Datos y SQL desde cero · Cap. 11 Acumulados y ventanas móviles",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions-frames.html"
+        },
+        {
+          "statement": "¿Cómo reinicias el acumulado cada año por cliente?",
+          "options": [
+            "HAVING YEAR(fecha)",
+            "GROUP BY YEAR(fecha)",
+            "PARTITION BY cliente_id, YEAR(fecha)",
+            "ORDER BY YEAR(fecha)"
+          ],
+          "correct": 2,
+          "explanation": "La partición decide dónde empieza de nuevo.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 11 Acumulados y ventanas móviles",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions-frames.html"
+        },
+        {
+          "statement": "Un promedio móvil de 3 filas sobre meses con huecos, ¿qué error comete?",
+          "options": [
+            "Mezcla meses que no son seguidos",
+            "No se puede ejecutar",
+            "Cuenta doble el último",
+            "Da siempre cero"
+          ],
+          "correct": 0,
+          "explanation": "Rellena antes los períodos vacíos.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 11 Acumulados y ventanas móviles",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions-frames.html"
+        },
+        {
+          "statement": "¿Qué devuelve LAG(total) en la primera fila de la partición?",
+          "options": [
+            "El último total",
+            "El mismo total",
+            "0",
+            "NULL"
+          ],
+          "correct": 3,
+          "explanation": "No hay fila anterior; se puede indicar un valor por defecto.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 12 LAG, LEAD y comparaciones entre periodos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html#function_lag"
+        },
+        {
+          "statement": "¿Para qué se escribe a / NULLIF(b, 0)?",
+          "options": [
+            "Para redondear",
+            "Para obtener NULL si b es cero",
+            "Para invertir el signo",
+            "Para obtener 0 si b es cero"
+          ],
+          "correct": 1,
+          "explanation": "Deja claro que la variación no se puede calcular.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 12 LAG, LEAD y comparaciones entre periodos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html#function_lag"
+        },
+        {
+          "statement": "Calculas la variación por cliente y olvidas PARTITION BY. ¿Qué pasa?",
+          "options": [
+            "Devuelve solo un cliente",
+            "Compara con el promedio",
+            "Da error de sintaxis",
+            "Compara con la fila de otro cliente"
+          ],
+          "correct": 3,
+          "explanation": "La ventana cruza de un cliente a otro.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 12 LAG, LEAD y comparaciones entre periodos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html#function_lag"
+        },
+        {
+          "statement": "¿Qué supone LAG(total, 12) para comparar con el año anterior?",
+          "options": [
+            "Que no hay nulos",
+            "Que la tabla tiene 12 filas",
+            "Una fila por mes, sin huecos",
+            "Que el año empieza en enero"
+          ],
+          "correct": 2,
+          "explanation": "Con huecos apunta a otro mes.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 12 LAG, LEAD y comparaciones entre periodos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html#function_lag"
+        },
+        {
+          "statement": "Un cliente pasa de 1 a 3 facturas: +200 %. ¿Qué agregas al informe?",
+          "options": [
+            "Los valores absolutos",
+            "Un color llamativo",
+            "Más decimales",
+            "El promedio general"
+          ],
+          "correct": 0,
+          "explanation": "Un porcentaje grande sobre una base pequeña engaña.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 12 LAG, LEAD y comparaciones entre periodos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html#function_lag"
+        },
+        {
+          "statement": "¿Cómo se pivota en MySQL?",
+          "options": [
+            "Con agregación condicional",
+            "Con TRANSPOSE",
+            "Con ORDER BY FIELD",
+            "Con la cláusula PIVOT"
+          ],
+          "correct": 0,
+          "explanation": "Un SUM(CASE WHEN …) por cada columna.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 13 Pivotes y ROLLUP",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/group-by-modifiers.html"
+        },
+        {
+          "statement": "¿Qué indica GROUPING(estado) = 1?",
+          "options": [
+            "Que estado es único",
+            "Que hay un solo grupo",
+            "Que la fila es un subtotal",
+            "Que el estado era NULL en los datos"
+          ],
+          "correct": 2,
+          "explanation": "Distingue el NULL de ROLLUP de un NULL real.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 13 Pivotes y ROLLUP",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/group-by-modifiers.html"
+        },
+        {
+          "statement": "¿Qué ocurre si sumas todas las filas de un resultado con ROLLUP?",
+          "options": [
+            "Pierdes los nulos",
+            "Obtienes cero",
+            "Obtienes el total exacto",
+            "Cuentas el valor varias veces"
+          ],
+          "correct": 3,
+          "explanation": "Incluye detalle, subtotales y total.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 13 Pivotes y ROLLUP",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/group-by-modifiers.html"
+        },
+        {
+          "statement": "Construyes columnas dinámicas de un pivote desde Node.js. ¿Qué es imprescindible?",
+          "options": [
+            "Pasar los nombres como parámetros ?",
+            "Validar los nombres contra una lista permitida",
+            "Ordenar los nombres",
+            "Usar un solo hilo"
+          ],
+          "correct": 1,
+          "explanation": "Los identificadores no se pueden parametrizar.",
+          "difficulty": 3,
+          "source": "Datos y SQL desde cero · Cap. 13 Pivotes y ROLLUP",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/group-by-modifiers.html"
+        },
+        {
+          "statement": "¿Qué agrega WITH ROLLUP?",
+          "options": [
+            "Un índice temporal",
+            "Filas de subtotal y total",
+            "Filas para meses vacíos",
+            "Columnas por cada valor"
+          ],
+          "correct": 1,
+          "explanation": "Se escribe después del GROUP BY.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 13 Pivotes y ROLLUP",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/group-by-modifiers.html"
+        },
+        {
+          "statement": "¿Por qué un mes sin ventas no aparece en un GROUP BY?",
+          "options": [
+            "Falta un HAVING",
+            "GROUP BY borra los ceros",
+            "Los meses vacíos van al final",
+            "No hay filas que agrupar"
+          ],
+          "correct": 3,
+          "explanation": "Se resuelve con una tabla calendario y LEFT JOIN.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 14 Series de tiempo, calendario y días hábiles"
+        },
+        {
+          "statement": "¿Por qué DATEDIFF no sirve para contar días hábiles?",
+          "options": [
+            "Cuenta días corridos",
+            "Solo funciona con horas",
+            "Devuelve siempre positivo",
+            "Ignora los domingos"
+          ],
+          "correct": 0,
+          "explanation": "No conoce fines de semana ni festivos.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 14 Series de tiempo, calendario y días hábiles"
+        },
+        {
+          "statement": "¿Cómo obtienes el siguiente día hábil?",
+          "options": [
+            "Con WEEKDAY(fecha) + 1",
+            "Sumando 3 si es viernes",
+            "La primera fecha del calendario con es_habil = 1",
+            "Sumando siempre 1 día"
+          ],
+          "correct": 2,
+          "explanation": "Funciona aunque haya varios festivos seguidos.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 14 Series de tiempo, calendario y días hábiles"
+        },
+        {
+          "statement": "¿Qué columna mínima distingue una tabla calendario de una lista de fechas?",
+          "options": [
+            "El indicador de día hábil",
+            "El total de ventas",
+            "El nombre del analista",
+            "La zona horaria del servidor"
+          ],
+          "correct": 0,
+          "explanation": "También suele traer mes, semana y año.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 14 Series de tiempo, calendario y días hábiles"
+        },
+        {
+          "statement": "En el LEFT JOIN calendario–ventas, ¿qué pones para que el mes vacío muestre 0?",
+          "options": [
+            "MAX(valor)",
+            "COUNT(*)",
+            "NULLIF(SUM(valor), 0)",
+            "COALESCE(SUM(valor), 0)"
+          ],
+          "correct": 3,
+          "explanation": "COUNT(*) daría 1, porque cuenta la fila del calendario.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 14 Series de tiempo, calendario y días hábiles"
+        },
+        {
+          "statement": "En un análisis de cohortes, ¿qué retención tiene el mes 0?",
+          "options": [
+            "Depende del cliente",
+            "0 %",
+            "100 %",
+            "La del mes anterior"
+          ],
+          "correct": 2,
+          "explanation": "La cohorte se define por haber estado activo ese mes.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 15 Cohortes y embudos"
+        },
+        {
+          "statement": "¿Por qué se usa DISTINCT al contar clientes activos por mes?",
+          "options": [
+            "Para quitar los nulos",
+            "Un cliente puede tener varias facturas",
+            "Para ordenar los clientes",
+            "Porque es más rápido"
+          ],
+          "correct": 1,
+          "explanation": "Cada cliente debe contar una sola vez.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 15 Cohortes y embudos"
+        },
+        {
+          "statement": "Una cohorte de 5 clientes tiene 80 % de retención. ¿Qué cuidado tienes?",
+          "options": [
+            "Falta el mes 0",
+            "Hay que redondear a 100 %",
+            "El porcentaje supera el máximo",
+            "Un solo cliente mueve 20 puntos"
+          ],
+          "correct": 3,
+          "explanation": "Informa el conteo y fija un tamaño mínimo.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 15 Cohortes y embudos"
+        },
+        {
+          "statement": "En un embudo bien definido, ¿puede una etapa superar a la anterior?",
+          "options": [
+            "Sí, al final del mes",
+            "Sí, si hay ventas altas",
+            "No: incluye a quienes llegaron ahí o más lejos",
+            "Solo en la primera etapa"
+          ],
+          "correct": 2,
+          "explanation": "Si crece, la definición o los datos están mal.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 15 Cohortes y embudos"
+        },
+        {
+          "statement": "¿Por qué no comparar el mes 6 de una cohorte de enero con el de una de mayo si hoy es julio?",
+          "options": [
+            "La de mayo aún no llegó a su mes 6",
+            "Se puede comparar sin problema",
+            "Tienen distinto nombre",
+            "Enero tiene más días"
+          ],
+          "correct": 0,
+          "explanation": "Es un sesgo de tiempo observado.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 15 Cohortes y embudos"
+        },
+        {
+          "statement": "¿Qué tres cálculos deberían cuadrar en un tablero mensual?",
+          "options": [
+            "Promedio, moda y mediana",
+            "Suma mensual, último acumulado y suma por canal",
+            "Máximo, mínimo y rango",
+            "Enero, junio y diciembre"
+          ],
+          "correct": 1,
+          "explanation": "Todos contra la tabla base.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 16 Proyecto integrador 2: tablero de desembolsos conciliado"
+        },
+        {
+          "statement": "¿Cuándo se convierte a hora local en un reporte por mes?",
+          "options": [
+            "Al exportar",
+            "Antes de agrupar",
+            "Después de agrupar",
+            "Nunca"
+          ],
+          "correct": 1,
+          "explanation": "Si no, los registros de medianoche caen en otro mes.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 16 Proyecto integrador 2: tablero de desembolsos conciliado"
+        },
+        {
+          "statement": "¿Qué variación mensual muestra el primer mes de la serie?",
+          "options": [
+            "La del último mes",
+            "100 %",
+            "NULL",
+            "0 %"
+          ],
+          "correct": 2,
+          "explanation": "No hay mes anterior con que comparar.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 16 Proyecto integrador 2: tablero de desembolsos conciliado"
+        },
+        {
+          "statement": "El tablero difiere de contabilidad por una causa conocida. ¿Qué haces?",
+          "options": [
+            "Publicar la diferencia y su motivo",
+            "Esperar a que alguien pregunte",
+            "Ocultar ese mes",
+            "Ajustar el número a mano"
+          ],
+          "correct": 0,
+          "explanation": "La transparencia sostiene la confianza en el dato.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 16 Proyecto integrador 2: tablero de desembolsos conciliado"
+        },
+        {
+          "statement": "¿Cómo detectas a tiempo que tablero y contabilidad se separan?",
+          "options": [
+            "Con una revisión anual",
+            "Con más columnas",
+            "Con un gráfico más grande",
+            "Con una consulta programada y un umbral"
+          ],
+          "correct": 3,
+          "explanation": "El umbral se acuerda con contabilidad.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 16 Proyecto integrador 2: tablero de desembolsos conciliado"
+        }
+      ]
+    },
+    {
+      "name": "Datos y SQL desde cero · Nivel 3 Del dato al informe",
+      "questions": [
+        {
+          "statement": "¿Qué percentil es la mediana?",
+          "options": [
+            "El 25",
+            "El 50",
+            "El 95",
+            "El 75"
+          ],
+          "correct": 1,
+          "explanation": "Deja la mitad de los valores a cada lado.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 17 Estadística básica: promedio, mediana, p95 y p99"
+        },
+        {
+          "statement": "Hay pocos valores enormes. ¿Cómo queda la media frente a la mediana?",
+          "options": [
+            "Más baja",
+            "Siempre en cero",
+            "Más alta",
+            "Igual"
+          ],
+          "correct": 2,
+          "explanation": "Los valores grandes arrastran la media, no la mediana.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 17 Estadística básica: promedio, mediana, p95 y p99"
+        },
+        {
+          "statement": "¿Se puede promediar el p95 de varios grupos para obtener el p95 total?",
+          "options": [
+            "Sí, si son más de 30 grupos",
+            "Sí, siempre",
+            "Solo con la mediana",
+            "No: hay que calcularlo sobre todos los datos"
+          ],
+          "correct": 3,
+          "explanation": "También sirve conservar histogramas combinables.",
+          "difficulty": 3,
+          "source": "Datos y SQL desde cero · Cap. 17 Estadística básica: promedio, mediana, p95 y p99"
+        },
+        {
+          "statement": "MySQL no trae PERCENTILE_CONT. ¿Qué función ayuda a emularlo?",
+          "options": [
+            "CUME_DIST()",
+            "LAG()",
+            "COALESCE()",
+            "GROUP_CONCAT()"
+          ],
+          "correct": 0,
+          "explanation": "Se toma el menor valor cuya distribución acumulada llega al percentil.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 17 Estadística básica: promedio, mediana, p95 y p99"
+        },
+        {
+          "statement": "¿Qué significa un p95 de 9 días en los desembolsos?",
+          "options": [
+            "El promedio es 9 días",
+            "Hay 95 desembolsos de 9 días",
+            "El 95 % tardó 9 días o menos",
+            "El 95 % tardó 9 días exactos"
+          ],
+          "correct": 2,
+          "explanation": "El 5 % restante tardó 9 días o más.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 17 Estadística básica: promedio, mediana, p95 y p99"
+        },
+        {
+          "statement": "¿Qué es el IQR?",
+          "options": [
+            "El promedio sin extremos",
+            "La distancia entre el primer y el tercer cuartil",
+            "El valor máximo",
+            "La raíz de la varianza"
+          ],
+          "correct": 1,
+          "explanation": "Abarca el 50 % central.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 18 Valores atípicos y visualización honesta"
+        },
+        {
+          "statement": "¿Por qué un gráfico de barras debe empezar en cero?",
+          "options": [
+            "Para que quepan los nombres",
+            "Así ocupa menos espacio",
+            "Lo exige Excel",
+            "La longitud representa la magnitud"
+          ],
+          "correct": 3,
+          "explanation": "Un eje truncado exagera las diferencias.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 18 Valores atípicos y visualización honesta"
+        },
+        {
+          "statement": "Encuentras un valor atípico. ¿Qué haces primero?",
+          "options": [
+            "Investigar su origen",
+            "Ignorarlo",
+            "Cambiarlo por la media",
+            "Borrarlo"
+          ],
+          "correct": 0,
+          "explanation": "Puede ser un error, un caso legítimo o una señal importante.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 18 Valores atípicos y visualización honesta"
+        },
+        {
+          "statement": "¿Qué gráfico muestra mejor la evolución mensual de un p95?",
+          "options": [
+            "Radar",
+            "Líneas",
+            "Dispersión sin fechas",
+            "Pastel"
+          ],
+          "correct": 1,
+          "explanation": "Con todos los meses y el conteo como apoyo.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 18 Valores atípicos y visualización honesta"
+        },
+        {
+          "statement": "¿Qué medida resiste mejor los valores extremos?",
+          "options": [
+            "Desviación estándar",
+            "Media",
+            "MAD",
+            "Rango"
+          ],
+          "correct": 2,
+          "explanation": "Se basa en medianas.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 18 Valores atípicos y visualización honesta"
+        },
+        {
+          "statement": "¿Por qué no correr análisis pesados en la instancia de escritura?",
+          "options": [
+            "No tiene índices",
+            "No permite SELECT",
+            "Los datos están más viejos",
+            "Compiten con las transacciones del negocio"
+          ],
+          "correct": 3,
+          "explanation": "Para eso se usan réplicas o resúmenes.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 19 Rendimiento de consultas analíticas y réplicas de lectura",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/optimizer-hints.html"
+        },
+        {
+          "statement": "¿Qué pista de MySQL limita la duración de un SELECT?",
+          "options": [
+            "MAX_EXECUTION_TIME",
+            "FAST_ONLY",
+            "QUERY_LIMIT",
+            "STOP_AFTER"
+          ],
+          "correct": 0,
+          "explanation": "Se expresa en milisegundos.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 19 Rendimiento de consultas analíticas y réplicas de lectura",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/optimizer-hints.html"
+        },
+        {
+          "statement": "Haces el cierre contable leyendo de una réplica. ¿Qué verificas?",
+          "options": [
+            "Su color en la consola",
+            "Su número de tablas",
+            "Su nombre",
+            "Su retraso"
+          ],
+          "correct": 3,
+          "explanation": "Podría faltarle lo último escrito.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 19 Rendimiento de consultas analíticas y réplicas de lectura",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/optimizer-hints.html"
+        },
+        {
+          "statement": "Un reporte diario escanea 80 millones de filas. ¿Qué estrategia conviene?",
+          "options": [
+            "Un OFFSET grande",
+            "Una tabla resumen incremental",
+            "Más columnas en el SELECT",
+            "Ejecutarlo cada minuto"
+          ],
+          "correct": 1,
+          "explanation": "El reporte lee el resumen, no el detalle.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 19 Rendimiento de consultas analíticas y réplicas de lectura",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/optimizer-hints.html"
+        },
+        {
+          "statement": "¿Cómo estimas si una consulta masiva cabe en la ventana disponible?",
+          "options": [
+            "Por el tamaño del reporte",
+            "Preguntando al proveedor",
+            "Filas por bytes entre velocidad medida",
+            "Por el número de JOIN"
+          ],
+          "correct": 2,
+          "explanation": "Se mide una muestra y se proyecta.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 19 Rendimiento de consultas analíticas y réplicas de lectura",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/optimizer-hints.html"
+        },
+        {
+          "statement": "¿Por qué se vuelve lento un OFFSET muy grande?",
+          "options": [
+            "Lee y descarta todas las filas anteriores",
+            "Ordena dos veces",
+            "Bloquea la tabla",
+            "Desactiva los índices"
+          ],
+          "correct": 0,
+          "explanation": "La paginación por claves evita ese trabajo.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 20 Reportes y exportaciones: paginación y archivos generados en el back"
+        },
+        {
+          "statement": "Ordenas por fecha_emision, que se repite. ¿Qué cursor usas?",
+          "options": [
+            "Solo el número de página",
+            "fecha_emision",
+            "(fecha_emision, id)",
+            "Un valor aleatorio"
+          ],
+          "correct": 2,
+          "explanation": "El id desempata y evita saltar o repetir filas.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 20 Reportes y exportaciones: paginación y archivos generados en el back"
+        },
+        {
+          "statement": "¿Quién debe armar una exportación de 2 millones de filas?",
+          "options": [
+            "El usuario con copiar y pegar",
+            "La hoja de estilos",
+            "El navegador",
+            "El back, por partes"
+          ],
+          "correct": 3,
+          "explanation": "El front recibe solo el enlace temporal de descarga.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 20 Reportes y exportaciones: paginación y archivos generados en el back"
+        },
+        {
+          "statement": "¿Qué debe comprobar el proceso antes de entregar el archivo?",
+          "options": [
+            "Conteos y totales",
+            "El navegador del usuario",
+            "El color de las columnas",
+            "El idioma del sistema"
+          ],
+          "correct": 0,
+          "explanation": "Un archivo truncado parece completo a simple vista.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 20 Reportes y exportaciones: paginación y archivos generados en el back"
+        },
+        {
+          "statement": "¿Qué se hace con un campo CSV que contiene comas?",
+          "options": [
+            "Cambiarlo a mayúsculas",
+            "Encerrarlo entre comillas",
+            "Borrar las comas",
+            "Partirlo en columnas"
+          ],
+          "correct": 1,
+          "explanation": "Las comillas internas se duplican.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 20 Reportes y exportaciones: paginación y archivos generados en el back"
+        },
+        {
+          "statement": "En un modelo dimensional, ¿para qué son las dimensiones?",
+          "options": [
+            "Para guardar las medidas",
+            "Para hacer copias",
+            "Para registrar errores",
+            "Para filtrar y agrupar los hechos"
+          ],
+          "correct": 3,
+          "explanation": "Cliente, fecha o estado son ejemplos.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 21 Modelo dimensional y data warehouse (introducción)"
+        },
+        {
+          "statement": "¿Qué hace una dimensión SCD tipo 2 cuando cambia un cliente?",
+          "options": [
+            "Borra al cliente",
+            "Crea una versión nueva con vigencia",
+            "Ignora el cambio",
+            "Sobrescribe el valor"
+          ],
+          "correct": 1,
+          "explanation": "El tipo 1 sobrescribe y pierde la historia.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 21 Modelo dimensional y data warehouse (introducción)"
+        },
+        {
+          "statement": "¿Para qué usar claves sustitutas?",
+          "options": [
+            "Para ahorrar una tabla",
+            "Para ocultar los datos",
+            "Para no depender de la clave del sistema fuente",
+            "Para ordenar por nombre"
+          ],
+          "correct": 2,
+          "explanation": "Además permiten varias versiones de la misma entidad.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 21 Modelo dimensional y data warehouse (introducción)"
+        },
+        {
+          "statement": "¿Qué se decide primero al diseñar una tabla de hechos?",
+          "options": [
+            "Su grano",
+            "El número de índices",
+            "Sus colores",
+            "La herramienta de BI"
+          ],
+          "correct": 0,
+          "explanation": "Mezclar granos provoca sumas erróneas.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 21 Modelo dimensional y data warehouse (introducción)"
+        },
+        {
+          "statement": "¿Cuándo se justifica un almacén de datos?",
+          "options": [
+            "Siempre",
+            "Cuando está de moda",
+            "Con más de una tabla",
+            "Cuando hay una necesidad que lo pide"
+          ],
+          "correct": 3,
+          "explanation": "Suma mantenimiento y procesos de carga.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 21 Modelo dimensional y data warehouse (introducción)"
+        },
+        {
+          "statement": "¿Qué es una carga idempotente?",
+          "options": [
+            "La que se puede repetir sin cambiar el resultado",
+            "La que solo corre una vez",
+            "La que no usa transacciones",
+            "La que carga de noche"
+          ],
+          "correct": 0,
+          "explanation": "Combina clave única y upsert.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 22 ETL, ELT y pipelines; herramientas de análisis",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html"
+        },
+        {
+          "statement": "¿Para qué sirve una tabla de rechazos?",
+          "options": [
+            "Para guardar copias",
+            "Para guardar lo inválido con su motivo",
+            "Para acelerar la carga",
+            "Para borrar datos viejos"
+          ],
+          "correct": 1,
+          "explanation": "Permite corregir y volver a cargar.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 22 ETL, ELT y pipelines; herramientas de análisis",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html"
+        },
+        {
+          "statement": "En una carga incremental, ¿cuándo se avanza la marca de agua?",
+          "options": [
+            "A mitad del lote",
+            "Cada hora",
+            "Al final, si todo salió bien",
+            "Al empezar"
+          ],
+          "correct": 2,
+          "explanation": "Si falla antes, el reintento repite el mismo lote.",
+          "difficulty": 3,
+          "source": "Datos y SQL desde cero · Cap. 22 ETL, ELT y pipelines; herramientas de análisis",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html"
+        },
+        {
+          "statement": "¿Qué hace INSERT … ON DUPLICATE KEY UPDATE?",
+          "options": [
+            "Borra y vuelve a crear la tabla",
+            "Falla si hay repetidos",
+            "Inserta duplicados",
+            "Inserta o actualiza si la clave existe"
+          ],
+          "correct": 3,
+          "explanation": "Necesita una clave única o primaria.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 22 ETL, ELT y pipelines; herramientas de análisis",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html"
+        },
+        {
+          "statement": "¿Qué distingue ELT de ETL?",
+          "options": [
+            "Solo usa archivos",
+            "Primero carga y luego transforma",
+            "Es para datos pequeños",
+            "No transforma nunca"
+          ],
+          "correct": 1,
+          "explanation": "La transformación ocurre dentro del destino.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 22 ETL, ELT y pipelines; herramientas de análisis",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html"
+        },
+        {
+          "statement": "¿Qué diferencia a seudonimizar de enmascarar?",
+          "options": [
+            "Enmascarar borra la fila",
+            "Son lo mismo",
+            "Seudonimizar da un código estable que permite unir",
+            "Seudonimizar es irreversible siempre"
+          ],
+          "correct": 2,
+          "explanation": "Enmascarar oculta parte del valor.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 23 Privacidad, documentación y validación con evidencia"
+        },
+        {
+          "statement": "Se seudonimizan documentos con un hash simple. ¿Cuál es el riesgo?",
+          "options": [
+            "Probar documentos conocidos hasta acertar",
+            "Que se repita entre personas",
+            "Que el hash ocupe mucho",
+            "Ninguno"
+          ],
+          "correct": 0,
+          "explanation": "Por eso se usa un HMAC con una clave secreta.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 23 Privacidad, documentación y validación con evidencia"
+        },
+        {
+          "statement": "Ocultas la celda de un grupo pequeño, pero publicas el total. ¿Qué falta?",
+          "options": [
+            "Cambiar el orden",
+            "Publicar más decimales",
+            "Quitar el título",
+            "Ocultar otra celda para que no se deduzca"
+          ],
+          "correct": 3,
+          "explanation": "Es la supresión complementaria.",
+          "difficulty": 3,
+          "source": "Datos y SQL desde cero · Cap. 23 Privacidad, documentación y validación con evidencia"
+        },
+        {
+          "statement": "¿Qué debe acompañar a una consulta de reporte?",
+          "options": [
+            "Propósito, fuente, parámetros y validación",
+            "El historial del chat",
+            "Solo su resultado",
+            "El nombre del servidor"
+          ],
+          "correct": 0,
+          "explanation": "Así otra persona puede repetirla.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 23 Privacidad, documentación y validación con evidencia"
+        },
+        {
+          "statement": "Te piden un análisis por ciudad. ¿Incluyes nombre y documento?",
+          "options": [
+            "Solo el documento",
+            "No: solo lo necesario",
+            "Sí, si es interno",
+            "Sí, por si acaso"
+          ],
+          "correct": 1,
+          "explanation": "Minimizar es la primera protección.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 23 Privacidad, documentación y validación con evidencia"
+        },
+        {
+          "statement": "¿Para qué sirve la huella SHA-256 del archivo entregado?",
+          "options": [
+            "Para comprimirlo",
+            "Para cifrarlo",
+            "Para comprobar que es el mismo que se validó",
+            "Para ordenar sus filas"
+          ],
+          "correct": 2,
+          "explanation": "Cualquier cambio altera la huella.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 24 Proyecto profesional: informe de plazos de desembolso con controles y evidencia"
+        },
+        {
+          "statement": "¿Por qué reportar el p95 además de la media?",
+          "options": [
+            "Siempre es menor",
+            "Es más fácil de calcular",
+            "Muestra el caso lento que la media oculta",
+            "Evita contar filas"
+          ],
+          "correct": 2,
+          "explanation": "Quien espera más es quien suele reclamar.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 24 Proyecto profesional: informe de plazos de desembolso con controles y evidencia"
+        },
+        {
+          "statement": "¿Qué control detecta desembolsos sin factura?",
+          "options": [
+            "Calcular la mediana",
+            "Ordenar por fecha",
+            "Contar columnas",
+            "Buscar huérfanos"
+          ],
+          "correct": 3,
+          "explanation": "Un LEFT JOIN con IS NULL los encuentra.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 24 Proyecto profesional: informe de plazos de desembolso con controles y evidencia"
+        },
+        {
+          "statement": "¿Qué va en «supuestos y límites» de un informe?",
+          "options": [
+            "La lista de invitados",
+            "Fecha de corte, zona horaria y método",
+            "Las felicitaciones",
+            "El precio del servidor"
+          ],
+          "correct": 1,
+          "explanation": "También las fuentes que no se conciliaron.",
+          "difficulty": 1,
+          "source": "Datos y SQL desde cero · Cap. 24 Proyecto profesional: informe de plazos de desembolso con controles y evidencia"
+        },
+        {
+          "statement": "¿Qué hace reproducible a un informe?",
+          "options": [
+            "Guardar consultas, parámetros y controles",
+            "Repetirlo de memoria",
+            "Enviarlo en PDF",
+            "Hacerlo en una sola hoja"
+          ],
+          "correct": 0,
+          "explanation": "Otra persona debe llegar al mismo número.",
+          "difficulty": 2,
+          "source": "Datos y SQL desde cero · Cap. 24 Proyecto profesional: informe de plazos de desembolso con controles y evidencia"
+        }
+      ]
+    }
+  ]
+}

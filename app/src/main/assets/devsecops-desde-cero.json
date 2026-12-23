@@ -1,0 +1,1655 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "DevSecOps desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "¿Qué agrega DevSecOps a DevOps?",
+          "options": [
+            "La seguridad dentro del flujo diario",
+            "Un equipo que aprueba al final",
+            "Una fase nueva tras producción",
+            "Más herramientas de despliegue"
+          ],
+          "correct": 0,
+          "explanation": "Con controles automáticos y responsabilidad compartida.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 01 Cultura y principios de DevOps y DevSecOps",
+          "sourceUrl": "https://dora.dev/guides/dora-metrics/"
+        },
+        {
+          "statement": "¿Cuál de estas es una métrica DORA?",
+          "options": [
+            "Líneas de código por día",
+            "Horas trabajadas",
+            "Número de reuniones",
+            "Frecuencia de despliegue"
+          ],
+          "correct": 3,
+          "explanation": "También el tiempo de entrega y la tasa de cambios fallidos.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 01 Cultura y principios de DevOps y DevSecOps",
+          "sourceUrl": "https://dora.dev/guides/dora-metrics/"
+        },
+        {
+          "statement": "Un equipo despliega diez veces al día y presume de ello. ¿Qué más miras?",
+          "options": [
+            "La cantidad de personas",
+            "El número de ramas",
+            "La tasa de cambios fallidos",
+            "El lenguaje usado"
+          ],
+          "correct": 2,
+          "explanation": "Velocidad sin estabilidad puede engañar.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 01 Cultura y principios de DevOps y DevSecOps",
+          "sourceUrl": "https://dora.dev/guides/dora-metrics/"
+        },
+        {
+          "statement": "¿Desde cuándo hasta cuándo se mide el tiempo de entrega de un cambio?",
+          "options": [
+            "De lunes a viernes",
+            "Del commit a producción",
+            "Del despliegue al incidente",
+            "De la idea al commit"
+          ],
+          "correct": 1,
+          "explanation": "Conviene resumirlo con la mediana.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 01 Cultura y principios de DevOps y DevSecOps",
+          "sourceUrl": "https://dora.dev/guides/dora-metrics/"
+        },
+        {
+          "statement": "¿Por qué un camino único a producción mejora la seguridad?",
+          "options": [
+            "Nadie necesita permisos",
+            "Evita escribir pruebas",
+            "Todos los cambios pasan por los mismos controles",
+            "Se despliega menos"
+          ],
+          "correct": 2,
+          "explanation": "Un atajo sin controles es por donde entra el problema.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 01 Cultura y principios de DevOps y DevSecOps",
+          "sourceUrl": "https://dora.dev/guides/dora-metrics/"
+        },
+        {
+          "statement": "¿Qué es «shift left»?",
+          "options": [
+            "Adelantar los controles en el ciclo",
+            "Pasar el trabajo a otro equipo",
+            "Desplegar más tarde",
+            "Quitar controles"
+          ],
+          "correct": 0,
+          "explanation": "Cuanto antes se detecta un defecto, menos cuesta.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 02 Shift left, el ciclo de entrega y sus riesgos"
+        },
+        {
+          "statement": "¿Bastan los controles tempranos?",
+          "options": [
+            "Sí, si son muchos",
+            "Sí, con buena cobertura",
+            "Solo en proyectos pequeños",
+            "No: hay riesgos que solo se ven en ejecución"
+          ],
+          "correct": 3,
+          "explanation": "Se combinan controles rápidos al inicio y realistas al final.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 02 Shift left, el ciclo de entrega y sus riesgos"
+        },
+        {
+          "statement": "¿Qué control tiene más sentido antes del commit?",
+          "options": [
+            "Escanear la API desplegada",
+            "Buscar secretos",
+            "Medir la disponibilidad",
+            "Probar carga en producción"
+          ],
+          "correct": 1,
+          "explanation": "Es rápido y evita que la clave llegue al historial.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 02 Shift left, el ciclo de entrega y sus riesgos"
+        },
+        {
+          "statement": "¿Dónde se comprueba mejor la configuración real de un servicio?",
+          "options": [
+            "En el editor",
+            "En el diagrama",
+            "En el README",
+            "En stage, ya desplegado"
+          ],
+          "correct": 3,
+          "explanation": "Algunas fallas solo aparecen al integrar.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 02 Shift left, el ciclo de entrega y sus riesgos"
+        },
+        {
+          "statement": "¿Qué indica una etapa del ciclo sin ningún control?",
+          "options": [
+            "Que va más rápido y es mejor",
+            "Que sobra esa etapa",
+            "Un riesgo descubierto",
+            "Que no tiene riesgos"
+          ],
+          "correct": 2,
+          "explanation": "El mapa de etapas y riesgos sirve para encontrar esos huecos.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 02 Shift left, el ciclo de entrega y sus riesgos"
+        },
+        {
+          "statement": "¿Qué consigue una rama protegida?",
+          "options": [
+            "Que nadie fusione sin cumplir las reglas",
+            "Que se despliegue sola",
+            "Que nadie pueda leerla",
+            "Que el código quede cifrado"
+          ],
+          "correct": 0,
+          "explanation": "Por ejemplo, exigir revisión y pruebas.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 03 Control de versiones seguro",
+          "sourceUrl": "https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+        },
+        {
+          "statement": "¿Para qué sirve CODEOWNERS?",
+          "options": [
+            "Para registrar derechos de autor",
+            "Para pedir revisión a los dueños de cada ruta",
+            "Para limitar quién clona",
+            "Para firmar commits"
+          ],
+          "correct": 1,
+          "explanation": "Útil en infraestructura y pipeline.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 03 Control de versiones seguro",
+          "sourceUrl": "https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+        },
+        {
+          "statement": "¿Qué demuestra un commit firmado?",
+          "options": [
+            "Quién lo creó, no que sea seguro",
+            "Que fue revisado",
+            "Que pasó las pruebas",
+            "Que no tiene errores"
+          ],
+          "correct": 0,
+          "explanation": "La firma no reemplaza la revisión.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 03 Control de versiones seguro",
+          "sourceUrl": "https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+        },
+        {
+          "statement": "Los administradores pueden saltarse la protección de main. ¿Cuál es el riesgo?",
+          "options": [
+            "Se pierden los tags",
+            "Una cuenta comprometida llega directo a producción",
+            "La rama se vuelve lenta",
+            "Ninguno"
+          ],
+          "correct": 1,
+          "explanation": "Las reglas deben aplicar también a ellos.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 03 Control de versiones seguro",
+          "sourceUrl": "https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+        },
+        {
+          "statement": "¿Qué regla asegura una segunda mirada?",
+          "options": [
+            "Limitar el tamaño del repositorio",
+            "Permitir push directo",
+            "Exigir mensajes largos",
+            "Exigir la aprobación de otra persona"
+          ],
+          "correct": 3,
+          "explanation": "El autor no debe poder aprobarse.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 03 Control de versiones seguro",
+          "sourceUrl": "https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+        },
+        {
+          "statement": "Borraste una clave del archivo y confirmaste. ¿Sigue expuesta?",
+          "options": [
+            "No, ya no aparece",
+            "Solo durante un día",
+            "Sí: está en el historial y en los clones",
+            "Solo si el repo es público"
+          ],
+          "correct": 2,
+          "explanation": "Hay que revocarla y rotarla.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 04 Secretos en el código: detección en diffs",
+          "sourceUrl": "https://docs.github.com/es/code-security/secret-scanning/introduction/about-secret-scanning"
+        },
+        {
+          "statement": "¿Para qué mide un detector la entropía de una cadena?",
+          "options": [
+            "Para comprimirla",
+            "Para señalar textos que parecen claves aleatorias",
+            "Para saber el idioma",
+            "Para descifrarla"
+          ],
+          "correct": 1,
+          "explanation": "Complementa a los patrones conocidos.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 04 Secretos en el código: detección en diffs",
+          "sourceUrl": "https://docs.github.com/es/code-security/secret-scanning/introduction/about-secret-scanning"
+        },
+        {
+          "statement": "¿Qué haces primero al descubrir una clave expuesta?",
+          "options": [
+            "Revocarla",
+            "Avisar el mes siguiente",
+            "Reescribir el historial",
+            "Borrar el repositorio"
+          ],
+          "correct": 0,
+          "explanation": "Limpiar el historial no la invalida.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 04 Secretos en el código: detección en diffs",
+          "sourceUrl": "https://docs.github.com/es/code-security/secret-scanning/introduction/about-secret-scanning"
+        },
+        {
+          "statement": "El detector marca un valor de prueba. ¿Cómo lo tratas?",
+          "options": [
+            "Borrando la prueba",
+            "Apagando el detector",
+            "Ignorando todos los avisos",
+            "Con una excepción visible y revisada"
+          ],
+          "correct": 3,
+          "explanation": "Así se conserva la señal para los casos reales.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 04 Secretos en el código: detección en diffs",
+          "sourceUrl": "https://docs.github.com/es/code-security/secret-scanning/introduction/about-secret-scanning"
+        },
+        {
+          "statement": "¿Qué archivo evita agregar un .env por accidente?",
+          "options": [
+            "README.md",
+            "package.json",
+            ".gitignore",
+            "CODEOWNERS"
+          ],
+          "correct": 2,
+          "explanation": "No sirve si el archivo ya estaba versionado.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 04 Secretos en el código: detección en diffs",
+          "sourceUrl": "https://docs.github.com/es/code-security/secret-scanning/introduction/about-secret-scanning"
+        },
+        {
+          "statement": "¿Qué distingue el despliegue continuo de la entrega continua?",
+          "options": [
+            "No usa pruebas",
+            "Solo compila",
+            "Despliega sin aprobación manual",
+            "Se hace una vez al mes"
+          ],
+          "correct": 2,
+          "explanation": "La entrega continua deja el cambio listo y alguien decide.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 05 Conceptos de CI/CD: Jenkins, Azure Pipelines y GitHub Actions"
+        },
+        {
+          "statement": "¿Cómo se llama el ejecutor de trabajos en GitHub Actions?",
+          "options": [
+            "Runner",
+            "Daemon",
+            "Worker thread",
+            "Pod"
+          ],
+          "correct": 0,
+          "explanation": "En Jenkins se habla de agente.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 05 Conceptos de CI/CD: Jenkins, Azure Pipelines y GitHub Actions"
+        },
+        {
+          "statement": "¿Qué hace npm ci si package.json y el lock no coinciden?",
+          "options": [
+            "Instala lo más nuevo",
+            "Actualiza el lock",
+            "Lo ignora",
+            "Falla"
+          ],
+          "correct": 3,
+          "explanation": "Por eso da instalaciones reproducibles.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 05 Conceptos de CI/CD: Jenkins, Azure Pipelines y GitHub Actions"
+        },
+        {
+          "statement": "Migras un pipeline de Jenkins. ¿Qué se olvida con facilidad?",
+          "options": [
+            "El nombre del proyecto",
+            "Los controles configurados fuera del archivo",
+            "Los comentarios",
+            "El logotipo"
+          ],
+          "correct": 1,
+          "explanation": "Permisos, notificaciones o aprobaciones pueden vivir en la herramienta.",
+          "difficulty": 3,
+          "source": "DevSecOps desde cero · Cap. 05 Conceptos de CI/CD: Jenkins, Azure Pipelines y GitHub Actions"
+        },
+        {
+          "statement": "¿Por qué el archivo del pipeline debe pasar por revisión?",
+          "options": [
+            "Porque no tiene sintaxis",
+            "Porque es muy largo",
+            "Quien lo cambia puede quitar controles",
+            "Para traducirlo"
+          ],
+          "correct": 2,
+          "explanation": "Es código con acceso a producción.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 05 Conceptos de CI/CD: Jenkins, Azure Pipelines y GitHub Actions"
+        },
+        {
+          "statement": "¿Qué caracteriza a una prueba unitaria?",
+          "options": [
+            "Es rápida y aísla una pieza",
+            "La hace un usuario",
+            "Recorre toda la app",
+            "Usa la base real"
+          ],
+          "correct": 0,
+          "explanation": "Por eso conviene tener muchas.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 06 Pruebas automáticas como control"
+        },
+        {
+          "statement": "En pruebas de mutación, ¿qué revela un mutante que sobrevive?",
+          "options": [
+            "Código muy rápido",
+            "Una prueba faltante o débil",
+            "Una dependencia vieja",
+            "Un error del compilador"
+          ],
+          "correct": 1,
+          "explanation": "Se cambió el código y ninguna prueba falló.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 06 Pruebas automáticas como control"
+        },
+        {
+          "statement": "Hay 95 % de cobertura de líneas. ¿Qué no garantiza?",
+          "options": [
+            "Que las líneas se ejecuten",
+            "Que existan pruebas",
+            "Que el código compile",
+            "Que se verifique el resultado"
+          ],
+          "correct": 3,
+          "explanation": "Una prueba sin aserciones también cubre líneas.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 06 Pruebas automáticas como control"
+        },
+        {
+          "statement": "Una prueba falla a veces sin cambios en el código. ¿Qué haces?",
+          "options": [
+            "Subir el timeout sin más",
+            "Ignorar todas las rojas",
+            "Repetirla hasta que pase",
+            "Arreglarla o retirarla"
+          ],
+          "correct": 3,
+          "explanation": "Una prueba inestable enseña a ignorar fallos.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 06 Pruebas automáticas como control"
+        },
+        {
+          "statement": "Un descuento aplica desde 100. ¿Qué valores pruebas sí o sí?",
+          "options": [
+            "500 y 1000",
+            "1, 2 y 3",
+            "99, 100 y 101",
+            "Solo 100"
+          ],
+          "correct": 2,
+          "explanation": "Los errores suelen estar en los límites.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 06 Pruebas automáticas como control"
+        },
+        {
+          "statement": "¿Qué compone una puerta de calidad?",
+          "options": [
+            "Métrica, umbral y acción",
+            "Código, rama y tag",
+            "Inicio, medio y fin",
+            "Usuario, clave y rol"
+          ],
+          "correct": 0,
+          "explanation": "La acción puede ser bloquear, revisar o informar.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 07 Puertas de calidad"
+        },
+        {
+          "statement": "El escáner no corrió y no hay dato. ¿Qué debe hacer la puerta?",
+          "options": [
+            "Preguntar al autor",
+            "Fallar",
+            "Aprobar",
+            "Usar el dato de ayer"
+          ],
+          "correct": 1,
+          "explanation": "La ausencia de reporte no prueba que no haya problemas.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 07 Puertas de calidad"
+        },
+        {
+          "statement": "Una puerta dice «revisar» y otra «bloquear». ¿Qué resulta?",
+          "options": [
+            "Revisar",
+            "Bloquear",
+            "Aprobar",
+            "Se promedia"
+          ],
+          "correct": 1,
+          "explanation": "Manda la más restrictiva.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 07 Puertas de calidad"
+        },
+        {
+          "statement": "¿Qué pasa si el umbral es imposible de cumplir?",
+          "options": [
+            "El equipo busca cómo saltárselo",
+            "Baja el número de errores",
+            "Nada",
+            "Mejora la calidad al instante"
+          ],
+          "correct": 0,
+          "explanation": "Los umbrales deben ser alcanzables y subir poco a poco.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 07 Puertas de calidad"
+        },
+        {
+          "statement": "¿Qué debe tener una excepción a una puerta?",
+          "options": [
+            "Solo un apodo",
+            "Carácter permanente",
+            "Dueño y vencimiento",
+            "Un puntaje negativo"
+          ],
+          "correct": 2,
+          "explanation": "Al vencer, se corrige o se decide otra vez.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 07 Puertas de calidad"
+        },
+        {
+          "statement": "¿Por qué empezar una puerta nueva en modo informar?",
+          "options": [
+            "Para no arreglar nada",
+            "Porque bloquear está prohibido",
+            "Para gastar menos",
+            "Para medir falsos positivos antes de bloquear"
+          ],
+          "correct": 3,
+          "explanation": "Y para limpiar lo heredado.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 08 Proyecto integrador 1: un pipeline mínimo seguro"
+        },
+        {
+          "statement": "¿Cómo impide el pipeline la fusión de un cambio bloqueado?",
+          "options": [
+            "Cerrando el editor",
+            "Publicando un estado requerido en la rama protegida",
+            "Enviando un correo",
+            "Borrando la rama"
+          ],
+          "correct": 1,
+          "explanation": "Sin esa regla, la decisión sería solo un aviso.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 08 Proyecto integrador 1: un pipeline mínimo seguro"
+        },
+        {
+          "statement": "¿Qué ventaja tiene una única decisión al final del pipeline?",
+          "options": [
+            "Elimina los escáneres",
+            "Evita correr pruebas",
+            "Es clara: aprobar, revisar o bloquear",
+            "Oculta los detalles"
+          ],
+          "correct": 2,
+          "explanation": "La evidencia de cada control queda adjunta.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 08 Proyecto integrador 1: un pipeline mínimo seguro"
+        },
+        {
+          "statement": "¿De dónde sale la cifra de vulnerabilidades críticas de las dependencias?",
+          "options": [
+            "Del tiempo de compilación",
+            "Del linter de estilo",
+            "De la cobertura",
+            "De un escáner SCA"
+          ],
+          "correct": 3,
+          "explanation": "Su reporte debe llegar siempre al paso de decisión.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 08 Proyecto integrador 1: un pipeline mínimo seguro"
+        },
+        {
+          "statement": "¿Qué orden de pasos es razonable?",
+          "options": [
+            "Secretos, pruebas, puertas y decisión",
+            "Firmar, compilar y probar",
+            "Desplegar, probar y decidir",
+            "Decidir, probar y escanear"
+          ],
+          "correct": 0,
+          "explanation": "Lo rápido y barato va primero.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 08 Proyecto integrador 1: un pipeline mínimo seguro"
+        }
+      ]
+    },
+    {
+      "name": "DevSecOps desde cero · Nivel 2 Controles del pipeline",
+      "questions": [
+        {
+          "statement": "¿Qué hace SAST?",
+          "options": [
+            "Lista las licencias",
+            "Vigila los servidores",
+            "Analiza el código sin ejecutarlo",
+            "Ataca la app en marcha"
+          ],
+          "correct": 2,
+          "explanation": "Son las siglas de análisis estático de seguridad.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 09 SAST: análisis estático en el pipeline",
+          "sourceUrl": "https://owasp.org/www-community/Source_Code_Analysis_Tools"
+        },
+        {
+          "statement": "¿Qué es un falso positivo?",
+          "options": [
+            "Un aviso que no es un problema real",
+            "Un error corregido",
+            "Una prueba que pasa",
+            "Un problema que nadie detectó"
+          ],
+          "correct": 0,
+          "explanation": "El problema no detectado es un falso negativo.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 09 SAST: análisis estático en el pipeline",
+          "sourceUrl": "https://owasp.org/www-community/Source_Code_Analysis_Tools"
+        },
+        {
+          "statement": "Activas SAST en un proyecto antiguo con 800 avisos. ¿Qué bloqueas?",
+          "options": [
+            "Solo los de estilo",
+            "Los hallazgos graves nuevos",
+            "Nada, nunca",
+            "Los 800 de golpe"
+          ],
+          "correct": 1,
+          "explanation": "Lo heredado se limpia por partes.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 09 SAST: análisis estático en el pipeline",
+          "sourceUrl": "https://owasp.org/www-community/Source_Code_Analysis_Tools"
+        },
+        {
+          "statement": "SAST marca una consulta armada con `${id}`. ¿Cuál es la corrección?",
+          "options": [
+            "Poner comillas dobles",
+            "Quitar los espacios",
+            "Validar en el front",
+            "Usar parámetros"
+          ],
+          "correct": 3,
+          "explanation": "Separa datos de instrucciones.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 09 SAST: análisis estático en el pipeline",
+          "sourceUrl": "https://owasp.org/www-community/Source_Code_Analysis_Tools"
+        },
+        {
+          "statement": "¿Qué se exige para suprimir un aviso de SAST?",
+          "options": [
+            "Borrar el archivo",
+            "Tener prisa",
+            "Ser administrador",
+            "Un motivo revisable y con caducidad"
+          ],
+          "correct": 3,
+          "explanation": "Las supresiones vencidas vuelven a contar.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 09 SAST: análisis estático en el pipeline",
+          "sourceUrl": "https://owasp.org/www-community/Source_Code_Analysis_Tools"
+        },
+        {
+          "statement": "¿Qué revisa una herramienta SCA?",
+          "options": [
+            "Las faltas de ortografía",
+            "El estilo del código",
+            "Las dependencias de terceros",
+            "El rendimiento"
+          ],
+          "correct": 2,
+          "explanation": "Busca versiones con vulnerabilidades conocidas.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 10 SCA: dependencias y scripts de instalación",
+          "sourceUrl": "https://docs.npmjs.com/cli/configuring-npm/package-lock-json"
+        },
+        {
+          "statement": "¿Qué dato del lock detecta que un paquete fue alterado?",
+          "options": [
+            "integrity",
+            "license",
+            "name",
+            "version"
+          ],
+          "correct": 0,
+          "explanation": "Es la huella del contenido esperado.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 10 SCA: dependencias y scripts de instalación",
+          "sourceUrl": "https://docs.npmjs.com/cli/configuring-npm/package-lock-json"
+        },
+        {
+          "statement": "¿Qué evita npm ci --ignore-scripts?",
+          "options": [
+            "Que se generen logs",
+            "Que se ejecuten scripts de instalación",
+            "Que se descarguen paquetes",
+            "Que se instale el lock"
+          ],
+          "correct": 1,
+          "explanation": "Algunos paquetes los necesitan: hay que tratarlos aparte.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 10 SCA: dependencias y scripts de instalación",
+          "sourceUrl": "https://docs.npmjs.com/cli/configuring-npm/package-lock-json"
+        },
+        {
+          "statement": "Tienes 30 avisos de dependencias. ¿Cuál atiendes primero?",
+          "options": [
+            "El primero de la lista",
+            "El de una herramienta de desarrollo",
+            "El crítico alcanzable en producción",
+            "El más antiguo"
+          ],
+          "correct": 2,
+          "explanation": "Se prioriza por alcance y exposición, no por cantidad.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 10 SCA: dependencias y scripts de instalación",
+          "sourceUrl": "https://docs.npmjs.com/cli/configuring-npm/package-lock-json"
+        },
+        {
+          "statement": "En un PR cambió el origen (resolved) de un paquete en el lock. ¿Qué haces?",
+          "options": [
+            "Aprobar: el lock es automático",
+            "Borrar el lock",
+            "Ignorarlo si pasan las pruebas",
+            "Investigarlo antes de aprobar"
+          ],
+          "correct": 3,
+          "explanation": "Podría venir de un registro inesperado.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 10 SCA: dependencias y scripts de instalación",
+          "sourceUrl": "https://docs.npmjs.com/cli/configuring-npm/package-lock-json"
+        },
+        {
+          "statement": "¿Qué es el typosquatting?",
+          "options": [
+            "Copiar una licencia",
+            "Publicar un paquete con nombre casi igual a otro",
+            "Escribir mal un commit",
+            "Robar una sesión"
+          ],
+          "correct": 1,
+          "explanation": "Se aprovecha de un error al teclear.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 11 Seguridad de la cadena de suministro: typosquatting y terceros",
+          "sourceUrl": "https://docs.github.com/es/actions/reference/security/secure-use"
+        },
+        {
+          "statement": "¿Por qué fijar una acción de terceros por SHA?",
+          "options": [
+            "Una etiqueta puede moverse; el SHA no",
+            "Se ejecuta más rápido",
+            "Las etiquetas no funcionan",
+            "El SHA es más corto"
+          ],
+          "correct": 0,
+          "explanation": "Así corres exactamente lo que revisaste.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 11 Seguridad de la cadena de suministro: typosquatting y terceros",
+          "sourceUrl": "https://docs.github.com/es/actions/reference/security/secure-use"
+        },
+        {
+          "statement": "¿Cómo ayuda un ámbito como @miempresa contra la confusión de dependencias?",
+          "options": [
+            "Nadie más puede publicar en ese ámbito",
+            "Cifra el paquete",
+            "Acelera la instalación",
+            "Evita usar un registro"
+          ],
+          "correct": 0,
+          "explanation": "Hay que reservarlo y apuntarlo al registro privado.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 11 Seguridad de la cadena de suministro: typosquatting y terceros",
+          "sourceUrl": "https://docs.github.com/es/actions/reference/security/secure-use"
+        },
+        {
+          "statement": "¿Qué miras antes de aprobar una dependencia nueva?",
+          "options": [
+            "El color de su logo",
+            "Que sea la más nueva",
+            "Que tenga nombre corto",
+            "Quién la mantiene y si ejecuta scripts"
+          ],
+          "correct": 3,
+          "explanation": "También su adopción y si de verdad hace falta.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 11 Seguridad de la cadena de suministro: typosquatting y terceros",
+          "sourceUrl": "https://docs.github.com/es/actions/reference/security/secure-use"
+        },
+        {
+          "statement": "¿Forman parte de la cadena de suministro las acciones del CI?",
+          "options": [
+            "Solo en repos públicos",
+            "Solo las de pago",
+            "Sí: ejecutan código ajeno con tus permisos",
+            "No, son configuración"
+          ],
+          "correct": 2,
+          "explanation": "Todo lo que ejecutas sin escribirlo cuenta.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 11 Seguridad de la cadena de suministro: typosquatting y terceros",
+          "sourceUrl": "https://docs.github.com/es/actions/reference/security/secure-use"
+        },
+        {
+          "statement": "¿Qué es un SBOM?",
+          "options": [
+            "Un escáner de red",
+            "Un inventario de componentes de software",
+            "Un plan de pruebas",
+            "Un tipo de licencia"
+          ],
+          "correct": 1,
+          "explanation": "Responde a «¿qué contiene?».",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 12 SBOM: inventario de componentes",
+          "sourceUrl": "https://cyclonedx.org/"
+        },
+        {
+          "statement": "Se anuncia una vulnerabilidad grave en una librería. ¿Para qué te sirve el SBOM?",
+          "options": [
+            "Para saber qué servicios la usan",
+            "Para medir el rendimiento",
+            "Para bloquear al atacante",
+            "Para corregirla sola"
+          ],
+          "correct": 0,
+          "explanation": "Sin él hay que buscar proyecto por proyecto.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 12 SBOM: inventario de componentes",
+          "sourceUrl": "https://cyclonedx.org/"
+        },
+        {
+          "statement": "¿Por qué generar el SBOM del artefacto y no del repositorio?",
+          "options": [
+            "Ocupa menos",
+            "Debe describir lo que se despliega",
+            "Es obligatorio en Git",
+            "El repositorio no tiene dependencias"
+          ],
+          "correct": 1,
+          "explanation": "El artefacto puede diferir de lo declarado.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 12 SBOM: inventario de componentes",
+          "sourceUrl": "https://cyclonedx.org/"
+        },
+        {
+          "statement": "¿Qué representa pkg:npm/lodash@4.17.21?",
+          "options": [
+            "Una URL de descarga",
+            "Un commit",
+            "Un purl que identifica un paquete",
+            "Una firma"
+          ],
+          "correct": 2,
+          "explanation": "Es un formato estándar entre herramientas.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 12 SBOM: inventario de componentes",
+          "sourceUrl": "https://cyclonedx.org/"
+        },
+        {
+          "statement": "¿Encuentra vulnerabilidades un SBOM por sí mismo?",
+          "options": [
+            "Sí, si está firmado",
+            "Solo las críticas",
+            "Sí, las lista todas",
+            "No: hay que cruzarlo con una base de avisos"
+          ],
+          "correct": 3,
+          "explanation": "Es la materia prima del análisis.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 12 SBOM: inventario de componentes",
+          "sourceUrl": "https://cyclonedx.org/"
+        },
+        {
+          "statement": "¿Qué aporta una firma que no aporta un digest?",
+          "options": [
+            "Que no cambió",
+            "Cuándo caduca",
+            "Quién produjo el artefacto",
+            "Cuánto pesa"
+          ],
+          "correct": 2,
+          "explanation": "El digest por sí solo prueba integridad.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 13 Firmas y procedencia de artefactos",
+          "sourceUrl": "https://slsa.dev/spec/v1.0/levels"
+        },
+        {
+          "statement": "¿Qué cuenta la procedencia de un artefacto?",
+          "options": [
+            "Dónde, cómo y desde qué se construyó",
+            "Qué usuarios lo prefieren",
+            "Cuánto costó",
+            "Quién lo descargó"
+          ],
+          "correct": 0,
+          "explanation": "No dice si el código es seguro.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 13 Firmas y procedencia de artefactos",
+          "sourceUrl": "https://slsa.dev/spec/v1.0/levels"
+        },
+        {
+          "statement": "¿Qué añade SLSA Build L2 sobre L1?",
+          "options": [
+            "Pruebas de carga",
+            "Código sin errores",
+            "Dos revisores",
+            "Procedencia firmada por una plataforma alojada"
+          ],
+          "correct": 3,
+          "explanation": "Dificulta alterar la procedencia después de construir.",
+          "difficulty": 3,
+          "source": "DevSecOps desde cero · Cap. 13 Firmas y procedencia de artefactos",
+          "sourceUrl": "https://slsa.dev/spec/v1.0/levels"
+        },
+        {
+          "statement": "¿Qué comprueba el despliegue antes de aceptar un artefacto?",
+          "options": [
+            "Que sea reciente",
+            "Firma, digest y constructor permitido",
+            "Que pese poco",
+            "Solo su nombre"
+          ],
+          "correct": 1,
+          "explanation": "Si algo no coincide, no se despliega.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 13 Firmas y procedencia de artefactos",
+          "sourceUrl": "https://slsa.dev/spec/v1.0/levels"
+        },
+        {
+          "statement": "¿Por qué la clave de firma no debe estar al alcance de los jobs de compilación?",
+          "options": [
+            "Un job comprometido podría firmar cualquier cosa",
+            "Haría lenta la compilación",
+            "Las claves pesan mucho",
+            "No cabe en el runner"
+          ],
+          "correct": 0,
+          "explanation": "La firma perdería su valor.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 13 Firmas y procedencia de artefactos",
+          "sourceUrl": "https://slsa.dev/spec/v1.0/levels"
+        },
+        {
+          "statement": "¿Por qué evitar latest en la imagen base?",
+          "options": [
+            "No se puede descargar",
+            "Es más grande",
+            "Cambia sin aviso",
+            "Siempre es insegura"
+          ],
+          "correct": 2,
+          "explanation": "Fija una versión o un digest para poder repetir la construcción.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 14 Escaneo de contenedores y de infraestructura como código",
+          "sourceUrl": "https://docs.docker.com/build/building/best-practices/"
+        },
+        {
+          "statement": "¿Qué se escanea en infraestructura como código con CDK?",
+          "options": [
+            "Solo el package.json",
+            "Los comentarios",
+            "La consola de AWS",
+            "La plantilla sintetizada"
+          ],
+          "correct": 3,
+          "explanation": "Es lo que se va a desplegar.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 14 Escaneo de contenedores y de infraestructura como código",
+          "sourceUrl": "https://docs.docker.com/build/building/best-practices/"
+        },
+        {
+          "statement": "¿Qué gravedad tiene Action: \"*\" en el rol de una función?",
+          "options": [
+            "Baja: es lo normal",
+            "Alta: un fallo da acceso a todo",
+            "Ninguna si es interna",
+            "Solo afecta al costo"
+          ],
+          "correct": 1,
+          "explanation": "Hay que listar acciones y recursos.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 14 Escaneo de contenedores y de infraestructura como código",
+          "sourceUrl": "https://docs.docker.com/build/building/best-practices/"
+        },
+        {
+          "statement": "¿Qué mejora ejecutar el contenedor con un usuario sin privilegios?",
+          "options": [
+            "Lo hace más pequeño",
+            "Limita el daño si lo comprometen",
+            "Cifra sus archivos",
+            "Evita actualizarlo"
+          ],
+          "correct": 1,
+          "explanation": "Por defecto muchos corren como root.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 14 Escaneo de contenedores y de infraestructura como código",
+          "sourceUrl": "https://docs.docker.com/build/building/best-practices/"
+        },
+        {
+          "statement": "¿Por qué iam:PassRole sobre * se trata como crítico?",
+          "options": [
+            "Deja asignar un rol más potente a un servicio",
+            "Borra roles",
+            "Impide auditar",
+            "Publica las claves"
+          ],
+          "correct": 0,
+          "explanation": "Es una vía de escalada de privilegios.",
+          "difficulty": 3,
+          "source": "DevSecOps desde cero · Cap. 14 Escaneo de contenedores y de infraestructura como código",
+          "sourceUrl": "https://docs.docker.com/build/building/best-practices/"
+        },
+        {
+          "statement": "¿Qué prueba DAST?",
+          "options": [
+            "Las licencias",
+            "El código fuente",
+            "La aplicación en ejecución",
+            "El historial de Git"
+          ],
+          "correct": 2,
+          "explanation": "Envía solicitudes y observa las respuestas.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 15 DAST y pruebas dinámicas en stage",
+          "sourceUrl": "https://owasp.org/www-project-secure-headers/"
+        },
+        {
+          "statement": "¿Por qué ejecutar DAST en stage y no en producción?",
+          "options": [
+            "Stage tiene más usuarios",
+            "En producción no hay HTTP",
+            "Es más caro en stage",
+            "Puede alterar datos y cargar el sistema"
+          ],
+          "correct": 3,
+          "explanation": "Además requiere autorización.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 15 DAST y pruebas dinámicas en stage",
+          "sourceUrl": "https://owasp.org/www-project-secure-headers/"
+        },
+        {
+          "statement": "Una respuesta de error incluye la traza de pila. ¿Qué problema hay?",
+          "options": [
+            "Está en inglés",
+            "Ninguno",
+            "Revela estructura interna",
+            "Ocupa ancho de banda"
+          ],
+          "correct": 2,
+          "explanation": "Detalles así ayudan a un atacante.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 15 DAST y pruebas dinámicas en stage",
+          "sourceUrl": "https://owasp.org/www-project-secure-headers/"
+        },
+        {
+          "statement": "¿Qué comprobación ligera puede ir en las pruebas de integración?",
+          "options": [
+            "Una prueba de carga de un día",
+            "Cabeceras de seguridad y CORS",
+            "Un ataque de fuerza bruta",
+            "Una auditoría externa"
+          ],
+          "correct": 1,
+          "explanation": "Es rápida y evita regresiones.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 15 DAST y pruebas dinámicas en stage",
+          "sourceUrl": "https://owasp.org/www-project-secure-headers/"
+        },
+        {
+          "statement": "¿Qué debe responder una ruta protegida sin credenciales?",
+          "options": [
+            "500",
+            "301 al inicio",
+            "200 vacío",
+            "401"
+          ],
+          "correct": 3,
+          "explanation": "403 corresponde cuando hay identidad pero no permiso.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 15 DAST y pruebas dinámicas en stage",
+          "sourceUrl": "https://owasp.org/www-project-secure-headers/"
+        },
+        {
+          "statement": "¿Por qué un hallazgo crítico bloquea aunque el puntaje total sea bajo?",
+          "options": [
+            "La suma podría esconderlo",
+            "Lo pide el autor",
+            "Siempre es falso",
+            "Vale cero puntos"
+          ],
+          "correct": 0,
+          "explanation": "Un riesgo inaceptable no se compensa.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 16 Proyecto integrador 2: puntuación de riesgo de un cambio"
+        },
+        {
+          "statement": "¿Por qué el mismo hallazgo puntúa más en prod que en dev?",
+          "options": [
+            "El impacto es mayor",
+            "Dev no se escanea",
+            "Hay más código",
+            "Prod es más nuevo"
+          ],
+          "correct": 0,
+          "explanation": "El riesgo combina probabilidad e impacto.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 16 Proyecto integrador 2: puntuación de riesgo de un cambio"
+        },
+        {
+          "statement": "¿Qué ventaja da una puntuación única de riesgo?",
+          "options": [
+            "Hace el código más rápido",
+            "Compara escáneres con escalas distintas",
+            "Elimina la revisión humana",
+            "Evita leer los hallazgos"
+          ],
+          "correct": 1,
+          "explanation": "Debe poder explicarse con su evidencia.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 16 Proyecto integrador 2: puntuación de riesgo de un cambio"
+        },
+        {
+          "statement": "¿Cómo se ajustan los pesos de la puntuación?",
+          "options": [
+            "Al azar",
+            "Copiando otra empresa",
+            "Con el historial real de incidentes",
+            "Subiéndolos todos"
+          ],
+          "correct": 2,
+          "explanation": "Se revisa qué señales habrían avisado.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 16 Proyecto integrador 2: puntuación de riesgo de un cambio"
+        },
+        {
+          "statement": "El pipeline bloquea y solo dice «riesgo 78». ¿Qué falta?",
+          "options": [
+            "Un color",
+            "Un número con decimales",
+            "Más escáneres",
+            "Explicar qué lo causó"
+          ],
+          "correct": 3,
+          "explanation": "Sin explicación, el equipo no sabe qué corregir.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 16 Proyecto integrador 2: puntuación de riesgo de un cambio"
+        }
+      ]
+    },
+    {
+      "name": "DevSecOps desde cero · Nivel 3 Entrega segura",
+      "questions": [
+        {
+          "statement": "¿Qué evita OIDC en un pipeline que despliega a la nube?",
+          "options": [
+            "Guardar llaves de larga duración",
+            "Usar roles",
+            "Escribir pruebas",
+            "Tener ambientes"
+          ],
+          "correct": 0,
+          "explanation": "El proveedor cambia un token por credenciales temporales.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 17 Secretos en pipelines y OIDC en lugar de llaves largas",
+          "sourceUrl": "https://docs.github.com/es/actions/concepts/security/openid-connect"
+        },
+        {
+          "statement": "¿Qué entrega AWS STS al aceptar el token del pipeline?",
+          "options": [
+            "Una llave permanente",
+            "Un certificado TLS",
+            "La contraseña raíz",
+            "Credenciales que caducan solas"
+          ],
+          "correct": 3,
+          "explanation": "Si se filtran, sirven por poco tiempo.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 17 Secretos en pipelines y OIDC en lugar de llaves largas",
+          "sourceUrl": "https://docs.github.com/es/actions/concepts/security/openid-connect"
+        },
+        {
+          "statement": "La condición sub del rol es repo:miorg/*. ¿Qué riesgo hay?",
+          "options": [
+            "El token no caduca",
+            "Solo funciona en main",
+            "Cualquier repo de la organización puede asumirlo",
+            "Nadie puede asumirlo"
+          ],
+          "correct": 2,
+          "explanation": "Debe atarse al repositorio y al ambiente.",
+          "difficulty": 3,
+          "source": "DevSecOps desde cero · Cap. 17 Secretos en pipelines y OIDC en lugar de llaves largas",
+          "sourceUrl": "https://docs.github.com/es/actions/concepts/security/openid-connect"
+        },
+        {
+          "statement": "¿Qué comprueba la condición aud?",
+          "options": [
+            "La hora del despliegue",
+            "Para quién se emitió el token",
+            "El idioma del usuario",
+            "Quién escribió el commit"
+          ],
+          "correct": 1,
+          "explanation": "Junto con sub, limita quién asume el rol.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 17 Secretos en pipelines y OIDC en lugar de llaves largas",
+          "sourceUrl": "https://docs.github.com/es/actions/concepts/security/openid-connect"
+        },
+        {
+          "statement": "¿Quién debe leer la contraseña de la base?",
+          "options": [
+            "La función en ejecución, desde el gestor",
+            "El pipeline, para imprimirla",
+            "El front",
+            "Todo el equipo, por correo"
+          ],
+          "correct": 0,
+          "explanation": "El pipeline no necesita conocerla.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 17 Secretos en pipelines y OIDC en lugar de llaves largas",
+          "sourceUrl": "https://docs.github.com/es/actions/concepts/security/openid-connect"
+        },
+        {
+          "statement": "¿Quién usa el rol de despliegue?",
+          "options": [
+            "La función al ejecutarse",
+            "El pipeline",
+            "La base de datos",
+            "El usuario final"
+          ],
+          "correct": 1,
+          "explanation": "La función tiene su propio rol de ejecución.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 18 Mínimo privilegio, roles de despliegue y separación de cuentas",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+        },
+        {
+          "statement": "¿Cuál es la mayor ventaja de una cuenta por ambiente?",
+          "options": [
+            "Menos código",
+            "Despliegues sin pruebas",
+            "Una factura más bonita",
+            "Un problema en dev no alcanza prod"
+          ],
+          "correct": 3,
+          "explanation": "Es la separación más fuerte.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 18 Mínimo privilegio, roles de despliegue y separación de cuentas",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+        },
+        {
+          "statement": "¿Qué hace un límite de permisos (permissions boundary)?",
+          "options": [
+            "Limita las horas de uso",
+            "Borra políticas viejas",
+            "Fija el máximo que un rol puede tener",
+            "Concede permisos extra"
+          ],
+          "correct": 2,
+          "explanation": "Aunque se le adjunten más políticas, no lo supera.",
+          "difficulty": 3,
+          "source": "DevSecOps desde cero · Cap. 18 Mínimo privilegio, roles de despliegue y separación de cuentas",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+        },
+        {
+          "statement": "Vas a pasar de una cuenta a tres. ¿Qué ambiente migras primero?",
+          "options": [
+            "Los tres a la vez",
+            "El que tenga más datos",
+            "prod",
+            "dev"
+          ],
+          "correct": 3,
+          "explanation": "Se aprende con el de menor riesgo.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 18 Mínimo privilegio, roles de despliegue y separación de cuentas",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+        },
+        {
+          "statement": "¿Cómo sabes que el rol de dev no puede tocar prod?",
+          "options": [
+            "Con una comprobación automática",
+            "Porque nadie se quejó",
+            "Mirando la factura",
+            "Porque lo dice su nombre"
+          ],
+          "correct": 0,
+          "explanation": "Los nombres no imponen permisos.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 18 Mínimo privilegio, roles de despliegue y separación de cuentas",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+        },
+        {
+          "statement": "¿Qué significa «construir una vez»?",
+          "options": [
+            "No corregir errores",
+            "Tener un solo ambiente",
+            "Desplegar el mismo artefacto en todos los ambientes",
+            "Compilar solo los lunes"
+          ],
+          "correct": 2,
+          "explanation": "Lo que se probó es lo que llega a producción.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 19 Promoción de artefactos y configuración por ambiente"
+        },
+        {
+          "statement": "¿Qué debe cambiar entre stage y prod?",
+          "options": [
+            "El artefacto",
+            "Los valores de configuración",
+            "El código",
+            "Las dependencias"
+          ],
+          "correct": 1,
+          "explanation": "Con la misma estructura en ambos.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 19 Promoción de artefactos y configuración por ambiente"
+        },
+        {
+          "statement": "LIMITE es \"100\" (texto) en prod y 100 (número) en stage. ¿Qué pasa?",
+          "options": [
+            "Falla al compilar",
+            "Nada: es igual",
+            "El error solo aparece en prod",
+            "Falla en dev"
+          ],
+          "correct": 2,
+          "explanation": "Valida el esquema de configuración en cada ambiente.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 19 Promoción de artefactos y configuración por ambiente"
+        },
+        {
+          "statement": "¿Cómo compruebas que el artefacto de prod es el probado en stage?",
+          "options": [
+            "Mirando la fecha",
+            "Comparando su nombre",
+            "Compilando otra vez",
+            "Comparando su digest"
+          ],
+          "correct": 3,
+          "explanation": "Un nombre o etiqueta puede reutilizarse.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 19 Promoción de artefactos y configuración por ambiente"
+        },
+        {
+          "statement": "¿Qué no debe haber en el archivo de configuración del ambiente?",
+          "options": [
+            "Límites",
+            "Contraseñas",
+            "URL públicas",
+            "Nombres de cola"
+          ],
+          "correct": 1,
+          "explanation": "Se guarda la referencia al gestor de secretos.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 19 Promoción de artefactos y configuración por ambiente"
+        },
+        {
+          "statement": "¿Qué es un despliegue canario?",
+          "options": [
+            "Enviar poco tráfico a la versión nueva",
+            "Desplegar de madrugada",
+            "Probar en el portátil",
+            "Duplicar la base"
+          ],
+          "correct": 0,
+          "explanation": "Si las métricas van bien, se amplía.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 20 Aprobaciones, estrategias de despliegue y reversa",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html"
+        },
+        {
+          "statement": "¿Qué permite una bandera de función?",
+          "options": [
+            "Compilar más rápido",
+            "Firmar el artefacto",
+            "Apagar algo sin volver a desplegar",
+            "Evitar las pruebas"
+          ],
+          "correct": 2,
+          "explanation": "Separa desplegar de activar.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 20 Aprobaciones, estrategias de despliegue y reversa",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html"
+        },
+        {
+          "statement": "Reviertes una Lambda moviendo el alias. ¿Qué verificas antes?",
+          "options": [
+            "Que cambie de nombre",
+            "Que la versión anterior sirva con el esquema actual",
+            "Que tenga más memoria",
+            "Que no haya logs"
+          ],
+          "correct": 1,
+          "explanation": "El código vuelve atrás fácil; los datos, no.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 20 Aprobaciones, estrategias de despliegue y reversa",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html"
+        },
+        {
+          "statement": "¿Qué distingue a un despliegue azul/verde?",
+          "options": [
+            "Dos entornos y un cambio de tráfico",
+            "Dos lenguajes",
+            "Dos ramas de Git",
+            "Dos aprobadores"
+          ],
+          "correct": 0,
+          "explanation": "El anterior queda listo para volver.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 20 Aprobaciones, estrategias de despliegue y reversa",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html"
+        },
+        {
+          "statement": "¿Por qué el autor no aprueba su propio cambio?",
+          "options": [
+            "Lo prohíbe Git",
+            "Tardaría más",
+            "No sabe usar la herramienta",
+            "Se pierde la mirada independiente"
+          ],
+          "correct": 3,
+          "explanation": "Además reduce el daño de una cuenta comprometida.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 20 Aprobaciones, estrategias de despliegue y reversa",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html"
+        },
+        {
+          "statement": "¿Por qué es peligroso renombrar una columna en un solo despliegue?",
+          "options": [
+            "Se borran los índices",
+            "MySQL no permite renombrar",
+            "Cambia el tipo de dato",
+            "La versión anterior aún usa el nombre viejo"
+          ],
+          "correct": 3,
+          "explanation": "Durante el despliegue conviven dos versiones.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 21 Migraciones de base de datos en el pipeline"
+        },
+        {
+          "statement": "En expandir y contraer, ¿qué se hace al contraer?",
+          "options": [
+            "Reducir la base a la mitad",
+            "Quitar lo que nadie usa ya",
+            "Copiar los datos",
+            "Agregar la columna nueva"
+          ],
+          "correct": 1,
+          "explanation": "Solo cuando ninguna versión desplegada lo necesita.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 21 Migraciones de base de datos en el pipeline"
+        },
+        {
+          "statement": "¿Por qué la migración usa un rol distinto al de la función?",
+          "options": [
+            "Para ocultar los cambios",
+            "Para que tarde menos",
+            "Necesita permisos de esquema que la función no debe tener",
+            "Porque MySQL exige dos usuarios"
+          ],
+          "correct": 2,
+          "explanation": "La función solo lee y escribe datos.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 21 Migraciones de base de datos en el pipeline"
+        },
+        {
+          "statement": "¿Cómo pruebas una migración sobre una tabla enorme?",
+          "options": [
+            "En una copia con volumen parecido",
+            "Con diez filas",
+            "Leyendo el SQL",
+            "Directamente en prod"
+          ],
+          "correct": 0,
+          "explanation": "Se miden duración y bloqueos.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 21 Migraciones de base de datos en el pipeline"
+        },
+        {
+          "statement": "¿Cuál es un cambio compatible con la versión anterior?",
+          "options": [
+            "Volver obligatoria una columna",
+            "Renombrar una tabla",
+            "Agregar una columna que admite nulos",
+            "Borrar una columna en uso"
+          ],
+          "correct": 2,
+          "explanation": "El código viejo simplemente la ignora.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 21 Migraciones de base de datos en el pipeline"
+        },
+        {
+          "statement": "¿Qué es una política como código?",
+          "options": [
+            "Un PDF con normas",
+            "Una regla versionada que evalúa recursos",
+            "Un comentario",
+            "Un contrato legal"
+          ],
+          "correct": 1,
+          "explanation": "Se prueba y se revisa como cualquier código.",
+          "difficulty": 1,
+          "source": "DevSecOps desde cero · Cap. 22 Políticas como código, cumplimiento continuo y auditoría",
+          "sourceUrl": "https://www.openpolicyagent.org/docs"
+        },
+        {
+          "statement": "¿Qué hace un control continuo que no hace uno preventivo?",
+          "options": [
+            "Detecta incumplimientos ya desplegados",
+            "Compila el código",
+            "Bloquea el commit",
+            "Evita tener excepciones"
+          ],
+          "correct": 0,
+          "explanation": "El preventivo actúa antes de desplegar.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 22 Políticas como código, cumplimiento continuo y auditoría",
+          "sourceUrl": "https://www.openpolicyagent.org/docs"
+        },
+        {
+          "statement": "¿Cómo se detecta la deriva?",
+          "options": [
+            "Midiendo la latencia",
+            "Preguntando al equipo",
+            "Leyendo solo la plantilla",
+            "Evaluando los recursos reales"
+          ],
+          "correct": 3,
+          "explanation": "Se compara lo real con lo declarado.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 22 Políticas como código, cumplimiento continuo y auditoría",
+          "sourceUrl": "https://www.openpolicyagent.org/docs"
+        },
+        {
+          "statement": "Un auditor pide pruebas de que todo cambio a prod se aprobó. ¿Qué entregas?",
+          "options": [
+            "Una declaración firmada",
+            "Capturas de este mes",
+            "La lista de empleados",
+            "Los registros generados por el pipeline"
+          ],
+          "correct": 3,
+          "explanation": "La evidencia debe ser un subproducto del proceso.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 22 Políticas como código, cumplimiento continuo y auditoría",
+          "sourceUrl": "https://www.openpolicyagent.org/docs"
+        },
+        {
+          "statement": "¿Qué debe pasar cuando vence una excepción de cumplimiento?",
+          "options": [
+            "Volver a bloquear o a informar",
+            "Borrarse la política",
+            "Renovarse sola",
+            "Nada"
+          ],
+          "correct": 0,
+          "explanation": "Obliga a decidir de nuevo.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 22 Políticas como código, cumplimiento continuo y auditoría",
+          "sourceUrl": "https://www.openpolicyagent.org/docs"
+        },
+        {
+          "statement": "¿Qué riesgo tiene pull_request_target si ejecuta código del fork?",
+          "options": [
+            "El PR se cierra solo",
+            "Las pruebas tardan más",
+            "Un tercero corre código con tus secretos",
+            "Se borra el fork"
+          ],
+          "correct": 2,
+          "explanation": "El workflow usa los permisos del repositorio base.",
+          "difficulty": 3,
+          "source": "DevSecOps desde cero · Cap. 23 Seguridad del propio CI y agentes de IA en el pipeline",
+          "sourceUrl": "https://docs.github.com/es/actions/reference/security/secure-use"
+        },
+        {
+          "statement": "¿Cómo usas con seguridad el título de un PR en un script?",
+          "options": [
+            "Interpolándolo directo en run",
+            "Pasándolo por una variable de entorno",
+            "Poniéndolo en mayúsculas",
+            "Cortándolo a 50 letras"
+          ],
+          "correct": 1,
+          "explanation": "Interpolado, el título se convierte en código de shell.",
+          "difficulty": 3,
+          "source": "DevSecOps desde cero · Cap. 23 Seguridad del propio CI y agentes de IA en el pipeline",
+          "sourceUrl": "https://docs.github.com/es/actions/reference/security/secure-use"
+        },
+        {
+          "statement": "¿Qué ventaja da un ejecutor efímero?",
+          "options": [
+            "No queda nada de un trabajo al siguiente",
+            "No necesita red",
+            "Guarda la caché siempre",
+            "Es gratis"
+          ],
+          "correct": 0,
+          "explanation": "Un trabajo malicioso no puede dejar una puerta abierta.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 23 Seguridad del propio CI y agentes de IA en el pipeline",
+          "sourceUrl": "https://docs.github.com/es/actions/reference/security/secure-use"
+        },
+        {
+          "statement": "¿Qué alcance debe tener el token del workflow?",
+          "options": [
+            "Ninguno, nunca",
+            "Escritura en todo",
+            "El del administrador",
+            "Solo lo que el trabajo necesita"
+          ],
+          "correct": 3,
+          "explanation": "Empieza en lectura y amplía por trabajo.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 23 Seguridad del propio CI y agentes de IA en el pipeline",
+          "sourceUrl": "https://docs.github.com/es/actions/reference/security/secure-use"
+        },
+        {
+          "statement": "¿Cómo limitas a un agente de IA que lee issues en el pipeline?",
+          "options": [
+            "Pidiéndole que tenga cuidado",
+            "Con lista de acciones permitidas y sin secretos",
+            "Usando un modelo mayor",
+            "Dándole permisos de administrador"
+          ],
+          "correct": 1,
+          "explanation": "Lee texto no confiable, así que lo no previsto se niega.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 23 Seguridad del propio CI y agentes de IA en el pipeline",
+          "sourceUrl": "https://docs.github.com/es/actions/reference/security/secure-use"
+        },
+        {
+          "statement": "¿Qué hace la puerta de promoción si el digest no coincide?",
+          "options": [
+            "Recalcularlo y seguir",
+            "Promover con aviso",
+            "Bloquear",
+            "Esperar aprobación"
+          ],
+          "correct": 2,
+          "explanation": "No es el artefacto que se probó.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 24 Proyecto profesional: la puerta de promoción"
+        },
+        {
+          "statement": "Se expuso una credencial de despliegue. ¿Qué va primero?",
+          "options": [
+            "Escribir el informe",
+            "Revocarla y frenar promociones",
+            "Buscar al culpable",
+            "Esperar al lunes"
+          ],
+          "correct": 1,
+          "explanation": "Primero contener; después evaluar, recuperar y aprender.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 24 Proyecto profesional: la puerta de promoción"
+        },
+        {
+          "statement": "¿Cómo se usan bien las métricas DORA?",
+          "options": [
+            "Para adornar informes",
+            "Para comparar personas",
+            "Para decidir sueldos",
+            "Para mejorar el flujo de un servicio"
+          ],
+          "correct": 3,
+          "explanation": "Usadas contra personas, se distorsionan.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 24 Proyecto profesional: la puerta de promoción"
+        },
+        {
+          "statement": "¿Cuál es una adopción sensata de controles?",
+          "options": [
+            "Bloquear y luego medir",
+            "Informar para siempre",
+            "Informar, limpiar y bloquear",
+            "Bloquear todo el primer día"
+          ],
+          "correct": 2,
+          "explanation": "Así el equipo confía en la puerta.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 24 Proyecto profesional: la puerta de promoción"
+        },
+        {
+          "statement": "Tras un compromiso del pipeline, ¿por qué hacer una construcción limpia?",
+          "options": [
+            "Los artefactos anteriores no son confiables",
+            "Para ahorrar espacio",
+            "Para cambiar de versión",
+            "Porque lo pide npm"
+          ],
+          "correct": 0,
+          "explanation": "Se rotan además las credenciales que tuvo a su alcance.",
+          "difficulty": 2,
+          "source": "DevSecOps desde cero · Cap. 24 Proyecto profesional: la puerta de promoción"
+        }
+      ]
+    }
+  ]
+}

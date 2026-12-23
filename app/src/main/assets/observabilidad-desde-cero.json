@@ -1,0 +1,1635 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Observabilidad desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "¿Qué señal responde cuántos errores hubo por minuto?",
+          "options": [
+            "Un diagrama",
+            "Una métrica",
+            "Una traza",
+            "Un log suelto"
+          ],
+          "correct": 1,
+          "explanation": "Las métricas son números a lo largo del tiempo.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 01 Monitoreo frente a observabilidad"
+        },
+        {
+          "statement": "¿Qué señal muestra dónde se fue el tiempo de una petición?",
+          "options": [
+            "Una alarma",
+            "Un contador",
+            "Una traza",
+            "Un tablero de costos"
+          ],
+          "correct": 2,
+          "explanation": "Divide la petición en operaciones con duración.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 01 Monitoreo frente a observabilidad"
+        },
+        {
+          "statement": "¿Qué agrega la observabilidad al monitoreo?",
+          "options": [
+            "Más pantallas",
+            "Alarmas más ruidosas",
+            "Menos datos",
+            "Poder hacer preguntas no previstas"
+          ],
+          "correct": 3,
+          "explanation": "El monitoreo responde lo que ya sabías preguntar.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 01 Monitoreo frente a observabilidad"
+        },
+        {
+          "statement": "Pedidos terminan «bien», pero con total en cero. ¿Qué permite descubrirlo?",
+          "options": [
+            "Un log con el campo total",
+            "El estado HTTP",
+            "La métrica de errores",
+            "El uso de CPU"
+          ],
+          "correct": 0,
+          "explanation": "No hay error técnico: hace falta un dato de negocio.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 01 Monitoreo frente a observabilidad"
+        },
+        {
+          "statement": "Suena una alarma de errores. ¿Qué orden de investigación es razonable?",
+          "options": [
+            "Reinicio, tablero y alarma",
+            "Alarma, tablero, consulta y caso concreto",
+            "Caso concreto, reinicio y alarma",
+            "Consulta, despliegue y tablero"
+          ],
+          "correct": 1,
+          "explanation": "De lo general a lo particular.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 01 Monitoreo frente a observabilidad"
+        },
+        {
+          "statement": "¿Qué ventaja tiene un log en JSON?",
+          "options": [
+            "Ocupa siempre menos",
+            "Se cifra solo",
+            "No necesita fecha",
+            "Se filtra por campos"
+          ],
+          "correct": 3,
+          "explanation": "Cada campo se consulta sin adivinar el texto.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 02 Logs estructurados y correlationId"
+        },
+        {
+          "statement": "¿Qué distingue a correlationId de requestId?",
+          "options": [
+            "Sigue la operación entre servicios",
+            "Es un número secuencial",
+            "Lo genera el navegador",
+            "Identifica una sola invocación"
+          ],
+          "correct": 0,
+          "explanation": "requestId cambia en cada invocación.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 02 Logs estructurados y correlationId"
+        },
+        {
+          "statement": "¿Qué mensaje de log es mejor?",
+          "options": [
+            "\"pedido 871 de Ana procesado\"",
+            "\"listo\"",
+            "\"pedido procesado\" con pedidoId aparte",
+            "\"pedido \" + JSON completo"
+          ],
+          "correct": 2,
+          "explanation": "El texto constante permite agrupar.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 02 Logs estructurados y correlationId"
+        },
+        {
+          "statement": "¿Cómo cruza el correlationId una cola SQS?",
+          "options": [
+            "En la URL de la cola",
+            "En una variable global",
+            "Lo recalcula el consumidor",
+            "En un atributo del mensaje"
+          ],
+          "correct": 3,
+          "explanation": "El consumidor lo lee y lo pone en su logger.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 02 Logs estructurados y correlationId"
+        },
+        {
+          "statement": "Un lote trae 10 mensajes de operaciones distintas. ¿Cómo registras cada uno?",
+          "options": [
+            "Con un logger hijo por mensaje",
+            "Con un id nuevo para el lote",
+            "Con el id del primero",
+            "Sin identificador"
+          ],
+          "correct": 0,
+          "explanation": "Cada línea lleva el identificador de su mensaje.",
+          "difficulty": 3,
+          "source": "Observabilidad desde cero · Cap. 02 Logs estructurados y correlationId"
+        },
+        {
+          "statement": "¿Qué nivel corresponde a «pedido procesado»?",
+          "options": [
+            "error",
+            "info",
+            "fatal",
+            "warn"
+          ],
+          "correct": 1,
+          "explanation": "Es un hecho normal del negocio.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 03 Niveles de log y ruido"
+        },
+        {
+          "statement": "Un cliente superó su cupo y se rechazó el pedido. ¿Es un error del sistema?",
+          "options": [
+            "Sí: el cliente se quejará",
+            "Sí: hubo un rechazo",
+            "No: la regla funcionó",
+            "No: porque nadie lo ve"
+          ],
+          "correct": 2,
+          "explanation": "Se registra como info o warn con un código.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 03 Niveles de log y ruido"
+        },
+        {
+          "statement": "¿Qué debería significar el nivel error?",
+          "options": [
+            "Que entró un usuario",
+            "Que terminó un proceso",
+            "Que alguien debería actuar",
+            "Que algo tardó un poco"
+          ],
+          "correct": 2,
+          "explanation": "Si todo es error, nadie los mira.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 03 Niveles de log y ruido"
+        },
+        {
+          "statement": "¿Qué es ruido en los logs?",
+          "options": [
+            "Lo escrito en minúsculas",
+            "Lo que no cambia ninguna decisión",
+            "Lo que ocupa una línea",
+            "Lo que tiene fecha"
+          ],
+          "correct": 1,
+          "explanation": "Se corta en el origen, no al consultar.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 03 Niveles de log y ruido"
+        },
+        {
+          "statement": "Activas debug en producción para investigar. ¿Qué no debes olvidar?",
+          "options": [
+            "Avisar a los clientes",
+            "Cambiar la retención a un año",
+            "Reiniciar la base",
+            "Que se desactive solo"
+          ],
+          "correct": 3,
+          "explanation": "Debug aumenta costo y puede exponer datos.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 03 Niveles de log y ruido"
+        },
+        {
+          "statement": "¿Cuál es la mejor defensa para datos sensibles en logs?",
+          "options": [
+            "No registrarlos",
+            "Borrarlos cada mes",
+            "Escribirlos en debug",
+            "Enmascararlos después"
+          ],
+          "correct": 0,
+          "explanation": "Lo que no se escribe no se filtra.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 04 Datos sensibles en logs",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Por qué no basta enmascarar por patrón?",
+          "options": [
+            "Es demasiado lento siempre",
+            "Solo funciona en inglés",
+            "Hay formatos que no reconoce",
+            "Borra las fechas"
+          ],
+          "correct": 2,
+          "explanation": "Se combina con listas de campos permitidos.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 04 Datos sensibles en logs",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        },
+        {
+          "statement": "Encuentras una contraseña en un log. ¿Qué haces con ella?",
+          "options": [
+            "Tratarla como comprometida y cambiarla",
+            "Cifrar el log",
+            "Esperar a que expire",
+            "Borrar la línea y seguir"
+          ],
+          "correct": 0,
+          "explanation": "Además se corta la fuga en el código.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 04 Datos sensibles en logs",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué dato puede registrarse para depurar un pedido?",
+          "options": [
+            "El documento del cliente",
+            "El id interno del pedido",
+            "El número de tarjeta",
+            "El token de sesión"
+          ],
+          "correct": 1,
+          "explanation": "Basta para encontrar el resto en su sistema.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 04 Datos sensibles en logs",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Quién debe poder leer los logs de producción?",
+          "options": [
+            "Toda la empresa",
+            "Cualquiera con el enlace",
+            "Solo el proveedor",
+            "Quien lo necesita por su función"
+          ],
+          "correct": 3,
+          "explanation": "Un log también es una base de datos.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 04 Datos sensibles en logs",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué grupo de logs usa por defecto la función cobros?",
+          "options": [
+            "/lambda/logs/cobros",
+            "/cloudwatch/cobros",
+            "/aws/lambda/cobros",
+            "/aws/logs/cobros"
+          ],
+          "correct": 2,
+          "explanation": "Un grupo por función.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 05 CloudWatch Logs: grupos, flujos y retención",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html"
+        },
+        {
+          "statement": "Si no configuras retención, ¿cuándo expiran los logs?",
+          "options": [
+            "A los 7 días",
+            "Nunca",
+            "A los 30 días",
+            "Al año"
+          ],
+          "correct": 1,
+          "explanation": "El almacenamiento crece sin límite.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 05 CloudWatch Logs: grupos, flujos y retención",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html"
+        },
+        {
+          "statement": "¿Por qué no basta con mirar un solo flujo de logs?",
+          "options": [
+            "Un flujo solo guarda errores",
+            "Los flujos están cifrados",
+            "Los flujos se borran al leer",
+            "Cada instancia escribe en el suyo"
+          ],
+          "correct": 3,
+          "explanation": "Busca en todo el grupo.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 05 CloudWatch Logs: grupos, flujos y retención",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html"
+        },
+        {
+          "statement": "¿Qué retención conviene a los logs de depuración?",
+          "options": [
+            "Pocos días",
+            "Siete años",
+            "La misma que auditoría",
+            "Indefinida"
+          ],
+          "correct": 0,
+          "explanation": "Cada tipo de log tiene su plazo.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 05 CloudWatch Logs: grupos, flujos y retención",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html"
+        },
+        {
+          "statement": "¿Qué registras de una respuesta muy grande?",
+          "options": [
+            "El cuerpo en varias líneas",
+            "Nada",
+            "Un resumen con tamaño y resultado",
+            "El cuerpo completo"
+          ],
+          "correct": 2,
+          "explanation": "Los eventos tienen un tamaño máximo y cuestan.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 05 CloudWatch Logs: grupos, flujos y retención",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html"
+        },
+        {
+          "statement": "En Logs Insights, ¿qué comando deja solo ciertas líneas?",
+          "options": [
+            "stats",
+            "parse",
+            "sort",
+            "filter"
+          ],
+          "correct": 3,
+          "explanation": "stats agrega y sort ordena.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 06 CloudWatch Logs Insights: consultas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html"
+        },
+        {
+          "statement": "¿Qué hace stats count(*) by bin(5m)?",
+          "options": [
+            "Cuenta por tramos de cinco minutos",
+            "Limita a cinco filas",
+            "Muestra los últimos cinco minutos",
+            "Espera cinco minutos"
+          ],
+          "correct": 0,
+          "explanation": "Sirve para ver cuándo empezó algo.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 06 CloudWatch Logs Insights: consultas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html"
+        },
+        {
+          "statement": "Una petición escribe 6 líneas de error. ¿Cómo cuentas peticiones?",
+          "options": [
+            "sum(lineas)",
+            "count_distinct(correlationId)",
+            "count(*)",
+            "max(correlationId)"
+          ],
+          "correct": 1,
+          "explanation": "Con mucha variedad de valores, el resultado es aproximado.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 06 CloudWatch Logs Insights: consultas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html"
+        },
+        {
+          "statement": "¿Qué abarata una consulta de Logs Insights?",
+          "options": [
+            "Acotar el intervalo de tiempo",
+            "Pedir menos columnas al final",
+            "Ordenar el resultado",
+            "Usar mayúsculas"
+          ],
+          "correct": 0,
+          "explanation": "Se paga por los datos analizados.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 06 CloudWatch Logs Insights: consultas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html"
+        },
+        {
+          "statement": "Quieres los diez códigos de error más frecuentes. ¿Qué cadena usas?",
+          "options": [
+            "stats, filter y fields",
+            "sort, parse y filter",
+            "filter, stats, sort y limit",
+            "limit, filter y fields"
+          ],
+          "correct": 2,
+          "explanation": "Se filtra antes de agregar.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 06 CloudWatch Logs Insights: consultas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html"
+        },
+        {
+          "statement": "¿Qué clase de falla es CUPO_EXCEDIDO?",
+          "options": [
+            "De infraestructura",
+            "De red",
+            "De código",
+            "De negocio"
+          ],
+          "correct": 3,
+          "explanation": "Se informa al área; no despierta a la guardia.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 07 Clasificar fallas: código, datos, negocio e infraestructura"
+        },
+        {
+          "statement": "Un TypeError ocurre solo con un cliente. ¿Qué sospechas primero?",
+          "options": [
+            "Falta de memoria",
+            "Un dato que el código no valida",
+            "Una caída de la región",
+            "Una regla de negocio"
+          ],
+          "correct": 1,
+          "explanation": "Está concentrado, no repartido.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 07 Clasificar fallas: código, datos, negocio e infraestructura"
+        },
+        {
+          "statement": "Un error se arregla al reintentar. ¿Qué clase sugiere?",
+          "options": [
+            "Código",
+            "Datos",
+            "Infraestructura o dependencia",
+            "Negocio"
+          ],
+          "correct": 2,
+          "explanation": "Los fallos de datos se repiten igual.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 07 Clasificar fallas: código, datos, negocio e infraestructura"
+        },
+        {
+          "statement": "¿Qué ventaja dan códigos como DATO_*, REGLA_* y DEP_*?",
+          "options": [
+            "Aceleran la función",
+            "Indican la clase de la falla",
+            "Reducen el código",
+            "Ocultan el error al usuario"
+          ],
+          "correct": 1,
+          "explanation": "Las alarmas y consultas se vuelven fiables.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 07 Clasificar fallas: código, datos, negocio e infraestructura"
+        },
+        {
+          "statement": "¿Para qué clasificar las fallas?",
+          "options": [
+            "Para saber quién debe actuar",
+            "Para evitar logs",
+            "Para cerrar tickets",
+            "Para contar menos errores"
+          ],
+          "correct": 0,
+          "explanation": "También define cómo se alarma.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 07 Clasificar fallas: código, datos, negocio e infraestructura"
+        },
+        {
+          "statement": "¿Por qué contar las líneas que el analizador no pudo leer?",
+          "options": [
+            "Hacen más corto el informe",
+            "Son siempre graves",
+            "Se cobran aparte",
+            "Dicen cuánto fiarse del resultado"
+          ],
+          "correct": 3,
+          "explanation": "Si son muchas, el resumen no representa el archivo.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 08 Proyecto integrador 1: un analizador de logs"
+        },
+        {
+          "statement": "¿Para qué se cambia «pedido 871» por «pedido N» al agrupar?",
+          "options": [
+            "Para ocultar el pedido",
+            "Para contar juntas las mismas fallas",
+            "Para ordenar por número",
+            "Para traducir el mensaje"
+          ],
+          "correct": 1,
+          "explanation": "Solo difieren en el dato variable.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 08 Proyecto integrador 1: un analizador de logs"
+        },
+        {
+          "statement": "Muchas líneas no tienen correlationId. ¿Qué revela?",
+          "options": [
+            "Que sobran logs",
+            "Un ataque",
+            "Un tramo que no lo propaga",
+            "Falta de memoria"
+          ],
+          "correct": 2,
+          "explanation": "Hay que encontrar dónde se pierde.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 08 Proyecto integrador 1: un analizador de logs"
+        },
+        {
+          "statement": "¿Qué se obtiene al agrupar líneas por correlationId?",
+          "options": [
+            "La historia de una operación",
+            "La versión desplegada",
+            "La lista de usuarios",
+            "El costo del servicio"
+          ],
+          "correct": 0,
+          "explanation": "Las líneas sueltas pasan a ser un relato.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 08 Proyecto integrador 1: un analizador de logs"
+        },
+        {
+          "statement": "¿Qué permite la tasa de error por función?",
+          "options": [
+            "Corregir el error sola",
+            "Eliminar la alarma",
+            "Reducir la memoria",
+            "Saber a qué equipo avisar primero"
+          ],
+          "correct": 3,
+          "explanation": "Compara proporciones, no conteos.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 08 Proyecto integrador 1: un analizador de logs"
+        }
+      ]
+    },
+    {
+      "name": "Observabilidad desde cero · Nivel 2 Métricas, trazas y alarmas",
+      "questions": [
+        {
+          "statement": "¿Qué significan las letras de RED?",
+          "options": [
+            "Requests, Events, Data",
+            "Region, Endpoint, Disk",
+            "Read, Execute, Delete",
+            "Rate, Errors, Duration"
+          ],
+          "correct": 3,
+          "explanation": "Se usa para servicios.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 09 Métricas: RED y USE"
+        },
+        {
+          "statement": "¿Para qué se usa USE?",
+          "options": [
+            "Para los despliegues",
+            "Para el costo mensual",
+            "Para recursos como CPU o conexiones",
+            "Para la experiencia del usuario"
+          ],
+          "correct": 2,
+          "explanation": "Utilización, saturación y errores.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 09 Métricas: RED y USE"
+        },
+        {
+          "statement": "¿Por qué alarmar la tasa y no el número de errores?",
+          "options": [
+            "La tasa es más fácil de leer",
+            "El número crece con el tráfico",
+            "El número siempre es cero",
+            "CloudWatch no cuenta errores"
+          ],
+          "correct": 1,
+          "explanation": "50 errores pueden ser muchos o casi nada.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 09 Métricas: RED y USE"
+        },
+        {
+          "statement": "¿Qué indica la saturación?",
+          "options": [
+            "Trabajo que espera sin atenderse",
+            "El total de usuarios",
+            "La versión del servicio",
+            "El porcentaje de errores"
+          ],
+          "correct": 0,
+          "explanation": "Suele avisar antes que los errores.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 09 Métricas: RED y USE"
+        },
+        {
+          "statement": "¿Qué haces con una métrica que no lleva a ninguna decisión?",
+          "options": [
+            "Quitarla",
+            "Alarmarla",
+            "Ponerla primero",
+            "Duplicarla"
+          ],
+          "correct": 0,
+          "explanation": "Es ruido en el tablero.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 09 Métricas: RED y USE"
+        },
+        {
+          "statement": "¿Qué ventaja tiene EMF frente a PutMetricData en una Lambda?",
+          "options": [
+            "Guarda las métricas para siempre",
+            "Es gratis",
+            "No usa logs",
+            "No agrega una llamada de red"
+          ],
+          "correct": 3,
+          "explanation": "La métrica se extrae de una línea de log.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 10 Métricas personalizadas con EMF",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html"
+        },
+        {
+          "statement": "¿Por qué pedidoId no debe ser dimensión?",
+          "options": [
+            "Las dimensiones son secretas",
+            "Cada valor crea una métrica nueva",
+            "Es un dato numérico",
+            "CloudWatch lo borra"
+          ],
+          "correct": 1,
+          "explanation": "Ponlo como campo del log.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 10 Métricas personalizadas con EMF",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html"
+        },
+        {
+          "statement": "Una métrica tiene dimensiones ambiente (3) y operación (4). ¿Cuántas series puede generar?",
+          "options": [
+            "7",
+            "4",
+            "12",
+            "3"
+          ],
+          "correct": 2,
+          "explanation": "Se multiplican las combinaciones.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 10 Métricas personalizadas con EMF",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html"
+        },
+        {
+          "statement": "¿Qué es la cardinalidad de una dimensión?",
+          "options": [
+            "Cuántos bytes ocupa",
+            "Cuántos valores distintos tiene",
+            "Cada cuánto se envía",
+            "Su orden en la lista"
+          ],
+          "correct": 1,
+          "explanation": "Alta cardinalidad, alto costo.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 10 Métricas personalizadas con EMF",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html"
+        },
+        {
+          "statement": "¿Qué dimensión es adecuada?",
+          "options": [
+            "correlationId",
+            "marcaDeTiempo",
+            "servicio",
+            "correo"
+          ],
+          "correct": 2,
+          "explanation": "Tiene pocos valores y estables.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 10 Métricas personalizadas con EMF",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html"
+        },
+        {
+          "statement": "¿Qué significa p99 = 900 ms?",
+          "options": [
+            "El 99 % tardó 900 ms exactos",
+            "Falló el 99 %",
+            "El promedio es 900 ms",
+            "El 99 % tardó 900 ms o menos"
+          ],
+          "correct": 3,
+          "explanation": "El 1 % restante tardó igual o más.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 11 Percentiles: p95, p99 y máximo, no promedio"
+        },
+        {
+          "statement": "El 99,7 % tarda 150 ms y el 0,3 % tarda 6 s. ¿Qué oculta el promedio, cercano a 168 ms?",
+          "options": [
+            "Los casos de 6 segundos",
+            "Los casos rápidos",
+            "El error de medida",
+            "El número de peticiones"
+          ],
+          "correct": 0,
+          "explanation": "Un promedio sano puede esconder clientes sufriendo.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 11 Percentiles: p95, p99 y máximo, no promedio"
+        },
+        {
+          "statement": "¿Puedes promediar el p95 de tres servidores para obtener el global?",
+          "options": [
+            "No: hay que sumarlos",
+            "Sí: si tienen igual tráfico",
+            "No: hacen falta todos los datos",
+            "Sí: siempre"
+          ],
+          "correct": 2,
+          "explanation": "Depende de la distribución completa.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 11 Percentiles: p95, p99 y máximo, no promedio"
+        },
+        {
+          "statement": "Máximo observado de 4 s y p99 de 900 ms. ¿Qué timeout es razonable?",
+          "options": [
+            "5 s",
+            "60 s",
+            "900 ms",
+            "150 ms"
+          ],
+          "correct": 0,
+          "explanation": "El máximo con un margen.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 11 Percentiles: p95, p99 y máximo, no promedio"
+        },
+        {
+          "statement": "¿Qué percentil describe la experiencia típica?",
+          "options": [
+            "El máximo",
+            "p99,9",
+            "p99",
+            "p50"
+          ],
+          "correct": 3,
+          "explanation": "Es la mediana.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 11 Percentiles: p95, p99 y máximo, no promedio"
+        },
+        {
+          "statement": "¿Qué es un span?",
+          "options": [
+            "Un tipo de alarma",
+            "Una operación con inicio y fin",
+            "Un grupo de logs",
+            "Una región"
+          ],
+          "correct": 1,
+          "explanation": "Los spans enlazados forman la traza.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 12 Trazas: X-Ray y OpenTelemetry",
+          "sourceUrl": "https://opentelemetry.io/docs/concepts/signals/traces/"
+        },
+        {
+          "statement": "¿Para qué sirve la cabecera traceparent?",
+          "options": [
+            "Para guardar en caché",
+            "Para comprimir",
+            "Para autenticar",
+            "Para propagar el contexto de la traza"
+          ],
+          "correct": 3,
+          "explanation": "Lleva el id de la traza y del span padre.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 12 Trazas: X-Ray y OpenTelemetry",
+          "sourceUrl": "https://opentelemetry.io/docs/concepts/signals/traces/"
+        },
+        {
+          "statement": "La traza se corta al pasar por una cola. ¿Qué falta?",
+          "options": [
+            "Una DLQ",
+            "Otro formato de log",
+            "Copiar el contexto al mensaje",
+            "Más memoria"
+          ],
+          "correct": 2,
+          "explanation": "El consumidor debe leerlo y continuar la traza.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 12 Trazas: X-Ray y OpenTelemetry",
+          "sourceUrl": "https://opentelemetry.io/docs/concepts/signals/traces/"
+        },
+        {
+          "statement": "¿Qué ventaja tiene OpenTelemetry?",
+          "options": [
+            "Es un estándar abierto entre proveedores",
+            "Reemplaza los logs",
+            "Solo funciona en AWS",
+            "No necesita instrumentar"
+          ],
+          "correct": 0,
+          "explanation": "AWS lo recomienda frente a los SDK de X-Ray.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 12 Trazas: X-Ray y OpenTelemetry",
+          "sourceUrl": "https://opentelemetry.io/docs/concepts/signals/traces/"
+        },
+        {
+          "statement": "¿Cómo pasas de una traza lenta a sus logs?",
+          "options": [
+            "Por la hora aproximada",
+            "Con el traceId en cada línea",
+            "No se puede",
+            "Por el nombre del autor"
+          ],
+          "correct": 1,
+          "explanation": "Enlaza las dos señales.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 12 Trazas: X-Ray y OpenTelemetry",
+          "sourceUrl": "https://opentelemetry.io/docs/concepts/signals/traces/"
+        },
+        {
+          "statement": "¿Qué significa una alarma «3 de 5»?",
+          "options": [
+            "Hay tres umbrales",
+            "Suena tres veces cada cinco minutos",
+            "Tres personas de cinco la ven",
+            "Tres de los últimos cinco puntos incumplen"
+          ],
+          "correct": 3,
+          "explanation": "Reduce falsos positivos.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 13 Alarmas y umbrales",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html"
+        },
+        {
+          "statement": "Un cron debe enviar un latido. ¿Cómo tratas los datos faltantes?",
+          "options": [
+            "notBreaching",
+            "ignore",
+            "breaching",
+            "missing"
+          ],
+          "correct": 2,
+          "explanation": "Si no llega, es justamente la falla.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 13 Alarmas y umbrales",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html"
+        },
+        {
+          "statement": "Un servicio de poco tráfico no tiene datos de noche. ¿Qué política evita una falsa alarma de errores?",
+          "options": [
+            "notBreaching",
+            "Un período de un segundo",
+            "Un umbral de cero",
+            "breaching"
+          ],
+          "correct": 0,
+          "explanation": "Sin tráfico no hay errores.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 13 Alarmas y umbrales",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html"
+        },
+        {
+          "statement": "¿Qué debe tener una alarma que despierta a alguien?",
+          "options": [
+            "Un umbral de cero",
+            "Impacto, dueño y runbook",
+            "Muchos destinatarios",
+            "Un sonido fuerte"
+          ],
+          "correct": 1,
+          "explanation": "Si no exige acción inmediata, no debe despertar.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 13 Alarmas y umbrales",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html"
+        },
+        {
+          "statement": "¿Qué alarma avisa que una Lambda se acerca a su timeout?",
+          "options": [
+            "Duración p99 sobre el 80 % del timeout",
+            "Memoria configurada",
+            "Invocaciones mayores que cero",
+            "Versión publicada"
+          ],
+          "correct": 0,
+          "explanation": "Avisa antes del fallo.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 13 Alarmas y umbrales",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html"
+        },
+        {
+          "statement": "¿Qué es un SLI?",
+          "options": [
+            "Un incidente",
+            "Una medida de la calidad del servicio",
+            "Un tipo de servidor",
+            "Una promesa legal"
+          ],
+          "correct": 1,
+          "explanation": "El SLO es la meta para esa medida.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 14 SLI, SLO y presupuesto de error",
+          "sourceUrl": "https://sre.google/sre-book/service-level-objectives/"
+        },
+        {
+          "statement": "SLO de 99,9 % con 2 000 000 de eventos. ¿Cuántos pueden fallar?",
+          "options": [
+            "20 000",
+            "200",
+            "199",
+            "2 000"
+          ],
+          "correct": 3,
+          "explanation": "El 0,1 % es el presupuesto de error.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 14 SLI, SLO y presupuesto de error",
+          "sourceUrl": "https://sre.google/sre-book/service-level-objectives/"
+        },
+        {
+          "statement": "¿Por qué no fijar un SLO del 100 %?",
+          "options": [
+            "Lo prohíbe AWS",
+            "Es demasiado fácil",
+            "Impide cambiar y es inalcanzable",
+            "No se puede medir"
+          ],
+          "correct": 2,
+          "explanation": "El presupuesto permite arriesgar con medida.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 14 SLI, SLO y presupuesto de error",
+          "sourceUrl": "https://sre.google/sre-book/service-level-objectives/"
+        },
+        {
+          "statement": "Se agotó el presupuesto de error. ¿Qué decisión es coherente?",
+          "options": [
+            "Dejar de medir",
+            "Priorizar estabilidad",
+            "Subir el SLO",
+            "Lanzar más funciones"
+          ],
+          "correct": 1,
+          "explanation": "Para eso se acuerda antes.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 14 SLI, SLO y presupuesto de error",
+          "sourceUrl": "https://sre.google/sre-book/service-level-objectives/"
+        },
+        {
+          "statement": "¿Qué SLI mide la frescura de una cola?",
+          "options": [
+            "Tamaño medio del mensaje",
+            "Mensajes enviados por día",
+            "Mensajes procesados en menos de 5 min",
+            "Número de consumidores"
+          ],
+          "correct": 2,
+          "explanation": "Complementa al de éxito.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 14 SLI, SLO y presupuesto de error",
+          "sourceUrl": "https://sre.google/sre-book/service-level-objectives/"
+        },
+        {
+          "statement": "¿Qué métrica muestra mejor el atraso de una cola?",
+          "options": [
+            "El tamaño del mensaje",
+            "Los mensajes enviados",
+            "El número de colas",
+            "La edad del mensaje más antiguo"
+          ],
+          "correct": 3,
+          "explanation": "La cantidad sola depende del tráfico.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 15 Colas y DLQ: profundidad y antigüedad",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html"
+        },
+        {
+          "statement": "¿Cuántos mensajes debería tener una DLQ sana?",
+          "options": [
+            "0",
+            "10",
+            "100",
+            "Los mismos que la cola"
+          ],
+          "correct": 0,
+          "explanation": "Cualquier mensaje merece revisión.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 15 Colas y DLQ: profundidad y antigüedad",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html"
+        },
+        {
+          "statement": "Un mensaje falla siempre de la misma manera. ¿Qué es?",
+          "options": [
+            "Un latido",
+            "Un mensaje venenoso",
+            "Una falla transitoria",
+            "Un duplicado"
+          ],
+          "correct": 1,
+          "explanation": "Reintentar no lo arregla.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 15 Colas y DLQ: profundidad y antigüedad",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html"
+        },
+        {
+          "statement": "Antes de reprocesar una DLQ, ¿qué haces?",
+          "options": [
+            "Cambiar de región",
+            "Subir los reintentos",
+            "Corregir la causa",
+            "Vaciarla"
+          ],
+          "correct": 2,
+          "explanation": "Después se reprocesa en pequeño y se verifica.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 15 Colas y DLQ: profundidad y antigüedad",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html"
+        },
+        {
+          "statement": "La cola tiene 10 000 mensajes y edad máxima de 20 s. ¿Está atrasada?",
+          "options": [
+            "Sí: debería estar vacía",
+            "No: porque hay DLQ",
+            "Sí: hay demasiados",
+            "No: se procesan rápido"
+          ],
+          "correct": 3,
+          "explanation": "Hay volumen, pero nadie espera mucho.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 15 Colas y DLQ: profundidad y antigüedad",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html"
+        },
+        {
+          "statement": "¿Para qué una alerta de SLO usa dos ventanas?",
+          "options": [
+            "La larga confirma y la corta dice si sigue",
+            "Para avisar a dos equipos",
+            "Para ahorrar métricas",
+            "Para duplicar el umbral"
+          ],
+          "correct": 0,
+          "explanation": "Combina sensibilidad y estabilidad.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 16 Proyecto integrador 2: evaluador de alarmas y SLO"
+        },
+        {
+          "statement": "SLO de 99,9 % y tasa de error de 1 %. ¿Cuál es la velocidad de consumo?",
+          "options": [
+            "1",
+            "0,1",
+            "100",
+            "10"
+          ],
+          "correct": 3,
+          "explanation": "1 % dividido por 0,1 %.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 16 Proyecto integrador 2: evaluador de alarmas y SLO"
+        },
+        {
+          "statement": "¿Qué indica una velocidad de consumo de 1?",
+          "options": [
+            "Que no hay errores",
+            "Que ya se agotó",
+            "Que el presupuesto dura justo la ventana",
+            "Que hay un error por minuto"
+          ],
+          "correct": 2,
+          "explanation": "Por encima de 1 se agota antes.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 16 Proyecto integrador 2: evaluador de alarmas y SLO"
+        },
+        {
+          "statement": "¿Cómo se combinan dos condiciones en CloudWatch?",
+          "options": [
+            "Con dos tableros",
+            "Con una alarma compuesta",
+            "Con dos cuentas",
+            "Con un cron"
+          ],
+          "correct": 1,
+          "explanation": "Suena solo si se cumplen ambas.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 16 Proyecto integrador 2: evaluador de alarmas y SLO"
+        },
+        {
+          "statement": "¿Cómo validas un umbral antes de activarlo?",
+          "options": [
+            "Con casos sanos y enfermos conocidos",
+            "Eligiendo un número redondo",
+            "Copiando el de otro servicio",
+            "Esperando un incidente"
+          ],
+          "correct": 0,
+          "explanation": "Debe callar con unos y sonar con otros.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 16 Proyecto integrador 2: evaluador de alarmas y SLO"
+        }
+      ]
+    },
+    {
+      "name": "Observabilidad desde cero · Nivel 3 Operación e incidentes",
+      "questions": [
+        {
+          "statement": "¿Cómo detectas que un cron no corrió?",
+          "options": [
+            "Por la CPU",
+            "Por el costo",
+            "Por la ausencia de su latido",
+            "Por un error en el log"
+          ],
+          "correct": 2,
+          "explanation": "Lo que no corre no escribe errores.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 17 Crons y jobs"
+        },
+        {
+          "statement": "¿Por qué comparar la duración con la mediana?",
+          "options": [
+            "Se calcula sin datos",
+            "Es la única en CloudWatch",
+            "Es siempre menor",
+            "Un valor extremo casi no la mueve"
+          ],
+          "correct": 3,
+          "explanation": "El promedio se distorsiona con un caso raro.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 17 Crons y jobs"
+        },
+        {
+          "statement": "Un reporte diario se ejecuta dos veces. ¿Qué evita duplicarlo?",
+          "options": [
+            "Otro horario",
+            "Una clave por fecha",
+            "Un log más detallado",
+            "Más memoria"
+          ],
+          "correct": 1,
+          "explanation": "La segunda ejecución reemplaza o no hace nada.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 17 Crons y jobs"
+        },
+        {
+          "statement": "¿Qué tres cosas se vigilan en un job programado?",
+          "options": [
+            "Que corra, su resultado y su duración",
+            "CPU, red y disco",
+            "Su autor, su nombre y su tamaño",
+            "Su color, su icono y su orden"
+          ],
+          "correct": 0,
+          "explanation": "Puede no correr, fallar o tardar demasiado.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 17 Crons y jobs"
+        },
+        {
+          "statement": "Se perdió la ejecución de ayer. ¿Qué permite reponerla?",
+          "options": [
+            "Que no tenga estado",
+            "Que use la hora actual",
+            "Que la ventana sea un parámetro",
+            "Que corra cada minuto"
+          ],
+          "correct": 2,
+          "explanation": "Se relanza para la fecha perdida.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 17 Crons y jobs"
+        },
+        {
+          "statement": "¿Qué debe responder el tablero de guardia?",
+          "options": [
+            "Cuánto cuesta el equipo",
+            "Si el servicio está sano y dónde mirar",
+            "Todo a la vez",
+            "Quién desplegó más"
+          ],
+          "correct": 1,
+          "explanation": "Un tablero, una pregunta.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 18 Dashboards útiles"
+        },
+        {
+          "statement": "¿Para qué dibujar el umbral en el gráfico?",
+          "options": [
+            "Para ver cuánto falta para la alarma",
+            "Para ocultar picos",
+            "Para decorar",
+            "Para cambiar la escala"
+          ],
+          "correct": 0,
+          "explanation": "Da contexto al número.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 18 Dashboards útiles"
+        },
+        {
+          "statement": "¿En qué orden se organizan los bloques?",
+          "options": [
+            "Dependencias, costo y estado",
+            "Alfabético",
+            "Por fecha de creación",
+            "Estado, servicio y dependencias"
+          ],
+          "correct": 3,
+          "explanation": "De lo general a lo particular.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 18 Dashboards útiles"
+        },
+        {
+          "statement": "¿Cómo compruebas que un tablero se entiende?",
+          "options": [
+            "Lo prueba alguien que no lo creó",
+            "Lo revisa su autor",
+            "Carga rápido",
+            "Tiene muchos gráficos"
+          ],
+          "correct": 0,
+          "explanation": "En un incidente lo usará otra persona.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 18 Dashboards útiles"
+        },
+        {
+          "statement": "¿Qué ventaja tiene definir el tablero como código?",
+          "options": [
+            "Se actualiza solo",
+            "Es más bonito",
+            "Se revisa y se replica por ambiente",
+            "No necesita métricas"
+          ],
+          "correct": 2,
+          "explanation": "Además no se pierde si alguien lo borra.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 18 Dashboards útiles"
+        },
+        {
+          "statement": "¿Por qué no editar código en la consola durante un incidente?",
+          "options": [
+            "Está prohibido por AWS",
+            "No queda registrado y se pierde",
+            "Borra los logs",
+            "La consola es lenta"
+          ],
+          "correct": 1,
+          "explanation": "El siguiente despliegue lo pisa.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 19 Depurar producción sin tocar producción"
+        },
+        {
+          "statement": "Copias un evento real para reproducir un fallo. ¿Qué haces antes?",
+          "options": [
+            "Comprimirlo",
+            "Traducirlo",
+            "Enviarlo al chat",
+            "Quitar los datos personales"
+          ],
+          "correct": 3,
+          "explanation": "Fuera de producción hay menos protección.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 19 Depurar producción sin tocar producción"
+        },
+        {
+          "statement": "Un fallo solo aparece con mucha concurrencia. ¿Dónde lo reproduces?",
+          "options": [
+            "En producción, de noche",
+            "En el diagrama",
+            "En el editor",
+            "En stage, con carga"
+          ],
+          "correct": 3,
+          "explanation": "Con los mismos límites de concurrencia.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 19 Depurar producción sin tocar producción"
+        },
+        {
+          "statement": "Ya reproduces el fallo. ¿Qué lo hace más valioso?",
+          "options": [
+            "Borrar el evento",
+            "Convertirlo en prueba automática",
+            "Contarlo en la reunión",
+            "Guardar una captura"
+          ],
+          "correct": 1,
+          "explanation": "Protege contra la regresión.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 19 Depurar producción sin tocar producción"
+        },
+        {
+          "statement": "¿Por qué cambiar una sola cosa a la vez?",
+          "options": [
+            "Porque Git lo exige",
+            "Para gastar menos",
+            "Para saber cuál tuvo efecto",
+            "Para tardar más"
+          ],
+          "correct": 2,
+          "explanation": "Con tres cambios no sabes qué funcionó.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 19 Depurar producción sin tocar producción"
+        },
+        {
+          "statement": "¿Qué lleva cada paso de un runbook?",
+          "options": [
+            "Qué hacer y cómo verificarlo",
+            "Una captura antigua",
+            "El nombre del autor",
+            "La historia del servicio"
+          ],
+          "correct": 0,
+          "explanation": "Sin verificación no sabes si funcionó.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 20 Runbooks y guardias",
+          "sourceUrl": "https://sre.google/sre-book/being-on-call/"
+        },
+        {
+          "statement": "Una alarma despertó tres veces sin exigir acción. ¿Qué haces?",
+          "options": [
+            "Ajustarla o eliminarla",
+            "Agregar destinatarios",
+            "Subir el volumen",
+            "Ignorarla"
+          ],
+          "correct": 0,
+          "explanation": "El cansancio hace que se ignoren las importantes.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 20 Runbooks y guardias",
+          "sourceUrl": "https://sre.google/sre-book/being-on-call/"
+        },
+        {
+          "statement": "¿Para qué dice el runbook cuándo escalar?",
+          "options": [
+            "Para cumplir horario",
+            "Para cerrar antes",
+            "Para no quedarse solo con el problema",
+            "Para culpar a otro equipo"
+          ],
+          "correct": 2,
+          "explanation": "Con tiempo límite y a quién llamar.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 20 Runbooks y guardias",
+          "sourceUrl": "https://sre.google/sre-book/being-on-call/"
+        },
+        {
+          "statement": "¿Qué debe incluir el relevo de guardia?",
+          "options": [
+            "Un saludo",
+            "La contraseña de root",
+            "El historial completo",
+            "Problemas abiertos y cambios recientes"
+          ],
+          "correct": 3,
+          "explanation": "Por escrito.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 20 Runbooks y guardias",
+          "sourceUrl": "https://sre.google/sre-book/being-on-call/"
+        },
+        {
+          "statement": "¿Cómo sabes que un runbook funciona?",
+          "options": [
+            "Está en la wiki",
+            "Lo probó otra persona",
+            "Es muy largo",
+            "Lo escribió un experto"
+          ],
+          "correct": 1,
+          "explanation": "Un simulacro muestra los huecos.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 20 Runbooks y guardias",
+          "sourceUrl": "https://sre.google/sre-book/being-on-call/"
+        },
+        {
+          "statement": "¿Qué va primero en un incidente?",
+          "options": [
+            "Escribir el postmortem",
+            "Encontrar la causa raíz",
+            "Buscar al autor",
+            "Reducir el impacto"
+          ],
+          "correct": 3,
+          "explanation": "Mitigar primero, resolver después.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 21 Gestión de incidentes y comunicación",
+          "sourceUrl": "https://sre.google/sre-book/managing-incidents/"
+        },
+        {
+          "statement": "¿Qué debe decir siempre una actualización de estado?",
+          "options": [
+            "Que todo estará bien",
+            "El código del error completo",
+            "Cuándo será la próxima",
+            "Quién causó la falla"
+          ],
+          "correct": 2,
+          "explanation": "Además del estado, el impacto y lo que se hace.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 21 Gestión de incidentes y comunicación",
+          "sourceUrl": "https://sre.google/sre-book/managing-incidents/"
+        },
+        {
+          "statement": "El incidente empezó a las 10:00 y se detectó a las 10:40. ¿Qué mejoras?",
+          "options": [
+            "Las alarmas",
+            "El postmortem",
+            "El despliegue",
+            "La documentación de la API"
+          ],
+          "correct": 0,
+          "explanation": "40 minutos sin saberlo es un problema de detección.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 21 Gestión de incidentes y comunicación",
+          "sourceUrl": "https://sre.google/sre-book/managing-incidents/"
+        },
+        {
+          "statement": "¿Qué hace quien comanda un incidente?",
+          "options": [
+            "Corrige el código solo",
+            "Coordina y decide",
+            "Responde a los clientes uno a uno",
+            "Toma notas únicamente"
+          ],
+          "correct": 1,
+          "explanation": "Otros investigan y comunican.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 21 Gestión de incidentes y comunicación",
+          "sourceUrl": "https://sre.google/sre-book/managing-incidents/"
+        },
+        {
+          "statement": "¿Con qué criterio se fija la severidad?",
+          "options": [
+            "Por el número de logs",
+            "Por el impacto en los usuarios",
+            "Por quién lo reporta",
+            "Por la hora del día"
+          ],
+          "correct": 1,
+          "explanation": "Debe estar definido de antemano.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 21 Gestión de incidentes y comunicación",
+          "sourceUrl": "https://sre.google/sre-book/managing-incidents/"
+        },
+        {
+          "statement": "¿Qué significa postmortem sin culpa?",
+          "options": [
+            "Se analiza el sistema, no a las personas",
+            "No se buscan causas",
+            "Se omiten los errores",
+            "Nadie firma el documento"
+          ],
+          "correct": 0,
+          "explanation": "Con miedo, la gente oculta información.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 22 Postmortems sin culpa y causa raíz con evidencia dura",
+          "sourceUrl": "https://sre.google/sre-book/postmortem-culture/"
+        },
+        {
+          "statement": "¿Qué demuestra qué código corría durante la falla?",
+          "options": [
+            "La rama main",
+            "El recuerdo del equipo",
+            "La fecha del ticket",
+            "El gitSha en los logs"
+          ],
+          "correct": 3,
+          "explanation": "Contrástalo con el historial de despliegues.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 22 Postmortems sin culpa y causa raíz con evidencia dura",
+          "sourceUrl": "https://sre.google/sre-book/postmortem-culture/"
+        },
+        {
+          "statement": "Desplegaste el arreglo y la falla continúa. ¿Qué verificas primero?",
+          "options": [
+            "Que el ticket esté cerrado",
+            "Que haya más memoria",
+            "Que el flujo afectado use esa versión",
+            "Que el código sea elegante"
+          ],
+          "correct": 2,
+          "explanation": "Puede ser otra función, ambiente o causa.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 22 Postmortems sin culpa y causa raíz con evidencia dura",
+          "sourceUrl": "https://sre.google/sre-book/postmortem-culture/"
+        },
+        {
+          "statement": "¿Qué evidencia cierra un incidente?",
+          "options": [
+            "Una hora sin quejas",
+            "La opinión del autor",
+            "Un despliegue en verde",
+            "Tráfico afectado que ahora pasa bien"
+          ],
+          "correct": 3,
+          "explanation": "Sin tráfico del caso, no se ha probado nada.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 22 Postmortems sin culpa y causa raíz con evidencia dura",
+          "sourceUrl": "https://sre.google/sre-book/postmortem-culture/"
+        },
+        {
+          "statement": "¿Qué necesita cada acción de un postmortem?",
+          "options": [
+            "La firma del cliente",
+            "Dueño y fecha",
+            "Prioridad máxima",
+            "Un gráfico"
+          ],
+          "correct": 1,
+          "explanation": "Si no, no se hace.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 22 Postmortems sin culpa y causa raíz con evidencia dura",
+          "sourceUrl": "https://sre.google/sre-book/postmortem-culture/"
+        },
+        {
+          "statement": "¿Qué determina sobre todo el costo de los logs?",
+          "options": [
+            "La cantidad de alarmas",
+            "El lenguaje",
+            "El volumen ingerido",
+            "El número de usuarios"
+          ],
+          "correct": 2,
+          "explanation": "Se recorta en el origen.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 23 Costo de la observabilidad y observabilidad de agentes de IA"
+        },
+        {
+          "statement": "¿Cómo se reconoce un agente de IA en bucle?",
+          "options": [
+            "Repite herramienta y argumentos",
+            "Cambia de idioma",
+            "Usa pocos tokens",
+            "Responde muy rápido"
+          ],
+          "correct": 0,
+          "explanation": "Se corta con topes de pasos.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 23 Costo de la observabilidad y observabilidad de agentes de IA"
+        },
+        {
+          "statement": "¿Qué registras de cada paso de un agente?",
+          "options": [
+            "Herramienta, tokens, duración y resultado",
+            "Solo si falló",
+            "La clave de la API",
+            "El correo completo del cliente"
+          ],
+          "correct": 0,
+          "explanation": "Con argumentos saneados.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 23 Costo de la observabilidad y observabilidad de agentes de IA"
+        },
+        {
+          "statement": "¿Qué reduce el costo sin perder los errores?",
+          "options": [
+            "Muestrear los errores",
+            "Guardar todo en debug",
+            "Apagar los logs",
+            "Muestrear los éxitos"
+          ],
+          "correct": 3,
+          "explanation": "Los errores se conservan completos.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 23 Costo de la observabilidad y observabilidad de agentes de IA"
+        },
+        {
+          "statement": "¿Para qué registrar versionPrompt en un agente?",
+          "options": [
+            "Para ocultar el prompt",
+            "Para gastar menos",
+            "Para comparar cambios de comportamiento",
+            "Para autenticar"
+          ],
+          "correct": 2,
+          "explanation": "Es como el gitSha del prompt.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 23 Costo de la observabilidad y observabilidad de agentes de IA"
+        },
+        {
+          "statement": "¿Qué pone en rojo un tablero basado en SLO?",
+          "options": [
+            "Un solo error",
+            "El presupuesto agotado",
+            "Un despliegue nuevo",
+            "Un pico de tráfico"
+          ],
+          "correct": 1,
+          "explanation": "También un consumo demasiado rápido.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 24 Proyecto profesional: tablero de salud del servicio"
+        },
+        {
+          "statement": "Suben los rechazos por una regla de negocio. ¿Qué hace el tablero?",
+          "options": [
+            "Despertar a la guardia",
+            "Informar al área de negocio",
+            "Reiniciar el servicio",
+            "Ocultarlos"
+          ],
+          "correct": 1,
+          "explanation": "No hay nada técnico que arreglar.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 24 Proyecto profesional: tablero de salud del servicio"
+        },
+        {
+          "statement": "¿Qué orden conviene para montar la observabilidad?",
+          "options": [
+            "Métricas, alarmas, tablero y simulacro",
+            "Simulacro, tablero y métricas",
+            "Tablero, colores y alarmas",
+            "Alarmas y después métricas"
+          ],
+          "correct": 0,
+          "explanation": "Cada paso usa el anterior.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 24 Proyecto profesional: tablero de salud del servicio"
+        },
+        {
+          "statement": "¿Qué acompaña a cada alerta del tablero?",
+          "options": [
+            "Un gráfico de costos",
+            "Un emoji",
+            "Una acción y un responsable",
+            "Un número aleatorio"
+          ],
+          "correct": 2,
+          "explanation": "Si no hay acción, no es alerta.",
+          "difficulty": 1,
+          "source": "Observabilidad desde cero · Cap. 24 Proyecto profesional: tablero de salud del servicio"
+        },
+        {
+          "statement": "¿Qué haces un mes después de activar las alarmas?",
+          "options": [
+            "Borrarlas todas",
+            "Duplicarlas",
+            "Nada",
+            "Revisar cuáles sirvieron"
+          ],
+          "correct": 3,
+          "explanation": "Se ajustan con datos reales.",
+          "difficulty": 2,
+          "source": "Observabilidad desde cero · Cap. 24 Proyecto profesional: tablero de salud del servicio"
+        }
+      ]
+    }
+  ]
+}

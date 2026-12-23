@@ -1,0 +1,1680 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "MySQL desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "¿Qué garantiza una clave foránea?",
+          "options": [
+            "Que la consulta use un índice de cobertura",
+            "Que la fila no pueda actualizarse",
+            "Que el valor exista en la tabla padre",
+            "Que el valor no se repita nunca"
+          ],
+          "correct": 2,
+          "explanation": "Mantiene la integridad entre tablas.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 01 El modelo relacional: tablas, claves e integridad",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html"
+        },
+        {
+          "statement": "Insertas un pedido con un cliente que no existe. ¿Qué error devuelve MySQL?",
+          "options": [
+            "1213",
+            "1451",
+            "1062",
+            "1452"
+          ],
+          "correct": 3,
+          "explanation": "1451 aparece al borrar un padre que tiene hijos.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 01 El modelo relacional: tablas, claves e integridad",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html"
+        },
+        {
+          "statement": "¿Por qué el correo no es buena clave primaria?",
+          "options": [
+            "No admite índices",
+            "Puede cambiar con el tiempo",
+            "Es demasiado corto",
+            "No puede ser único"
+          ],
+          "correct": 1,
+          "explanation": "Mejor una clave sustituta y UNIQUE sobre el correo.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 01 El modelo relacional: tablas, claves e integridad",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html"
+        },
+        {
+          "statement": "¿En qué relación es razonable ON DELETE CASCADE?",
+          "options": [
+            "De pedido a sus líneas",
+            "De país a sus clientes",
+            "De producto a sus ventas",
+            "De cliente a sus facturas"
+          ],
+          "correct": 0,
+          "explanation": "La línea no tiene sentido sin su pedido.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 01 El modelo relacional: tablas, claves e integridad",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html"
+        },
+        {
+          "statement": "Defines ON DELETE SET NULL sobre una columna NOT NULL. ¿Qué pasa?",
+          "options": [
+            "Guarda un cero",
+            "MySQL rechaza la definición",
+            "Borra la fila hija",
+            "Convierte la columna en opcional"
+          ],
+          "correct": 1,
+          "explanation": "La acción contradice la columna.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 01 El modelo relacional: tablas, claves e integridad",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html"
+        },
+        {
+          "statement": "¿Qué forma normal incumple telefonos = '300,310'?",
+          "options": [
+            "La tercera",
+            "La segunda",
+            "Ninguna",
+            "La primera"
+          ],
+          "correct": 3,
+          "explanation": "La celda guarda varios valores.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 02 Normalización (1FN a 3FN) y cuándo desnormalizar"
+        },
+        {
+          "statement": "En linea(pedido_id, producto_id, nombre_producto) con clave (pedido_id, producto_id), ¿qué se incumple?",
+          "options": [
+            "La primera forma normal",
+            "La atomicidad",
+            "La segunda forma normal",
+            "La integridad referencial"
+          ],
+          "correct": 2,
+          "explanation": "nombre_producto depende solo de parte de la clave.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 02 Normalización (1FN a 3FN) y cuándo desnormalizar"
+        },
+        {
+          "statement": "Al borrar el último pedido se pierde el nombre del producto. ¿Cómo se llama ese problema?",
+          "options": [
+            "Anomalía de borrado",
+            "Cascada circular",
+            "Bloqueo mutuo",
+            "Lectura sucia"
+          ],
+          "correct": 0,
+          "explanation": "El producto necesita su propia tabla.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 02 Normalización (1FN a 3FN) y cuándo desnormalizar"
+        },
+        {
+          "statement": "Guardas pedido.total aunque se puede calcular. ¿Cómo lo mantienes correcto?",
+          "options": [
+            "Recalculándolo una vez al año",
+            "Con un ORDER BY",
+            "Dejando que lo escriba el front",
+            "Actualizándolo en la misma transacción"
+          ],
+          "correct": 3,
+          "explanation": "Y una consulta de control lo compara con las líneas.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 02 Normalización (1FN a 3FN) y cuándo desnormalizar"
+        },
+        {
+          "statement": "¿Cuándo conviene desnormalizar?",
+          "options": [
+            "Al crear la primera tabla",
+            "Cuando hay pocas filas",
+            "Cuando una medición lo justifica",
+            "Siempre que haya un JOIN"
+          ],
+          "correct": 2,
+          "explanation": "Normalizar es el punto de partida.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 02 Normalización (1FN a 3FN) y cuándo desnormalizar"
+        },
+        {
+          "statement": "¿Cuántos dígitos enteros admite DECIMAL(12,2)?",
+          "options": [
+            "14",
+            "10",
+            "2",
+            "12"
+          ],
+          "correct": 1,
+          "explanation": "De los 12 dígitos, 2 son decimales.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 03 Tipos de datos: texto, enteros y DECIMAL para dinero",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/precision-math-decimal-characteristics.html"
+        },
+        {
+          "statement": "¿Cómo entrega mysql2 una columna DECIMAL a Node.js por defecto?",
+          "options": [
+            "Como texto",
+            "Como number",
+            "Como BigInt",
+            "Como Buffer"
+          ],
+          "correct": 0,
+          "explanation": "Así no pierde precisión.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 03 Tipos de datos: texto, enteros y DECIMAL para dinero",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/precision-math-decimal-characteristics.html"
+        },
+        {
+          "statement": "Repartes 100,00 entre 3 en centavos. ¿Qué reparto es correcto?",
+          "options": [
+            "3334, 3333 y 3333",
+            "3333, 3333 y 3335",
+            "3333, 3333 y 3333",
+            "3334, 3334 y 3334"
+          ],
+          "correct": 0,
+          "explanation": "La suma debe seguir siendo 10000.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 03 Tipos de datos: texto, enteros y DECIMAL para dinero",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/precision-math-decimal-characteristics.html"
+        },
+        {
+          "statement": "¿Qué hace el modo estricto si un texto no cabe en la columna?",
+          "options": [
+            "Lo recorta en silencio",
+            "Amplía la columna",
+            "Da error",
+            "Guarda NULL"
+          ],
+          "correct": 2,
+          "explanation": "Sin él, el dato podría truncarse con solo una advertencia.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 03 Tipos de datos: texto, enteros y DECIMAL para dinero",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/precision-math-decimal-characteristics.html"
+        },
+        {
+          "statement": "¿Cuántos bytes puede ocupar un VARCHAR(255) en utf8mb4?",
+          "options": [
+            "Hasta 767",
+            "Hasta 255",
+            "Hasta 510",
+            "Hasta 1020"
+          ],
+          "correct": 3,
+          "explanation": "Cada carácter usa hasta 4 bytes; importa al indexar.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 03 Tipos de datos: texto, enteros y DECIMAL para dinero",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/precision-math-decimal-characteristics.html"
+        },
+        {
+          "statement": "¿Qué tipo se convierte según la zona horaria de la sesión?",
+          "options": [
+            "DATETIME",
+            "TIMESTAMP",
+            "DATE",
+            "YEAR"
+          ],
+          "correct": 1,
+          "explanation": "DATETIME guarda el valor tal cual.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 04 Fechas: DATETIME frente a TIMESTAMP y zonas horarias",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/datetime.html"
+        },
+        {
+          "statement": "¿Hasta qué año llega TIMESTAMP?",
+          "options": [
+            "2050",
+            "2038",
+            "2100",
+            "9999"
+          ],
+          "correct": 1,
+          "explanation": "Hasta el 19 de enero de 2038 UTC.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 04 Fechas: DATETIME frente a TIMESTAMP y zonas horarias",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/datetime.html"
+        },
+        {
+          "statement": "¿Qué filtro aprovecha un índice sobre creado?",
+          "options": [
+            "DAY(creado) = 29",
+            "CAST(creado AS DATE) = '2026-11-29'",
+            "creado >= '2026-11-29' AND creado < '2026-11-30'",
+            "DATE(creado) = '2026-11-29'"
+          ],
+          "correct": 2,
+          "explanation": "Una función sobre la columna impide usarlo.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 04 Fechas: DATETIME frente a TIMESTAMP y zonas horarias",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/datetime.html"
+        },
+        {
+          "statement": "Un negocio en UTC-5 cierra a medianoche. ¿A qué hora UTC empieza su 29 de noviembre?",
+          "options": [
+            "19:00 del día 28",
+            "05:00 del día 30",
+            "00:00 del día 29",
+            "05:00 del día 29"
+          ],
+          "correct": 3,
+          "explanation": "Se suman 5 horas a la hora local.",
+          "difficulty": 3,
+          "source": "MySQL desde cero · Cap. 04 Fechas: DATETIME frente a TIMESTAMP y zonas horarias",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/datetime.html"
+        },
+        {
+          "statement": "¿Por qué usar >= inicio y < fin en rangos de fechas?",
+          "options": [
+            "No deja huecos ni repite el límite",
+            "Es más corto que BETWEEN",
+            "Ordena el resultado",
+            "Ignora los nulos"
+          ],
+          "correct": 0,
+          "explanation": "Funciona igual con segundos y fracciones.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 04 Fechas: DATETIME frente a TIMESTAMP y zonas horarias",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/datetime.html"
+        },
+        {
+          "statement": "¿Qué devuelve NULL = NULL?",
+          "options": [
+            "0",
+            "Un error",
+            "1",
+            "NULL"
+          ],
+          "correct": 3,
+          "explanation": "Lo desconocido no se puede comparar; usa IS NULL.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 05 SELECT, filtros, orden y la lógica de NULL",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html"
+        },
+        {
+          "statement": "¿Qué devuelve 5 NOT IN (1, NULL)?",
+          "options": [
+            "0",
+            "1",
+            "NULL",
+            "Un error"
+          ],
+          "correct": 2,
+          "explanation": "Por eso la fila no pasa el filtro.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 05 SELECT, filtros, orden y la lógica de NULL",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html"
+        },
+        {
+          "statement": "¿Qué operador considera iguales dos NULL?",
+          "options": [
+            "<=>",
+            "!=",
+            "=",
+            "LIKE"
+          ],
+          "correct": 0,
+          "explanation": "Devuelve 1 si ambos son NULL.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 05 SELECT, filtros, orden y la lógica de NULL",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html"
+        },
+        {
+          "statement": "¿Por qué no sirve un alias de SELECT en WHERE?",
+          "options": [
+            "Los alias son solo para tablas",
+            "WHERE se evalúa antes",
+            "El alias es texto",
+            "MySQL no admite alias"
+          ],
+          "correct": 1,
+          "explanation": "Sí puede usarse en ORDER BY.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 05 SELECT, filtros, orden y la lógica de NULL",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html"
+        },
+        {
+          "statement": "¿Cómo obtienes clientes sin pedidos sin problemas con nulos?",
+          "options": [
+            "Con INNER JOIN",
+            "Con NOT EXISTS",
+            "Con COUNT(*) = NULL",
+            "Con NOT IN"
+          ],
+          "correct": 1,
+          "explanation": "También con LEFT JOIN y p.id IS NULL.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 05 SELECT, filtros, orden y la lógica de NULL",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html"
+        },
+        {
+          "statement": "¿Qué conserva siempre un LEFT JOIN?",
+          "options": [
+            "Las filas sin nulos",
+            "Solo las coincidencias",
+            "Las filas de la izquierda",
+            "Las filas de la derecha"
+          ],
+          "correct": 2,
+          "explanation": "Lo que falta a la derecha aparece como NULL.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 06 JOIN: combinar tablas sin duplicar resultados",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        },
+        {
+          "statement": "¿Cuántas filas da el producto cartesiano de 10 por 20 filas?",
+          "options": [
+            "200",
+            "10",
+            "20",
+            "30"
+          ],
+          "correct": 0,
+          "explanation": "Suele aparecer al olvidar la condición de unión.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 06 JOIN: combinar tablas sin duplicar resultados",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        },
+        {
+          "statement": "Pones p.estado = 'PAGADO' en el WHERE de un LEFT JOIN. ¿Qué efecto tiene?",
+          "options": [
+            "Conserva a todos los clientes",
+            "Da error de sintaxis",
+            "Duplica las filas",
+            "Elimina clientes sin pedidos"
+          ],
+          "correct": 3,
+          "explanation": "La condición va en ON para conservarlos.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 06 JOIN: combinar tablas sin duplicar resultados",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        },
+        {
+          "statement": "Unes pedido con sus líneas y SUM(p.total) sale inflado. ¿Por qué?",
+          "options": [
+            "SUM redondea hacia arriba",
+            "Hay totales en NULL",
+            "Falta un índice",
+            "El pedido se repite por cada línea"
+          ],
+          "correct": 3,
+          "explanation": "Suma los pedidos antes de unir.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 06 JOIN: combinar tablas sin duplicar resultados",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        },
+        {
+          "statement": "¿Cómo muestras 0 para un cliente sin ventas?",
+          "options": [
+            "COUNT(t.total)",
+            "IF(t.total, 0)",
+            "COALESCE(t.total, 0)",
+            "NULLIF(t.total, 0)"
+          ],
+          "correct": 2,
+          "explanation": "Tras un LEFT JOIN, su total es NULL.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 06 JOIN: combinar tablas sin duplicar resultados",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        },
+        {
+          "statement": "¿Dónde se filtra por el resultado de COUNT(*)?",
+          "options": [
+            "En HAVING",
+            "En LIMIT",
+            "En ON",
+            "En WHERE"
+          ],
+          "correct": 0,
+          "explanation": "HAVING filtra grupos ya calculados.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 07 Agregaciones, subconsultas, CTE y funciones de ventana",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions.html"
+        },
+        {
+          "statement": "¿Qué cuenta COUNT(correo)?",
+          "options": [
+            "Los correos distintos",
+            "Las filas con correo no nulo",
+            "Todas las filas",
+            "Los correos válidos"
+          ],
+          "correct": 1,
+          "explanation": "COUNT(*) cuenta todas.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 07 Agregaciones, subconsultas, CTE y funciones de ventana",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions.html"
+        },
+        {
+          "statement": "¿Qué función sirve para quedarte con los 2 pedidos más caros por cliente?",
+          "options": [
+            "COUNT",
+            "GROUP_CONCAT",
+            "ROW_NUMBER",
+            "LAST_VALUE"
+          ],
+          "correct": 2,
+          "explanation": "Numerando dentro de cada cliente y filtrando n <= 2.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 07 Agregaciones, subconsultas, CTE y funciones de ventana",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions.html"
+        },
+        {
+          "statement": "¿Qué calcula SUM(ventas) OVER (ORDER BY dia)?",
+          "options": [
+            "El acumulado por día",
+            "La venta del día siguiente",
+            "El total de todos los días",
+            "El promedio del mes"
+          ],
+          "correct": 0,
+          "explanation": "Sin colapsar las filas.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 07 Agregaciones, subconsultas, CTE y funciones de ventana",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions.html"
+        },
+        {
+          "statement": "¿Para qué agregar id al ORDER BY de una ventana?",
+          "options": [
+            "Para excluir nulos",
+            "Para desempatar siempre igual",
+            "Para agrupar por id",
+            "Para usar menos memoria"
+          ],
+          "correct": 1,
+          "explanation": "Sin desempate, el orden de los empates no está garantizado.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 07 Agregaciones, subconsultas, CTE y funciones de ventana",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/window-functions.html"
+        },
+        {
+          "statement": "¿Por qué linea_pedido guarda precio_unitario?",
+          "options": [
+            "Evita una clave foránea",
+            "Ocupa menos espacio",
+            "Lo exige InnoDB",
+            "El precio del catálogo cambia"
+          ],
+          "correct": 3,
+          "explanation": "La venta conserva el precio de ese momento.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 08 Proyecto integrador 1: esquema de pedidos y reporte de ventas"
+        },
+        {
+          "statement": "¿Qué tipo eliges para precio_unitario?",
+          "options": [
+            "FLOAT",
+            "VARCHAR(20)",
+            "DOUBLE",
+            "DECIMAL(12,2)"
+          ],
+          "correct": 3,
+          "explanation": "Es exacto.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 08 Proyecto integrador 1: esquema de pedidos y reporte de ventas"
+        },
+        {
+          "statement": "¿Qué detecta una consulta que compara pedido.total con la suma de sus líneas?",
+          "options": [
+            "Bloqueos activos",
+            "Clientes repetidos",
+            "Totales descuadrados",
+            "Índices que faltan"
+          ],
+          "correct": 2,
+          "explanation": "Se programa y alerta si devuelve filas.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 08 Proyecto integrador 1: esquema de pedidos y reporte de ventas"
+        },
+        {
+          "statement": "¿Qué JOIN usas para que el reporte incluya productos sin ventas?",
+          "options": [
+            "INNER JOIN",
+            "LEFT JOIN desde producto",
+            "CROSS JOIN",
+            "RIGHT JOIN desde producto"
+          ],
+          "correct": 1,
+          "explanation": "La tabla que debe salir completa va a la izquierda.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 08 Proyecto integrador 1: esquema de pedidos y reporte de ventas"
+        },
+        {
+          "statement": "Quieres impedir que se borre un cliente con pedidos. ¿Qué acción usas?",
+          "options": [
+            "RESTRICT",
+            "SET NULL",
+            "SET DEFAULT",
+            "CASCADE"
+          ],
+          "correct": 0,
+          "explanation": "Rechaza el borrado mientras haya hijos.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 08 Proyecto integrador 1: esquema de pedidos y reporte de ventas"
+        }
+      ]
+    },
+    {
+      "name": "MySQL desde cero · Nivel 2 Consultas y transacciones",
+      "questions": [
+        {
+          "statement": "¿Qué protege un marcador ? en una consulta?",
+          "options": [
+            "Los nombres de tabla",
+            "Los valores",
+            "El orden de las filas",
+            "Los nombres de columna"
+          ],
+          "correct": 1,
+          "explanation": "El valor nunca se interpreta como SQL.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 09 Consultas parametrizadas desde Node.js",
+          "sourceUrl": "https://sidorares.github.io/node-mysql2/docs/documentation/prepared-statements"
+        },
+        {
+          "statement": "El usuario elige la columna de orden. ¿Cómo lo haces seguro?",
+          "options": [
+            "Escapando las comillas",
+            "Con un marcador ?",
+            "Con mayúsculas",
+            "Con una lista de columnas permitidas"
+          ],
+          "correct": 3,
+          "explanation": "Los identificadores no se pasan como valores.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 09 Consultas parametrizadas desde Node.js",
+          "sourceUrl": "https://sidorares.github.io/node-mysql2/docs/documentation/prepared-statements"
+        },
+        {
+          "statement": "¿Qué haces si la lista de un IN llega vacía?",
+          "options": [
+            "Quitar el filtro",
+            "Enviar IN (NULL, 0)",
+            "Devolver vacío sin consultar",
+            "Enviar IN ()"
+          ],
+          "correct": 2,
+          "explanation": "IN () es un error de sintaxis y quitar el filtro traería todo.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 09 Consultas parametrizadas desde Node.js",
+          "sourceUrl": "https://sidorares.github.io/node-mysql2/docs/documentation/prepared-statements"
+        },
+        {
+          "statement": "Un filtro es opcional. ¿Cómo armas la consulta?",
+          "options": [
+            "Acumulando condiciones y valores aparte",
+            "Concatenando el valor si existe",
+            "Con una consulta por combinación",
+            "Filtrando en el navegador"
+          ],
+          "correct": 0,
+          "explanation": "Luego se unen las condiciones con AND.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 09 Consultas parametrizadas desde Node.js",
+          "sourceUrl": "https://sidorares.github.io/node-mysql2/docs/documentation/prepared-statements"
+        },
+        {
+          "statement": "¿Por qué limitar el tamaño de una lista en IN?",
+          "options": [
+            "MySQL los ordena mal",
+            "Los valores se repiten",
+            "IN admite solo 10 valores",
+            "Una lista enorme degrada la consulta"
+          ],
+          "correct": 3,
+          "explanation": "Mejor por lotes o con una tabla temporal.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 09 Consultas parametrizadas desde Node.js",
+          "sourceUrl": "https://sidorares.github.io/node-mysql2/docs/documentation/prepared-statements"
+        },
+        {
+          "statement": "En InnoDB, ¿qué determina cómo se guardan ordenadas las filas?",
+          "options": [
+            "La columna más corta",
+            "El primer índice creado",
+            "La clave primaria",
+            "El orden de inserción"
+          ],
+          "correct": 2,
+          "explanation": "Es el índice agrupado.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 10 Índices: B-tree, compuestos y cobertura",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html"
+        },
+        {
+          "statement": "Tienes un índice (a, b). ¿Qué filtro no puede buscar con él?",
+          "options": [
+            "WHERE a = 1 AND b > 5",
+            "WHERE b = 1",
+            "WHERE a = 1",
+            "WHERE a = 1 AND b = 1"
+          ],
+          "correct": 1,
+          "explanation": "Se usa desde el prefijo izquierdo.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 10 Índices: B-tree, compuestos y cobertura",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html"
+        },
+        {
+          "statement": "¿Por qué WHERE LOWER(correo) = ? no usa el índice normal?",
+          "options": [
+            "Aplica una función a la columna",
+            "LOWER solo acepta números",
+            "El correo es muy largo",
+            "Falta un LIMIT"
+          ],
+          "correct": 0,
+          "explanation": "Con una collation _ci no hace falta LOWER.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 10 Índices: B-tree, compuestos y cobertura",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html"
+        },
+        {
+          "statement": "¿Qué índice cubre SELECT id, total … WHERE cliente_id = ? AND estado = ?",
+          "options": [
+            "(id, total)",
+            "(estado)",
+            "(total, cliente_id)",
+            "(cliente_id, estado, total)"
+          ],
+          "correct": 3,
+          "explanation": "El id ya viaja en los índices secundarios.",
+          "difficulty": 3,
+          "source": "MySQL desde cero · Cap. 10 Índices: B-tree, compuestos y cobertura",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html"
+        },
+        {
+          "statement": "¿Qué costo tiene cada índice adicional?",
+          "options": [
+            "Lecturas siempre más lentas",
+            "Escrituras más lentas",
+            "Menos filas por tabla",
+            "Pérdida de precisión"
+          ],
+          "correct": 1,
+          "explanation": "También ocupa espacio.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 10 Índices: B-tree, compuestos y cobertura",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html"
+        },
+        {
+          "statement": "En EXPLAIN, ¿qué indica type: ALL?",
+          "options": [
+            "Que devuelve todas las columnas",
+            "Que usa todos los índices",
+            "Que recorre toda la tabla",
+            "Que la consulta es óptima"
+          ],
+          "correct": 2,
+          "explanation": "En tablas grandes suele ser un problema.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 11 EXPLAIN y lectura de planes",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/explain-output.html"
+        },
+        {
+          "statement": "¿Qué significa Using index en Extra?",
+          "options": [
+            "Que el índice basta para responder",
+            "Que el índice está dañado",
+            "Que se creó un índice",
+            "Que falta un índice"
+          ],
+          "correct": 0,
+          "explanation": "No necesita leer la fila de la tabla.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 11 EXPLAIN y lectura de planes",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/explain-output.html"
+        },
+        {
+          "statement": "¿Qué hace EXPLAIN ANALYZE que no hace EXPLAIN?",
+          "options": [
+            "Crea índices",
+            "Corrige la consulta",
+            "Bloquea la tabla",
+            "Ejecuta la consulta y mide"
+          ],
+          "correct": 3,
+          "explanation": "EXPLAIN solo estima.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 11 EXPLAIN y lectura de planes",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/explain-output.html"
+        },
+        {
+          "statement": "Existe un índice útil, pero key es NULL. ¿Qué causa es posible?",
+          "options": [
+            "La consulta usa LIMIT",
+            "Se comparan tipos distintos",
+            "El índice tiene un nombre largo",
+            "La tabla tiene clave primaria"
+          ],
+          "correct": 1,
+          "explanation": "También funciones, poca selectividad o estadísticas viejas.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 11 EXPLAIN y lectura de planes",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/explain-output.html"
+        },
+        {
+          "statement": "¿Por qué probar planes con pocas filas engaña?",
+          "options": [
+            "Los índices no se crean",
+            "MySQL usa caché siempre",
+            "El optimizador elige otro plan",
+            "EXPLAIN no funciona"
+          ],
+          "correct": 2,
+          "explanation": "Con 10 filas, recorrer la tabla es lo más barato.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 11 EXPLAIN y lectura de planes",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/explain-output.html"
+        },
+        {
+          "statement": "¿Cuántas filas recorre LIMIT 10 OFFSET 5000?",
+          "options": [
+            "Unas 5010",
+            "Toda la tabla siempre",
+            "5000",
+            "10"
+          ],
+          "correct": 0,
+          "explanation": "Lee y descarta las primeras 5000.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 12 Paginación sin romper el rendimiento",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html"
+        },
+        {
+          "statement": "¿Cómo sabes si hay otra página sin COUNT(*)?",
+          "options": [
+            "Contando en el navegador",
+            "Con OFFSET 1",
+            "Pidiendo una fila extra",
+            "Pidiendo la página cero"
+          ],
+          "correct": 2,
+          "explanation": "Si llega la fila n + 1, hay más.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 12 Paginación sin romper el rendimiento",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html"
+        },
+        {
+          "statement": "Ordenas por total DESC, id DESC. ¿Qué condición pide la página siguiente?",
+          "options": [
+            "total < ?",
+            "(total, id) < (?, ?)",
+            "(total, id) > (?, ?)",
+            "id > ?"
+          ],
+          "correct": 1,
+          "explanation": "Se pasan los valores de la última fila vista.",
+          "difficulty": 3,
+          "source": "MySQL desde cero · Cap. 12 Paginación sin romper el rendimiento",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html"
+        },
+        {
+          "statement": "¿Qué ventaja tiene la paginación por cursor?",
+          "options": [
+            "Cuesta lo mismo en cualquier página",
+            "No necesita índice",
+            "Permite saltar a la página 80",
+            "Devuelve el total de filas"
+          ],
+          "correct": 0,
+          "explanation": "A cambio, no salta a una página concreta.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 12 Paginación sin romper el rendimiento",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html"
+        },
+        {
+          "statement": "¿Qué límite impones a una API con ?limit=?",
+          "options": [
+            "Uno solo en el front",
+            "Ninguno",
+            "El que pida el cliente",
+            "Un máximo en el servidor"
+          ],
+          "correct": 3,
+          "explanation": "Si no, alguien puede pedir un millón de filas.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 12 Paginación sin romper el rendimiento",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html"
+        },
+        {
+          "statement": "¿Qué hace autocommit?",
+          "options": [
+            "Confirma cada sentencia por separado",
+            "Confirma cada hora",
+            "Bloquea la tabla",
+            "Revierte los errores solo"
+          ],
+          "correct": 0,
+          "explanation": "START TRANSACTION lo suspende hasta COMMIT o ROLLBACK.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 13 Transacciones y ACID",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/commit.html"
+        },
+        {
+          "statement": "¿Dónde va connection.release()?",
+          "options": [
+            "En catch",
+            "Después de COMMIT",
+            "En finally",
+            "Antes de empezar"
+          ],
+          "correct": 2,
+          "explanation": "Así se devuelve al pool pase lo que pase.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 13 Transacciones y ACID",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/commit.html"
+        },
+        {
+          "statement": "Haces un CREATE TABLE dentro de una transacción y luego ROLLBACK. ¿Qué queda?",
+          "options": [
+            "La tabla, pero oculta",
+            "La tabla creada",
+            "Nada",
+            "Un bloqueo"
+          ],
+          "correct": 1,
+          "explanation": "Las sentencias DDL confirman de forma implícita.",
+          "difficulty": 3,
+          "source": "MySQL desde cero · Cap. 13 Transacciones y ACID",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/commit.html"
+        },
+        {
+          "statement": "¿Qué problema causa una transacción larga?",
+          "options": [
+            "Desactiva los índices",
+            "Borra el caché",
+            "Cambia el aislamiento",
+            "Retiene bloqueos y versiones"
+          ],
+          "correct": 3,
+          "explanation": "Aumenta la probabilidad de conflictos.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 13 Transacciones y ACID",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/commit.html"
+        },
+        {
+          "statement": "¿Por qué no llamar a una API externa dentro de una transacción?",
+          "options": [
+            "La API no ve los datos",
+            "Se duplica el COMMIT",
+            "Alarga los bloqueos",
+            "MySQL lo prohíbe"
+          ],
+          "correct": 2,
+          "explanation": "Además, ROLLBACK no deshace la llamada.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 13 Transacciones y ACID",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/commit.html"
+        },
+        {
+          "statement": "¿Cuál es el nivel de aislamiento por defecto en InnoDB?",
+          "options": [
+            "READ UNCOMMITTED",
+            "SERIALIZABLE",
+            "READ COMMITTED",
+            "REPEATABLE READ"
+          ],
+          "correct": 3,
+          "explanation": "Las lecturas de una transacción ven la misma foto.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 14 Aislamiento, bloqueos y deadlocks",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html"
+        },
+        {
+          "statement": "¿Qué error indica un deadlock?",
+          "options": [
+            "1213",
+            "1205",
+            "1062",
+            "1040"
+          ],
+          "correct": 0,
+          "explanation": "1205 es espera de bloqueo excedida.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 14 Aislamiento, bloqueos y deadlocks",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html"
+        },
+        {
+          "statement": "¿Qué reduce los deadlocks?",
+          "options": [
+            "Quitar los índices",
+            "Bloquear siempre en el mismo orden",
+            "Usar más tablas",
+            "Alargar las transacciones"
+          ],
+          "correct": 1,
+          "explanation": "Evita que dos transacciones se esperen entre sí.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 14 Aislamiento, bloqueos y deadlocks",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html"
+        },
+        {
+          "statement": "¿Qué sentencia descuenta inventario sin vender de más?",
+          "options": [
+            "UPDATE … SET stock = 0 WHERE id = ?",
+            "INSERT … stock - 1",
+            "UPDATE … SET stock = stock - 1 WHERE id = ? AND stock >= 1",
+            "SELECT stock y luego UPDATE sin bloqueo"
+          ],
+          "correct": 2,
+          "explanation": "Si afecta 0 filas, no había stock.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 14 Aislamiento, bloqueos y deadlocks",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html"
+        },
+        {
+          "statement": "¿Qué haces al recibir un 1213?",
+          "options": [
+            "Ignorarlo",
+            "Reiniciar MySQL",
+            "Repetir solo la última sentencia",
+            "Reintentar toda la transacción"
+          ],
+          "correct": 3,
+          "explanation": "MySQL ya la revirtió; limita los reintentos.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 14 Aislamiento, bloqueos y deadlocks",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html"
+        },
+        {
+          "statement": "¿Qué juego de caracteres guarda emojis?",
+          "options": [
+            "ascii",
+            "utf8mb4",
+            "utf8mb3",
+            "latin1"
+          ],
+          "correct": 1,
+          "explanation": "utf8mb3 solo llega a 3 bytes por carácter.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 15 Collation y charset: utf8mb4 y el error 1267",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb4.html"
+        },
+        {
+          "statement": "¿Qué define una collation?",
+          "options": [
+            "Cómo se comparan y ordenan los textos",
+            "Cuántos bytes ocupa la tabla",
+            "El idioma de los errores",
+            "Quién puede leer la columna"
+          ],
+          "correct": 0,
+          "explanation": "El juego de caracteres define qué se puede guardar.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 15 Collation y charset: utf8mb4 y el error 1267",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb4.html"
+        },
+        {
+          "statement": "¿Qué significa ai_ci en utf8mb4_0900_ai_ci?",
+          "options": [
+            "Distingue acentos",
+            "Admite solo ASCII",
+            "Ignora acentos y mayúsculas",
+            "Ignora espacios y números"
+          ],
+          "correct": 2,
+          "explanation": "Accent insensitive y case insensitive.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 15 Collation y charset: utf8mb4 y el error 1267",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb4.html"
+        },
+        {
+          "statement": "Un JOIN falla con el error 1267. ¿Cuál es la corrección definitiva?",
+          "options": [
+            "Unificar la collation en el esquema",
+            "Agregar COLLATE en cada consulta",
+            "Cambiar de versión",
+            "Quitar el JOIN"
+          ],
+          "correct": 0,
+          "explanation": "Con un cambio de esquema versionado.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 15 Collation y charset: utf8mb4 y el error 1267",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb4.html"
+        },
+        {
+          "statement": "¿Dónde consultas la collation de cada columna?",
+          "options": [
+            "SHOW STATUS",
+            "mysql.user",
+            "performance_schema.threads",
+            "information_schema.columns"
+          ],
+          "correct": 3,
+          "explanation": "Compara las dos columnas del JOIN.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 15 Collation y charset: utf8mb4 y el error 1267",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb4.html"
+        },
+        {
+          "statement": "¿Qué hace idempotente el ingreso de pedidos externos?",
+          "options": [
+            "Un índice por fecha",
+            "UNIQUE (origen, id_externo)",
+            "Un id autoincremental",
+            "Un SELECT previo"
+          ],
+          "correct": 1,
+          "explanation": "Dos envíos simultáneos pasarían el SELECT previo.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 16 Proyecto integrador 2: ingreso idempotente de pedidos concurrentes"
+        },
+        {
+          "statement": "Llega un reenvío y salta el error 1062. ¿Qué respondes?",
+          "options": [
+            "Un error 500",
+            "Nada",
+            "El pedido que ya existe",
+            "Un pedido nuevo"
+          ],
+          "correct": 2,
+          "explanation": "Para quien reintenta, el resultado debe ser el mismo.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 16 Proyecto integrador 2: ingreso idempotente de pedidos concurrentes"
+        },
+        {
+          "statement": "El UPDATE de stock afecta 0 filas. ¿Qué haces?",
+          "options": [
+            "Repetirlo sin condición",
+            "Insertar el producto",
+            "Continuar",
+            "Revertir la transacción"
+          ],
+          "correct": 3,
+          "explanation": "No había stock suficiente o el producto no existe.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 16 Proyecto integrador 2: ingreso idempotente de pedidos concurrentes"
+        },
+        {
+          "statement": "¿Por qué procesar los productos ordenados por id?",
+          "options": [
+            "Para mostrar mejor el pedido",
+            "Todas bloquean en el mismo orden",
+            "MySQL lo exige",
+            "El id es más corto"
+          ],
+          "correct": 1,
+          "explanation": "Evita ciclos de espera.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 16 Proyecto integrador 2: ingreso idempotente de pedidos concurrentes"
+        },
+        {
+          "statement": "¿Qué límite pones a los reintentos por deadlock?",
+          "options": [
+            "Un número pequeño con espera",
+            "Ninguno",
+            "Uno por segundo sin fin",
+            "Cero siempre"
+          ],
+          "correct": 0,
+          "explanation": "Si persiste, hay que revisar el diseño.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 16 Proyecto integrador 2: ingreso idempotente de pedidos concurrentes"
+        }
+      ]
+    },
+    {
+      "name": "MySQL desde cero · Nivel 3 Producción",
+      "questions": [
+        {
+          "statement": "¿Qué guarda una vista normal en MySQL?",
+          "options": [
+            "La definición de una consulta",
+            "Un índice",
+            "Una copia de los datos",
+            "Un respaldo"
+          ],
+          "correct": 0,
+          "explanation": "Se calcula al consultarla.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 17 Vistas y procedimientos almacenados: uso y mantenimiento",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/views.html"
+        },
+        {
+          "statement": "Renombras una columna que usa un procedimiento. ¿Cuándo falla?",
+          "options": [
+            "Al renombrarla",
+            "Al ejecutarlo",
+            "Al reiniciar",
+            "Al hacer un respaldo"
+          ],
+          "correct": 1,
+          "explanation": "MySQL no revalida las referencias.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 17 Vistas y procedimientos almacenados: uso y mantenimiento",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/views.html"
+        },
+        {
+          "statement": "¿Por qué evitar SELECT * en una vista?",
+          "options": [
+            "Bloquea la tabla",
+            "Devuelve filas repetidas",
+            "Queda fijada a las columnas de entonces",
+            "Es ilegal en MySQL"
+          ],
+          "correct": 2,
+          "explanation": "Las columnas nuevas no aparecen.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 17 Vistas y procedimientos almacenados: uso y mantenimiento",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/views.html"
+        },
+        {
+          "statement": "¿Qué determina el DEFINER de una rutina?",
+          "options": [
+            "En qué orden corre",
+            "Su zona horaria",
+            "Su nombre",
+            "Con qué permisos puede ejecutarse"
+          ],
+          "correct": 3,
+          "explanation": "Si ese usuario no existe, puede fallar.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 17 Vistas y procedimientos almacenados: uso y mantenimiento",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/views.html"
+        },
+        {
+          "statement": "¿Cómo evitas procedimientos desactualizados?",
+          "options": [
+            "Versionándolos y probándolos en CI",
+            "Editándolos en producción",
+            "Con un comentario",
+            "Haciéndolos más largos"
+          ],
+          "correct": 0,
+          "explanation": "Las pruebas los ejecutan tras cada migración.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 17 Vistas y procedimientos almacenados: uso y mantenimiento",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/views.html"
+        },
+        {
+          "statement": "Un UPDATE cambia 500 filas. ¿Cuántas veces corre el trigger?",
+          "options": [
+            "1",
+            "2",
+            "500",
+            "Depende del índice"
+          ],
+          "correct": 2,
+          "explanation": "Los triggers de MySQL son por fila.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 18 Triggers",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/triggers.html"
+        },
+        {
+          "statement": "En un trigger de DELETE, ¿qué contiene OLD?",
+          "options": [
+            "La tabla completa",
+            "La fila que se borra",
+            "La fila nueva",
+            "La última consulta"
+          ],
+          "correct": 1,
+          "explanation": "NEW no existe en DELETE.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 18 Triggers",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/triggers.html"
+        },
+        {
+          "statement": "¿Cómo rechaza una operación un trigger BEFORE?",
+          "options": [
+            "Con DROP",
+            "Con ROLLBACK",
+            "Con RETURN false",
+            "Con SIGNAL SQLSTATE '45000'"
+          ],
+          "correct": 3,
+          "explanation": "La sentencia falla con tu mensaje.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 18 Triggers",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/triggers.html"
+        },
+        {
+          "statement": "¿Se disparan triggers por un borrado en cascada de una clave foránea?",
+          "options": [
+            "Sí, siempre",
+            "Solo los BEFORE",
+            "No",
+            "Solo en tablas pequeñas"
+          ],
+          "correct": 2,
+          "explanation": "Cuidado si dependes de ellos para auditar.",
+          "difficulty": 3,
+          "source": "MySQL desde cero · Cap. 18 Triggers",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/triggers.html"
+        },
+        {
+          "statement": "¿Qué ventaja tiene auditar con un trigger?",
+          "options": [
+            "Funciona sin tabla",
+            "Es más visible en el código",
+            "No cuesta nada",
+            "Registra también los cambios manuales"
+          ],
+          "correct": 3,
+          "explanation": "A cambio, oculta lógica y costo.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 18 Triggers",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/triggers.html"
+        },
+        {
+          "statement": "¿Qué guarda DATABASECHANGELOG?",
+          "options": [
+            "Los cambios ya aplicados",
+            "Los usuarios",
+            "Las consultas lentas",
+            "Los datos borrados"
+          ],
+          "correct": 0,
+          "explanation": "Con su identidad, fecha y checksum.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 19 Migraciones con Liquibase",
+          "sourceUrl": "https://docs.liquibase.com/"
+        },
+        {
+          "statement": "Un changeset ya aplicado tenía un error. ¿Qué haces?",
+          "options": [
+            "Borrar la tabla de control",
+            "Crear otro que corrija",
+            "Editar el original",
+            "Aplicarlo a mano en prod"
+          ],
+          "correct": 1,
+          "explanation": "Editarlo cambia el checksum y falla la validación.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 19 Migraciones con Liquibase",
+          "sourceUrl": "https://docs.liquibase.com/"
+        },
+        {
+          "statement": "¿Para qué objetos sirve runOnChange?",
+          "options": [
+            "Índices grandes",
+            "Inserciones de datos",
+            "Tablas con datos",
+            "Vistas y procedimientos"
+          ],
+          "correct": 3,
+          "explanation": "Se recrean completos cada vez que cambian.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 19 Migraciones con Liquibase",
+          "sourceUrl": "https://docs.liquibase.com/"
+        },
+        {
+          "statement": "¿Qué detecta el checksum de un changeset?",
+          "options": [
+            "Que falta un índice",
+            "Que su contenido cambió",
+            "Que es lento",
+            "Que lo aplicó otro usuario"
+          ],
+          "correct": 1,
+          "explanation": "Protege la inmutabilidad.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 19 Migraciones con Liquibase",
+          "sourceUrl": "https://docs.liquibase.com/"
+        },
+        {
+          "statement": "¿Qué ventaja tienen los changesets pequeños?",
+          "options": [
+            "Ocupan menos disco",
+            "No necesitan rollback",
+            "Es más fácil saber qué falló",
+            "Se aplican sin permisos"
+          ],
+          "correct": 2,
+          "explanation": "El DDL de MySQL no se revierte junto.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 19 Migraciones con Liquibase",
+          "sourceUrl": "https://docs.liquibase.com/"
+        },
+        {
+          "statement": "¿Qué indica el RPO?",
+          "options": [
+            "Cuántos datos puedes perder",
+            "Cuánto cuesta el respaldo",
+            "Cuántas copias hay",
+            "Cuánto tardas en volver"
+          ],
+          "correct": 0,
+          "explanation": "Se expresa en tiempo; el RTO es la duración de la recuperación.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 20 Respaldos y restauración",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html"
+        },
+        {
+          "statement": "¿Qué logra mysqldump --single-transaction?",
+          "options": [
+            "Una copia consistente de tablas InnoDB",
+            "Una copia sin esquema",
+            "Una copia más pequeña",
+            "Una copia cifrada"
+          ],
+          "correct": 0,
+          "explanation": "Sin bloquear las escrituras.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 20 Respaldos y restauración",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html"
+        },
+        {
+          "statement": "¿Reemplaza una réplica a un respaldo?",
+          "options": [
+            "No: porque es de solo lectura",
+            "Sí: si está en otra zona",
+            "No: también replica los borrados",
+            "Sí: es una copia exacta"
+          ],
+          "correct": 2,
+          "explanation": "Hace falta volver a un punto anterior.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 20 Respaldos y restauración",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html"
+        },
+        {
+          "statement": "¿Qué demuestra que un respaldo de MySQL sirve?",
+          "options": [
+            "Que está en la nube",
+            "Haberlo restaurado",
+            "Que terminó sin error",
+            "Que pesa mucho"
+          ],
+          "correct": 1,
+          "explanation": "La prueba mide además el RTO real.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 20 Respaldos y restauración",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html"
+        },
+        {
+          "statement": "Necesitas un RPO de 5 minutos. ¿Qué te hace falta?",
+          "options": [
+            "Un respaldo semanal",
+            "Una vista",
+            "Un mysqldump nocturno",
+            "Recuperación a un punto en el tiempo"
+          ],
+          "correct": 3,
+          "explanation": "Respaldos más registros binarios continuos.",
+          "difficulty": 3,
+          "source": "MySQL desde cero · Cap. 20 Respaldos y restauración",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html"
+        },
+        {
+          "statement": "¿Qué permisos necesita un servicio de solo consulta?",
+          "options": [
+            "SELECT",
+            "ALL PRIVILEGES",
+            "SELECT y DROP",
+            "SUPER"
+          ],
+          "correct": 0,
+          "explanation": "Solo lo imprescindible, y en sus tablas.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 21 Usuarios, permisos de mínimo privilegio y datos personales",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/roles.html"
+        },
+        {
+          "statement": "¿Por qué no usar el usuario maestro en la aplicación?",
+          "options": [
+            "Es más lento",
+            "Una inyección tendría poder total",
+            "No admite conexiones",
+            "No puede leer vistas"
+          ],
+          "correct": 1,
+          "explanation": "Se reserva para administrar.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 21 Usuarios, permisos de mínimo privilegio y datos personales",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/roles.html"
+        },
+        {
+          "statement": "¿Qué facilitan los roles?",
+          "options": [
+            "Cifrar columnas",
+            "Compartir contraseñas",
+            "Dar o quitar permisos en grupo",
+            "Crear tablas más rápido"
+          ],
+          "correct": 2,
+          "explanation": "Se asignan a varias cuentas.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 21 Usuarios, permisos de mínimo privilegio y datos personales",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/roles.html"
+        },
+        {
+          "statement": "¿Qué cuenta ejecuta los cambios de esquema?",
+          "options": [
+            "Cualquiera",
+            "La de un analista",
+            "La de la aplicación",
+            "Una propia del pipeline"
+          ],
+          "correct": 3,
+          "explanation": "La aplicación no necesita DDL.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 21 Usuarios, permisos de mínimo privilegio y datos personales",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/roles.html"
+        },
+        {
+          "statement": "¿Qué se hace con datos personales al copiar la base a pruebas?",
+          "options": [
+            "Borrar los índices",
+            "Cambiarles el orden",
+            "Enmascararlos",
+            "Dejarlos igual"
+          ],
+          "correct": 2,
+          "explanation": "O usar datos sintéticos.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 21 Usuarios, permisos de mínimo privilegio y datos personales",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/roles.html"
+        },
+        {
+          "statement": "¿Qué error da MySQL sin conexiones disponibles?",
+          "options": [
+            "1040",
+            "1267",
+            "1452",
+            "1213"
+          ],
+          "correct": 0,
+          "explanation": "Too many connections.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 22 Conexiones desde Lambda: pool, RDS Proxy, límites y réplicas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+        },
+        {
+          "statement": "En Lambda, ¿dónde se crea el pool?",
+          "options": [
+            "En cada consulta",
+            "Dentro del handler",
+            "En el navegador",
+            "Fuera del handler"
+          ],
+          "correct": 3,
+          "explanation": "Se reutiliza entre invocaciones.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 22 Conexiones desde Lambda: pool, RDS Proxy, límites y réplicas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+        },
+        {
+          "statement": "Hay 600 ejecuciones simultáneas y la base admite 200 conexiones. ¿Qué ayuda?",
+          "options": [
+            "Más memoria en Lambda",
+            "RDS Proxy y límite de concurrencia",
+            "Quitar los índices",
+            "Un pool de 10 por función"
+          ],
+          "correct": 1,
+          "explanation": "Sin límites, cada entorno abre al menos una conexión.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 22 Conexiones desde Lambda: pool, RDS Proxy, límites y réplicas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+        },
+        {
+          "statement": "¿Qué es el pinning en RDS Proxy?",
+          "options": [
+            "Una conexión queda atada a un cliente",
+            "Una réplica se detiene",
+            "Un índice se fija",
+            "Una consulta queda en caché"
+          ],
+          "correct": 0,
+          "explanation": "Se pierde el reparto de conexiones.",
+          "difficulty": 3,
+          "source": "MySQL desde cero · Cap. 22 Conexiones desde Lambda: pool, RDS Proxy, límites y réplicas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+        },
+        {
+          "statement": "Escribes y lees al instante en la réplica, y el dato no está. ¿Qué pasó?",
+          "options": [
+            "La réplica está cifrada",
+            "Se perdió el COMMIT",
+            "Falló el índice",
+            "Hay retraso de réplica"
+          ],
+          "correct": 3,
+          "explanation": "Lee tu propia escritura en el escritor.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 22 Conexiones desde Lambda: pool, RDS Proxy, límites y réplicas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+        },
+        {
+          "statement": "¿Qué consultas registra el slow query log?",
+          "options": [
+            "Las que fallan",
+            "Las que superan long_query_time",
+            "Las del administrador",
+            "Todas las de escritura"
+          ],
+          "correct": 1,
+          "explanation": "Incluye duración y filas examinadas.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 23 Rendimiento, monitoreo y pruebas de base de datos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html"
+        },
+        {
+          "statement": "¿Qué consulta optimizas primero?",
+          "options": [
+            "La más larga de escribir",
+            "La más reciente",
+            "La de mayor tiempo total",
+            "La más lenta una sola vez"
+          ],
+          "correct": 2,
+          "explanation": "Una de 50 ms ejecutada un millón de veces pesa más.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 23 Rendimiento, monitoreo y pruebas de base de datos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html"
+        },
+        {
+          "statement": "¿Para qué se normalizan las consultas en un informe?",
+          "options": [
+            "Para agrupar las que solo cambian valores",
+            "Para traducirlas",
+            "Para ejecutarlas más rápido",
+            "Para ocultar errores"
+          ],
+          "correct": 0,
+          "explanation": "Así se ve su costo acumulado.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 23 Rendimiento, monitoreo y pruebas de base de datos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html"
+        },
+        {
+          "statement": "¿Qué alarma avisa antes de que la base rechace clientes?",
+          "options": [
+            "Tamaño del binlog",
+            "Versión de MySQL",
+            "Número de tablas",
+            "Conexiones en uso"
+          ],
+          "correct": 3,
+          "explanation": "Junto con CPU, memoria y espacio libre.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 23 Rendimiento, monitoreo y pruebas de base de datos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html"
+        },
+        {
+          "statement": "¿Dónde pruebas el tiempo de un ALTER TABLE grande?",
+          "options": [
+            "En el portátil, sin datos",
+            "En producción",
+            "En una copia con volumen parecido",
+            "En una tabla vacía"
+          ],
+          "correct": 2,
+          "explanation": "Con pocas filas siempre es instantáneo.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 23 Rendimiento, monitoreo y pruebas de base de datos",
+          "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html"
+        },
+        {
+          "statement": "¿Qué permite depender de una interfaz en vez de mysql2?",
+          "options": [
+            "Usar menos memoria",
+            "Probar sin una base real",
+            "Evitar el SQL",
+            "Saltarse permisos"
+          ],
+          "correct": 1,
+          "explanation": "Se inyecta una implementación en memoria.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 24 Proyecto profesional: capa de datos lista para producción"
+        },
+        {
+          "statement": "¿Qué no puedes comprobar con una base simulada?",
+          "options": [
+            "El contrato de la función",
+            "El manejo de una lista vacía",
+            "Las restricciones y los planes",
+            "La validación de entrada"
+          ],
+          "correct": 2,
+          "explanation": "Para eso hace falta MySQL.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 24 Proyecto profesional: capa de datos lista para producción"
+        },
+        {
+          "statement": "Se repiten deadlocks en producción. ¿Qué consultas primero?",
+          "options": [
+            "SELECT VERSION()",
+            "SHOW GRANTS",
+            "SHOW TABLES",
+            "SHOW ENGINE INNODB STATUS"
+          ],
+          "correct": 3,
+          "explanation": "Muestra el último deadlock detectado.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 24 Proyecto profesional: capa de datos lista para producción"
+        },
+        {
+          "statement": "¿Qué debe tener cada entrada de un runbook?",
+          "options": [
+            "Síntoma, diagnóstico y acción",
+            "El código fuente",
+            "Solo el nombre del error",
+            "La lista de usuarios"
+          ],
+          "correct": 0,
+          "explanation": "Con responsable y verificación.",
+          "difficulty": 1,
+          "source": "MySQL desde cero · Cap. 24 Proyecto profesional: capa de datos lista para producción"
+        },
+        {
+          "statement": "¿Qué conjunto hace robusta una capa de datos?",
+          "options": [
+            "Un pool por consulta",
+            "Parámetros, transacciones cortas e idempotencia",
+            "SELECT *, OFFSET y root",
+            "Vistas, triggers y cascadas"
+          ],
+          "correct": 1,
+          "explanation": "Y reintentos con límite.",
+          "difficulty": 2,
+          "source": "MySQL desde cero · Cap. 24 Proyecto profesional: capa de datos lista para producción"
+        }
+      ]
+    }
+  ]
+}

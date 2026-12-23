@@ -1,0 +1,1635 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Privacidad y cumplimiento desde cero · Nivel 1 Fundamentos y ley",
+      "questions": [
+        {
+          "statement": "¿Qué es un dato personal según la Ley 1581?",
+          "options": [
+            "El que puede asociarse a una persona natural",
+            "El que es secreto",
+            "El que pertenece a una empresa",
+            "El que está cifrado"
+          ],
+          "correct": 0,
+          "explanation": "Puede ser una persona determinada o determinable.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 01 Qué es un dato personal y quién responde por él",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "¿Cuál de estos es un dato sensible?",
+          "options": [
+            "La ciudad de una oficina",
+            "El color del logo",
+            "El número de factura",
+            "El estado de salud"
+          ],
+          "correct": 3,
+          "explanation": "También biométricos, convicciones y origen étnico.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 01 Qué es un dato personal y quién responde por él",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "Contratas a un proveedor para enviar correos de cobro. ¿Qué papel tiene?",
+          "options": [
+            "Titular",
+            "Responsable",
+            "Encargado",
+            "Autoridad"
+          ],
+          "correct": 2,
+          "explanation": "Trata datos por cuenta tuya; tú decides la finalidad.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 01 Qué es un dato personal y quién responde por él",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "Una tabla pública solo tiene id_cliente. ¿Puede ser dato personal?",
+          "options": [
+            "Sí: solo si es par",
+            "Sí: si se puede cruzar con la persona",
+            "No: no tiene nombre",
+            "No: es un número"
+          ],
+          "correct": 1,
+          "explanation": "Lo que cuenta es poder llegar a la persona.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 01 Qué es un dato personal y quién responde por él",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "¿Cuál es el primer paso de un programa de privacidad?",
+          "options": [
+            "Saber qué datos tienes",
+            "Cifrar los respaldos",
+            "Comprar un software",
+            "Escribir a la SIC"
+          ],
+          "correct": 0,
+          "explanation": "Se empieza por inventariar y clasificar.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 01 Qué es un dato personal y quién responde por él",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "Usas el correo de cobro para enviar publicidad. ¿Qué principio incumples?",
+          "options": [
+            "Transparencia",
+            "Confidencialidad",
+            "Finalidad",
+            "Veracidad"
+          ],
+          "correct": 2,
+          "explanation": "El dato se recogió para otra cosa.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 02 Principios y autorización",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "¿Para qué guardar la versión del texto que aceptó el titular?",
+          "options": [
+            "Para mostrarlo en el front",
+            "Para probar qué autorizó",
+            "Para ahorrar espacio",
+            "Para poder cambiarlo sin avisar"
+          ],
+          "correct": 1,
+          "explanation": "La autorización debe poder consultarse después.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 02 Principios y autorización",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "Un cliente con crédito vigente revoca la autorización de mercadeo. ¿Qué haces?",
+          "options": [
+            "Borro todo de inmediato",
+            "Le cancelo el crédito",
+            "Sigo igual hasta que pague",
+            "Dejo el mercadeo y conservo lo del crédito"
+          ],
+          "correct": 3,
+          "explanation": "El límite exacto lo valida el área legal.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 02 Principios y autorización",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "¿Cómo se guarda bien la autorización?",
+          "options": [
+            "En un correo",
+            "Con un sí o no que se sobrescribe",
+            "Con historial de cambios",
+            "En la memoria del asesor"
+          ],
+          "correct": 2,
+          "explanation": "Hay que saber qué estaba vigente en cada fecha.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 02 Principios y autorización",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "Un formulario trae marcada la casilla de publicidad. ¿Qué problema tiene?",
+          "options": [
+            "No refleja una decisión del titular",
+            "Ninguno",
+            "Es difícil de programar",
+            "Ocupa espacio"
+          ],
+          "correct": 0,
+          "explanation": "La autorización debe ser previa, expresa e informada.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 02 Principios y autorización",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "¿Qué entidad vigila la protección de datos personales en Colombia?",
+          "options": [
+            "La Registraduría",
+            "La DIAN",
+            "El Banco de la República",
+            "La SIC"
+          ],
+          "correct": 3,
+          "explanation": "Es la Superintendencia de Industria y Comercio.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 03 Marco colombiano: Ley 1581, decretos, SIC y RNBD",
+          "sourceUrl": "https://www.sic.gov.co/tema/proteccion-de-datos-personales"
+        },
+        {
+          "statement": "¿Dónde está compilado hoy el Decreto 1377 de 2013?",
+          "options": [
+            "En el Código Penal",
+            "En el Decreto 1074 de 2015",
+            "En la Ley 2157",
+            "En la Ley 1266"
+          ],
+          "correct": 1,
+          "explanation": "Es el decreto único del sector comercio.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 03 Marco colombiano: Ley 1581, decretos, SIC y RNBD",
+          "sourceUrl": "https://www.sic.gov.co/tema/proteccion-de-datos-personales"
+        },
+        {
+          "statement": "¿Qué significa «responsabilidad demostrada»?",
+          "options": [
+            "Tener un abogado",
+            "Poder probar las medidas que aplicas",
+            "Reconocer una infracción",
+            "Pagar una multa"
+          ],
+          "correct": 1,
+          "explanation": "No basta con cumplir: hay que evidenciarlo.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 03 Marco colombiano: Ley 1581, decretos, SIC y RNBD",
+          "sourceUrl": "https://www.sic.gov.co/tema/proteccion-de-datos-personales"
+        },
+        {
+          "statement": "¿Qué es el RNBD?",
+          "options": [
+            "El registro de bases de datos ante la SIC",
+            "Un estándar ISO",
+            "Un tipo de cifrado",
+            "Una lista de deudores"
+          ],
+          "correct": 0,
+          "explanation": "No todas las organizaciones deben inscribirse: confírmalo.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 03 Marco colombiano: Ley 1581, decretos, SIC y RNBD",
+          "sourceUrl": "https://www.sic.gov.co/tema/proteccion-de-datos-personales"
+        },
+        {
+          "statement": "¿Cómo mantienes el inventario al día con el esquema?",
+          "options": [
+            "Copiándolo de otra empresa",
+            "Borrándolo al desplegar",
+            "Exigiéndolo en cada cambio",
+            "Revisándolo cada cinco años"
+          ],
+          "correct": 2,
+          "explanation": "Una prueba puede comparar columnas e inventario.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 03 Marco colombiano: Ley 1581, decretos, SIC y RNBD",
+          "sourceUrl": "https://www.sic.gov.co/tema/proteccion-de-datos-personales"
+        },
+        {
+          "statement": "¿Qué ley regula la información financiera y crediticia?",
+          "options": [
+            "La Ley 1581 de 2012",
+            "La Ley 527 de 1999",
+            "La Ley 100 de 1993",
+            "La Ley 1266 de 2008"
+          ],
+          "correct": 3,
+          "explanation": "La modificó la Ley 2157 de 2021.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 04 Habeas data financiero: Ley 1266 y Ley 2157",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34488"
+        },
+        {
+          "statement": "¿Qué se hace antes de reportar un dato negativo?",
+          "options": [
+            "Comunicarlo al titular",
+            "Pedir permiso a la DIAN",
+            "Publicarlo",
+            "Venderlo"
+          ],
+          "correct": 0,
+          "explanation": "Y se conserva la prueba del envío.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 04 Habeas data financiero: Ley 1266 y Ley 2157",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34488"
+        },
+        {
+          "statement": "Mora de 8 meses, pagada. ¿Cuánto permanece el dato negativo por regla general?",
+          "options": [
+            "8 meses desde el pago",
+            "Para siempre",
+            "4 años desde la mora",
+            "16 meses desde el pago"
+          ],
+          "correct": 3,
+          "explanation": "El doble de la mora, con un máximo de cuatro años.",
+          "difficulty": 3,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 04 Habeas data financiero: Ley 1266 y Ley 2157",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34488"
+        },
+        {
+          "statement": "Mora de 3 años, pagada. ¿Cuál es la permanencia máxima?",
+          "options": [
+            "3 años",
+            "4 años",
+            "10 años",
+            "6 años"
+          ],
+          "correct": 1,
+          "explanation": "El doble serían 6, pero el tope es de 4.",
+          "difficulty": 3,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 04 Habeas data financiero: Ley 1266 y Ley 2157",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34488"
+        },
+        {
+          "statement": "Vence el plazo de un dato negativo. ¿Dónde se retira?",
+          "options": [
+            "Solo en el front",
+            "En ninguna",
+            "En todas las copias",
+            "Solo en la tabla principal"
+          ],
+          "correct": 2,
+          "explanation": "También exportes y réplicas, con evidencia.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 04 Habeas data financiero: Ley 1266 y Ley 2157",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34488"
+        },
+        {
+          "statement": "¿En cuántos días hábiles se responde una consulta del titular?",
+          "options": [
+            "10",
+            "15",
+            "5",
+            "30"
+          ],
+          "correct": 0,
+          "explanation": "Prorrogables hasta cinco más, informando los motivos.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 05 Derechos de los titulares y plazos de respuesta",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "¿En cuántos días hábiles se atiende un reclamo?",
+          "options": [
+            "60",
+            "10",
+            "8",
+            "15"
+          ],
+          "correct": 3,
+          "explanation": "Prorrogables hasta ocho más.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 05 Derechos de los titulares y plazos de respuesta",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "Recibes un reclamo completo. ¿Qué pones en la base?",
+          "options": [
+            "«Pendiente de pago»",
+            "«Reclamo en trámite»",
+            "«Cliente difícil»",
+            "«Dato eliminado»"
+          ],
+          "correct": 1,
+          "explanation": "En un máximo de dos días hábiles.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 05 Derechos de los titulares y plazos de respuesta",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "El reclamo llega incompleto. ¿Qué haces?",
+          "options": [
+            "Esperar a que insista",
+            "Rechazarlo",
+            "Pedir lo que falta en cinco días",
+            "Borrar los datos"
+          ],
+          "correct": 2,
+          "explanation": "Si pasan dos meses sin respuesta, se entiende desistido.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 05 Derechos de los titulares y plazos de respuesta",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "¿Qué necesita un sistema para calcular bien estos plazos?",
+          "options": [
+            "Un contador de clics",
+            "Una zona horaria distinta",
+            "Un certificado TLS",
+            "Un calendario de festivos"
+          ],
+          "correct": 3,
+          "explanation": "Los plazos son en días hábiles.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 05 Derechos de los titulares y plazos de respuesta",
+          "sourceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+        },
+        {
+          "statement": "¿Qué distingue una transmisión de una transferencia?",
+          "options": [
+            "El receptor actúa por cuenta tuya",
+            "El receptor decide la finalidad",
+            "Se hace siempre por correo",
+            "No sale del país"
+          ],
+          "correct": 0,
+          "explanation": "En la transferencia, quien recibe es responsable.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 06 Transferencias y transmisiones, y una mirada comparada"
+        },
+        {
+          "statement": "¿Qué respalda la transmisión a un encargado?",
+          "options": [
+            "Un correo de bienvenida",
+            "Nada",
+            "Un contrato",
+            "Una llamada"
+          ],
+          "correct": 2,
+          "explanation": "Define alcance, seguridad y obligaciones.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 06 Transferencias y transmisiones, y una mirada comparada"
+        },
+        {
+          "statement": "¿Qué regla general aplica al enviar datos a otro país?",
+          "options": [
+            "Que hable español",
+            "Que tenga un nivel adecuado de protección",
+            "Que esté en América",
+            "Que use la misma moneda"
+          ],
+          "correct": 1,
+          "explanation": "Hay excepciones previstas en la ley.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 06 Transferencias y transmisiones, y una mirada comparada"
+        },
+        {
+          "statement": "Un proveedor extranjero de OCR recibirá cédulas. ¿Qué preguntas primero?",
+          "options": [
+            "Cuántos empleados tiene",
+            "Qué lenguaje usa",
+            "Qué color tiene su panel",
+            "Qué se envía, dónde y por cuánto tiempo"
+          ],
+          "correct": 3,
+          "explanation": "También su rol y el contrato.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 06 Transferencias y transmisiones, y una mirada comparada"
+        },
+        {
+          "statement": "¿Cómo tratas en el código la lista de países permitidos?",
+          "options": [
+            "No se incluye",
+            "Como una constante eterna",
+            "Como un parámetro revisable",
+            "Como un comentario"
+          ],
+          "correct": 2,
+          "explanation": "La fija la autoridad y puede cambiar.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 06 Transferencias y transmisiones, y una mirada comparada"
+        },
+        {
+          "statement": "¿Qué significa privacidad por defecto?",
+          "options": [
+            "Solo aplica a empleados",
+            "La opción inicial es la más protectora",
+            "Se agrega al final",
+            "El usuario debe activarla"
+          ],
+          "correct": 1,
+          "explanation": "Por diseño significa pensarla desde el inicio.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 07 Privacidad por diseño y por defecto"
+        },
+        {
+          "statement": "¿Por qué preferir una lista de campos permitidos?",
+          "options": [
+            "Lo no previsto queda fuera",
+            "Es más larga",
+            "Deja pasar campos nuevos",
+            "No hay que mantenerla"
+          ],
+          "correct": 0,
+          "explanation": "Una lista de bloqueados olvida lo que no conoces.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 07 Privacidad por diseño y por defecto"
+        },
+        {
+          "statement": "Un evento avisa del vencimiento de una factura por correo. ¿Qué campos lleva?",
+          "options": [
+            "Todo el registro del cliente",
+            "Id de factura, correo y fecha",
+            "Solo el nombre completo",
+            "Documento, cuenta y salario"
+          ],
+          "correct": 1,
+          "explanation": "Minimizar es la medida más barata.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 07 Privacidad por diseño y por defecto"
+        },
+        {
+          "statement": "¿Qué control detecta campos personales nuevos en un esquema?",
+          "options": [
+            "Una reunión anual",
+            "Una copia de respaldo",
+            "Un catálogo que falla si falta clasificarlos",
+            "Un índice"
+          ],
+          "correct": 2,
+          "explanation": "Se ejecuta en el pipeline.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 07 Privacidad por diseño y por defecto"
+        },
+        {
+          "statement": "Piden la fecha de nacimiento «por si acaso». ¿Qué respondes?",
+          "options": [
+            "Que no se recoge sin finalidad",
+            "Que se guarda cifrada",
+            "Que se recoge opcional",
+            "Que se borra al año"
+          ],
+          "correct": 0,
+          "explanation": "El mejor dato protegido es el que no tienes.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 07 Privacidad por diseño y por defecto"
+        },
+        {
+          "statement": "¿Qué clase recibe una tabla con nombre, ciudad y diagnóstico?",
+          "options": [
+            "Interna",
+            "Anónima",
+            "Pública",
+            "Sensible"
+          ],
+          "correct": 3,
+          "explanation": "Manda la columna más delicada.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 08 Proyecto integrador del nivel 1: inventario de un sistema de factoring"
+        },
+        {
+          "statement": "¿Por qué id_cliente no es un dato anónimo?",
+          "options": [
+            "Lo genera MySQL",
+            "Es un entero",
+            "Está indexado",
+            "Se cruza con la tabla de clientes"
+          ],
+          "correct": 3,
+          "explanation": "Llega a la persona en un paso.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 08 Proyecto integrador del nivel 1: inventario de un sistema de factoring"
+        },
+        {
+          "statement": "Además de tablas, ¿qué entra en el inventario?",
+          "options": [
+            "El código fuente",
+            "Solo las vistas",
+            "Colas, buckets, logs y respaldos",
+            "Los commits"
+          ],
+          "correct": 2,
+          "explanation": "El dato está en muchos sitios.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 08 Proyecto integrador del nivel 1: inventario de un sistema de factoring"
+        },
+        {
+          "statement": "¿Qué revela un inventario con controles asociados?",
+          "options": [
+            "Dónde faltan protecciones",
+            "Qué código es lento",
+            "Cuánto vale la empresa",
+            "Quién programa mejor"
+          ],
+          "correct": 0,
+          "explanation": "Permite priorizar.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 08 Proyecto integrador del nivel 1: inventario de un sistema de factoring"
+        },
+        {
+          "statement": "Aparece una columna sin clasificar. ¿Qué debe pasar?",
+          "options": [
+            "Que se marque como pública",
+            "Que falle la prueba",
+            "Que se borre",
+            "Nada"
+          ],
+          "correct": 1,
+          "explanation": "Obliga a decidir antes de desplegar.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 08 Proyecto integrador del nivel 1: inventario de un sistema de factoring"
+        }
+      ]
+    },
+    {
+      "name": "Privacidad y cumplimiento desde cero · Nivel 2 Controles técnicos",
+      "questions": [
+        {
+          "statement": "¿Un dato seudonimizado deja de ser personal?",
+          "options": [
+            "Sí: si usa un hash",
+            "No: porque ocupa más",
+            "Sí: ya no tiene nombre",
+            "No: se puede revertir con más información"
+          ],
+          "correct": 3,
+          "explanation": "Reduce el riesgo, no cambia su naturaleza.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 09 Seudonimización y anonimización, y sus límites"
+        },
+        {
+          "statement": "¿Por qué un SHA-256 simple de una cédula es débil?",
+          "options": [
+            "Se prueban todas las cédulas posibles",
+            "SHA-256 está roto",
+            "La cédula es muy larga",
+            "El hash cambia cada vez"
+          ],
+          "correct": 0,
+          "explanation": "HMAC exige además una clave secreta.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 09 Seudonimización y anonimización, y sus límites"
+        },
+        {
+          "statement": "En una tabla con k = 1 por ciudad y edad, ¿qué riesgo hay?",
+          "options": [
+            "Se pierden filas",
+            "Alguien queda identificado",
+            "Ninguno",
+            "Falta un índice"
+          ],
+          "correct": 1,
+          "explanation": "Hay una persona única con esa combinación.",
+          "difficulty": 3,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 09 Seudonimización y anonimización, y sus límites"
+        },
+        {
+          "statement": "¿Qué técnica reduce ese riesgo?",
+          "options": [
+            "Cifrar la ciudad en el front",
+            "Agregar el nombre",
+            "Usar rangos de edad más amplios",
+            "Ordenar por edad"
+          ],
+          "correct": 2,
+          "explanation": "Generalizar, suprimir o agregar datos.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 09 Seudonimización y anonimización, y sus límites"
+        },
+        {
+          "statement": "¿Qué permite rotar la clave del seudónimo sin perder el rastro?",
+          "options": [
+            "Guardar la versión de la clave",
+            "Usar siempre la misma",
+            "Publicar la clave vieja",
+            "Borrar los históricos"
+          ],
+          "correct": 0,
+          "explanation": "Junto con una migración controlada.",
+          "difficulty": 3,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 09 Seudonimización y anonimización, y sus límites"
+        },
+        {
+          "statement": "¿Qué datos se usan en desarrollo?",
+          "options": [
+            "Los de clientes antiguos",
+            "Una copia de producción",
+            "Datos sintéticos",
+            "Los del equipo"
+          ],
+          "correct": 2,
+          "explanation": "Producción tiene otra finalidad y otra protección.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 10 Enmascarado y ambientes de prueba: nunca datos reales en dev"
+        },
+        {
+          "statement": "¿Qué diferencia hay entre enmascarar y cifrar?",
+          "options": [
+            "Enmascarar exige una clave",
+            "Cifrar es irreversible",
+            "Son lo mismo",
+            "Enmascarar oculta al mostrar"
+          ],
+          "correct": 3,
+          "explanation": "El cifrado se revierte con la clave.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 10 Enmascarado y ambientes de prueba: nunca datos reales en dev"
+        },
+        {
+          "statement": "Generas datos falsos para cinco tablas relacionadas. ¿Cómo conservas los cruces?",
+          "options": [
+            "Con valores al azar en cada tabla",
+            "Derivando los id con la misma función",
+            "Quitando las claves foráneas",
+            "Copiando los id reales"
+          ],
+          "correct": 1,
+          "explanation": "El mismo origen da el mismo resultado.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 10 Enmascarado y ambientes de prueba: nunca datos reales en dev"
+        },
+        {
+          "statement": "¿Dónde corre la transformación que enmascara datos reales?",
+          "options": [
+            "En el navegador",
+            "En el ambiente de pruebas",
+            "En el portátil del desarrollador",
+            "Dentro de producción"
+          ],
+          "correct": 3,
+          "explanation": "El dato real no debe salir para ser protegido.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 10 Enmascarado y ambientes de prueba: nunca datos reales en dev"
+        },
+        {
+          "statement": "Soporte necesita confirmar una cuenta. ¿Qué le muestras?",
+          "options": [
+            "Todos los movimientos",
+            "Los últimos cuatro dígitos",
+            "La cuenta completa",
+            "La clave de cifrado"
+          ],
+          "correct": 1,
+          "explanation": "Es suficiente para verificar.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 10 Enmascarado y ambientes de prueba: nunca datos reales en dev"
+        },
+        {
+          "statement": "¿Qué protege TLS?",
+          "options": [
+            "Los datos en disco",
+            "La memoria",
+            "Los datos en tránsito",
+            "Los respaldos"
+          ],
+          "correct": 2,
+          "explanation": "El cifrado en reposo cubre el almacenamiento.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 11 Cifrado y control de acceso",
+          "sourceUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+        },
+        {
+          "statement": "En el cifrado de sobre, ¿qué cifra la clave maestra?",
+          "options": [
+            "La clave de datos",
+            "Todo el archivo",
+            "El usuario",
+            "El log"
+          ],
+          "correct": 0,
+          "explanation": "La clave de datos cifra el contenido.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 11 Cifrado y control de acceso",
+          "sourceUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+        },
+        {
+          "statement": "¿Para qué sirve el AAD en AES-GCM?",
+          "options": [
+            "Para generar la clave",
+            "Para acelerar",
+            "Para comprimir",
+            "Para ligar el cifrado a su contexto"
+          ],
+          "correct": 3,
+          "explanation": "Detecta que un valor se movió a otro registro.",
+          "difficulty": 3,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 11 Cifrado y control de acceso",
+          "sourceUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+        },
+        {
+          "statement": "Se publicó una credencial en un commit. ¿Qué haces primero?",
+          "options": [
+            "Limpiar el historial",
+            "Rotarla",
+            "Cerrar el repositorio",
+            "Escribir la política"
+          ],
+          "correct": 1,
+          "explanation": "Después se revisa si alguien la usó.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 11 Cifrado y control de acceso",
+          "sourceUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+        },
+        {
+          "statement": "Solo cobranza debe descifrar cuentas. ¿Dónde lo aplicas?",
+          "options": [
+            "En la política de la clave",
+            "En el front",
+            "En el README",
+            "En el nombre de la tabla"
+          ],
+          "correct": 0,
+          "explanation": "Con registro de cada uso.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 11 Cifrado y control de acceso",
+          "sourceUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+        },
+        {
+          "statement": "¿Qué contiene un registro de auditoría de acceso?",
+          "options": [
+            "El dato consultado completo",
+            "Solo la fecha",
+            "Quién, qué, cuándo y para qué",
+            "La contraseña usada"
+          ],
+          "correct": 2,
+          "explanation": "Sin copiar el contenido.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 12 Registros, logs y auditoría"
+        },
+        {
+          "statement": "¿Qué diferencia un log técnico de uno de auditoría?",
+          "options": [
+            "El técnico sirve para depurar",
+            "El técnico guarda los accesos",
+            "El de auditoría se borra a diario",
+            "Ninguna"
+          ],
+          "correct": 0,
+          "explanation": "Tienen distinto acceso y retención.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 12 Registros, logs y auditoría"
+        },
+        {
+          "statement": "¿Por qué el redactor de datos no basta?",
+          "options": [
+            "Es ilegal",
+            "Necesita internet",
+            "Borra los errores",
+            "Solo oculta patrones conocidos"
+          ],
+          "correct": 3,
+          "explanation": "Se suma a una lista de campos permitidos.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 12 Registros, logs y auditoría"
+        },
+        {
+          "statement": "¿Cómo compruebas que las pruebas no imprimen datos personales?",
+          "options": [
+            "Con más cobertura",
+            "Apagando las pruebas",
+            "Pasando su salida por un detector",
+            "Leyéndola de vez en cuando"
+          ],
+          "correct": 2,
+          "explanation": "Si hay hallazgos, el pipeline falla.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 12 Registros, logs y auditoría"
+        },
+        {
+          "statement": "¿Necesitan los logs un plazo de retención?",
+          "options": [
+            "Solo si son grandes",
+            "Sí: son otra base con datos",
+            "No: se borran solos",
+            "No: son técnicos"
+          ],
+          "correct": 1,
+          "explanation": "También entran en el inventario.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 12 Registros, logs y auditoría"
+        },
+        {
+          "statement": "¿Hasta cuándo se conserva un dato personal?",
+          "options": [
+            "Un año exacto",
+            "Mientras lo exijan la finalidad o la ley",
+            "Siempre",
+            "Hasta que se llene el disco"
+          ],
+          "correct": 1,
+          "explanation": "Los plazos los define la organización con legal.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 13 Retención y borrado"
+        },
+        {
+          "statement": "¿Cuándo puede pedir el titular que supriman sus datos?",
+          "options": [
+            "Solo si hubo una sanción",
+            "Al morir el contrato, nunca antes",
+            "En cualquier momento",
+            "Una vez al año"
+          ],
+          "correct": 2,
+          "explanation": "No procede si hay un deber legal o contractual de conservarlos.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 13 Retención y borrado"
+        },
+        {
+          "statement": "Pide borrar todo, pero tiene un contrato vigente. ¿Qué haces?",
+          "options": [
+            "Borro todo",
+            "No respondo",
+            "Le pido que espere sin motivo",
+            "Suprimo lo innecesario y le explico el resto"
+          ],
+          "correct": 3,
+          "explanation": "Lo que se conserva queda bloqueado para otros usos.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 13 Retención y borrado"
+        },
+        {
+          "statement": "¿Qué se hace con los respaldos en una supresión?",
+          "options": [
+            "Dejar que expiren en un plazo documentado",
+            "Ignorarlos",
+            "Publicarlos",
+            "Restaurarlos"
+          ],
+          "correct": 0,
+          "explanation": "Y evitar que una restauración reviva el dato.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 13 Retención y borrado"
+        },
+        {
+          "statement": "¿Qué evidencia deja un borrado?",
+          "options": [
+            "Ninguna",
+            "Qué se borró, dónde y cuándo",
+            "Una copia del dato",
+            "Una captura del cliente"
+          ],
+          "correct": 1,
+          "explanation": "Sin guardar de nuevo el dato borrado.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 13 Retención y borrado"
+        },
+        {
+          "statement": "Alguien pide una copia de «sus» datos. ¿Qué va primero?",
+          "options": [
+            "Borrarlos",
+            "Enviarlos por correo",
+            "Pedirle un pago",
+            "Verificar su identidad"
+          ],
+          "correct": 3,
+          "explanation": "Entregarlos a otro sería un incidente.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 14 Atención de solicitudes de titulares: el flujo técnico"
+        },
+        {
+          "statement": "El mismo titular escribe por correo y por la web. ¿Cómo evitas dos trámites?",
+          "options": [
+            "Buscando un radicado abierto",
+            "Respondiendo a ambos por separado",
+            "Cerrando un canal",
+            "Ignorando el segundo"
+          ],
+          "correct": 0,
+          "explanation": "Un canal consolida las peticiones.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 14 Atención de solicitudes de titulares: el flujo técnico"
+        },
+        {
+          "statement": "¿Cómo evitas olvidar un almacén al responder?",
+          "options": [
+            "Preguntando en el chat",
+            "Con buena memoria",
+            "Con un catálogo que registre cada uno",
+            "Con un correo masivo"
+          ],
+          "correct": 2,
+          "explanation": "Cada almacén ofrece exportar y suprimir.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 14 Atención de solicitudes de titulares: el flujo técnico"
+        },
+        {
+          "statement": "¿Qué se guarda al cerrar una solicitud?",
+          "options": [
+            "Nada",
+            "El documento de identidad sin plazo",
+            "La respuesta, la fecha y las acciones",
+            "Solo el nombre"
+          ],
+          "correct": 2,
+          "explanation": "Es la evidencia del cumplimiento.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 14 Atención de solicitudes de titulares: el flujo técnico"
+        },
+        {
+          "statement": "La solicitud vence en dos días. ¿Quién debería saberlo?",
+          "options": [
+            "La SIC",
+            "El responsable, por una alerta",
+            "Nadie",
+            "Solo el titular"
+          ],
+          "correct": 1,
+          "explanation": "Los plazos se vigilan antes de que venzan.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 14 Atención de solicitudes de titulares: el flujo técnico"
+        },
+        {
+          "statement": "Falla la seguridad de tu proveedor. ¿Quedas libre ante el titular?",
+          "options": [
+            "No: sigues siendo responsable",
+            "No: salvo en fin de semana",
+            "Sí: es culpa del proveedor",
+            "Sí: si hay contrato"
+          ],
+          "correct": 0,
+          "explanation": "El encargado tiene además sus propias obligaciones.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 15 Terceros: encargados y contratos"
+        },
+        {
+          "statement": "¿Qué cláusula no debe faltar en un contrato de encargo?",
+          "options": [
+            "Exclusividad comercial",
+            "Renovación eterna",
+            "Uso libre de los datos",
+            "Aviso de incidentes"
+          ],
+          "correct": 3,
+          "explanation": "También finalidad, seguridad y devolución.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 15 Terceros: encargados y contratos"
+        },
+        {
+          "statement": "El proveedor quiere usar un subencargado. ¿Qué exiges?",
+          "options": [
+            "Que sea de su familia",
+            "Un descuento",
+            "Que no te avise",
+            "Autorización previa y las mismas obligaciones"
+          ],
+          "correct": 3,
+          "explanation": "Y saber en qué país estará.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 15 Terceros: encargados y contratos"
+        },
+        {
+          "statement": "¿Cómo impides integrar un proveedor sin contrato?",
+          "options": [
+            "Sin registro aprobado no hay credenciales",
+            "Con un aviso",
+            "Revisándolo al año",
+            "Confiando en el equipo"
+          ],
+          "correct": 0,
+          "explanation": "El control está en el acceso.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 15 Terceros: encargados y contratos"
+        },
+        {
+          "statement": "Termina el contrato con un encargado. ¿Qué pasa con los datos?",
+          "options": [
+            "Se publican",
+            "Pasan a otro cliente",
+            "Se devuelven o se suprimen",
+            "Se los queda"
+          ],
+          "correct": 2,
+          "explanation": "Con constancia por escrito.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 15 Terceros: encargados y contratos"
+        },
+        {
+          "statement": "Llega un lote sin finalidad declarada. ¿Qué hace el pipeline?",
+          "options": [
+            "Lo procesa con aviso",
+            "Lo rechaza",
+            "Le pone «general»",
+            "Lo envía a dev"
+          ],
+          "correct": 1,
+          "explanation": "Sin finalidad no hay base para tratarlo.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 16 Proyecto integrador del nivel 2: un pipeline que respeta la privacidad"
+        },
+        {
+          "statement": "El analista no necesita la cuenta bancaria. ¿Qué recibe?",
+          "options": [
+            "Una captura",
+            "La clave",
+            "El valor cifrado o nada",
+            "El valor completo"
+          ],
+          "correct": 2,
+          "explanation": "Descifrar exige otro permiso y queda auditado.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 16 Proyecto integrador del nivel 2: un pipeline que respeta la privacidad"
+        },
+        {
+          "statement": "¿Qué permisos de KMS necesita la función que solo escribe?",
+          "options": [
+            "Cifrar",
+            "Todos",
+            "Descifrar",
+            "Administrar la clave"
+          ],
+          "correct": 0,
+          "explanation": "El descifrado vive en otro rol.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 16 Proyecto integrador del nivel 2: un pipeline que respeta la privacidad"
+        },
+        {
+          "statement": "¿Qué busca una prueba de fuga al final del pipeline?",
+          "options": [
+            "Consultas lentas",
+            "Errores de ortografía",
+            "Dependencias viejas",
+            "Datos personales en la salida y los logs"
+          ],
+          "correct": 3,
+          "explanation": "Convierte la intención en un control.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 16 Proyecto integrador del nivel 2: un pipeline que respeta la privacidad"
+        },
+        {
+          "statement": "¿Qué debe llevar cada archivo generado con datos personales?",
+          "options": [
+            "Permiso público",
+            "Una fecha de expiración",
+            "Un nombre gracioso",
+            "Una copia extra"
+          ],
+          "correct": 1,
+          "explanation": "La retención es parte del diseño.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 16 Proyecto integrador del nivel 2: un pipeline que respeta la privacidad"
+        }
+      ]
+    },
+    {
+      "name": "Privacidad y cumplimiento desde cero · Nivel 3 Programa y evidencia",
+      "questions": [
+        {
+          "statement": "¿Cuándo se hace una evaluación de impacto?",
+          "options": [
+            "Antes de tratar datos reales",
+            "Cuando lo pida un cliente",
+            "Después de un incidente",
+            "Al cerrar el proyecto"
+          ],
+          "correct": 0,
+          "explanation": "Y otra vez si el tratamiento cambia.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 17 Evaluación de impacto y riesgo de un tratamiento"
+        },
+        {
+          "statement": "¿Qué factor eleva el riesgo de un tratamiento?",
+          "options": [
+            "Datos ya anónimos",
+            "Decisiones automatizadas sobre personas",
+            "Usar TypeScript",
+            "Tener documentación"
+          ],
+          "correct": 1,
+          "explanation": "También datos sensibles y gran escala.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 17 Evaluación de impacto y riesgo de un tratamiento"
+        },
+        {
+          "statement": "¿Desde qué punto de vista se mide el riesgo?",
+          "options": [
+            "El del proveedor",
+            "El del servidor",
+            "El del desarrollador",
+            "El del titular"
+          ],
+          "correct": 3,
+          "explanation": "Importa el daño que puede sufrir la persona.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 17 Evaluación de impacto y riesgo de un tratamiento"
+        },
+        {
+          "statement": "Un cambio agrega biometría. ¿Qué exiges antes de desplegar?",
+          "options": [
+            "Nada",
+            "Un logo nuevo",
+            "La ficha de riesgo revisada",
+            "Más memoria"
+          ],
+          "correct": 2,
+          "explanation": "Son datos sensibles.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 17 Evaluación de impacto y riesgo de un tratamiento"
+        },
+        {
+          "statement": "¿Qué queda como resultado de la evaluación?",
+          "options": [
+            "Una multa",
+            "Una nota verbal",
+            "El código fuente",
+            "Riesgos, medidas y decisión"
+          ],
+          "correct": 3,
+          "explanation": "Es evidencia de responsabilidad demostrada.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 17 Evaluación de impacto y riesgo de un tratamiento"
+        },
+        {
+          "statement": "Hay una violación de seguridad con datos personales. ¿A qué autoridad se informa en Colombia?",
+          "options": [
+            "A la SIC",
+            "A la Registraduría",
+            "A ninguna",
+            "A la DIAN"
+          ],
+          "correct": 0,
+          "explanation": "El plazo vigente se confirma con legal.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 18 Incidentes y notificación de brechas",
+          "sourceUrl": "https://www.sic.gov.co/tema/proteccion-de-datos-personales"
+        },
+        {
+          "statement": "¿Qué haces antes de modificar un servidor comprometido?",
+          "options": [
+            "Reinstalarlo",
+            "Avisar en redes",
+            "Preservar los logs y la evidencia",
+            "Borrar los logs"
+          ],
+          "correct": 2,
+          "explanation": "Si no, no podrás saber qué pasó.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 18 Incidentes y notificación de brechas",
+          "sourceUrl": "https://www.sic.gov.co/tema/proteccion-de-datos-personales"
+        },
+        {
+          "statement": "Una clave estuvo tres días expuesta. ¿Qué pregunta decide si hubo incidente?",
+          "options": [
+            "Quién hizo el commit",
+            "Si alguien la usó y qué pudo ver",
+            "Cuánto pesaba el archivo",
+            "Qué editor se usó"
+          ],
+          "correct": 1,
+          "explanation": "Los registros de uso responden.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 18 Incidentes y notificación de brechas",
+          "sourceUrl": "https://www.sic.gov.co/tema/proteccion-de-datos-personales"
+        },
+        {
+          "statement": "¿Quién decide qué se notifica?",
+          "options": [
+            "El proveedor de nube",
+            "El desarrollador de turno",
+            "El primer cliente afectado",
+            "Legal, con los hechos del equipo técnico"
+          ],
+          "correct": 3,
+          "explanation": "Tú aportas datos, no conclusiones legales.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 18 Incidentes y notificación de brechas",
+          "sourceUrl": "https://www.sic.gov.co/tema/proteccion-de-datos-personales"
+        },
+        {
+          "statement": "Se borraron registros sin copia. ¿Puede ser un incidente de datos?",
+          "options": [
+            "Sí: afecta la disponibilidad",
+            "No: fue interno",
+            "No: nadie los vio",
+            "Solo si eran públicos"
+          ],
+          "correct": 0,
+          "explanation": "También cuentan integridad y confidencialidad.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 18 Incidentes y notificación de brechas",
+          "sourceUrl": "https://www.sic.gov.co/tema/proteccion-de-datos-personales"
+        },
+        {
+          "statement": "¿Qué mide el RTO?",
+          "options": [
+            "Los datos que puedes perder",
+            "El tiempo máximo para recuperarse",
+            "El costo del incidente",
+            "El número de copias"
+          ],
+          "correct": 1,
+          "explanation": "El RPO mide la pérdida tolerable.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 19 El sector financiero: supervisión, ciberseguridad y continuidad",
+          "sourceUrl": "https://www.superfinanciera.gov.co/"
+        },
+        {
+          "statement": "Un banco te pide evidencia de continuidad. ¿Qué entregas?",
+          "options": [
+            "El contrato de nube",
+            "El diagrama de red de otro",
+            "El informe de la última prueba",
+            "Una promesa escrita"
+          ],
+          "correct": 2,
+          "explanation": "Con fechas y tiempos medidos.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 19 El sector financiero: supervisión, ciberseguridad y continuidad",
+          "sourceUrl": "https://www.superfinanciera.gov.co/"
+        },
+        {
+          "statement": "Un cliente pide borrar los datos de su conocimiento del cliente (KYC). ¿Qué explicas?",
+          "options": [
+            "Que se borran al instante",
+            "Que son de la empresa",
+            "Que la ley puede obligar a conservarlos",
+            "Que no hay respuesta"
+          ],
+          "correct": 2,
+          "explanation": "Se bloquean para otros usos y se informa.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 19 El sector financiero: supervisión, ciberseguridad y continuidad",
+          "sourceUrl": "https://www.superfinanciera.gov.co/"
+        },
+        {
+          "statement": "No eres una entidad vigilada, pero atiendes a un banco. ¿Te llegan sus exigencias?",
+          "options": [
+            "Sí: por contrato",
+            "Solo si usas su nube",
+            "No: nunca",
+            "Solo si hay incidente"
+          ],
+          "correct": 0,
+          "explanation": "El banco responde por sus terceros.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 19 El sector financiero: supervisión, ciberseguridad y continuidad",
+          "sourceUrl": "https://www.superfinanciera.gov.co/"
+        },
+        {
+          "statement": "¿Qué supervisa la Superintendencia Financiera?",
+          "options": [
+            "A los notarios",
+            "A las entidades vigiladas del sector",
+            "A las tiendas en línea",
+            "A todos los programadores"
+          ],
+          "correct": 1,
+          "explanation": "La SIC vigila la protección general de datos.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 19 El sector financiero: supervisión, ciberseguridad y continuidad",
+          "sourceUrl": "https://www.superfinanciera.gov.co/"
+        },
+        {
+          "statement": "¿Puede haber datos personales en una factura entre empresas?",
+          "options": [
+            "Solo si es de papel",
+            "No: son empresas",
+            "No: es un documento contable",
+            "Sí: contactos y representantes"
+          ],
+          "correct": 3,
+          "explanation": "También los comerciantes personas naturales.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 20 Factoring y factura electrónica",
+          "sourceUrl": "https://www.dian.gov.co/"
+        },
+        {
+          "statement": "¿Qué es el RADIAN?",
+          "options": [
+            "Un tipo de cifrado",
+            "El registro de facturas como título valor",
+            "Una central de riesgo",
+            "Un impuesto"
+          ],
+          "correct": 1,
+          "explanation": "Lo administra la DIAN.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 20 Factoring y factura electrónica",
+          "sourceUrl": "https://www.dian.gov.co/"
+        },
+        {
+          "statement": "¿Cómo borras un contacto sin tocar el título?",
+          "options": [
+            "Borrando la factura",
+            "Dejando el nombre en blanco en el PDF",
+            "No se puede",
+            "Guardándolos en tablas separadas"
+          ],
+          "correct": 3,
+          "explanation": "Cada tabla tiene su propia retención.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 20 Factoring y factura electrónica",
+          "sourceUrl": "https://www.dian.gov.co/"
+        },
+        {
+          "statement": "¿Qué ve un auditor interno de solo lectura?",
+          "options": [
+            "Datos enmascarados y acceso registrado",
+            "Nada",
+            "Cuentas completas",
+            "Todo sin registro"
+          ],
+          "correct": 0,
+          "explanation": "Vistas por rol reducen la exposición.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 20 Factoring y factura electrónica",
+          "sourceUrl": "https://www.dian.gov.co/"
+        },
+        {
+          "statement": "¿Qué ventaja dan las vistas por rol?",
+          "options": [
+            "Evitan los índices",
+            "Reemplazan el cifrado",
+            "Cada quien ve solo lo que necesita",
+            "Son más rápidas siempre"
+          ],
+          "correct": 2,
+          "explanation": "Es mínimo privilegio aplicado a columnas.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 20 Factoring y factura electrónica",
+          "sourceUrl": "https://www.dian.gov.co/"
+        },
+        {
+          "statement": "¿Es obligatoria por sí misma una norma ISO?",
+          "options": [
+            "No: está prohibida",
+            "Sí: para empresas grandes",
+            "Sí: en todo el mundo",
+            "No: salvo contrato o regulación"
+          ],
+          "correct": 3,
+          "explanation": "La ley sí obliga.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 21 Estándares, marcos y evidencia para auditorías",
+          "sourceUrl": "https://www.iso.org/standard/27701"
+        },
+        {
+          "statement": "¿Qué distingue un SOC 2 tipo II de uno tipo I?",
+          "options": [
+            "Evalúa la operación durante un período",
+            "Es para hospitales",
+            "Evalúa solo el diseño",
+            "Es más barato"
+          ],
+          "correct": 0,
+          "explanation": "El tipo I mira una fecha concreta.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 21 Estándares, marcos y evidencia para auditorías",
+          "sourceUrl": "https://www.iso.org/standard/27701"
+        },
+        {
+          "statement": "¿De qué trata ISO/IEC 27701?",
+          "options": [
+            "De la calidad del software",
+            "De la gestión de la privacidad",
+            "De las tarjetas de pago",
+            "De la continuidad eléctrica"
+          ],
+          "correct": 1,
+          "explanation": "Las tarjetas son tema de PCI DSS.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 21 Estándares, marcos y evidencia para auditorías",
+          "sourceUrl": "https://www.iso.org/standard/27701"
+        },
+        {
+          "statement": "Una evidencia tiene dos años. ¿Qué problema puede haber?",
+          "options": [
+            "Que sea demasiado buena",
+            "Que ocupe espacio",
+            "Que ya no esté vigente",
+            "Ninguno"
+          ],
+          "correct": 2,
+          "explanation": "Toda evidencia lleva fecha y vigencia.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 21 Estándares, marcos y evidencia para auditorías",
+          "sourceUrl": "https://www.iso.org/standard/27701"
+        },
+        {
+          "statement": "¿Cómo evitas buscar evidencia a última hora?",
+          "options": [
+            "Cambiando de auditor",
+            "Pidiendo una prórroga",
+            "Recogiéndola de forma automática",
+            "Rehaciéndola a mano"
+          ],
+          "correct": 2,
+          "explanation": "Con un responsable por control.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 21 Estándares, marcos y evidencia para auditorías",
+          "sourceUrl": "https://www.iso.org/standard/27701"
+        },
+        {
+          "statement": "Un bucket quedó público. ¿De quién es la responsabilidad?",
+          "options": [
+            "Del usuario final",
+            "Del proveedor de nube",
+            "De nadie",
+            "Del cliente que lo configuró"
+          ],
+          "correct": 3,
+          "explanation": "El proveedor protege la nube; tú, lo que pones en ella.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 22 Cumplimiento en la nube: responsabilidad compartida, regiones y residencia",
+          "sourceUrl": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+        },
+        {
+          "statement": "Los datos deben quedarse en una región. ¿Qué se suele olvidar?",
+          "options": [
+            "Los respaldos y las réplicas",
+            "Los usuarios IAM",
+            "El dominio",
+            "El código fuente"
+          ],
+          "correct": 0,
+          "explanation": "Pueden copiarse a otra región sin que lo notes.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 22 Cumplimiento en la nube: responsabilidad compartida, regiones y residencia",
+          "sourceUrl": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+        },
+        {
+          "statement": "¿Qué impide crear recursos fuera de las regiones permitidas?",
+          "options": [
+            "Un grupo de seguridad",
+            "Una política de la organización",
+            "Un aviso en la wiki",
+            "Una etiqueta"
+          ],
+          "correct": 1,
+          "explanation": "En AWS, por ejemplo, con una SCP.",
+          "difficulty": 3,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 22 Cumplimiento en la nube: responsabilidad compartida, regiones y residencia",
+          "sourceUrl": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+        },
+        {
+          "statement": "¿Para qué etiquetar un bucket como «personal»?",
+          "options": [
+            "Para que sea más rápido",
+            "Para exigirle controles automáticos",
+            "Para ocultarlo",
+            "Para no respaldarlo"
+          ],
+          "correct": 1,
+          "explanation": "Un validador comprueba cifrado y acceso.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 22 Cumplimiento en la nube: responsabilidad compartida, regiones y residencia",
+          "sourceUrl": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+        },
+        {
+          "statement": "¿Qué debe verificar el pipeline en un recurso con datos personales?",
+          "options": [
+            "La hora",
+            "El nombre del autor",
+            "El color del diagrama",
+            "Cifrado y ausencia de acceso público"
+          ],
+          "correct": 3,
+          "explanation": "Antes de desplegar, no después.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 22 Cumplimiento en la nube: responsabilidad compartida, regiones y residencia",
+          "sourceUrl": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+        },
+        {
+          "statement": "Pegas el correo de un cliente en un asistente de IA. ¿Qué has hecho?",
+          "options": [
+            "Comunicar un dato a un tercero",
+            "Anonimizarlo",
+            "Nada: es un chat",
+            "Una prueba local"
+          ],
+          "correct": 0,
+          "explanation": "Aplican finalidad, contrato y seguridad.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 23 Privacidad e inteligencia artificial: qué no pegar en un asistente"
+        },
+        {
+          "statement": "¿Cómo pides ayuda con un log real?",
+          "options": [
+            "Con el log completo",
+            "Con una foto del log",
+            "Con marcadores en lugar de datos",
+            "Con la clave incluida"
+          ],
+          "correct": 2,
+          "explanation": "Deja solo lo que explica el problema.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 23 Privacidad e inteligencia artificial: qué no pegar en un asistente"
+        },
+        {
+          "statement": "Pegaste por error datos de clientes. ¿Qué haces?",
+          "options": [
+            "Borrar el chat y callar",
+            "Esperar a que alguien pregunte",
+            "Reportarlo de inmediato",
+            "Cambiar de cuenta"
+          ],
+          "correct": 2,
+          "explanation": "Reportar pronto permite contener.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 23 Privacidad e inteligencia artificial: qué no pegar en un asistente"
+        },
+        {
+          "statement": "¿Qué hace un filtro previo en el editor?",
+          "options": [
+            "Traduce el código",
+            "Detecta datos antes de enviarlos",
+            "Mejora la respuesta",
+            "Garantiza que nada se filtra"
+          ],
+          "correct": 1,
+          "explanation": "Ayuda, pero no reconoce todo.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 23 Privacidad e inteligencia artificial: qué no pegar en un asistente"
+        },
+        {
+          "statement": "¿Qué define si puedes usar una herramienta de IA con datos de la empresa?",
+          "options": [
+            "Que esté aprobada para esa clase de dato",
+            "Que responda bien",
+            "Que sea gratuita",
+            "Que sea popular"
+          ],
+          "correct": 0,
+          "explanation": "La clasificación decide.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 23 Privacidad e inteligencia artificial: qué no pegar en un asistente"
+        },
+        {
+          "statement": "¿Por qué capacitar por rol?",
+          "options": [
+            "Es obligatorio en ISO 9001",
+            "Es más barato",
+            "Para que dure menos",
+            "Cada rol decide cosas distintas"
+          ],
+          "correct": 3,
+          "explanation": "Soporte, desarrollo y ventas tienen riesgos propios.",
+          "difficulty": 1,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 24 Cultura, capacitación y proyecto integrador: un programa de cumplimiento"
+        },
+        {
+          "statement": "Riesgo 4, esfuerzo 2 y dos niveles por subir. Con prioridad = brecha × riesgo / esfuerzo, ¿cuánto da?",
+          "options": [
+            "8",
+            "2",
+            "4",
+            "16"
+          ],
+          "correct": 2,
+          "explanation": "2 × 4 / 2.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 24 Cultura, capacitación y proyecto integrador: un programa de cumplimiento"
+        },
+        {
+          "statement": "¿Qué cultura ayuda a detectar incidentes antes?",
+          "options": [
+            "La que agradece los reportes",
+            "La que los oculta al cliente",
+            "La que no habla de ellos",
+            "La que castiga el error"
+          ],
+          "correct": 0,
+          "explanation": "El miedo retrasa el aviso.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 24 Cultura, capacitación y proyecto integrador: un programa de cumplimiento"
+        },
+        {
+          "statement": "¿Qué prueba que el plan de incidentes funciona?",
+          "options": [
+            "Un curso en línea",
+            "Un simulacro",
+            "Un documento firmado",
+            "Un presupuesto"
+          ],
+          "correct": 1,
+          "explanation": "Se mide el tiempo y se corrigen fallas.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 24 Cultura, capacitación y proyecto integrador: un programa de cumplimiento"
+        },
+        {
+          "statement": "¿Cuándo termina un programa de cumplimiento?",
+          "options": [
+            "Al obtener un sello",
+            "Al primer año",
+            "Al publicar la política",
+            "Nunca: se revisa y mejora"
+          ],
+          "correct": 3,
+          "explanation": "Cambian los datos, los sistemas y las normas.",
+          "difficulty": 2,
+          "source": "Privacidad y cumplimiento desde cero · Cap. 24 Cultura, capacitación y proyecto integrador: un programa de cumplimiento"
+        }
+      ]
+    }
+  ]
+}

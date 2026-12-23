@@ -1,0 +1,1670 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Ciberseguridad desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "Alguien alteró el precio de un producto sin permiso. ¿Qué propiedad se perdió?",
+          "options": [
+            "Disponibilidad",
+            "Integridad",
+            "Confidencialidad",
+            "Trazabilidad"
+          ],
+          "correct": 1,
+          "explanation": "Un dato filtrado afecta la confidencialidad; una API caída, la disponibilidad.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 01 Qué es proteger un sistema"
+        },
+        {
+          "statement": "¿Qué es una vulnerabilidad?",
+          "options": [
+            "El daño económico causado",
+            "Quien intenta atacar",
+            "Una debilidad que puede aprovecharse",
+            "Un control de seguridad"
+          ],
+          "correct": 2,
+          "explanation": "La amenaza es quien o lo que aprovecha esa debilidad.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 01 Qué es proteger un sistema"
+        },
+        {
+          "statement": "Un riesgo baja 9 puntos con una hora de trabajo y otro baja 10 con dos semanas. ¿Cuál suele ir primero?",
+          "options": [
+            "El de una hora",
+            "El de dos semanas",
+            "Los dos a la vez, siempre",
+            "Ninguno"
+          ],
+          "correct": 0,
+          "explanation": "Se mira el costo por punto reducido; el otro se planifica.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 01 Qué es proteger un sistema"
+        },
+        {
+          "statement": "¿Cómo se estima un riesgo de forma sencilla?",
+          "options": [
+            "Costo más tiempo",
+            "Usuarios por servidores",
+            "Amenazas menos controles",
+            "Probabilidad por impacto"
+          ],
+          "correct": 3,
+          "explanation": "Después se reduce, acepta, transfiere o evita.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 01 Qué es proteger un sistema"
+        },
+        {
+          "statement": "¿Qué idea describe la defensa en profundidad?",
+          "options": [
+            "Varias capas independientes",
+            "Un firewall muy potente",
+            "Una auditoría final",
+            "Una clave muy larga"
+          ],
+          "correct": 0,
+          "explanation": "Si una falla, las demás contienen el daño.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 01 Qué es proteger un sistema"
+        },
+        {
+          "statement": "¿Qué es una frontera de confianza?",
+          "options": [
+            "El borde físico del centro de datos",
+            "El paso entre zonas de distinta confianza",
+            "La fecha de caducidad de una clave",
+            "El límite de usuarios de un plan"
+          ],
+          "correct": 1,
+          "explanation": "Por ejemplo, entre el navegador y la API.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 02 Modelado de amenazas",
+          "sourceUrl": "https://owasp.org/www-community/Threat_Modeling"
+        },
+        {
+          "statement": "En STRIDE, usar el token de otra persona es…",
+          "options": [
+            "Repudio",
+            "Manipulación",
+            "Denegación de servicio",
+            "Suplantación"
+          ],
+          "correct": 3,
+          "explanation": "Cambiar un monto en tránsito sería manipulación.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 02 Modelado de amenazas",
+          "sourceUrl": "https://owasp.org/www-community/Threat_Modeling"
+        },
+        {
+          "statement": "En un árbol de ataque, un nodo OR tiene hojas de costo 8 y 5. ¿Cuánto le cuesta al atacante?",
+          "options": [
+            "8",
+            "40",
+            "5",
+            "13"
+          ],
+          "correct": 2,
+          "explanation": "Con OR elige la más barata; con AND tendría que sumar 13.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 02 Modelado de amenazas",
+          "sourceUrl": "https://owasp.org/www-community/Threat_Modeling"
+        },
+        {
+          "statement": "¿Cuándo conviene revisar el modelo de amenazas?",
+          "options": [
+            "Solo antes del primer lanzamiento",
+            "Cada diez años",
+            "Solo tras un ataque",
+            "Cuando cambia el diseño"
+          ],
+          "correct": 3,
+          "explanation": "Un modelo desactualizado no refleja el sistema real.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 02 Modelado de amenazas",
+          "sourceUrl": "https://owasp.org/www-community/Threat_Modeling"
+        },
+        {
+          "statement": "¿Cómo debería terminar cada hallazgo del modelado?",
+          "options": [
+            "En un gráfico",
+            "En una acción con responsable",
+            "En una nota sin fecha",
+            "En una reunión más"
+          ],
+          "correct": 1,
+          "explanation": "Listar amenazas sin asignarlas no reduce riesgo.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 02 Modelado de amenazas",
+          "sourceUrl": "https://owasp.org/www-community/Threat_Modeling"
+        },
+        {
+          "statement": "¿Cuál es el origen de https://app.example.test:8443/inicio?",
+          "options": [
+            "https, app.example.test y 8443",
+            "app.example.test/inicio",
+            "Solo app.example.test",
+            "example.test y 8443"
+          ],
+          "correct": 0,
+          "explanation": "Origen es esquema, host y puerto; la ruta no cuenta.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 03 La web por dentro",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/CORS"
+        },
+        {
+          "statement": "¿Qué consigue el atributo HttpOnly en una cookie?",
+          "options": [
+            "Que viaje solo por HTTP sin cifrar",
+            "Que no caduque",
+            "Que JavaScript no pueda leerla",
+            "Que no se envíe al servidor"
+          ],
+          "correct": 2,
+          "explanation": "Limita el robo de sesión por XSS.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 03 La web por dentro",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/CORS"
+        },
+        {
+          "statement": "¿Por qué validar un origen con startsWith es inseguro?",
+          "options": [
+            "No admite https",
+            "startsWith distingue mayúsculas",
+            "app.example.test.otro.test también pasa",
+            "Es demasiado lento"
+          ],
+          "correct": 2,
+          "explanation": "Compara el origen completo con una lista cerrada.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 03 La web por dentro",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/CORS"
+        },
+        {
+          "statement": "Tu servicio descarga una imagen de una URL que da el usuario. ¿Qué ataque hay que prevenir?",
+          "options": [
+            "CSRF",
+            "Clickjacking",
+            "Fuerza bruta",
+            "SSRF"
+          ],
+          "correct": 3,
+          "explanation": "El servidor podría acceder a recursos internos; limita destinos y bloquea IP internas.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 03 La web por dentro",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/CORS"
+        },
+        {
+          "statement": "¿CORS impide que un script fuera del navegador llame a tu API?",
+          "options": [
+            "Solo si no hay cookies",
+            "No, solo lo aplican los navegadores",
+            "Sí, si se usa https",
+            "Sí, bloquea toda llamada externa"
+          ],
+          "correct": 1,
+          "explanation": "CORS no es autorización.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 03 La web por dentro",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/CORS"
+        },
+        {
+          "statement": "¿Qué es base64?",
+          "options": [
+            "Una codificación reversible sin clave",
+            "Un hash con sal",
+            "Un cifrado débil",
+            "Una firma digital"
+          ],
+          "correct": 0,
+          "explanation": "No protege nada: cualquiera la revierte.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 04 Criptografía para desarrolladores",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Para qué lleva cada contraseña una sal distinta?",
+          "options": [
+            "Para cifrar la base entera",
+            "Para que contraseñas iguales den hashes distintos",
+            "Para poder recuperar la contraseña",
+            "Para acortar el hash"
+          ],
+          "correct": 1,
+          "explanation": "También inutiliza las tablas precalculadas.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 04 Criptografía para desarrolladores",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué algoritmo es adecuado para guardar contraseñas?",
+          "options": [
+            "AES-GCM",
+            "MD5",
+            "Argon2",
+            "SHA-1"
+          ],
+          "correct": 2,
+          "explanation": "Se necesita un hash lento y con sal; bcrypt y scrypt también sirven.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 04 Criptografía para desarrolladores",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Por qué comparar una firma HMAC en tiempo constante?",
+          "options": [
+            "Consume menos memoria",
+            "El operador === no admite texto largo",
+            "La firma caduca al comparar",
+            "La duración de la comparación da pistas"
+          ],
+          "correct": 3,
+          "explanation": "Una comparación que se detiene al primer fallo revela cuánto acertó.",
+          "difficulty": 3,
+          "source": "Ciberseguridad desde cero · Cap. 04 Criptografía para desarrolladores",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué usarías para generar un token secreto?",
+          "options": [
+            "Un generador criptográfico",
+            "Math.random()",
+            "Un contador",
+            "La hora en milisegundos"
+          ],
+          "correct": 0,
+          "explanation": "Lo predecible puede adivinarse.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 04 Criptografía para desarrolladores",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué responde la autenticación?",
+          "options": [
+            "Desde dónde te conectas",
+            "Quién eres",
+            "Qué puedes hacer",
+            "Cuánto dura la sesión"
+          ],
+          "correct": 1,
+          "explanation": "Qué puedes hacer lo decide la autorización.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 05 Autenticación y sesiones",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Por qué el login muestra un error genérico?",
+          "options": [
+            "Para no revelar qué cuentas existen",
+            "Para ahorrar traducciones",
+            "Porque el servidor no sabe la causa",
+            "Para que el usuario reintente menos"
+          ],
+          "correct": 0,
+          "explanation": "Mensajes distintos permiten enumerar usuarios.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 05 Autenticación y sesiones",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Cuándo convienen las sesiones en el servidor sobre un JWT?",
+          "options": [
+            "Si no usas HTTPS",
+            "Si no tienes base de datos",
+            "Si necesitas revocar al instante",
+            "Si el token debe ser público"
+          ],
+          "correct": 2,
+          "explanation": "Un JWT ya emitido vale hasta que vence, salvo que agregues una lista de revocación.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 05 Autenticación y sesiones",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿De dónde salen las claves para verificar un token de Cognito?",
+          "options": [
+            "Del propio token",
+            "Del cuerpo de la solicitud",
+            "Del navegador",
+            "Del JWKS del emisor"
+          ],
+          "correct": 3,
+          "explanation": "Además se comprueban emisor, cliente, expiración y uso.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 05 Autenticación y sesiones",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué frena los intentos masivos de contraseña?",
+          "options": [
+            "Limitar los intentos",
+            "Un mensaje más claro",
+            "Un token más largo",
+            "Guardar la sesión en localStorage"
+          ],
+          "correct": 0,
+          "explanation": "Y un segundo factor reduce el valor de una contraseña robada.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 05 Autenticación y sesiones",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Dónde se decide la autorización?",
+          "options": [
+            "En el navegador",
+            "En el menú de la app",
+            "Solo al iniciar sesión",
+            "En el servidor, en cada solicitud"
+          ],
+          "correct": 3,
+          "explanation": "El cliente puede modificarse.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 06 Autorización",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué es un IDOR?",
+          "options": [
+            "Un cifrado mal configurado",
+            "Un token vencido",
+            "Acceder a un objeto ajeno cambiando su id",
+            "Un error de memoria"
+          ],
+          "correct": 2,
+          "explanation": "Se corrige comprobando la pertenencia en cada acceso.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 06 Autorización",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Por qué responder 404 en lugar de 403 ante un recurso ajeno?",
+          "options": [
+            "Porque es más rápido",
+            "Para no confirmar que existe",
+            "Para que el usuario reintente",
+            "Porque 403 está obsoleto"
+          ],
+          "correct": 1,
+          "explanation": "Un 403 revela que ese id es válido.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 06 Autorización",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué es el mínimo privilegio?",
+          "options": [
+            "Dar solo los permisos necesarios",
+            "Que nadie tenga permisos",
+            "Tener un único administrador",
+            "Dar permisos por antigüedad"
+          ],
+          "correct": 0,
+          "explanation": "Y solo durante el tiempo necesario.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 06 Autorización",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué consulta aplica la pertenencia del pedido?",
+          "options": [
+            "WHERE dueno_id IS NOT NULL",
+            "WHERE id = ? LIMIT 1",
+            "WHERE id = ?",
+            "WHERE id = ? AND dueno_id = ?"
+          ],
+          "correct": 3,
+          "explanation": "dueno_id sale del token validado, no del cuerpo.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 06 Autorización",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué es validar con una lista de permitidos?",
+          "options": [
+            "Permitir todo y registrar",
+            "Bloquear palabras peligrosas",
+            "Definir lo válido y rechazar lo demás",
+            "Pedir permiso al usuario"
+          ],
+          "correct": 2,
+          "explanation": "Las listas negras siempre olvidan algún caso.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 07 Validación de entradas y salidas",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Cuál es la defensa principal contra la inyección SQL?",
+          "options": [
+            "Validar en el navegador",
+            "Consultas parametrizadas",
+            "Bloquear la palabra DROP",
+            "Ocultar los errores"
+          ],
+          "correct": 1,
+          "explanation": "El valor nunca se interpreta como instrucción.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 07 Validación de entradas y salidas",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+        },
+        {
+          "statement": "El usuario elige la columna de orden. ¿Cómo la usas con seguridad?",
+          "options": [
+            "Convirtiéndola a minúsculas",
+            "Pasándola como parámetro ?",
+            "Poniéndola entre comillas",
+            "Comparándola con una lista cerrada"
+          ],
+          "correct": 3,
+          "explanation": "Los parámetros representan valores, no identificadores.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 07 Validación de entradas y salidas",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿De qué depende cómo escapar un dato al mostrarlo?",
+          "options": [
+            "Del tamaño del dato",
+            "Del contexto de salida",
+            "De quién lo escribió",
+            "De la base de datos"
+          ],
+          "correct": 1,
+          "explanation": "HTML, atributo, URL y JavaScript se escapan distinto.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 07 Validación de entradas y salidas",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+        },
+        {
+          "statement": "Los comentarios deben permitir negrita. ¿Qué opción es razonable?",
+          "options": [
+            "innerHTML directo",
+            "Permitir cualquier HTML con CSP",
+            "Saneado con lista de etiquetas permitidas",
+            "Quitar la palabra script"
+          ],
+          "correct": 2,
+          "explanation": "O un Markdown limitado; la CSP queda como segunda capa.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 07 Validación de entradas y salidas",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué amenaza de STRIDE es que alguien niegue haber hecho una acción?",
+          "options": [
+            "Repudio",
+            "Suplantación",
+            "Divulgación de información",
+            "Elevación de privilegios"
+          ],
+          "correct": 0,
+          "explanation": "Se mitiga con auditoría.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 08 Proyecto integrador: modelo de amenazas y checklist de una API pequeña"
+        },
+        {
+          "statement": "¿Qué hace útil a una checklist de seguridad?",
+          "options": [
+            "Que cada punto pueda comprobarse",
+            "Que sea lo más larga posible",
+            "Que no cambie nunca",
+            "Que solo la vea el auditor"
+          ],
+          "correct": 0,
+          "explanation": "Marcar «cumple» sin evidencia no dice nada.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 08 Proyecto integrador: modelo de amenazas y checklist de una API pequeña"
+        },
+        {
+          "statement": "¿Qué prueba previene una regresión de IDOR?",
+          "options": [
+            "El inicio carga en 1 s",
+            "Crear un pedido devuelve 201",
+            "Leer un pedido ajeno devuelve 404",
+            "Leer un pedido propio devuelve 200"
+          ],
+          "correct": 2,
+          "explanation": "La prueba debe ejercitar el acceso que se quiere impedir.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 08 Proyecto integrador: modelo de amenazas y checklist de una API pequeña"
+        },
+        {
+          "statement": "¿Qué deberían registrar las rutas que modifican datos?",
+          "options": [
+            "La contraseña del usuario",
+            "Nada, por rendimiento",
+            "El cuerpo completo con secretos",
+            "Una entrada de auditoría"
+          ],
+          "correct": 3,
+          "explanation": "Quién, qué, cuándo y con qué resultado.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 08 Proyecto integrador: modelo de amenazas y checklist de una API pequeña"
+        },
+        {
+          "statement": "¿Con qué criterio se ordenan los hallazgos?",
+          "options": [
+            "Por fecha de creación",
+            "Por riesgo",
+            "Por quién los encontró",
+            "Por orden alfabético"
+          ],
+          "correct": 1,
+          "explanation": "Primero lo probable y dañino.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 08 Proyecto integrador: modelo de amenazas y checklist de una API pequeña"
+        }
+      ]
+    },
+    {
+      "name": "Ciberseguridad desde cero · Nivel 2 Aplicaciones seguras",
+      "questions": [
+        {
+          "statement": "¿A qué categoría de OWASP pertenece un IDOR?",
+          "options": [
+            "Fallos criptográficos",
+            "Componentes vulnerables",
+            "Control de acceso roto",
+            "Registro insuficiente"
+          ],
+          "correct": 2,
+          "explanation": "Es A01, la primera de la lista.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 09 OWASP Top 10 web",
+          "sourceUrl": "https://owasp.org/www-project-top-ten/"
+        },
+        {
+          "statement": "¿Por qué path.join(BASE, nombre) no evita el recorrido de rutas?",
+          "options": [
+            "Con .. el resultado puede salir de BASE",
+            "Solo funciona en Linux",
+            "path.join no acepta variables",
+            "Cambia la extensión"
+          ],
+          "correct": 0,
+          "explanation": "Resuelve la ruta y comprueba que siga dentro de BASE.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 09 OWASP Top 10 web",
+          "sourceUrl": "https://owasp.org/www-project-top-ten/"
+        },
+        {
+          "statement": "¿Qué es el OWASP Top 10?",
+          "options": [
+            "Una norma legal obligatoria",
+            "Un escáner de código",
+            "Una lista completa de requisitos",
+            "Una lista de riesgos frecuentes"
+          ],
+          "correct": 3,
+          "explanation": "Sirve para revisar; no lo cubre todo.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 09 OWASP Top 10 web",
+          "sourceUrl": "https://owasp.org/www-project-top-ten/"
+        },
+        {
+          "statement": "En EC2, ¿qué dificulta robar credenciales mediante SSRF?",
+          "options": [
+            "Abrir el grupo de seguridad",
+            "Exigir IMDSv2",
+            "Desactivar los logs",
+            "Usar HTTP sin cifrar"
+          ],
+          "correct": 1,
+          "explanation": "Requiere un token de sesión para consultar los metadatos.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 09 OWASP Top 10 web",
+          "sourceUrl": "https://owasp.org/www-project-top-ten/"
+        },
+        {
+          "statement": "Corriges un path traversal en un endpoint. ¿Qué sigue?",
+          "options": [
+            "Cerrar el caso",
+            "Buscar el mismo patrón en los demás",
+            "Cambiar de framework",
+            "Quitar los logs"
+          ],
+          "correct": 1,
+          "explanation": "El mismo error suele repetirse.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 09 OWASP Top 10 web",
+          "sourceUrl": "https://owasp.org/www-project-top-ten/"
+        },
+        {
+          "statement": "¿Qué código HTTP significa «demasiadas solicitudes»?",
+          "options": [
+            "500",
+            "401",
+            "429",
+            "404"
+          ],
+          "correct": 2,
+          "explanation": "Suele acompañarse de la cabecera Retry-After.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 10 Seguridad de APIs",
+          "sourceUrl": "https://owasp.org/API-Security/"
+        },
+        {
+          "statement": "¿Qué es la asignación masiva?",
+          "options": [
+            "Asignar demasiada memoria",
+            "Dar un mismo rol a todos",
+            "Crear muchos usuarios a la vez",
+            "Copiar campos del cliente que no debía aceptar"
+          ],
+          "correct": 3,
+          "explanation": "Por ejemplo, aceptar esAdmin en el cuerpo.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 10 Seguridad de APIs",
+          "sourceUrl": "https://owasp.org/API-Security/"
+        },
+        {
+          "statement": "¿Por qué limitar por usuario y no solo por IP?",
+          "options": [
+            "Muchos comparten IP y otros la cambian",
+            "La IP es secreta",
+            "IPv6 no permite límites",
+            "La IP nunca cambia"
+          ],
+          "correct": 0,
+          "explanation": "Una oficina entera puede salir por una sola IP.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 10 Seguridad de APIs",
+          "sourceUrl": "https://owasp.org/API-Security/"
+        },
+        {
+          "statement": "¿Qué debe devolver la API sobre un usuario?",
+          "options": [
+            "Solo los campos definidos",
+            "El registro completo de la base",
+            "Lo que pida el cliente",
+            "Todo menos la contraseña"
+          ],
+          "correct": 0,
+          "explanation": "Una forma explícita evita filtrar columnas nuevas.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 10 Seguridad de APIs",
+          "sourceUrl": "https://owasp.org/API-Security/"
+        },
+        {
+          "statement": "¿Cómo proteges una exportación costosa?",
+          "options": [
+            "Haciéndola pública",
+            "Con cola, límite por usuario y tamaño máximo",
+            "Con un timeout más largo",
+            "Escondiendo el botón"
+          ],
+          "correct": 1,
+          "explanation": "Y autorización fuerte con auditoría.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 10 Seguridad de APIs",
+          "sourceUrl": "https://owasp.org/API-Security/"
+        },
+        {
+          "statement": "Se subió una clave a Git y se borró el commit. ¿Qué falta hacer?",
+          "options": [
+            "Cambiar el nombre del repositorio",
+            "Nada más",
+            "Rotar la clave",
+            "Cifrar el historial"
+          ],
+          "correct": 2,
+          "explanation": "Pudo copiarse mientras estuvo expuesta.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 11 Secretos y configuración",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Cuál de estos es un secreto?",
+          "options": [
+            "El nombre de una tabla",
+            "La región",
+            "El nivel de log",
+            "La contraseña de la base"
+          ],
+          "correct": 3,
+          "explanation": "Lo demás es configuración.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 11 Secretos y configuración",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué se gana guardando el ARN del secreto en la variable y no su valor?",
+          "options": [
+            "El secreto deja de caducar",
+            "La función no necesita permisos",
+            "No queda expuesto y rota sin desplegar",
+            "El valor se carga más rápido"
+          ],
+          "correct": 2,
+          "explanation": "La función lo lee del gestor cuando lo necesita.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 11 Secretos y configuración",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Cómo rotas una contraseña de base de datos sin cortes?",
+          "options": [
+            "Cambiándola en hora pico",
+            "Reiniciando la base",
+            "Borrando la anterior primero",
+            "Con dos credenciales válidas durante el cambio"
+          ],
+          "correct": 3,
+          "explanation": "Se prueba la nueva y luego se desactiva la vieja.",
+          "difficulty": 3,
+          "source": "Ciberseguridad desde cero · Cap. 11 Secretos y configuración",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué ayuda a que un secreto no llegue al repositorio?",
+          "options": [
+            "Una rama privada",
+            "Un escaneo antes de confirmar",
+            "Un nombre de archivo raro",
+            "Un commit más corto"
+          ],
+          "correct": 1,
+          "explanation": "La detección temprana evita tener que rotar.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 11 Secretos y configuración",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué fija package-lock.json?",
+          "options": [
+            "La versión e integridad de cada paquete",
+            "La versión del sistema operativo",
+            "Las variables de entorno",
+            "Los permisos del repositorio"
+          ],
+          "correct": 0,
+          "explanation": "Se versiona junto con el código.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 12 Dependencias y cadena de suministro",
+          "sourceUrl": "https://docs.npmjs.com/cli/commands/npm-ci"
+        },
+        {
+          "statement": "¿Qué comando conviene en el pipeline?",
+          "options": [
+            "npm install",
+            "npm ci",
+            "npm audit fix --force",
+            "npm update"
+          ],
+          "correct": 1,
+          "explanation": "Instala exactamente lo que dice el archivo de bloqueo.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 12 Dependencias y cadena de suministro",
+          "sourceUrl": "https://docs.npmjs.com/cli/commands/npm-ci"
+        },
+        {
+          "statement": "¿Por qué preocupa un script postinstall?",
+          "options": [
+            "Solo corre en producción",
+            "Impide actualizar",
+            "Borra package-lock.json",
+            "Se ejecuta al instalar, con tus permisos"
+          ],
+          "correct": 3,
+          "explanation": "Es código ajeno que corre antes de revisarlo.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 12 Dependencias y cadena de suministro",
+          "sourceUrl": "https://docs.npmjs.com/cli/commands/npm-ci"
+        },
+        {
+          "statement": "¿Qué es la confusión de dependencias?",
+          "options": [
+            "Un ciclo entre módulos",
+            "Un lockfile desordenado",
+            "Instalar un paquete público que imita uno interno",
+            "Tener dos versiones de una librería"
+          ],
+          "correct": 2,
+          "explanation": "Usa un alcance propio apuntado a tu registro privado.",
+          "difficulty": 3,
+          "source": "Ciberseguridad desde cero · Cap. 12 Dependencias y cadena de suministro",
+          "sourceUrl": "https://docs.npmjs.com/cli/commands/npm-ci"
+        },
+        {
+          "statement": "Un aviso crítico afecta solo a una dependencia de pruebas. ¿Qué haces?",
+          "options": [
+            "Corregirlo pronto y confirmar que no se despliega",
+            "Ignorarlo para siempre",
+            "Detener producción",
+            "Quitar todas las pruebas"
+          ],
+          "correct": 0,
+          "explanation": "Es menos urgente que en producción, pero no se olvida.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 12 Dependencias y cadena de suministro",
+          "sourceUrl": "https://docs.npmjs.com/cli/commands/npm-ci"
+        },
+        {
+          "statement": "¿Qué es el rol de ejecución de una Lambda?",
+          "options": [
+            "El usuario que la creó",
+            "Su horario de ejecución",
+            "La lista de quién puede invocarla",
+            "Los permisos con los que actúa la función"
+          ],
+          "correct": 3,
+          "explanation": "Conviene uno por función.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 13 Seguridad de Lambdas y colas",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+        },
+        {
+          "statement": "¿Qué debe tolerar un consumidor si la entrega es «al menos una vez»?",
+          "options": [
+            "Mensajes repetidos",
+            "Mensajes sin cifrar",
+            "Mensajes sin remitente",
+            "Mensajes infinitos"
+          ],
+          "correct": 0,
+          "explanation": "Por eso el procesamiento debe ser idempotente.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 13 Seguridad de Lambdas y colas",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+        },
+        {
+          "statement": "¿Cuál es una buena clave de idempotencia para un pago?",
+          "options": [
+            "La hora de llegada",
+            "El id del pago",
+            "El id del entorno Lambda",
+            "Un número aleatorio nuevo"
+          ],
+          "correct": 1,
+          "explanation": "Debe ser igual en cada reintento.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 13 Seguridad de Lambdas y colas",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+        },
+        {
+          "statement": "¿Por qué hay que validar un evento que llega de una cola interna?",
+          "options": [
+            "Porque los eventos caducan",
+            "SQS cambia los mensajes",
+            "Otro productor pudo enviarlo mal",
+            "No hace falta"
+          ],
+          "correct": 2,
+          "explanation": "Que venga de dentro no lo hace confiable.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 13 Seguridad de Lambdas y colas",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+        },
+        {
+          "statement": "¿Qué problema trae un rol compartido por todas las funciones?",
+          "options": [
+            "Las colas pierden el orden",
+            "No se pueden ver los logs",
+            "Un fallo en una expone los permisos de todas",
+            "Las funciones se vuelven más lentas"
+          ],
+          "correct": 2,
+          "explanation": "Con roles separados, el daño queda acotado.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 13 Seguridad de Lambdas y colas",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+        },
+        {
+          "statement": "¿Cuál de estos es un dato personal?",
+          "options": [
+            "El correo de una persona",
+            "La versión de la app",
+            "El total de ventas",
+            "El número de pedidos del día"
+          ],
+          "correct": 0,
+          "explanation": "Identifica a alguien.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 14 Datos y bases de datos"
+        },
+        {
+          "statement": "¿Por qué la app no debe usar el usuario administrador de la base?",
+          "options": [
+            "Es más lento",
+            "Una inyección daría control total",
+            "Caduca cada día",
+            "No admite conexiones cifradas"
+          ],
+          "correct": 1,
+          "explanation": "Con permisos mínimos el daño se limita.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 14 Datos y bases de datos"
+        },
+        {
+          "statement": "¿Qué aporta el dato autenticado adicional (AAD) al cifrar un campo?",
+          "options": [
+            "Permite buscar por texto",
+            "Elimina la necesidad de clave",
+            "Hace el cifrado más corto",
+            "Liga el valor cifrado a su contexto"
+          ],
+          "correct": 3,
+          "explanation": "Si alguien mueve el valor a otra fila, el descifrado falla.",
+          "difficulty": 3,
+          "source": "Ciberseguridad desde cero · Cap. 14 Datos y bases de datos"
+        },
+        {
+          "statement": "¿Cómo buscas por documento si el campo está cifrado?",
+          "options": [
+            "Guardando también un HMAC del documento",
+            "Guardando el documento en claro al lado",
+            "Usando siempre el mismo IV",
+            "Descifrando toda la tabla"
+          ],
+          "correct": 0,
+          "explanation": "Se busca por el HMAC, calculado con otra clave.",
+          "difficulty": 3,
+          "source": "Ciberseguridad desde cero · Cap. 14 Datos y bases de datos"
+        },
+        {
+          "statement": "¿Cuándo sabes que un respaldo sirve?",
+          "options": [
+            "Cuando terminó sin error",
+            "Cuando está cifrado",
+            "Cuando pesa lo esperado",
+            "Cuando probaste restaurarlo"
+          ],
+          "correct": 3,
+          "explanation": "Un respaldo que nunca se restauró es una suposición.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 14 Datos y bases de datos"
+        },
+        {
+          "statement": "¿Qué protege un guard de Angular?",
+          "options": [
+            "Las cookies",
+            "La navegación en el cliente, no los datos",
+            "Los datos del servidor",
+            "La base de datos"
+          ],
+          "correct": 1,
+          "explanation": "La API debe autorizar cada solicitud.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 15 Seguridad del front Angular",
+          "sourceUrl": "https://angular.dev/best-practices/security"
+        },
+        {
+          "statement": "¿Para qué sirve un nonce en la CSP?",
+          "options": [
+            "Permite cualquier script en línea",
+            "Evita que caduque la sesión",
+            "Autoriza solo los scripts que lo llevan",
+            "Cifra los scripts"
+          ],
+          "correct": 2,
+          "explanation": "Debe ser impredecible y distinto en cada respuesta.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 15 Seguridad del front Angular",
+          "sourceUrl": "https://angular.dev/best-practices/security"
+        },
+        {
+          "statement": "Si la sesión va en una cookie, ¿qué defensa adicional necesitas?",
+          "options": [
+            "Contra spam",
+            "Contra CSRF",
+            "Contra ataques de diccionario",
+            "Contra errores 404"
+          ],
+          "correct": 1,
+          "explanation": "El navegador adjunta la cookie de forma automática.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 15 Seguridad del front Angular",
+          "sourceUrl": "https://angular.dev/best-practices/security"
+        },
+        {
+          "statement": "El parámetro next decide a dónde ir tras el login. ¿Qué validas?",
+          "options": [
+            "Que no esté vacío",
+            "Que sea corto",
+            "Que sea una ruta interna",
+            "Que tenga https"
+          ],
+          "correct": 2,
+          "explanation": "Si no, tienes una redirección abierta.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 15 Seguridad del front Angular",
+          "sourceUrl": "https://angular.dev/best-practices/security"
+        },
+        {
+          "statement": "¿Dónde es peor guardar un token en una SPA?",
+          "options": [
+            "En localStorage",
+            "En una cookie HttpOnly",
+            "En el servidor",
+            "En memoria"
+          ],
+          "correct": 0,
+          "explanation": "Cualquier XSS lo puede leer y persiste.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 15 Seguridad del front Angular",
+          "sourceUrl": "https://angular.dev/best-practices/security"
+        },
+        {
+          "statement": "¿Qué dato no debe aparecer nunca en un log?",
+          "options": [
+            "La hora del evento",
+            "El nombre del servicio",
+            "El código de respuesta",
+            "Un token de sesión"
+          ],
+          "correct": 3,
+          "explanation": "Tampoco contraseñas, claves ni documentos completos.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 16 Registro y detección",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Para qué sirve un identificador de correlación?",
+          "options": [
+            "Para numerar las líneas",
+            "Para identificar al atacante",
+            "Para seguir una solicitud entre servicios",
+            "Para cifrar los logs"
+          ],
+          "correct": 2,
+          "explanation": "Acompaña a la solicitud en todo su recorrido.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 16 Registro y detección",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Cómo ayuda el JSON contra la inyección en logs?",
+          "options": [
+            "Escapa saltos de línea y comillas",
+            "Cifra el contenido",
+            "Borra los datos del usuario",
+            "Impide leer el archivo"
+          ],
+          "correct": 0,
+          "explanation": "El dato no puede fabricar una línea falsa.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 16 Registro y detección",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Qué hace accionable a una alerta?",
+          "options": [
+            "Que salte con cada error",
+            "Que suene más fuerte",
+            "Que se envíe a todos",
+            "Que quien la recibe sabe qué hacer"
+          ],
+          "correct": 3,
+          "explanation": "Las que nadie sabe atender se ignoran.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 16 Registro y detección",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        },
+        {
+          "statement": "¿Cómo reduces falsos positivos en una alerta de cuenta anómala?",
+          "options": [
+            "Desactivándola de noche",
+            "Ajustando el umbral con datos históricos",
+            "Quitando las señales",
+            "Avisando una vez al año"
+          ],
+          "correct": 1,
+          "explanation": "Y documentando las excepciones conocidas.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 16 Registro y detección",
+          "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        }
+      ]
+    },
+    {
+      "name": "Ciberseguridad desde cero · Nivel 3 Sistemas y equipo",
+      "questions": [
+        {
+          "statement": "¿Qué analiza una herramienta SAST?",
+          "options": [
+            "El código sin ejecutarlo",
+            "La aplicación en marcha",
+            "Las dependencias publicadas",
+            "El tráfico de red"
+          ],
+          "correct": 0,
+          "explanation": "DAST prueba en ejecución y SCA revisa dependencias.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 17 Pruebas de seguridad defensivas",
+          "sourceUrl": "https://owasp.org/www-project-web-security-testing-guide/"
+        },
+        {
+          "statement": "¿Por qué cada fallo corregido merece una prueba?",
+          "options": [
+            "Para aumentar la cobertura sin más",
+            "Para culpar al autor",
+            "Para que no vuelva",
+            "Para ocultarlo"
+          ],
+          "correct": 2,
+          "explanation": "Es una prueba de regresión.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 17 Pruebas de seguridad defensivas",
+          "sourceUrl": "https://owasp.org/www-project-web-security-testing-guide/"
+        },
+        {
+          "statement": "¿Qué valor incluirías en un corpus para un campo de cantidad?",
+          "options": [
+            "2",
+            "-1",
+            "10",
+            "5"
+          ],
+          "correct": 1,
+          "explanation": "Interesan los límites y lo raro: negativos, 1e9 o texto.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 17 Pruebas de seguridad defensivas",
+          "sourceUrl": "https://owasp.org/www-project-web-security-testing-guide/"
+        },
+        {
+          "statement": "¿Qué se necesita antes de probar la seguridad de un sistema?",
+          "options": [
+            "El código impreso",
+            "Solo una herramienta",
+            "Un fin de semana",
+            "Autorización y un ambiente acordado"
+          ],
+          "correct": 3,
+          "explanation": "Sin permiso, probar es atacar.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 17 Pruebas de seguridad defensivas",
+          "sourceUrl": "https://owasp.org/www-project-web-security-testing-guide/"
+        },
+        {
+          "statement": "¿Qué tipo de fallo suelen pasar por alto los escáneres?",
+          "options": [
+            "Las versiones viejas",
+            "Las cabeceras ausentes",
+            "Los de lógica de negocio",
+            "Las claves en el código"
+          ],
+          "correct": 2,
+          "explanation": "Por eso hace falta la revisión humana.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 17 Pruebas de seguridad defensivas",
+          "sourceUrl": "https://owasp.org/www-project-web-security-testing-guide/"
+        },
+        {
+          "statement": "¿Qué define el alcance de una auditoría?",
+          "options": [
+            "Quién tuvo la culpa",
+            "Qué se revisa y qué queda fuera",
+            "La lista de correcciones",
+            "El precio del sistema"
+          ],
+          "correct": 1,
+          "explanation": "Incluye ambiente, fechas y autorización.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 18 Proyecto integrador: auditoría de un servicio serverless de ejemplo"
+        },
+        {
+          "statement": "¿Qué hace que un hallazgo sea de severidad alta?",
+          "options": [
+            "Es fácil de explotar y dañino",
+            "Afecta a código antiguo",
+            "Es difícil de describir",
+            "Lo encontró un externo"
+          ],
+          "correct": 0,
+          "explanation": "Se combinan explotabilidad e impacto.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 18 Proyecto integrador: auditoría de un servicio serverless de ejemplo"
+        },
+        {
+          "statement": "¿Qué no puede faltar en un hallazgo?",
+          "options": [
+            "El código completo",
+            "Una captura en color",
+            "El nombre del culpable",
+            "Evidencia"
+          ],
+          "correct": 3,
+          "explanation": "Con impacto, recomendación y prioridad.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 18 Proyecto integrador: auditoría de un servicio serverless de ejemplo"
+        },
+        {
+          "statement": "¿Qué se hace después de corregir un hallazgo?",
+          "options": [
+            "Bajar la severidad de los demás",
+            "Nada",
+            "Borrarlo del informe",
+            "Verificar la corrección"
+          ],
+          "correct": 3,
+          "explanation": "Una corrección sin comprobar es solo una intención.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 18 Proyecto integrador: auditoría de un servicio serverless de ejemplo"
+        },
+        {
+          "statement": "¿Cómo automatizas la regla «toda cola va cifrada»?",
+          "options": [
+            "Revisando la plantilla sintetizada en el pipeline",
+            "Con un cartel",
+            "Preguntando al equipo",
+            "Mirando la consola cada mes"
+          ],
+          "correct": 0,
+          "explanation": "Y fallando el pipeline si hay hallazgos altos.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 18 Proyecto integrador: auditoría de un servicio serverless de ejemplo"
+        },
+        {
+          "statement": "En infraestructura como código, ¿qué es la deriva?",
+          "options": [
+            "Un cambio de región",
+            "Lo desplegado difiere de lo declarado",
+            "Una versión vieja de CDK",
+            "El tiempo que tarda el despliegue"
+          ],
+          "correct": 1,
+          "explanation": "Suele venir de cambios manuales.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 19 Infraestructura como código segura",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+        },
+        {
+          "statement": "¿Por qué revisar la salida de cdk synth y no solo el TypeScript?",
+          "options": [
+            "Es más corta",
+            "Compila más rápido",
+            "Es la plantilla que se despliega",
+            "Contiene los secretos"
+          ],
+          "correct": 2,
+          "explanation": "El código puede generar algo distinto de lo que imaginas.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 19 Infraestructura como código segura",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+        },
+        {
+          "statement": "¿Qué regla mínima bloquearías en el pipeline?",
+          "options": [
+            "Permisos IAM con *",
+            "Comentarios en español",
+            "Más de una función",
+            "Nombres largos"
+          ],
+          "correct": 0,
+          "explanation": "También almacenamiento público y puertos de base abiertos.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 19 Infraestructura como código segura",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+        },
+        {
+          "statement": "¿Qué debe tener una excepción a una regla automática?",
+          "options": [
+            "Solo un comentario",
+            "Nada si es urgente",
+            "La firma del proveedor",
+            "Motivo, responsable y caducidad"
+          ],
+          "correct": 3,
+          "explanation": "Sin caducidad, lo temporal se vuelve permanente.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 19 Infraestructura como código segura",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+        },
+        {
+          "statement": "¿Qué permisos merece el rol de despliegue?",
+          "options": [
+            "Los del usuario raíz",
+            "Los que necesita para desplegar",
+            "Ninguno",
+            "Administrador total"
+          ],
+          "correct": 1,
+          "explanation": "Es un objetivo valioso: con él se cambia todo.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 19 Infraestructura como código segura",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+        },
+        {
+          "statement": "¿Para qué se usa la cuenta raíz de AWS?",
+          "options": [
+            "Para desplegar",
+            "Para el trabajo diario",
+            "Solo para las pocas tareas que la exigen",
+            "Para la app en producción"
+          ],
+          "correct": 2,
+          "explanation": "Protégela con MFA y usa roles para lo demás.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 20 Seguridad en AWS",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        },
+        {
+          "statement": "¿Por qué preferir roles a claves de larga duración?",
+          "options": [
+            "Sus credenciales caducan solas",
+            "No necesitan permisos",
+            "Funcionan sin red",
+            "Son más fáciles de recordar"
+          ],
+          "correct": 0,
+          "explanation": "Una clave larga filtrada sirve durante años.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 20 Seguridad en AWS",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        },
+        {
+          "statement": "¿Dónde conviene guardar los registros de CloudTrail de la organización?",
+          "options": [
+            "En el portátil del administrador",
+            "En la cuenta más usada",
+            "En un bucket público",
+            "En una cuenta de registros protegida"
+          ],
+          "correct": 3,
+          "explanation": "Quien comprometa una cuenta no debe poder borrarlos.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 20 Seguridad en AWS",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        },
+        {
+          "statement": "¿Qué servicio registra las llamadas a la API de AWS?",
+          "options": [
+            "KMS",
+            "CloudTrail",
+            "CloudFront",
+            "Route 53"
+          ],
+          "correct": 1,
+          "explanation": "Es la base para investigar un incidente.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 20 Seguridad en AWS",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        },
+        {
+          "statement": "¿Qué evita que un bucket se haga público por error?",
+          "options": [
+            "La replicación",
+            "El versionado",
+            "El bloqueo de acceso público",
+            "Un nombre difícil"
+          ],
+          "correct": 2,
+          "explanation": "Actívalo a nivel de cuenta.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 20 Seguridad en AWS",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        },
+        {
+          "statement": "¿Qué es un ataque de repetición?",
+          "options": [
+            "Probar muchas contraseñas",
+            "Inundar un servicio",
+            "Reenviar un mensaje legítimo capturado",
+            "Leer un mensaje cifrado"
+          ],
+          "correct": 2,
+          "explanation": "Busca repetir el efecto del mensaje original.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 21 Sistemas distribuidos"
+        },
+        {
+          "statement": "¿Qué permite el nonce de un mensaje firmado?",
+          "options": [
+            "Descartar el mensaje repetido",
+            "Acortar la firma",
+            "Descifrar el contenido",
+            "Ordenar los mensajes"
+          ],
+          "correct": 0,
+          "explanation": "Se combina con una marca de tiempo.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 21 Sistemas distribuidos"
+        },
+        {
+          "statement": "¿Qué es el delegado confuso?",
+          "options": [
+            "Un mensaje sin destinatario",
+            "Un servicio que usa sus permisos a pedido de otro con menos",
+            "Dos servicios con el mismo nombre",
+            "Un usuario que olvida su clave"
+          ],
+          "correct": 1,
+          "explanation": "Se evita propagando y autorizando la identidad del solicitante.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 21 Sistemas distribuidos"
+        },
+        {
+          "statement": "¿Basta con que una llamada venga de la red interna para confiar en ella?",
+          "options": [
+            "Sí, siempre",
+            "Sí, dentro de una VPC",
+            "Sí, si usa HTTP",
+            "No: hay que autenticarla y autorizarla"
+          ],
+          "correct": 3,
+          "explanation": "La red no es una credencial.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 21 Sistemas distribuidos"
+        },
+        {
+          "statement": "¿Por qué rechazar campos desconocidos en un contrato entre servicios?",
+          "options": [
+            "Es obligatorio en JSON",
+            "Evita asignación masiva y cambios silenciosos",
+            "Reduce la latencia a cero",
+            "Hace innecesario versionar"
+          ],
+          "correct": 1,
+          "explanation": "Un contrato estricto falla pronto y claro.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 21 Sistemas distribuidos"
+        },
+        {
+          "statement": "¿Qué es una inyección indirecta en un agente de IA?",
+          "options": [
+            "Un error de red",
+            "Órdenes del propio usuario",
+            "Instrucciones ocultas en contenido que procesa",
+            "Un modelo sin entrenar"
+          ],
+          "correct": 2,
+          "explanation": "Pueden venir en un correo, una web o un documento.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 22 Seguridad de agentes de IA",
+          "sourceUrl": "https://genai.owasp.org/"
+        },
+        {
+          "statement": "¿Qué tres capacidades juntas forman la «tríada letal»?",
+          "options": [
+            "Memoria, velocidad y costo",
+            "Usuario, rol y sesión",
+            "Texto, imagen y audio",
+            "Datos privados, contenido no confiable y canal de salida"
+          ],
+          "correct": 3,
+          "explanation": "Quitar una de las tres corta la fuga.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 22 Seguridad de agentes de IA",
+          "sourceUrl": "https://genai.owasp.org/"
+        },
+        {
+          "statement": "¿Por qué no basta con pedirle al modelo que ignore instrucciones externas?",
+          "options": [
+            "El atacante puede probar muchas variantes",
+            "Hace más lenta la respuesta",
+            "El modelo no lee instrucciones",
+            "Está prohibido"
+          ],
+          "correct": 0,
+          "explanation": "Es probabilístico; los controles firmes van fuera del modelo.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 22 Seguridad de agentes de IA",
+          "sourceUrl": "https://genai.owasp.org/"
+        },
+        {
+          "statement": "¿Qué debe mostrar una aprobación humana antes de que el agente actúe?",
+          "options": [
+            "Un resumen escrito por el modelo",
+            "Solo un botón",
+            "La acción real y su destino",
+            "El consumo de tokens"
+          ],
+          "correct": 2,
+          "explanation": "Un resumen manipulado ocultaría lo que se aprueba.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 22 Seguridad de agentes de IA",
+          "sourceUrl": "https://genai.owasp.org/"
+        },
+        {
+          "statement": "¿Cómo se trata la salida de un modelo antes de usarla en una consulta?",
+          "options": [
+            "Se ejecuta tal cual",
+            "Como entrada no confiable: se valida",
+            "Como código revisado",
+            "Se cifra"
+          ],
+          "correct": 1,
+          "explanation": "Puede contener lo que un atacante quiso.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 22 Seguridad de agentes de IA",
+          "sourceUrl": "https://genai.owasp.org/"
+        },
+        {
+          "statement": "Se filtró una clave. ¿Por qué deshabilitarla antes que borrarla?",
+          "options": [
+            "Borrarla tarda días",
+            "Borrada sigue funcionando",
+            "Es obligatorio por contrato",
+            "Conserva evidencia y se puede revertir"
+          ],
+          "correct": 3,
+          "explanation": "Corta el uso sin perder el rastro.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 23 Respuesta a incidentes",
+          "sourceUrl": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+        },
+        {
+          "statement": "¿Qué buscas en CloudTrail tras filtrarse una credencial?",
+          "options": [
+            "Qué hizo y si creó otros accesos",
+            "Los correos del equipo",
+            "El código de la app",
+            "El precio de los servicios"
+          ],
+          "correct": 0,
+          "explanation": "El atacante pudo dejar usuarios o claves nuevas.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 23 Respuesta a incidentes",
+          "sourceUrl": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+        },
+        {
+          "statement": "¿Cuándo se prepara la respuesta a incidentes?",
+          "options": [
+            "Antes de que ocurran",
+            "Después del cierre",
+            "Cuando lo pide un cliente",
+            "Durante el primero"
+          ],
+          "correct": 0,
+          "explanation": "Se ensaya con simulacros.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 23 Respuesta a incidentes",
+          "sourceUrl": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+        },
+        {
+          "statement": "¿Qué caracteriza a un buen postmortem?",
+          "options": [
+            "Es secreto para el equipo",
+            "Señala a un culpable",
+            "Se escribe un año después",
+            "Busca causas y deja acciones asignadas"
+          ],
+          "correct": 3,
+          "explanation": "Sin responsable ni fecha, las mejoras no se hacen.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 23 Respuesta a incidentes",
+          "sourceUrl": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+        },
+        {
+          "statement": "¿Qué va antes: erradicar o contener?",
+          "options": [
+            "Da igual",
+            "Erradicar",
+            "Contener",
+            "Aprender"
+          ],
+          "correct": 2,
+          "explanation": "Primero se frena el daño, conservando evidencia.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 23 Respuesta a incidentes",
+          "sourceUrl": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+        },
+        {
+          "statement": "¿Qué campo no debe faltar en un registro de riesgos?",
+          "options": [
+            "El logotipo",
+            "El responsable",
+            "La marca del servidor",
+            "El lenguaje usado"
+          ],
+          "correct": 1,
+          "explanation": "Junto con descripción, probabilidad, impacto y fecha de revisión.",
+          "difficulty": 1,
+          "source": "Ciberseguridad desde cero · Cap. 24 Proyecto profesional: un programa de seguridad para un equipo"
+        },
+        {
+          "statement": "En gestión de hallazgos, ¿qué mide el MTTR?",
+          "options": [
+            "El número total de hallazgos",
+            "El costo de la herramienta",
+            "La cantidad de ataques",
+            "El tiempo medio en corregirlos"
+          ],
+          "correct": 3,
+          "explanation": "Desde que se abre hasta que se corrige.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 24 Proyecto profesional: un programa de seguridad para un equipo"
+        },
+        {
+          "statement": "Un equipo no tiene ningún control. ¿Qué pones primero?",
+          "options": [
+            "Un centro de operaciones",
+            "Un equipo de diez personas",
+            "MFA en las cuentas",
+            "Una certificación"
+          ],
+          "correct": 2,
+          "explanation": "Le siguen el escaneo de secretos y dependencias y la revisión de roles amplios.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 24 Proyecto profesional: un programa de seguridad para un equipo"
+        },
+        {
+          "statement": "¿Cuál es un objetivo de seguridad bien definido?",
+          "options": [
+            "Usar más herramientas",
+            "Cero hallazgos altos de dependencias en 60 días",
+            "Hacer muchas reuniones",
+            "Ser más seguros"
+          ],
+          "correct": 1,
+          "explanation": "Es medible y tiene plazo; falta asignarle responsable.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 24 Proyecto profesional: un programa de seguridad para un equipo"
+        },
+        {
+          "statement": "¿Cómo funciona mejor un equipo de seguridad?",
+          "options": [
+            "Ayudando a los equipos a hacerlo bien",
+            "Trabajando en secreto",
+            "Aprobando todo al final",
+            "Revisando solo tras incidentes"
+          ],
+          "correct": 0,
+          "explanation": "Si solo es una puerta, se le rodea.",
+          "difficulty": 2,
+          "source": "Ciberseguridad desde cero · Cap. 24 Proyecto profesional: un programa de seguridad para un equipo"
+        }
+      ]
+    }
+  ]
+}

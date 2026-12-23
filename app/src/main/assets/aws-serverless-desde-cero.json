@@ -1,0 +1,1680 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "AWS serverless desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "¿Qué parte de la seguridad de una Lambda te corresponde a ti?",
+          "options": [
+            "Su código, su rol y los datos que maneja",
+            "El hardware donde se ejecuta",
+            "El hipervisor que aísla los entornos",
+            "El sistema operativo del servidor"
+          ],
+          "correct": 0,
+          "explanation": "AWS protege la nube; tú proteges lo que pones en ella.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 01 El modelo de nube y la responsabilidad compartida",
+          "sourceUrl": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+        },
+        {
+          "statement": "¿Cuál es el ARN de la cola pedidos en la cuenta 111111111111 de us-east-1?",
+          "options": [
+            "arn:sqs:aws:us-east-1:111111111111:pedidos",
+            "arn:aws:sqs:us-east-1:111111111111:pedidos",
+            "arn:aws:sqs:111111111111:us-east-1:pedidos",
+            "arn:aws:us-east-1:sqs:111111111111/pedidos"
+          ],
+          "correct": 1,
+          "explanation": "El orden es partición, servicio, región, cuenta y recurso.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 01 El modelo de nube y la responsabilidad compartida",
+          "sourceUrl": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+        },
+        {
+          "statement": "Un bucket quedó público por un error de configuración. ¿De quién es la responsabilidad?",
+          "options": [
+            "De ambos por partes iguales",
+            "Del proveedor de internet",
+            "De AWS",
+            "Del cliente"
+          ],
+          "correct": 3,
+          "explanation": "Configurar el acceso a tus datos siempre te toca a ti.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 01 El modelo de nube y la responsabilidad compartida",
+          "sourceUrl": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+        },
+        {
+          "statement": "¿Qué ventaja da usar una cuenta de AWS por ambiente?",
+          "options": [
+            "Hace que las regiones se repliquen solas",
+            "Elimina el costo de los recursos",
+            "Aísla permisos, cuotas y facturación",
+            "Evita tener que usar IAM"
+          ],
+          "correct": 2,
+          "explanation": "A cambio hay más gestión, que se mitiga con infraestructura como código.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 01 El modelo de nube y la responsabilidad compartida",
+          "sourceUrl": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+        },
+        {
+          "statement": "¿Qué significa «serverless»?",
+          "options": [
+            "Que todo es gratis hasta cierto uso",
+            "Que no operas los servidores",
+            "Que la app corre en el navegador",
+            "Que no existen servidores"
+          ],
+          "correct": 1,
+          "explanation": "Los servidores existen, pero los administra el proveedor.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 01 El modelo de nube y la responsabilidad compartida",
+          "sourceUrl": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+        },
+        {
+          "statement": "En IAM, ¿qué pasa si ninguna sentencia se aplica a la solicitud?",
+          "options": [
+            "Se pide confirmación por correo",
+            "Se permite solo la lectura",
+            "Se deniega",
+            "Se permite"
+          ],
+          "correct": 2,
+          "explanation": "La denegación es el valor por defecto.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 02 IAM de mínimo privilegio",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+        },
+        {
+          "statement": "Una política permite una acción y otra la deniega de forma explícita. ¿Cuál gana?",
+          "options": [
+            "La que deniega",
+            "La más específica",
+            "La que permite",
+            "La más reciente"
+          ],
+          "correct": 0,
+          "explanation": "El Deny explícito siempre prevalece.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 02 IAM de mínimo privilegio",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+        },
+        {
+          "statement": "¿Por qué una Lambda usa un rol y no claves de acceso fijas?",
+          "options": [
+            "El rol hace más rápida la función",
+            "Las claves fijas cuestan más",
+            "Las claves fijas no funcionan en Lambda",
+            "Recibe credenciales temporales que rotan solas"
+          ],
+          "correct": 3,
+          "explanation": "Una clave fija filtrada sirve hasta que alguien la revoque.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 02 IAM de mínimo privilegio",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+        },
+        {
+          "statement": "Una función solo lee entrada/ de un bucket. ¿Qué permiso basta para leer los objetos?",
+          "options": [
+            "s3:GetObject sobre bucket/entrada/*",
+            "s3:* sobre bucket/entrada/*",
+            "s3:PutObject sobre bucket/entrada/*",
+            "s3:GetObject sobre *"
+          ],
+          "correct": 0,
+          "explanation": "Si además lista, necesita s3:ListBucket con condición de prefijo.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 02 IAM de mínimo privilegio",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+        },
+        {
+          "statement": "¿Por qué es delicado conceder iam:PassRole sin límites?",
+          "options": [
+            "Borra los roles existentes",
+            "Desactiva el registro de auditoría",
+            "Hace públicos los buckets de la cuenta",
+            "Permite escalar privilegios con un rol más potente"
+          ],
+          "correct": 3,
+          "explanation": "Quien puede pasar cualquier rol a un servicio obtiene lo que ese rol permite.",
+          "difficulty": 3,
+          "source": "AWS serverless desde cero · Cap. 02 IAM de mínimo privilegio",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+        },
+        {
+          "statement": "En una invocación en caliente, ¿qué pasa con el código fuera del handler?",
+          "options": [
+            "Se ejecuta antes del handler",
+            "No se ejecuta de nuevo",
+            "Se ejecuta después del handler",
+            "Se descarga otra vez"
+          ],
+          "correct": 1,
+          "explanation": "Sus clientes y variables se reutilizan mientras viva el entorno.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 03 Lambda: el modelo de ejecución",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html"
+        },
+        {
+          "statement": "¿Dónde conviene crear el cliente de base de datos en una Lambda?",
+          "options": [
+            "Al inicio del handler",
+            "Al final del handler",
+            "Fuera del handler",
+            "En una variable de entorno"
+          ],
+          "correct": 2,
+          "explanation": "Así se reutiliza entre invocaciones del mismo entorno.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 03 Lambda: el modelo de ejecución",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html"
+        },
+        {
+          "statement": "Una API tiene p50 de 80 ms y p99 de 1,8 s. ¿Qué sospechas primero?",
+          "options": [
+            "Que el promedio está mal calculado",
+            "Que la mayoría de las llamadas falla",
+            "Que falta memoria en el cliente",
+            "Arranques en frío o una dependencia lenta"
+          ],
+          "correct": 3,
+          "explanation": "Se confirma con la duración de init en los logs y métricas por percentil.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 03 Lambda: el modelo de ejecución",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html"
+        },
+        {
+          "statement": "¿Qué riesgo tiene guardar datos de un usuario en una variable global de la Lambda?",
+          "options": [
+            "Que los vea la invocación de otro usuario",
+            "Que se borren al terminar cada llamada",
+            "Que aumente el tiempo de visibilidad",
+            "Que Lambda rechace el despliegue"
+          ],
+          "correct": 0,
+          "explanation": "El entorno se reutiliza y conserva las variables globales.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 03 Lambda: el modelo de ejecución",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html"
+        },
+        {
+          "statement": "¿Dónde importa menos el arranque en frío?",
+          "options": [
+            "En una API de pagos",
+            "En un proceso en segundo plano",
+            "En un autocompletado",
+            "En el login de una app"
+          ],
+          "correct": 1,
+          "explanation": "Unos cientos de milisegundos extra ahí no los nota nadie.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 03 Lambda: el modelo de ejecución",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html"
+        },
+        {
+          "statement": "Llegan 20 solicitudes por segundo y cada una dura 500 ms. ¿Cuánta concurrencia necesitas?",
+          "options": [
+            "40",
+            "100",
+            "10",
+            "20"
+          ],
+          "correct": 2,
+          "explanation": "Concurrencia ≈ solicitudes por segundo × duración: 20 × 0,5.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 04 Lambda: memoria, timeout y concurrencia",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html"
+        },
+        {
+          "statement": "¿Qué hace la concurrencia aprovisionada?",
+          "options": [
+            "Aumenta la memoria bajo carga",
+            "Mantiene entornos ya iniciados",
+            "Limita el gasto mensual",
+            "Encola las invocaciones sobrantes"
+          ],
+          "correct": 1,
+          "explanation": "Reduce el arranque en frío y se paga; la reservada garantiza y limita.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 04 Lambda: memoria, timeout y concurrencia",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html"
+        },
+        {
+          "statement": "Duplicas la memoria y la duración baja un 40 %. ¿Qué pasa con el costo de cómputo por invocación?",
+          "options": [
+            "Baja un 40 %",
+            "Queda igual",
+            "Sube un 20 %",
+            "Se duplica"
+          ],
+          "correct": 2,
+          "explanation": "2 × 0,6 = 1,2.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 04 Lambda: memoria, timeout y concurrencia",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html"
+        },
+        {
+          "statement": "En Lambda, ¿qué recurso crece junto con la memoria?",
+          "options": [
+            "La retención de logs",
+            "El número de reintentos",
+            "El tiempo de visibilidad",
+            "La CPU"
+          ],
+          "correct": 3,
+          "explanation": "Por eso subir memoria puede acortar la duración.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 04 Lambda: memoria, timeout y concurrencia",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html"
+        },
+        {
+          "statement": "Una Lambda escribe en una base relacional pequeña. ¿Qué ajuste protege la base?",
+          "options": [
+            "Concurrencia reservada",
+            "Más memoria",
+            "Más timeout",
+            "Concurrencia sin límite"
+          ],
+          "correct": 0,
+          "explanation": "Pone un tope a las conexiones simultáneas.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 04 Lambda: memoria, timeout y concurrencia",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html"
+        },
+        {
+          "statement": "En la integración proxy, ¿de qué tipo debe ser body en la respuesta?",
+          "options": [
+            "Arreglo",
+            "Objeto JavaScript",
+            "Promesa",
+            "Cadena de texto"
+          ],
+          "correct": 3,
+          "explanation": "Por ejemplo, JSON.stringify(objeto).",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 05 API Gateway",
+          "sourceUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html"
+        },
+        {
+          "statement": "API Gateway devuelve 502 al llamar a una Lambda. ¿Qué indica normalmente?",
+          "options": [
+            "Respuesta mal formada o error de la función",
+            "El cliente superó su cuota",
+            "La integración tardó demasiado",
+            "La ruta solicitada no existe"
+          ],
+          "correct": 0,
+          "explanation": "El tiempo excedido produce 504; el exceso de solicitudes, 429.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 05 API Gateway",
+          "sourceUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html"
+        },
+        {
+          "statement": "¿Qué indica un 504 en API Gateway?",
+          "options": [
+            "El usuario no tiene permiso",
+            "El cuerpo de la solicitud es inválido",
+            "La integración excedió el tiempo máximo",
+            "La función no existe"
+          ],
+          "correct": 2,
+          "explanation": "Si la operación es larga, conviene hacerla asíncrona.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 05 API Gateway",
+          "sourceUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html"
+        },
+        {
+          "statement": "Una operación tarda 40 segundos. ¿Cómo rediseñas el endpoint?",
+          "options": [
+            "Responde 200 y corta la conexión",
+            "Responde 202 con un id y encola el trabajo",
+            "Aumenta la memoria de API Gateway",
+            "Pide al cliente que reintente cada segundo"
+          ],
+          "correct": 1,
+          "explanation": "Otro endpoint permite consultar el estado.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 05 API Gateway",
+          "sourceUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html"
+        },
+        {
+          "statement": "¿Qué código devuelve la API al limitar por exceso de solicitudes?",
+          "options": [
+            "503",
+            "409",
+            "403",
+            "429"
+          ],
+          "correct": 3,
+          "explanation": "Significa «demasiadas solicitudes».",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 05 API Gateway",
+          "sourceUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html"
+        },
+        {
+          "statement": "Un consumidor de SQS no borra el mensaje. ¿Qué ocurre?",
+          "options": [
+            "Reaparece al vencer la visibilidad",
+            "Pasa de inmediato a la DLQ",
+            "Se borra solo al leerlo",
+            "Bloquea la cola para siempre"
+          ],
+          "correct": 0,
+          "explanation": "Y se entrega otra vez.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 06 SQS: colas, reintentos y DLQ",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+        },
+        {
+          "statement": "¿Para qué sirve una DLQ?",
+          "options": [
+            "Para ordenar los mensajes por fecha",
+            "Para apartar mensajes que fallan una y otra vez",
+            "Para guardar copia de todos los mensajes",
+            "Para acelerar los mensajes urgentes"
+          ],
+          "correct": 1,
+          "explanation": "Permite inspeccionarlos sin bloquear el resto; ponle una alarma.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 06 SQS: colas, reintentos y DLQ",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+        },
+        {
+          "statement": "Una función tarda 60 s y la cola tiene visibilidad de 30 s. ¿Qué pasa?",
+          "options": [
+            "La función se detiene a los 30 s",
+            "El mensaje se pierde",
+            "El mensaje se procesa por duplicado",
+            "La cola rechaza el mensaje"
+          ],
+          "correct": 2,
+          "explanation": "Reaparece mientras aún se procesa; la visibilidad debe superar al timeout.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 06 SQS: colas, reintentos y DLQ",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+        },
+        {
+          "statement": "¿Qué garantiza una cola estándar de SQS?",
+          "options": [
+            "Orden estricto de llegada",
+            "Entrega exactamente una vez",
+            "Entrega al menos una vez",
+            "Entrega en menos de un segundo"
+          ],
+          "correct": 2,
+          "explanation": "Puede haber duplicados y desorden, así que el consumidor debe ser idempotente.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 06 SQS: colas, reintentos y DLQ",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+        },
+        {
+          "statement": "De un lote de 10 mensajes falla uno. ¿Cómo evitas reprocesar los otros nueve?",
+          "options": [
+            "Borrando el mensaje fallido",
+            "Bajando la visibilidad a cero",
+            "Lanzando un error al final",
+            "Devolviendo su id en batchItemFailures"
+          ],
+          "correct": 3,
+          "explanation": "Hay que habilitar los fallos parciales en el origen de eventos.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 06 SQS: colas, reintentos y DLQ",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+        },
+        {
+          "statement": "¿Cuál de estas operaciones es idempotente?",
+          "options": [
+            "enviar un correo",
+            "estado = 'ENVIADO'",
+            "saldo = saldo + 10",
+            "insertar un registro sin clave"
+          ],
+          "correct": 1,
+          "explanation": "Repetir la asignación deja el mismo resultado.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 07 Idempotencia y mensajes duplicados"
+        },
+        {
+          "statement": "¿Por qué la clave de idempotencia no debe ser el id del mensaje de la cola?",
+          "options": [
+            "Un reenvío del cliente crea otro id con la misma intención",
+            "SQS no entrega el id al consumidor",
+            "El id del mensaje es secreto",
+            "El id del mensaje es demasiado largo"
+          ],
+          "correct": 0,
+          "explanation": "La clave debe pertenecer al negocio, como el id del pedido.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 07 Idempotencia y mensajes duplicados"
+        },
+        {
+          "statement": "Leer si la clave existe y después escribirla tiene un problema. ¿Cuál?",
+          "options": [
+            "La lectura borra la clave",
+            "Es imposible en DynamoDB",
+            "Dos procesos pueden pasar a la vez",
+            "Solo funciona con colas FIFO"
+          ],
+          "correct": 2,
+          "explanation": "Se necesita una reserva atómica, con escritura condicional.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 07 Idempotencia y mensajes duplicados"
+        },
+        {
+          "statement": "¿Para qué guardar el resultado junto a la clave de idempotencia?",
+          "options": [
+            "Para ordenar los mensajes",
+            "Para calcular el costo",
+            "Para reintentar más rápido",
+            "Para responder lo mismo al duplicado"
+          ],
+          "correct": 3,
+          "explanation": "Sin él, el reintento no sabe qué contestar.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 07 Idempotencia y mensajes duplicados"
+        },
+        {
+          "statement": "La función cobra y muere antes de marcar COMPLETADO. ¿Qué reduce el riesgo de cobrar dos veces?",
+          "options": [
+            "Enviar una clave de idempotencia a la pasarela",
+            "Usar una cola FIFO",
+            "Aumentar el timeout de la función",
+            "Quitar la caducidad de la clave"
+          ],
+          "correct": 0,
+          "explanation": "La idempotencia tiene que llegar hasta la llamada externa.",
+          "difficulty": 3,
+          "source": "AWS serverless desde cero · Cap. 07 Idempotencia y mensajes duplicados"
+        },
+        {
+          "statement": "¿Por qué la API de pedidos asíncrona responde 202 y no 200?",
+          "options": [
+            "El pedido fue rechazado",
+            "Aceptó la solicitud pero no la completó",
+            "El pedido ya existía",
+            "La respuesta no tiene cuerpo"
+          ],
+          "correct": 1,
+          "explanation": "El cliente consulta después el estado.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 08 Proyecto integrador 1: API de pedidos asíncrona"
+        },
+        {
+          "statement": "¿Qué necesita la tabla para que GET /pedidos/{id} informe el avance?",
+          "options": [
+            "El id y el estado del pedido",
+            "El ARN de la cola",
+            "El cuerpo de todos los logs",
+            "La IP del cliente"
+          ],
+          "correct": 0,
+          "explanation": "Por ejemplo RECIBIDO, PROCESADO o FALLIDO, con marcas de tiempo.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 08 Proyecto integrador 1: API de pedidos asíncrona"
+        },
+        {
+          "statement": "¿Para qué limitar la concurrencia del consumidor de la cola?",
+          "options": [
+            "Para conservar el orden de los mensajes",
+            "Para no necesitar una DLQ",
+            "Para no saturar al servicio externo",
+            "Para que la API responda más rápido"
+          ],
+          "correct": 2,
+          "explanation": "La cola absorbe el pico y el consumidor procesa a ritmo controlado.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 08 Proyecto integrador 1: API de pedidos asíncrona"
+        },
+        {
+          "statement": "El servicio externo pasa a tardar 3 minutos. ¿Qué debes ajustar juntos?",
+          "options": [
+            "Tamaño del lote y zona horaria",
+            "Memoria de la API y región",
+            "Retención de logs y nombre del rol",
+            "Timeout de la función y visibilidad de la cola"
+          ],
+          "correct": 3,
+          "explanation": "La visibilidad debe seguir por encima del timeout.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 08 Proyecto integrador 1: API de pedidos asíncrona"
+        },
+        {
+          "statement": "La DLQ existe pero nadie la mira. ¿Qué falta?",
+          "options": [
+            "Otra DLQ",
+            "Una alarma",
+            "Más reintentos",
+            "Un rol con más permisos"
+          ],
+          "correct": 1,
+          "explanation": "Sin alarma, los fallos pasan desapercibidos.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 08 Proyecto integrador 1: API de pedidos asíncrona"
+        }
+      ]
+    },
+    {
+      "name": "AWS serverless desde cero · Nivel 2 Servicios y flujos",
+      "questions": [
+        {
+          "statement": "Varios sistemas deben recibir el mismo aviso. ¿Qué usas?",
+          "options": [
+            "Un bucket privado",
+            "Un parámetro de SSM",
+            "Un tema de SNS",
+            "Una sola cola SQS"
+          ],
+          "correct": 2,
+          "explanation": "La cola reparte trabajo entre consumidores; el tema difunde a todos.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 09 SNS y EventBridge",
+          "sourceUrl": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+        },
+        {
+          "statement": "En un abanico, un consumidor lento no debe afectar a los demás. ¿Qué pones entre el tema y cada Lambda?",
+          "options": [
+            "Una cola por consumidor",
+            "Una sola cola compartida",
+            "Un tema más grande",
+            "Una API por consumidor"
+          ],
+          "correct": 0,
+          "explanation": "Cada una tiene su concurrencia y su DLQ.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 09 SNS y EventBridge",
+          "sourceUrl": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+        },
+        {
+          "statement": "¿Qué distingue a EventBridge de una cola simple?",
+          "options": [
+            "Ejecuta consultas SQL",
+            "Enruta eventos por patrones",
+            "Garantiza el orden global",
+            "Guarda archivos grandes"
+          ],
+          "correct": 1,
+          "explanation": "Las reglas comparan el contenido del evento y eligen destinos.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 09 SNS y EventBridge",
+          "sourceUrl": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+        },
+        {
+          "statement": "¿Cómo cambias un evento sin romper a consumidores antiguos?",
+          "options": [
+            "Cambiando tipos de datos",
+            "Quitando los campos poco usados",
+            "Renombrando campos existentes",
+            "Agregando campos opcionales"
+          ],
+          "correct": 3,
+          "explanation": "Para cambios incompatibles, publica una versión nueva mientras migran.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 09 SNS y EventBridge",
+          "sourceUrl": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+        },
+        {
+          "statement": "¿Qué conviene enviar en un evento sobre un cliente?",
+          "options": [
+            "Su id, si basta",
+            "Su ficha completa",
+            "Su contraseña cifrada",
+            "Todos sus pedidos"
+          ],
+          "correct": 0,
+          "explanation": "Menos datos personales circulando significa menos exposición.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 09 SNS y EventBridge",
+          "sourceUrl": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+        },
+        {
+          "statement": "¿Por qué usar URL firmadas para archivos grandes en vez de pasarlos por Lambda?",
+          "options": [
+            "Porque el archivo queda público",
+            "Por límites de tamaño, costo y latencia",
+            "Porque así no hace falta IAM",
+            "Porque S3 no acepta datos de Lambda"
+          ],
+          "correct": 1,
+          "explanation": "El cliente habla directo con S3.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 10 S3 y URLs firmadas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+        },
+        {
+          "statement": "¿Quién puede usar una URL firmada mientras es válida?",
+          "options": [
+            "Solo administradores",
+            "Solo usuarios de la cuenta",
+            "Solo quien la pidió",
+            "Cualquiera que la tenga"
+          ],
+          "correct": 3,
+          "explanation": "Es una credencial al portador: expira pronto y no se registra completa en logs.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 10 S3 y URLs firmadas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+        },
+        {
+          "statement": "Una URL firmada con credenciales temporales dejó de servir antes de su expiración. ¿Por qué?",
+          "options": [
+            "El navegador la guardó en caché",
+            "El archivo cambió de tamaño",
+            "Vencieron las credenciales que la firmaron",
+            "S3 limita cada URL a un uso"
+          ],
+          "correct": 2,
+          "explanation": "La URL no puede durar más que las credenciales.",
+          "difficulty": 3,
+          "source": "AWS serverless desde cero · Cap. 10 S3 y URLs firmadas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+        },
+        {
+          "statement": "¿Qué flujo es prudente para archivos subidos por usuarios?",
+          "options": [
+            "Cuarentena, validación y promoción",
+            "Bucket público con nombres largos",
+            "Guardarlos en variables de entorno",
+            "Publicación directa y revisión semanal"
+          ],
+          "correct": 0,
+          "explanation": "Nada pasa a la zona definitiva sin comprobarse.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 10 S3 y URLs firmadas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+        },
+        {
+          "statement": "¿Con qué permisos debería firmarse una descarga?",
+          "options": [
+            "Con administración de S3",
+            "Con lectura de todo el bucket",
+            "Con lectura limitada a lo necesario",
+            "Con los del usuario raíz"
+          ],
+          "correct": 2,
+          "explanation": "La URL hereda lo que puede hacer quien la firma.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 10 S3 y URLs firmadas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+        },
+        {
+          "statement": "¿Qué diferencia a Query de Scan en DynamoDB?",
+          "options": [
+            "Query es de escritura; Scan, de lectura",
+            "Query usa la clave; Scan recorre la tabla",
+            "Query es SQL; Scan, JSON",
+            "Query es gratis; Scan, no"
+          ],
+          "correct": 1,
+          "explanation": "Scan se encarece a medida que crece la tabla.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 11 DynamoDB",
+          "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html"
+        },
+        {
+          "statement": "¿Para qué sirve attribute_not_exists en una escritura?",
+          "options": [
+            "Para ocultar atributos",
+            "Para borrar atributos vacíos",
+            "Para crear un índice",
+            "Para escribir solo si el elemento no existe"
+          ],
+          "correct": 3,
+          "explanation": "La condición se evalúa de forma atómica.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 11 DynamoDB",
+          "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html"
+        },
+        {
+          "statement": "¿Qué clave sirve para listar pedidos de un cliente entre dos fechas?",
+          "options": [
+            "pk = fecha, sk = estado",
+            "pk = id aleatorio, sin sk",
+            "pk = cliente, sk = fecha",
+            "pk = estado, sin sk"
+          ],
+          "correct": 2,
+          "explanation": "Con BETWEEN sobre la clave de orden.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 11 DynamoDB",
+          "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html"
+        },
+        {
+          "statement": "¿Por qué es mala clave de partición la fecha de hoy?",
+          "options": [
+            "Obliga a usar transacciones",
+            "Impide usar TTL",
+            "No se puede guardar una fecha",
+            "Concentra todo el tráfico en una partición"
+          ],
+          "correct": 3,
+          "explanation": "Las claves deben repartir la carga.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 11 DynamoDB",
+          "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html"
+        },
+        {
+          "statement": "Dos funciones modifican el mismo elemento. ¿Qué evita perder un cambio?",
+          "options": [
+            "Bloqueo optimista con versión",
+            "Un TTL más corto",
+            "Más capacidad de escritura",
+            "Usar Scan antes de escribir"
+          ],
+          "correct": 0,
+          "explanation": "La segunda escritura falla y debe releer.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 11 DynamoDB",
+          "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html"
+        },
+        {
+          "statement": "¿Por qué 300 invocaciones simultáneas pueden abrir 300 conexiones a MySQL?",
+          "options": [
+            "El driver las duplica",
+            "Cada entorno tiene la suya",
+            "MySQL abre una por tabla",
+            "Lambda abre una por megabyte"
+          ],
+          "correct": 1,
+          "explanation": "La concurrencia multiplica las conexiones.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 12 MySQL desde Lambda: conexiones y RDS Proxy",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+        },
+        {
+          "statement": "¿Qué hace RDS Proxy?",
+          "options": [
+            "Cifra las tablas",
+            "Copia la base a otra región",
+            "Convierte SQL en NoSQL",
+            "Comparte pocas conexiones entre muchos clientes"
+          ],
+          "correct": 3,
+          "explanation": "También ayuda a absorber picos y conmutaciones por error.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 12 MySQL desde Lambda: conexiones y RDS Proxy",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+        },
+        {
+          "statement": "La base admite 150 conexiones y reservas 140 de concurrencia. ¿Cuál es el riesgo?",
+          "options": [
+            "La base se apaga sola",
+            "Las consultas pierden el orden",
+            "Casi no queda margen para otros usos",
+            "Lambda no permite reservar 140"
+          ],
+          "correct": 2,
+          "explanation": "Herramientas, réplicas u otras funciones también necesitan conexiones.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 12 MySQL desde Lambda: conexiones y RDS Proxy",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+        },
+        {
+          "statement": "¿Qué causa la fijación (pinning) en un proxy de conexiones?",
+          "options": [
+            "Usar estado de sesión",
+            "Usar índices",
+            "Leer desde una réplica",
+            "Usar consultas cortas"
+          ],
+          "correct": 0,
+          "explanation": "Con estado de sesión la conexión no puede compartirse.",
+          "difficulty": 3,
+          "source": "AWS serverless desde cero · Cap. 12 MySQL desde Lambda: conexiones y RDS Proxy",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+        },
+        {
+          "statement": "¿Qué debe hacer la función tras un error a mitad de una transacción?",
+          "options": [
+            "Reiniciar la base",
+            "Revertir y liberar la conexión",
+            "Borrar la tabla afectada",
+            "Dejarla abierta para el reintento"
+          ],
+          "correct": 1,
+          "explanation": "Una transacción abierta retiene bloqueos y conexiones.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 12 MySQL desde Lambda: conexiones y RDS Proxy",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+        },
+        {
+          "statement": "En Step Functions, ¿qué hace Catch?",
+          "options": [
+            "Repite el estado con espera creciente",
+            "Detiene todas las ejecuciones",
+            "Guarda la salida en S3",
+            "Lleva la ejecución a otro estado ante un error"
+          ],
+          "correct": 3,
+          "explanation": "Repetir es tarea de Retry.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 13 Step Functions y sagas",
+          "sourceUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+        },
+        {
+          "statement": "Con intervalo 1 s, tasa 3 y 4 reintentos, ¿cuáles son las esperas?",
+          "options": [
+            "1, 2, 4 y 8 s",
+            "1, 3, 9 y 27 s",
+            "1, 4, 7 y 10 s",
+            "3, 6, 9 y 12 s"
+          ],
+          "correct": 1,
+          "explanation": "Cada espera es la anterior multiplicada por la tasa.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 13 Step Functions y sagas",
+          "sourceUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+        },
+        {
+          "statement": "En una saga, ¿por qué la compensación debe ser idempotente?",
+          "options": [
+            "Puede ejecutarse más de una vez",
+            "Debe correr antes que el paso",
+            "No puede fallar nunca",
+            "Solo corre en pruebas"
+          ],
+          "correct": 0,
+          "explanation": "Los reintentos también alcanzan a las compensaciones.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 13 Step Functions y sagas",
+          "sourceUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+        },
+        {
+          "statement": "¿Qué tipo de flujo conviene para millones de eventos cortos?",
+          "options": [
+            "Manual",
+            "Uno por cada evento en Standard",
+            "Express",
+            "Standard"
+          ],
+          "correct": 2,
+          "explanation": "Standard es para procesos largos y auditables.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 13 Step Functions y sagas",
+          "sourceUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+        },
+        {
+          "statement": "¿Cuándo tiene sentido la coreografía en vez de un orquestador?",
+          "options": [
+            "Pocos pasos y equipos independientes",
+            "Cuando hace falta ver cada ejecución",
+            "Cuando no hay eventos",
+            "Flujos largos con muchas ramas"
+          ],
+          "correct": 0,
+          "explanation": "La orquestación gana visibilidad en flujos complejos.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 13 Step Functions y sagas",
+          "sourceUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+        },
+        {
+          "statement": "De los tokens de Cognito, ¿cuál se envía a una API que valida alcances?",
+          "options": [
+            "Cualquiera de los tres",
+            "El de acceso",
+            "El de renovación",
+            "El de identidad"
+          ],
+          "correct": 1,
+          "explanation": "Lleva los alcances y está pensado para recursos.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 14 Cognito y autenticación",
+          "sourceUrl": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html"
+        },
+        {
+          "statement": "¿Qué comprueba el campo exp de un JWT?",
+          "options": [
+            "Que lo emitió tu grupo",
+            "Que el usuario es experto",
+            "Que la firma es válida",
+            "Que no haya vencido"
+          ],
+          "correct": 3,
+          "explanation": "El emisor es iss y la firma se comprueba aparte.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 14 Cognito y autenticación",
+          "sourceUrl": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html"
+        },
+        {
+          "statement": "¿Por qué no aceptar el algoritmo que declara el propio token?",
+          "options": [
+            "Cognito no lo incluye",
+            "Hace más lenta la firma",
+            "Un atacante puede elegir uno débil o none",
+            "Los algoritmos cambian cada día"
+          ],
+          "correct": 2,
+          "explanation": "El servidor fija qué algoritmos admite.",
+          "difficulty": 3,
+          "source": "AWS serverless desde cero · Cap. 14 Cognito y autenticación",
+          "sourceUrl": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html"
+        },
+        {
+          "statement": "Un usuario con token válido lee el pedido de otro. ¿Qué falta?",
+          "options": [
+            "Un token más largo",
+            "Autorización por objeto",
+            "HTTPS",
+            "Otro proveedor de identidad"
+          ],
+          "correct": 1,
+          "explanation": "Hay que comparar el dueño del pedido con el sub del token.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 14 Cognito y autenticación",
+          "sourceUrl": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html"
+        },
+        {
+          "statement": "¿De dónde debe salir la identidad del usuario en el backend?",
+          "options": [
+            "Del cuerpo de la solicitud",
+            "De una cabecera libre",
+            "De los claims del token validado",
+            "De un parámetro de la URL"
+          ],
+          "correct": 2,
+          "explanation": "Lo demás lo controla el cliente.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 14 Cognito y autenticación",
+          "sourceUrl": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html"
+        },
+        {
+          "statement": "¿Qué NO debe ir en texto claro en una variable de entorno?",
+          "options": [
+            "La región",
+            "El nivel de log",
+            "El nombre de la tabla",
+            "La contraseña de la base"
+          ],
+          "correct": 3,
+          "explanation": "Los secretos van en un servicio de secretos.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 15 Secrets Manager y SSM Parameter Store",
+          "sourceUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+        },
+        {
+          "statement": "¿Por qué cachear un secreto en la función?",
+          "options": [
+            "Menos latencia, costo y limitación",
+            "Para que no rote",
+            "Para poder imprimirlo en logs",
+            "Para no necesitar permisos"
+          ],
+          "correct": 0,
+          "explanation": "Con un TTL, y refrescando si lo rechazan.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 15 Secrets Manager y SSM Parameter Store",
+          "sourceUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+        },
+        {
+          "statement": "La contraseña rotó y tu caché tiene la anterior. ¿Qué haces al fallar la autenticación?",
+          "options": [
+            "Refrescar la caché una vez y reintentar",
+            "Reintentar sin fin con la misma",
+            "Revertir la rotación",
+            "Desplegar de nuevo la función"
+          ],
+          "correct": 0,
+          "explanation": "Si vuelve a fallar, el problema es otro.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 15 Secrets Manager y SSM Parameter Store",
+          "sourceUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+        },
+        {
+          "statement": "¿Qué aporta Secrets Manager frente a un SecureString de SSM?",
+          "options": [
+            "Que guarda archivos grandes",
+            "Que no necesita IAM",
+            "Rotación integrada de secretos",
+            "Que es siempre gratuito"
+          ],
+          "correct": 2,
+          "explanation": "SSM es más simple y barato para valores que cambian poco.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 15 Secrets Manager y SSM Parameter Store",
+          "sourceUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+        },
+        {
+          "statement": "¿Qué permiso conviene dar a una función sobre los secretos?",
+          "options": [
+            "Leer todos los de la cuenta",
+            "Crear y borrar secretos",
+            "secretsmanager:* sobre todo",
+            "Leer solo el suyo"
+          ],
+          "correct": 3,
+          "explanation": "Mínimo privilegio, secreto por secreto.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 15 Secrets Manager y SSM Parameter Store",
+          "sourceUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+        },
+        {
+          "statement": "En la saga del pedido, ¿por qué un mensaje duplicado no cobra de nuevo?",
+          "options": [
+            "SQS borra los duplicados",
+            "Su clave ya está registrada",
+            "La pasarela está apagada",
+            "El segundo mensaje llega vacío"
+          ],
+          "correct": 1,
+          "explanation": "Se devuelve el resultado guardado sin ejecutar la saga.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 16 Proyecto integrador 2: el flujo de pedido con saga"
+        },
+        {
+          "statement": "El cobro falla de forma permanente. ¿Qué debe ocurrir con el inventario reservado?",
+          "options": [
+            "Venderse a otro precio",
+            "Reintentar el cobro sin fin",
+            "Liberarse con una compensación",
+            "Quedar reservado"
+          ],
+          "correct": 2,
+          "explanation": "El pedido queda REVERTIDO.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 16 Proyecto integrador 2: el flujo de pedido con saga"
+        },
+        {
+          "statement": "¿Qué error NO conviene reintentar?",
+          "options": [
+            "Servicio no disponible",
+            "Tarjeta rechazada",
+            "Conexión interrumpida",
+            "Tiempo de espera agotado"
+          ],
+          "correct": 1,
+          "explanation": "Es permanente: repetirlo gasta intentos sin cambiar el resultado.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 16 Proyecto integrador 2: el flujo de pedido con saga"
+        },
+        {
+          "statement": "¿Qué se gana al pasar una saga en código a una máquina de estados?",
+          "options": [
+            "No pagar por transiciones",
+            "Que los pasos nunca fallen",
+            "No necesitar compensaciones",
+            "Ver cada ejecución y reintentos declarativos"
+          ],
+          "correct": 3,
+          "explanation": "A cambio, un servicio más y su costo.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 16 Proyecto integrador 2: el flujo de pedido con saga"
+        },
+        {
+          "statement": "¿Cuándo se marca el pedido como procesado?",
+          "options": [
+            "Al terminar la saga",
+            "Al crear la cola",
+            "Al recibir el mensaje",
+            "Antes de cobrar"
+          ],
+          "correct": 0,
+          "explanation": "Marcarlo antes oculta fallos posteriores.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 16 Proyecto integrador 2: el flujo de pedido con saga"
+        }
+      ]
+    },
+    {
+      "name": "AWS serverless desde cero · Nivel 3 Operación y producción",
+      "questions": [
+        {
+          "statement": "¿Por qué registrar en JSON y no en texto libre?",
+          "options": [
+            "Ocupa siempre menos",
+            "Se filtra y agrega por campos",
+            "CloudWatch no acepta texto",
+            "Se cifra solo"
+          ],
+          "correct": 1,
+          "explanation": "Consultas como Logs Insights aprovechan los campos.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 17 CloudWatch: logs y métricas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+        },
+        {
+          "statement": "¿Qué ocurre si un grupo de logs no tiene retención definida?",
+          "options": [
+            "No se escriben",
+            "Se borran al desplegar",
+            "Se borran cada día",
+            "Los logs se guardan sin límite"
+          ],
+          "correct": 3,
+          "explanation": "Y el costo crece mes a mes.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 17 CloudWatch: logs y métricas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+        },
+        {
+          "statement": "¿Por qué el id de usuario es una mala dimensión de métrica?",
+          "options": [
+            "Cada valor crea otra métrica",
+            "Se borra al agregarse",
+            "No admite números",
+            "CloudWatch lo publica"
+          ],
+          "correct": 0,
+          "explanation": "La alta cardinalidad cuesta y hace ruido; ponlo en los logs.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 17 CloudWatch: logs y métricas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+        },
+        {
+          "statement": "¿Cómo pasa el id de correlación a través de una cola?",
+          "options": [
+            "En el nombre de la cola",
+            "En una variable global",
+            "En un atributo del mensaje",
+            "En el rol de IAM"
+          ],
+          "correct": 2,
+          "explanation": "El consumidor lo lee y lo incluye en cada log.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 17 CloudWatch: logs y métricas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+        },
+        {
+          "statement": "¿Dónde conviene enmascarar datos sensibles de los logs?",
+          "options": [
+            "En ningún sitio si es privado",
+            "En cada llamada, a mano",
+            "En un punto central del código",
+            "En la consola, al leerlos"
+          ],
+          "correct": 2,
+          "explanation": "Hacerlo a mano garantiza que algún día se olvide.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 17 CloudWatch: logs y métricas",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+        },
+        {
+          "statement": "¿Qué significa un p99 de 2 s?",
+          "options": [
+            "El 1 % más lento tarda 2 s o más",
+            "El 99 % tarda más de 2 s",
+            "Hubo 99 solicitudes lentas",
+            "El promedio es 2 s"
+          ],
+          "correct": 0,
+          "explanation": "El percentil muestra lo que el promedio esconde.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 18 Alarmas y percentiles",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
+        },
+        {
+          "statement": "¿Cuáles son los tres estados de una alarma de CloudWatch?",
+          "options": [
+            "OPEN, CLOSED y MUTED",
+            "OK, ALARM e INSUFFICIENT_DATA",
+            "ON, OFF y ERROR",
+            "LOW, HIGH y CRITICAL"
+          ],
+          "correct": 1,
+          "explanation": "El tercero indica que faltan datos para evaluar.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 18 Alarmas y percentiles",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
+        },
+        {
+          "statement": "¿Por qué configurar una alarma con 3 de 5 períodos?",
+          "options": [
+            "Cuesta menos",
+            "Avisa antes que 1 de 1",
+            "Evita tener un umbral",
+            "Ignora picos aislados"
+          ],
+          "correct": 3,
+          "explanation": "Reacciona a degradaciones sostenidas.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 18 Alarmas y percentiles",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
+        },
+        {
+          "statement": "Una API sin tráfico nocturno dispara alarmas de latencia. ¿Qué revisas?",
+          "options": [
+            "El nombre de la métrica",
+            "Cómo trata los datos faltantes",
+            "El tamaño de la memoria",
+            "La región de la API"
+          ],
+          "correct": 1,
+          "explanation": "Puede convenir tratarlos como «sin incumplimiento».",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 18 Alarmas y percentiles",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
+        },
+        {
+          "statement": "¿Qué debe tener toda alarma además de un umbral?",
+          "options": [
+            "El promedio del mes",
+            "Un panel propio",
+            "Responsable y procedimiento",
+            "Otra alarma de respaldo"
+          ],
+          "correct": 2,
+          "explanation": "Si nadie sabe qué hacer, es ruido.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 18 Alarmas y percentiles",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
+        },
+        {
+          "statement": "¿Qué muestra una traza que un log suelto no muestra?",
+          "options": [
+            "La factura del mes",
+            "Los permisos del rol",
+            "El código fuente ejecutado",
+            "El recorrido de una solicitud entre servicios"
+          ],
+          "correct": 3,
+          "explanation": "Con los tiempos de cada tramo.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 19 X-Ray y trazabilidad",
+          "sourceUrl": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"
+        },
+        {
+          "statement": "¿Qué lleva la cabecera de trazado?",
+          "options": [
+            "Id de traza, segmento padre y muestreo",
+            "Usuario, contraseña y rol",
+            "Región, cuenta y ARN",
+            "Método, ruta y cuerpo"
+          ],
+          "correct": 0,
+          "explanation": "Hay que propagarla en cada salto.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 19 X-Ray y trazabilidad",
+          "sourceUrl": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"
+        },
+        {
+          "statement": "¿Por qué se decide el muestreo una sola vez por solicitud?",
+          "options": [
+            "Para ocultar errores",
+            "Porque cada servicio cobra distinto",
+            "Para no dejar trazas incompletas",
+            "Para cobrar una sola vez"
+          ],
+          "correct": 2,
+          "explanation": "Todos los servicios registran, o no, la misma solicitud.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 19 X-Ray y trazabilidad",
+          "sourceUrl": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"
+        },
+        {
+          "statement": "Una traza da 40 ms en la API y 3 s en total. ¿Dónde buscas?",
+          "options": [
+            "En la configuración de la API",
+            "En las llamadas posteriores a la API",
+            "En el navegador",
+            "En el dominio"
+          ],
+          "correct": 1,
+          "explanation": "Cola, consumidores, base o servicios externos.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 19 X-Ray y trazabilidad",
+          "sourceUrl": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"
+        },
+        {
+          "statement": "¿Por qué no trazar siempre el 100 %?",
+          "options": [
+            "Porque rompe la firma",
+            "Porque X-Ray lo prohíbe",
+            "Porque borra los logs",
+            "Por el costo"
+          ],
+          "correct": 3,
+          "explanation": "Una muestra suele bastar para ver patrones.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 19 X-Ray y trazabilidad",
+          "sourceUrl": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"
+        },
+        {
+          "statement": "¿Por qué dos cosas se cobra una Lambda básica?",
+          "options": [
+            "Invocaciones y GB-segundo",
+            "Usuarios y dominios",
+            "Errores y reintentos",
+            "Líneas de código y región"
+          ],
+          "correct": 0,
+          "explanation": "GB-segundo es memoria por duración.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 20 Costos",
+          "sourceUrl": "https://aws.amazon.com/lambda/pricing/"
+        },
+        {
+          "statement": "A 128 MB tarda 800 ms y a 512 MB tarda 200 ms. ¿Qué opción cuesta menos cómputo?",
+          "options": [
+            "Depende del handler",
+            "Cuestan igual",
+            "La de 512 MB",
+            "La de 128 MB"
+          ],
+          "correct": 1,
+          "explanation": "0,125 × 0,8 = 0,5 × 0,2 = 0,1 GB-s; la segunda es más rápida.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 20 Costos",
+          "sourceUrl": "https://aws.amazon.com/lambda/pricing/"
+        },
+        {
+          "statement": "¿Por qué procesar SQS por lotes abarata?",
+          "options": [
+            "Los mensajes pesan menos",
+            "La cola no cobra lotes",
+            "Se evita la DLQ",
+            "Un lote cuenta como una solicitud"
+          ],
+          "correct": 3,
+          "explanation": "Hasta 10 mensajes por operación.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 20 Costos",
+          "sourceUrl": "https://aws.amazon.com/lambda/pricing/"
+        },
+        {
+          "statement": "Los logs cuestan más que el cómputo. ¿Qué revisas primero?",
+          "options": [
+            "El nombre de los grupos",
+            "Número de regiones",
+            "Nivel, retención y cuerpos completos",
+            "Memoria de la función"
+          ],
+          "correct": 2,
+          "explanation": "También ráfagas de errores repetidos.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 20 Costos",
+          "sourceUrl": "https://aws.amazon.com/lambda/pricing/"
+        },
+        {
+          "statement": "¿Para qué etiquetar los recursos?",
+          "options": [
+            "Para saber quién gasta",
+            "Para hacerlos públicos",
+            "Para que sean más rápidos",
+            "Para cifrarlos"
+          ],
+          "correct": 0,
+          "explanation": "Sin etiquetas no se puede repartir el costo.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 20 Costos",
+          "sourceUrl": "https://aws.amazon.com/lambda/pricing/"
+        },
+        {
+          "statement": "¿Qué muestra cdk diff?",
+          "options": [
+            "Lo que cambiaría respecto a lo desplegado",
+            "Los usuarios conectados",
+            "Los errores de sintaxis",
+            "El costo mensual"
+          ],
+          "correct": 0,
+          "explanation": "Se revisa antes de cdk deploy.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 21 Despliegue con Serverless Framework y CDK",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+        },
+        {
+          "statement": "¿Qué riesgo tiene cambiar el id lógico de una tabla con datos?",
+          "options": [
+            "Que se borre el rol",
+            "Que se reemplace y se pierdan datos",
+            "Que cambie la región",
+            "Que se duplique el costo de lectura"
+          ],
+          "correct": 1,
+          "explanation": "Protégela con una política de retención.",
+          "difficulty": 3,
+          "source": "AWS serverless desde cero · Cap. 21 Despliegue con Serverless Framework y CDK",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+        },
+        {
+          "statement": "¿Qué ventaja da la infraestructura como código?",
+          "options": [
+            "Recursos sin costo",
+            "Que no hacen falta permisos",
+            "Cambios revisables y reproducibles",
+            "Que nada puede fallar"
+          ],
+          "correct": 2,
+          "explanation": "Los cambios pasan por revisión, como el resto del código.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 21 Despliegue con Serverless Framework y CDK",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+        },
+        {
+          "statement": "Alguien cambia un recurso a mano en la consola. ¿Cómo se llama el problema?",
+          "options": [
+            "Arranque en frío",
+            "Saga",
+            "Abanico",
+            "Deriva"
+          ],
+          "correct": 3,
+          "explanation": "Lo real deja de coincidir con lo declarado.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 21 Despliegue con Serverless Framework y CDK",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+        },
+        {
+          "statement": "¿Qué favorece elegir CDK en un equipo?",
+          "options": [
+            "Que no usa AWS",
+            "Que solo tiene una función",
+            "Que domina TypeScript y reutiliza código",
+            "Que no quiere usar CloudFormation"
+          ],
+          "correct": 2,
+          "explanation": "Serverless Framework suele ser más sencillo para empezar.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 21 Despliegue con Serverless Framework y CDK",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+        },
+        {
+          "statement": "¿Para qué inyectar las dependencias de un handler?",
+          "options": [
+            "Para no declarar permisos",
+            "Para que arranque en frío",
+            "Para reducir su memoria",
+            "Para probarlo con dobles, sin red"
+          ],
+          "correct": 3,
+          "explanation": "Si crea sus clientes dentro, no se pueden sustituir.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 22 Pruebas locales y en la nube",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html"
+        },
+        {
+          "statement": "¿Qué no se puede comprobar bien en local?",
+          "options": [
+            "Los permisos IAM reales",
+            "La validación de un campo",
+            "El cálculo de un total",
+            "El formato de la respuesta"
+          ],
+          "correct": 0,
+          "explanation": "Tampoco cuotas ni latencias: eso se prueba en AWS.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 22 Pruebas locales y en la nube",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html"
+        },
+        {
+          "statement": "Un lote trae un mensaje bueno, uno inválido y uno con fallo de base. ¿Qué debe devolver el handler?",
+          "options": [
+            "Un error general",
+            "Los ids de los dos que fallaron",
+            "Los tres ids",
+            "Solo el id del bueno"
+          ],
+          "correct": 1,
+          "explanation": "Así se reintentan únicamente esos dos.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 22 Pruebas locales y en la nube",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html"
+        },
+        {
+          "statement": "¿Cómo espera una prueba en la nube a que se procese un mensaje?",
+          "options": [
+            "Revisando a mano",
+            "Consultando con un tiempo máximo",
+            "Sin esperar",
+            "Con una pausa fija de 30 s"
+          ],
+          "correct": 1,
+          "explanation": "Las pausas fijas son lentas o insuficientes.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 22 Pruebas locales y en la nube",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html"
+        },
+        {
+          "statement": "¿Cómo evitas que las pruebas en la nube dejen gasto?",
+          "options": [
+            "Usando la cuenta de producción",
+            "Ejecutándolas de noche",
+            "Limpieza al final y recursos con TTL",
+            "Quitando las etiquetas"
+          ],
+          "correct": 2,
+          "explanation": "Un prefijo de prueba ayuda a encontrar lo que quede.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 22 Pruebas locales y en la nube",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html"
+        },
+        {
+          "statement": "¿Qué es un mensaje veneno?",
+          "options": [
+            "Uno que llega sin orden",
+            "Uno enviado dos veces",
+            "Uno con un virus adjunto",
+            "Uno que falla siempre que se procesa"
+          ],
+          "correct": 3,
+          "explanation": "Sin DLQ se reintenta una y otra vez.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 23 Errores típicos de producción"
+        },
+        {
+          "statement": "Una Lambda se activa con un bucket y escribe en ese mismo bucket. ¿Qué puede pasar?",
+          "options": [
+            "Un bucle infinito",
+            "Un bloqueo de lectura",
+            "Una pérdida de permisos",
+            "Nada especial"
+          ],
+          "correct": 0,
+          "explanation": "Cada escritura la vuelve a disparar; usa otro bucket o prefijo.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 23 Errores típicos de producción"
+        },
+        {
+          "statement": "Tres capas hacen tres intentos cada una. ¿Cuántas llamadas puede recibir la última?",
+          "options": [
+            "6",
+            "27",
+            "9",
+            "3"
+          ],
+          "correct": 1,
+          "explanation": "Los intentos se multiplican: 3 × 3 × 3.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 23 Errores típicos de producción"
+        },
+        {
+          "statement": "¿Qué se agrega a la espera creciente para que los clientes no reintenten a la vez?",
+          "options": [
+            "Un índice",
+            "Más memoria",
+            "Jitter",
+            "Un segundo timeout"
+          ],
+          "correct": 2,
+          "explanation": "Una variación aleatoria reparte los reintentos.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 23 Errores típicos de producción"
+        },
+        {
+          "statement": "Una función agota su tiempo y el equipo solo sube el timeout. ¿Qué error comete?",
+          "options": [
+            "Rompe la idempotencia",
+            "Cambia la región",
+            "Reduce la seguridad",
+            "Trata el síntoma y no la causa"
+          ],
+          "correct": 3,
+          "explanation": "Hay que averiguar qué se volvió lento.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 23 Errores típicos de producción"
+        },
+        {
+          "statement": "Una revisión da 90 de 100, pero falta la idempotencia en pagos. ¿Lanzas?",
+          "options": [
+            "No: es un control no negociable",
+            "Sí: 90 es suficiente",
+            "Sí, con más memoria",
+            "Sí, si es viernes"
+          ],
+          "correct": 0,
+          "explanation": "Los controles críticos no se compensan con puntos.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 24 Proyecto profesional: preparar una plataforma de pedidos para producción",
+          "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+        },
+        {
+          "statement": "¿Qué arreglas primero antes de lanzar?",
+          "options": [
+            "Que falta un logotipo",
+            "Que falta la DLQ",
+            "Que faltan pruebas automáticas",
+            "Que falta un presupuesto"
+          ],
+          "correct": 1,
+          "explanation": "Sin DLQ se pueden perder o bloquear pedidos.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 24 Proyecto profesional: preparar una plataforma de pedidos para producción",
+          "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+        },
+        {
+          "statement": "¿Por qué ensayar la reversión antes del lanzamiento?",
+          "options": [
+            "Sin probar puede fallar en el peor momento",
+            "Porque es obligatoria en AWS",
+            "Porque baja el costo",
+            "Porque evita las alarmas"
+          ],
+          "correct": 0,
+          "explanation": "Una reversión que nadie probó es una suposición.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 24 Proyecto profesional: preparar una plataforma de pedidos para producción",
+          "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+        },
+        {
+          "statement": "¿Qué permite detectar un problema antes de afectar a todos?",
+          "options": [
+            "Un lanzamiento completo nocturno",
+            "Un correo a los usuarios",
+            "Una salida progresiva",
+            "Un entorno sin alarmas"
+          ],
+          "correct": 2,
+          "explanation": "Se envía poco tráfico, se observa y se amplía.",
+          "difficulty": 2,
+          "source": "AWS serverless desde cero · Cap. 24 Proyecto profesional: preparar una plataforma de pedidos para producción",
+          "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+        },
+        {
+          "statement": "¿Cuándo se definen las alarmas y sus responsables?",
+          "options": [
+            "Al cerrar el año",
+            "Cuando haya tiempo",
+            "Tras el primer incidente",
+            "Antes del lanzamiento"
+          ],
+          "correct": 3,
+          "explanation": "El primer día es cuando más se necesitan.",
+          "difficulty": 1,
+          "source": "AWS serverless desde cero · Cap. 24 Proyecto profesional: preparar una plataforma de pedidos para producción",
+          "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+        }
+      ]
+    }
+  ]
+}

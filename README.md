@@ -124,6 +124,14 @@ Automatización** y **Nivel 3 Profundización**. Cada pregunta cita su capítulo
 cero · Cap. 14 …») y, cuando aplica, enlaza la documentación oficial (pytest, Playwright,
 Maestro, OWASP, WCAG, AWS CDK…). Es el mismo archivo que usa CodeLock para Windows en `preguntas/`.
 
+### Banco «Git en equipo desde cero»
+
+`assets/git-en-equipo-desde-cero.json`: 120 preguntas del libro *Git y trabajo en equipo desde cero*
+(5 por capítulo, 24 capítulos) en tres temas: **Nivel 1 Fundamentos**, **Nivel 2 Historia y
+seguridad** y **Nivel 3 Equipo y entrega**. Cada pregunta cita su capítulo («Git en equipo desde
+cero · Cap. 11 …») y, cuando aplica, enlaza la documentación oficial (Git, SemVer, Azure DevOps…).
+Es el mismo archivo que usa CodeLock para Windows en `preguntas/`.
+
 ## Pruebas automáticas
 
 ```bash

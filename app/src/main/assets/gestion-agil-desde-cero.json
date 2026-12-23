@@ -1,0 +1,1610 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Gestión ágil desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "¿Qué valora el Manifiesto Ágil por encima de seguir un plan?",
+          "options": [
+            "Documentar todo",
+            "Cerrar el contrato",
+            "Usar una herramienta",
+            "Responder al cambio"
+          ],
+          "correct": 3,
+          "explanation": "El plan conserva valor, pero menos.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 01 Por qué ágil: manifiesto y principios",
+          "sourceUrl": "https://agilemanifesto.org/iso/es/manifesto.html"
+        },
+        {
+          "statement": "¿Es Scrum lo mismo que ágil?",
+          "options": [
+            "No: Scrum es anterior y contrario",
+            "No: es un marco que aplica esos valores",
+            "Sí, desde 2020",
+            "Sí, son sinónimos"
+          ],
+          "correct": 1,
+          "explanation": "Kanban es otra forma de trabajar con ideas ágiles.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 01 Por qué ágil: manifiesto y principios",
+          "sourceUrl": "https://agilemanifesto.org/iso/es/manifesto.html"
+        },
+        {
+          "statement": "¿Qué ventaja central tienen los ciclos cortos?",
+          "options": [
+            "Descubrir antes que algo cambió",
+            "Trabajar menos horas",
+            "Evitar reuniones",
+            "No necesitar plan"
+          ],
+          "correct": 0,
+          "explanation": "Corregir pronto cuesta menos.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 01 Por qué ágil: manifiesto y principios",
+          "sourceUrl": "https://agilemanifesto.org/iso/es/manifesto.html"
+        },
+        {
+          "statement": "El contrato tiene alcance cerrado. ¿Cómo colaboras de forma ágil?",
+          "options": [
+            "Entregando todo al final",
+            "Aceptando cualquier pedido",
+            "Revisando entregables parciales y acordando cambios por escrito",
+            "Ignorando el contrato"
+          ],
+          "correct": 2,
+          "explanation": "El contrato marca el límite; la revisión frecuente evita sorpresas.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 01 Por qué ágil: manifiesto y principios",
+          "sourceUrl": "https://agilemanifesto.org/iso/es/manifesto.html"
+        },
+        {
+          "statement": "«Software funcionando sobre documentación» significa que…",
+          "options": [
+            "Se documenta al final",
+            "Solo documenta el jefe",
+            "La documentación vale, pero menos",
+            "No se documenta"
+          ],
+          "correct": 2,
+          "explanation": "Los valores priorizan, no eliminan.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 01 Por qué ágil: manifiesto y principios",
+          "sourceUrl": "https://agilemanifesto.org/iso/es/manifesto.html"
+        },
+        {
+          "statement": "¿Cuánto dura como máximo la Daily Scrum?",
+          "options": [
+            "15 minutos",
+            "1 hora",
+            "Lo que haga falta",
+            "30 minutos"
+          ],
+          "correct": 0,
+          "explanation": "Sirve para ajustar el plan del día.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 02 Scrum: roles, eventos y artefactos",
+          "sourceUrl": "https://scrumguides.org/scrum-guide.html"
+        },
+        {
+          "statement": "¿Qué compromiso acompaña al Incremento?",
+          "options": [
+            "La velocidad",
+            "El Objetivo del Sprint",
+            "El Objetivo del Producto",
+            "La Definición de Hecho"
+          ],
+          "correct": 3,
+          "explanation": "Los otros dos van con el Sprint Backlog y el Product Backlog.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 02 Scrum: roles, eventos y artefactos",
+          "sourceUrl": "https://scrumguides.org/scrum-guide.html"
+        },
+        {
+          "statement": "No alcanza el tiempo para todo lo planeado. ¿Qué se ajusta?",
+          "options": [
+            "La duración del sprint",
+            "El alcance, conservando el objetivo",
+            "El objetivo, siempre",
+            "La Definición de Hecho"
+          ],
+          "correct": 1,
+          "explanation": "Se negocia con el Product Owner.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 02 Scrum: roles, eventos y artefactos",
+          "sourceUrl": "https://scrumguides.org/scrum-guide.html"
+        },
+        {
+          "statement": "¿Quién ordena el Product Backlog?",
+          "options": [
+            "El Product Owner",
+            "El desarrollador más antiguo",
+            "El Scrum Master",
+            "El cliente que más paga"
+          ],
+          "correct": 0,
+          "explanation": "Puede delegar la tarea, pero responde por ella.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 02 Scrum: roles, eventos y artefactos",
+          "sourceUrl": "https://scrumguides.org/scrum-guide.html"
+        },
+        {
+          "statement": "¿Cuál es un buen objetivo de sprint?",
+          "options": [
+            "Avanzar en varias cosas",
+            "Cerrar 14 tickets",
+            "Dejar el reverso parcial verificable en stage",
+            "Trabajar más rápido"
+          ],
+          "correct": 2,
+          "explanation": "Describe un resultado que guía las decisiones.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 02 Scrum: roles, eventos y artefactos",
+          "sourceUrl": "https://scrumguides.org/scrum-guide.html"
+        },
+        {
+          "statement": "¿Qué es un límite de WIP?",
+          "options": [
+            "Un tope de horas extra",
+            "Una cuota de errores",
+            "Un plazo de entrega",
+            "Un máximo de ítems en curso"
+          ],
+          "correct": 3,
+          "explanation": "Obliga a terminar antes de empezar otra cosa.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 03 Kanban: flujo, límites de WIP y políticas",
+          "sourceUrl": "https://kanbanguides.org/english/"
+        },
+        {
+          "statement": "Hay 8 ítems en curso y se terminan 2 por día. ¿Cuál es el tiempo de ciclo medio?",
+          "options": [
+            "16 días",
+            "4 días",
+            "6 días",
+            "2 días"
+          ],
+          "correct": 1,
+          "explanation": "Ley de Little: WIP / throughput.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 03 Kanban: flujo, límites de WIP y políticas",
+          "sourceUrl": "https://kanbanguides.org/english/"
+        },
+        {
+          "statement": "¿Cómo puede limitar el WIP mejorar el ritmo de entrega?",
+          "options": [
+            "Reduce esperas y cambios de contexto",
+            "Elimina las pruebas",
+            "Obliga a trabajar de noche",
+            "Suma personas"
+          ],
+          "correct": 0,
+          "explanation": "Se termina antes lo empezado.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 03 Kanban: flujo, límites de WIP y políticas",
+          "sourceUrl": "https://kanbanguides.org/english/"
+        },
+        {
+          "statement": "La columna está llena y llega una urgencia real. ¿Qué política ayuda?",
+          "options": [
+            "Empezar todo a la vez",
+            "Un carril de expedición con límite de uno",
+            "Rechazarla siempre",
+            "Quitar el límite"
+          ],
+          "correct": 1,
+          "explanation": "Con un criterio escrito de qué es urgente.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 03 Kanban: flujo, límites de WIP y políticas",
+          "sourceUrl": "https://kanbanguides.org/english/"
+        },
+        {
+          "statement": "¿Para qué se escriben las políticas del tablero?",
+          "options": [
+            "Para no hablar",
+            "Para evaluar personas",
+            "Para decorar",
+            "Para que todos muevan los ítems igual"
+          ],
+          "correct": 3,
+          "explanation": "Por ejemplo, qué se exige para pasar a pruebas.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 03 Kanban: flujo, límites de WIP y políticas",
+          "sourceUrl": "https://kanbanguides.org/english/"
+        },
+        {
+          "statement": "¿Qué es el trabajo no planeado?",
+          "options": [
+            "Lo que se estima mal",
+            "Lo que se cancela",
+            "Lo que se atiende sin estar en el plan",
+            "Lo que hace otro equipo"
+          ],
+          "correct": 2,
+          "explanation": "Bugs urgentes e incidentes son ejemplos.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 04 Métodos híbridos: elegir sin dogmas"
+        },
+        {
+          "statement": "El 30 % del trabajo es no planeado y la capacidad es de 25 puntos. ¿Cuánto planeas?",
+          "options": [
+            "25",
+            "8",
+            "30",
+            "17"
+          ],
+          "correct": 3,
+          "explanation": "25 × 0,7 = 17,5, y se redondea hacia abajo.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 04 Métodos híbridos: elegir sin dogmas"
+        },
+        {
+          "statement": "¿Qué suele tomar un método híbrido de Kanban?",
+          "options": [
+            "La Sprint Review",
+            "El límite de WIP y las métricas de flujo",
+            "El objetivo del sprint",
+            "El Product Owner"
+          ],
+          "correct": 1,
+          "explanation": "De Scrum toma sprints, objetivo y revisión.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 04 Métodos híbridos: elegir sin dogmas"
+        },
+        {
+          "statement": "¿Por qué revisar la reserva para urgencias cada sprint?",
+          "options": [
+            "La proporción de urgencias cambia",
+            "Lo exige la Guía de Scrum",
+            "Para reducirla a cero",
+            "Para ocultarla"
+          ],
+          "correct": 0,
+          "explanation": "Una reserva fija acaba corta o sobrada.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 04 Métodos híbridos: elegir sin dogmas"
+        },
+        {
+          "statement": "¿Con qué criterio eliges entre Scrum, Kanban o un híbrido?",
+          "options": [
+            "Con el que tenga más reuniones",
+            "Con el más nuevo",
+            "Con datos sobre tu trabajo",
+            "Con lo que usa otra empresa"
+          ],
+          "correct": 2,
+          "explanation": "Por ejemplo, cuánto trabajo llega sin plan.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 04 Métodos híbridos: elegir sin dogmas"
+        },
+        {
+          "statement": "¿Qué indica la segunda E de DEEP en un backlog?",
+          "options": [
+            "Estable",
+            "Exacto",
+            "Emergente",
+            "Extenso"
+          ],
+          "correct": 2,
+          "explanation": "Las letras son: detallado de forma apropiada, estimado, emergente y priorizado.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 05 Backlog y refinamiento"
+        },
+        {
+          "statement": "¿Es el refinamiento un evento de Scrum?",
+          "options": [
+            "Sí, reemplaza a la Daily",
+            "Solo en equipos grandes",
+            "Sí, dura 2 horas",
+            "No: es una actividad continua"
+          ],
+          "correct": 3,
+          "explanation": "La Guía define cinco eventos y no está entre ellos.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 05 Backlog y refinamiento"
+        },
+        {
+          "statement": "¿Qué ítems necesitan más detalle?",
+          "options": [
+            "Los que se harán pronto",
+            "Los del final",
+            "Todos por igual",
+            "Los más antiguos"
+          ],
+          "correct": 0,
+          "explanation": "El detalle de lo lejano se vuelve obsoleto.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 05 Backlog y refinamiento"
+        },
+        {
+          "statement": "¿Qué haces con ítems sin movimiento desde hace meses?",
+          "options": [
+            "Borrarlos en silencio",
+            "Avisar y cerrar los que nadie reclame",
+            "Conservarlos para siempre",
+            "Subirlos de prioridad"
+          ],
+          "correct": 1,
+          "explanation": "Un backlog es una lista viva, no un archivo histórico.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 05 Backlog y refinamiento"
+        },
+        {
+          "statement": "El primer ítem del backlog no está estimado. ¿Qué señala?",
+          "options": [
+            "Nada importante",
+            "Que sobra trabajo",
+            "Que el sprint terminó",
+            "Que falta refinar lo próximo"
+          ],
+          "correct": 3,
+          "explanation": "Lo de arriba debe estar listo para empezar.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 05 Backlog y refinamiento"
+        },
+        {
+          "statement": "¿Qué tres partes lleva una historia de usuario?",
+          "options": [
+            "Código, prueba y tag",
+            "Inicio, nudo y desenlace",
+            "Rol, capacidad y beneficio",
+            "Fecha, costo y autor"
+          ],
+          "correct": 2,
+          "explanation": "Como…, quiero…, para….",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 06 Historias de usuario y criterios de aceptación"
+        },
+        {
+          "statement": "¿Qué significa la V de INVEST?",
+          "options": [
+            "Valiosa",
+            "Visible",
+            "Válida",
+            "Veloz"
+          ],
+          "correct": 0,
+          "explanation": "Independiente, negociable, valiosa, estimable, pequeña y verificable.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 06 Historias de usuario y criterios de aceptación"
+        },
+        {
+          "statement": "¿Cuál de estos criterios se puede verificar?",
+          "options": [
+            "Se ve moderno",
+            "Completa el reverso en menos de cinco pasos",
+            "Es fácil de usar",
+            "Funciona bien"
+          ],
+          "correct": 1,
+          "explanation": "Lo vago no se puede comprobar.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 06 Historias de usuario y criterios de aceptación"
+        },
+        {
+          "statement": "¿Cómo se parte bien «gestionar reversos»?",
+          "options": [
+            "Total, parcial e historial",
+            "Base, API y pantalla",
+            "Diseño, código y pruebas",
+            "Lunes, martes y miércoles"
+          ],
+          "correct": 0,
+          "explanation": "Cada parte debe tener valor propio; las capas técnicas no lo tienen.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 06 Historias de usuario y criterios de aceptación"
+        },
+        {
+          "statement": "En Dado–Cuando–Entonces, ¿qué describe «Cuando»?",
+          "options": [
+            "El plazo",
+            "El resultado",
+            "La acción",
+            "El contexto"
+          ],
+          "correct": 2,
+          "explanation": "Dado es el contexto y Entonces, lo que se espera.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 06 Historias de usuario y criterios de aceptación"
+        },
+        {
+          "statement": "¿Cuál de las dos definiciones es parte de la Guía de Scrum?",
+          "options": [
+            "La de Listo (DoR)",
+            "Ninguna",
+            "Ambas",
+            "La de Hecho (DoD)"
+          ],
+          "correct": 3,
+          "explanation": "La de listo es una práctica útil del equipo.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 07 Definición de listo y de hecho",
+          "sourceUrl": "https://scrumguides.org/scrum-guide.html#increment"
+        },
+        {
+          "statement": "Un ítem está casi terminado y no cumple la DoD. ¿Cómo cuenta?",
+          "options": [
+            "Como terminado con nota",
+            "Como no terminado",
+            "Como 90 %",
+            "Como medio punto"
+          ],
+          "correct": 1,
+          "explanation": "Vuelve al backlog.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 07 Definición de listo y de hecho",
+          "sourceUrl": "https://scrumguides.org/scrum-guide.html#increment"
+        },
+        {
+          "statement": "¿Qué distingue un criterio de aceptación de la DoD?",
+          "options": [
+            "El criterio es de un ítem; la DoD, de todos",
+            "El criterio lo pone el tester",
+            "Ninguna diferencia",
+            "La DoD es de un ítem"
+          ],
+          "correct": 0,
+          "explanation": "«Pruebas en verde» suele ir en la DoD.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 07 Definición de listo y de hecho",
+          "sourceUrl": "https://scrumguides.org/scrum-guide.html#increment"
+        },
+        {
+          "statement": "Un cliente exige una verificación manual en todas sus entregas. ¿Dónde va?",
+          "options": [
+            "En el nombre del sprint",
+            "En una sola historia",
+            "En la retrospectiva",
+            "En la DoD de ese flujo"
+          ],
+          "correct": 3,
+          "explanation": "Si fuera para un solo ítem, sería un criterio de aceptación.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 07 Definición de listo y de hecho",
+          "sourceUrl": "https://scrumguides.org/scrum-guide.html#increment"
+        },
+        {
+          "statement": "¿Qué problema trae una DoD de 40 puntos?",
+          "options": [
+            "La prohíbe Scrum",
+            "Nadie la aplica completa",
+            "Obliga a escribir historias",
+            "Es demasiado verificable"
+          ],
+          "correct": 1,
+          "explanation": "Mejor corta y comprobable.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 07 Definición de listo y de hecho",
+          "sourceUrl": "https://scrumguides.org/scrum-guide.html#increment"
+        },
+        {
+          "statement": "Un pedido llega sin criterios ni estimación. ¿Qué necesita?",
+          "options": [
+            "Cerrarse",
+            "Ir a producción",
+            "Refinarse",
+            "Empezarse ya"
+          ],
+          "correct": 2,
+          "explanation": "Todavía no está listo para el tablero.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 08 Proyecto integrador 1: de los pedidos al tablero"
+        },
+        {
+          "statement": "Un caso de 13 puntos supera el máximo de 8. ¿Qué haces?",
+          "options": [
+            "Bajar su número",
+            "Partirlo",
+            "Subir el máximo",
+            "Asignarlo a dos personas"
+          ],
+          "correct": 1,
+          "explanation": "Por ejemplo en dos de 8 y 5, cada uno con criterios.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 08 Proyecto integrador 1: de los pedidos al tablero"
+        },
+        {
+          "statement": "¿Qué métrica dice si el límite de WIP es adecuado?",
+          "options": [
+            "El número de reuniones",
+            "Las líneas de código",
+            "El tiempo de ciclo",
+            "Los puntos por persona"
+          ],
+          "correct": 2,
+          "explanation": "Se observa cómo cambia al ajustar el límite.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 08 Proyecto integrador 1: de los pedidos al tablero"
+        },
+        {
+          "statement": "¿Qué significa «jalar» trabajo?",
+          "options": [
+            "Adelantar la fecha",
+            "Pedir ayuda",
+            "Recibirlo asignado",
+            "Tomar lo siguiente cuando hay cupo"
+          ],
+          "correct": 3,
+          "explanation": "El trabajo entra según la capacidad.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 08 Proyecto integrador 1: de los pedidos al tablero"
+        },
+        {
+          "statement": "¿Cuándo deja de servir un tablero?",
+          "options": [
+            "Cuando no refleja la realidad",
+            "Cuando es digital",
+            "Cuando tiene tres columnas",
+            "Cuando lo ve el cliente"
+          ],
+          "correct": 0,
+          "explanation": "Las decisiones se toman con lo que muestra.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 08 Proyecto integrador 1: de los pedidos al tablero"
+        }
+      ]
+    },
+    {
+      "name": "Gestión ágil desde cero · Nivel 2 Planificar y priorizar",
+      "questions": [
+        {
+          "statement": "¿Por qué la escala 1, 2, 3, 5, 8, 13 tiene saltos crecientes?",
+          "options": [
+            "Lo exige Scrum",
+            "Es más fácil de sumar",
+            "La incertidumbre crece con el tamaño",
+            "Evita los números pares"
+          ],
+          "correct": 2,
+          "explanation": "Evita fingir precisión en lo grande.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 09 Estimación relativa: puntos y tallas"
+        },
+        {
+          "statement": "En la estimación hay votos 3, 3, 13 y 3. ¿Qué haces?",
+          "options": [
+            "Preguntar qué vio quien votó 13",
+            "Tomar el 3",
+            "Promediar",
+            "Repetir hasta que cambie"
+          ],
+          "correct": 0,
+          "explanation": "El desacuerdo suele revelar algo que otros no vieron.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 09 Estimación relativa: puntos y tallas"
+        },
+        {
+          "statement": "¿Qué técnica de estimación prescribe la Guía de Scrum?",
+          "options": [
+            "Horas ideales",
+            "Planning poker",
+            "Puntos de historia",
+            "Ninguna"
+          ],
+          "correct": 3,
+          "explanation": "Los puntos son una práctica común, no una regla.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 09 Estimación relativa: puntos y tallas"
+        },
+        {
+          "statement": "El cliente pregunta cuántas horas tomará. ¿Cuál es la respuesta honesta?",
+          "options": [
+            "«No se puede saber»",
+            "Un rango basado en casos similares",
+            "Un número exacto",
+            "El doble de lo que piensas"
+          ],
+          "correct": 1,
+          "explanation": "Aclarando que es una estimación.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 09 Estimación relativa: puntos y tallas"
+        },
+        {
+          "statement": "¿Qué incluye el tamaño de un ítem?",
+          "options": [
+            "Todo lo necesario para llegar a «hecho»",
+            "Las reuniones del mes",
+            "Solo las pruebas",
+            "Solo programar"
+          ],
+          "correct": 0,
+          "explanation": "Revisión, pruebas y despliegue también cuentan.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 09 Estimación relativa: puntos y tallas"
+        },
+        {
+          "statement": "¿Qué mide el tiempo de ciclo?",
+          "options": [
+            "Las horas de código",
+            "La duración del sprint",
+            "Desde que se empieza un ítem hasta que se termina",
+            "Desde que se pide hasta que se empieza"
+          ],
+          "correct": 2,
+          "explanation": "Sale de las fechas del tablero.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 10 Sin estimación previa: tiempo de ciclo y percentiles"
+        },
+        {
+          "statement": "¿Qué significa un P85 de 7 días?",
+          "options": [
+            "Se tarda 85 días",
+            "El promedio es 7",
+            "Falta el 85 %",
+            "El 85 % se terminó en 7 días o menos"
+          ],
+          "correct": 3,
+          "explanation": "Sirve para dar expectativas con confianza conocida.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 10 Sin estimación previa: tiempo de ciclo y percentiles"
+        },
+        {
+          "statement": "¿Por qué no prometer el tiempo promedio?",
+          "options": [
+            "No se puede calcular",
+            "Muchos casos tardan más",
+            "El cliente no lo entiende",
+            "Siempre es muy alto"
+          ],
+          "correct": 1,
+          "explanation": "Los tiempos tienen una cola larga.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 10 Sin estimación previa: tiempo de ciclo y percentiles"
+        },
+        {
+          "statement": "¿Cuándo es poco confiable el histórico?",
+          "options": [
+            "Cuando es del mes pasado",
+            "Cuando hay muchos datos",
+            "Cuando cambió el equipo o el tipo de trabajo",
+            "Cuando está en el tablero"
+          ],
+          "correct": 2,
+          "explanation": "El pasado solo predice si las condiciones se parecen.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 10 Sin estimación previa: tiempo de ciclo y percentiles"
+        },
+        {
+          "statement": "Mezclas bugs de una hora con proyectos de un mes. ¿Qué pasa con el percentil?",
+          "options": [
+            "Coincide con la media",
+            "Se vuelve más exacto",
+            "Baja a cero",
+            "No describe bien a ninguno"
+          ],
+          "correct": 3,
+          "explanation": "Separa por tipo de trabajo.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 10 Sin estimación previa: tiempo de ciclo y percentiles"
+        },
+        {
+          "statement": "¿Qué cuenta la velocidad de un sprint?",
+          "options": [
+            "Las horas usadas",
+            "Lo terminado según la DoD",
+            "Lo empezado",
+            "Lo planeado"
+          ],
+          "correct": 1,
+          "explanation": "Lo que quedó a medias no suma.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 11 Velocidad y pronóstico probabilístico con Monte Carlo"
+        },
+        {
+          "statement": "En una simulación Monte Carlo del backlog, ¿qué se toma al azar?",
+          "options": [
+            "Velocidades de sprints pasados",
+            "Ítems a borrar",
+            "Nombres de personas",
+            "Fechas de entrega"
+          ],
+          "correct": 0,
+          "explanation": "Se repite miles de veces para obtener un rango.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 11 Velocidad y pronóstico probabilístico con Monte Carlo"
+        },
+        {
+          "statement": "La simulación da P85 = 7 sprints. ¿Qué dices?",
+          "options": [
+            "Hacen falta 85 sprints",
+            "Con 7 sprints hay 85 % de confianza",
+            "Falta el 15 % del trabajo",
+            "Terminará justo en 7"
+          ],
+          "correct": 1,
+          "explanation": "En menos es posible, pero con más riesgo.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 11 Velocidad y pronóstico probabilístico con Monte Carlo"
+        },
+        {
+          "statement": "El backlog crece 10 % por sprint. ¿Cómo lo reflejas en la simulación?",
+          "options": [
+            "Sumando ese trabajo en cada sprint simulado",
+            "Subiendo la velocidad",
+            "Ignorándolo",
+            "Restándolo del pendiente"
+          ],
+          "correct": 0,
+          "explanation": "Si el alcance crece, hay más por hacer.",
+          "difficulty": 3,
+          "source": "Gestión ágil desde cero · Cap. 11 Velocidad y pronóstico probabilístico con Monte Carlo"
+        },
+        {
+          "statement": "¿Es válido comparar la velocidad de dos equipos?",
+          "options": [
+            "Sí, para premiar",
+            "Sí, cada trimestre",
+            "No: cada uno usa su propia escala",
+            "Sí, si miden puntos"
+          ],
+          "correct": 2,
+          "explanation": "La velocidad ayuda a planear, no a evaluar.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 11 Velocidad y pronóstico probabilístico con Monte Carlo"
+        },
+        {
+          "statement": "¿Qué es el costo de demora?",
+          "options": [
+            "La multa por errores",
+            "El sueldo del equipo",
+            "El precio del ítem",
+            "Lo que se pierde por cada período de retraso"
+          ],
+          "correct": 3,
+          "explanation": "Ayuda a ver qué conviene primero.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 12 Priorización: costo de demora, WSJF, RICE y MoSCoW"
+        },
+        {
+          "statement": "¿Cómo se calcula WSJF?",
+          "options": [
+            "Alcance por impacto",
+            "Valor menos esfuerzo",
+            "Tamaño entre costo de demora",
+            "Costo de demora entre tamaño"
+          ],
+          "correct": 3,
+          "explanation": "A igual costo de demora, gana lo más pequeño.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 12 Priorización: costo de demora, WSJF, RICE y MoSCoW"
+        },
+        {
+          "statement": "¿Qué es la C de RICE?",
+          "options": [
+            "Confianza",
+            "Costo",
+            "Cliente",
+            "Calidad"
+          ],
+          "correct": 0,
+          "explanation": "RICE: alcance, impacto, confianza y esfuerzo.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 12 Priorización: costo de demora, WSJF, RICE y MoSCoW"
+        },
+        {
+          "statement": "¿Para qué es más útil MoSCoW?",
+          "options": [
+            "Para asignar personas",
+            "Para negociar alcance",
+            "Para calcular fechas",
+            "Para medir velocidad"
+          ],
+          "correct": 1,
+          "explanation": "Separa lo imprescindible de lo que puede esperar.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 12 Priorización: costo de demora, WSJF, RICE y MoSCoW"
+        },
+        {
+          "statement": "Dos ítems empatan en WSJF. ¿Cuál va primero?",
+          "options": [
+            "El más grande",
+            "El más antiguo",
+            "El más pequeño",
+            "El que diga el azar"
+          ],
+          "correct": 2,
+          "explanation": "Termina antes y libera capacidad.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 12 Priorización: costo de demora, WSJF, RICE y MoSCoW"
+        },
+        {
+          "statement": "¿Qué es el factor de enfoque?",
+          "options": [
+            "La prioridad del objetivo",
+            "El número de monitores",
+            "La parte del tiempo disponible para el sprint",
+            "La motivación del equipo"
+          ],
+          "correct": 2,
+          "explanation": "Descuenta reuniones, soporte e interrupciones.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 13 Planificación de sprints y de entregas"
+        },
+        {
+          "statement": "4 personas, 10 días, 4 días de ausencias y enfoque 0,6. ¿Capacidad en días?",
+          "options": [
+            "24",
+            "21,6",
+            "40",
+            "36"
+          ],
+          "correct": 1,
+          "explanation": "(40 − 4) × 0,6.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 13 Planificación de sprints y de entregas"
+        },
+        {
+          "statement": "El burndown está plano hasta el día 8 y luego cae. ¿Qué sugiere?",
+          "options": [
+            "Ítems grandes que se cierran al final",
+            "Un equipo muy rápido",
+            "Falta de trabajo",
+            "Un sprint perfecto"
+          ],
+          "correct": 0,
+          "explanation": "Hay riesgo de dejar cosas a medias.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 13 Planificación de sprints y de entregas"
+        },
+        {
+          "statement": "¿Qué distingue un plan de entrega de uno de sprint?",
+          "options": [
+            "No cambia nunca",
+            "Es más detallado",
+            "Lo hace el cliente",
+            "Da un rango de fechas y se revisa cada sprint"
+          ],
+          "correct": 3,
+          "explanation": "El de sprint fija un objetivo para pocas semanas.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 13 Planificación de sprints y de entregas"
+        },
+        {
+          "statement": "¿Qué pregunta responde primero la planificación del sprint?",
+          "options": [
+            "Cuánto cuesta",
+            "Por qué es valioso",
+            "Dónde se trabaja",
+            "Quién tiene la culpa"
+          ],
+          "correct": 1,
+          "explanation": "Después, qué se puede hacer y cómo.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 13 Planificación de sprints y de entregas"
+        },
+        {
+          "statement": "¿Qué distingue un incidente de un bug?",
+          "options": [
+            "El bug siempre es más grave",
+            "Son iguales",
+            "El incidente es del cliente",
+            "El incidente interrumpe o degrada el servicio"
+          ],
+          "correct": 3,
+          "explanation": "Primero se restablece el servicio; después se corrige la causa.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 14 Bugs e incidentes dentro del flujo"
+        },
+        {
+          "statement": "Hay 5 urgencias al mes de 2 puntos cada una. ¿Cuánto reservas en un sprint de dos semanas?",
+          "options": [
+            "2 puntos",
+            "10 puntos",
+            "Unos 5 puntos",
+            "20 puntos"
+          ],
+          "correct": 2,
+          "explanation": "Son 10 puntos al mes, cerca de la mitad por sprint.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 14 Bugs e incidentes dentro del flujo"
+        },
+        {
+          "statement": "¿Por qué el carril urgente admite un solo ítem?",
+          "options": [
+            "Para que lo urgente siga siendo excepcional",
+            "Porque hay una persona",
+            "Para ocultar los demás",
+            "Porque es más barato"
+          ],
+          "correct": 0,
+          "explanation": "Si todo es urgente, nada lo es.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 14 Bugs e incidentes dentro del flujo"
+        },
+        {
+          "statement": "Un bug de otro cliente retrasó una entrega. ¿Qué comunicas?",
+          "options": [
+            "Nada hasta la fecha",
+            "Un «vamos bien»",
+            "Que fue culpa de otro",
+            "Qué pasó, qué se movió y el nuevo rango"
+          ],
+          "correct": 3,
+          "explanation": "Con un mensaje breve, basado en hechos.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 14 Bugs e incidentes dentro del flujo"
+        },
+        {
+          "statement": "¿Qué decides al aceptar una urgencia?",
+          "options": [
+            "El color del ticket",
+            "Qué ítem sale o se atrasa",
+            "Quién trabaja el domingo",
+            "Nada: cabe siempre"
+          ],
+          "correct": 1,
+          "explanation": "Cada urgencia empuja algo.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 14 Bugs e incidentes dentro del flujo"
+        },
+        {
+          "statement": "Si una deuda técnica no se paga, ¿cuál es su «interés»?",
+          "options": [
+            "El pago al proveedor",
+            "El valor del código",
+            "El costo extra en cada cambio posterior",
+            "El tiempo de compilación"
+          ],
+          "correct": 2,
+          "explanation": "Crece mientras no se paga.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 15 Deuda técnica, riesgos y dependencias"
+        },
+        {
+          "statement": "Un riesgo tiene probabilidad 2 e impacto 5. ¿Cuál es su puntaje?",
+          "options": [
+            "10",
+            "3",
+            "7",
+            "25"
+          ],
+          "correct": 0,
+          "explanation": "Se multiplican; luego se define mitigación y disparador.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 15 Deuda técnica, riesgos y dependencias"
+        },
+        {
+          "statement": "Dos ítems se necesitan mutuamente. ¿Cómo rompes el ciclo?",
+          "options": [
+            "Haciéndolos en secreto",
+            "Esperando",
+            "Separando la parte común en otro ítem",
+            "Subiendo su prioridad"
+          ],
+          "correct": 2,
+          "explanation": "También sirve entregar primero una versión mínima de uno.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 15 Deuda técnica, riesgos y dependencias"
+        },
+        {
+          "statement": "¿Cómo se paga mejor la deuda técnica?",
+          "options": [
+            "Nunca",
+            "En partes y a la vista",
+            "En un año de reescritura",
+            "Sin decírselo a nadie"
+          ],
+          "correct": 1,
+          "explanation": "Así compite de forma honesta con el resto del trabajo.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 15 Deuda técnica, riesgos y dependencias"
+        },
+        {
+          "statement": "¿Qué necesita un riesgo registrado para no olvidarse?",
+          "options": [
+            "Un responsable y revisión periódica",
+            "Prioridad máxima",
+            "Un gráfico",
+            "Un nombre ingenioso"
+          ],
+          "correct": 0,
+          "explanation": "Un registro que nadie mira no reduce nada.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 15 Deuda técnica, riesgos y dependencias"
+        },
+        {
+          "statement": "Para una promesa al cliente, ¿qué columna del pronóstico usas?",
+          "options": [
+            "P10",
+            "P50",
+            "El mejor caso",
+            "P85"
+          ],
+          "correct": 3,
+          "explanation": "Con P50 fallarías la mitad de las veces.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 16 Proyecto integrador 2: el plan de un trimestre"
+        },
+        {
+          "statement": "El P85 de un ítem supera el trimestre. ¿Qué haces?",
+          "options": [
+            "Decirlo y negociar",
+            "Dejarlo en el plan callado",
+            "Quitar las pruebas",
+            "Bajar su tamaño"
+          ],
+          "correct": 0,
+          "explanation": "Lo que queda fuera se negocia, no se oculta.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 16 Proyecto integrador 2: el plan de un trimestre"
+        },
+        {
+          "statement": "Entra un ítem urgente de 8 puntos. ¿Qué pasa con el plan trimestral?",
+          "options": [
+            "Se cancela",
+            "Sigue igual",
+            "Se vuelve a simular y se informa",
+            "Se duplica la velocidad"
+          ],
+          "correct": 2,
+          "explanation": "Los rangos de los demás ítems cambian.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 16 Proyecto integrador 2: el plan de un trimestre"
+        },
+        {
+          "statement": "¿Qué se escribe al pie de un plan trimestral?",
+          "options": [
+            "Las firmas de todos",
+            "Los errores pasados",
+            "El lema del equipo",
+            "Los supuestos"
+          ],
+          "correct": 3,
+          "explanation": "Por ejemplo, equipo estable y reserva aplicada.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 16 Proyecto integrador 2: el plan de un trimestre"
+        },
+        {
+          "statement": "¿Cada cuánto conviene actualizar el pronóstico?",
+          "options": [
+            "Solo si el cliente se queja",
+            "Cada sprint",
+            "Nunca",
+            "Una vez al año"
+          ],
+          "correct": 1,
+          "explanation": "Con cada sprint hay datos nuevos.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 16 Proyecto integrador 2: el plan de un trimestre"
+        }
+      ]
+    },
+    {
+      "name": "Gestión ágil desde cero · Nivel 3 Métricas y equipo",
+      "questions": [
+        {
+          "statement": "En un diagrama de flujo acumulado, ¿qué es la distancia vertical entre empezados y terminados?",
+          "options": [
+            "El WIP",
+            "El throughput",
+            "El backlog",
+            "El tiempo de ciclo"
+          ],
+          "correct": 0,
+          "explanation": "La distancia horizontal aproxima el tiempo de ciclo.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 17 Métricas de flujo"
+        },
+        {
+          "statement": "WIP medio de 6 y throughput de 1,5 al día. ¿Tiempo de ciclo?",
+          "options": [
+            "1,5 días",
+            "9 días",
+            "7,5 días",
+            "4 días"
+          ],
+          "correct": 3,
+          "explanation": "6 / 1,5.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 17 Métricas de flujo"
+        },
+        {
+          "statement": "¿Qué ventaja tiene la antigüedad de un ítem?",
+          "options": [
+            "Mide a las personas",
+            "No necesita fechas",
+            "Permite actuar antes de que se atrase",
+            "Es más exacta"
+          ],
+          "correct": 2,
+          "explanation": "El tiempo de ciclo solo se conoce al terminar.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 17 Métricas de flujo"
+        },
+        {
+          "statement": "La banda «En pruebas» se ensancha semana a semana. ¿Qué indica?",
+          "options": [
+            "Hay menos errores",
+            "Se acumula trabajo ahí",
+            "Se prueba más rápido",
+            "Falta backlog"
+          ],
+          "correct": 1,
+          "explanation": "Busca qué espera: datos, ambiente o personas.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 17 Métricas de flujo"
+        },
+        {
+          "statement": "¿Qué es el throughput?",
+          "options": [
+            "Ítems terminados por período",
+            "Errores por día",
+            "Horas por ítem",
+            "Ítems en curso"
+          ],
+          "correct": 0,
+          "explanation": "Con WIP y tiempo de ciclo forma la Ley de Little.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 17 Métricas de flujo"
+        },
+        {
+          "statement": "¿Cuál de estas métricas DORA mide inestabilidad?",
+          "options": [
+            "Frecuencia de despliegue",
+            "Tasa de fallos de cambio",
+            "Tiempo de entrega de cambios",
+            "Número de commits"
+          ],
+          "correct": 1,
+          "explanation": "La tasa de retrabajo de despliegues también.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 18 DORA y el uso sano de las métricas",
+          "sourceUrl": "https://dora.dev/guides/dora-metrics/"
+        },
+        {
+          "statement": "¿Qué dice la Ley de Goodhart?",
+          "options": [
+            "Sumar gente atrasa",
+            "Lo que puede fallar, falla",
+            "Todo trabajo llena su tiempo",
+            "Una medida convertida en meta deja de ser buena medida"
+          ],
+          "correct": 3,
+          "explanation": "Si premias tickets cerrados, tendrás tickets partidos.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 18 DORA y el uso sano de las métricas",
+          "sourceUrl": "https://dora.dev/guides/dora-metrics/"
+        },
+        {
+          "statement": "La tasa de fallos lleva seis meses en 0 %. ¿Qué sospechas?",
+          "options": [
+            "Que se despliega mucho",
+            "Que el equipo es perfecto",
+            "Que no se están reportando",
+            "Que hay demasiadas pruebas"
+          ],
+          "correct": 2,
+          "explanation": "También puede haber miedo a declararlos.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 18 DORA y el uso sano de las métricas",
+          "sourceUrl": "https://dora.dev/guides/dora-metrics/"
+        },
+        {
+          "statement": "¿A qué nivel conviene medir DORA?",
+          "options": [
+            "Por persona",
+            "Por oficina",
+            "Por servicio o aplicación",
+            "Por línea de código"
+          ],
+          "correct": 2,
+          "explanation": "Mezclar servicios distintos confunde.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 18 DORA y el uso sano de las métricas",
+          "sourceUrl": "https://dora.dev/guides/dora-metrics/"
+        },
+        {
+          "statement": "¿Cómo se leen mejor estas métricas?",
+          "options": [
+            "Contra otro equipo",
+            "Juntas y como tendencia",
+            "Solo la mejor",
+            "Una sola, cada día"
+          ],
+          "correct": 1,
+          "explanation": "Un número aislado dice poco.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 18 DORA y el uso sano de las métricas",
+          "sourceUrl": "https://dora.dev/guides/dora-metrics/"
+        },
+        {
+          "statement": "¿Para qué escribir lo que NO incluye un proyecto?",
+          "options": [
+            "Para alargar la ficha",
+            "Para cobrar más",
+            "Para rechazar cambios",
+            "Para evitar suposiciones distintas"
+          ],
+          "correct": 3,
+          "explanation": "Da un punto al que volver cuando hay dudas.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 19 Alcance, cambios y comunicación con interesados"
+        },
+        {
+          "statement": "El alcance pasa de 30 a 38 puntos y la política pide decisión sobre 20 %. ¿Hace falta?",
+          "options": [
+            "Sí: creció cerca de 27 %",
+            "No: son pocos puntos",
+            "Solo si hay atraso",
+            "No: creció 8 %"
+          ],
+          "correct": 0,
+          "explanation": "8 / 30 ≈ 27 %.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 19 Alcance, cambios y comunicación con interesados"
+        },
+        {
+          "statement": "El cliente pide un módulo nuevo a una semana de la entrega. ¿Qué respondes?",
+          "options": [
+            "Qué implica: más tiempo o sacar algo",
+            "«Imposible»",
+            "«Sí, claro»",
+            "Nada"
+          ],
+          "correct": 0,
+          "explanation": "Se ofrecen alternativas y el cliente decide.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 19 Alcance, cambios y comunicación con interesados"
+        },
+        {
+          "statement": "¿Qué debe decir un registro de cambio?",
+          "options": [
+            "El ánimo del equipo",
+            "Solo la fecha",
+            "Qué entra, qué sale y quién aprobó",
+            "El código modificado"
+          ],
+          "correct": 2,
+          "explanation": "También cuánto mueve la fecha.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 19 Alcance, cambios y comunicación con interesados"
+        },
+        {
+          "statement": "¿Qué es la corrupción del alcance (scope creep)?",
+          "options": [
+            "Que se reduzca",
+            "Que se documente",
+            "Que lo apruebe el cliente",
+            "Que crezca sin decidirlo"
+          ],
+          "correct": 3,
+          "explanation": "Se evita haciendo visible cada cambio.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 19 Alcance, cambios y comunicación con interesados"
+        },
+        {
+          "statement": "¿Cuándo es ámbar un estado?",
+          "options": [
+            "El proyecto se canceló",
+            "Hay un riesgo que el equipo aún puede resolver",
+            "Todo va bien",
+            "Nadie informó"
+          ],
+          "correct": 1,
+          "explanation": "Rojo es cuando hace falta ayuda o una decisión.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 20 Reportes de estado breves y reuniones útiles"
+        },
+        {
+          "statement": "¿Cuánto cuesta al año una reunión semanal de 45 minutos con 6 personas?",
+          "options": [
+            "270 horas-persona",
+            "234 horas-persona",
+            "45 horas-persona",
+            "39 horas-persona"
+          ],
+          "correct": 1,
+          "explanation": "6 × 0,75 × 52.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 20 Reportes de estado breves y reuniones útiles"
+        },
+        {
+          "statement": "¿Cuál es el reporte más útil?",
+          "options": [
+            "Falta la pantalla; bloqueo: datos; entrega del 12 al 16",
+            "Avance del 90 %",
+            "Vamos bien, solo detalles",
+            "Mucho trabajo esta semana"
+          ],
+          "correct": 0,
+          "explanation": "Dice qué falta, qué bloquea y cuándo.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 20 Reportes de estado breves y reuniones útiles"
+        },
+        {
+          "statement": "¿Qué no debe faltar si necesitas algo del lector del reporte?",
+          "options": [
+            "El historial completo",
+            "Una disculpa",
+            "La decisión que se pide",
+            "Un gráfico"
+          ],
+          "correct": 2,
+          "explanation": "Si no se pide claro, no llega.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 20 Reportes de estado breves y reuniones útiles"
+        },
+        {
+          "statement": "El reporte dice verde y el equipo sabe que no llegará. ¿Qué problema hay?",
+          "options": [
+            "El color es feo",
+            "Ninguno",
+            "Falta un gráfico",
+            "Se pierde el tiempo para reaccionar"
+          ],
+          "correct": 3,
+          "explanation": "El color debe coincidir con los hechos.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 20 Reportes de estado breves y reuniones útiles"
+        },
+        {
+          "statement": "¿Qué necesita una acción de retrospectiva?",
+          "options": [
+            "La firma del cliente",
+            "Diez subtareas",
+            "Un aplauso",
+            "Responsable, fecha y medida de éxito"
+          ],
+          "correct": 3,
+          "explanation": "Sin eso suele quedar en intención.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 21 Retrospectivas, foco y trabajo remoto"
+        },
+        {
+          "statement": "¿Con qué conviene abrir una retrospectiva?",
+          "options": [
+            "Con las acciones de la anterior",
+            "Con las vacaciones",
+            "Con el presupuesto",
+            "Con los culpables"
+          ],
+          "correct": 0,
+          "explanation": "Muestra si las mejoras se cumplen.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 21 Retrospectivas, foco y trabajo remoto"
+        },
+        {
+          "statement": "De 5 acciones se cumplieron 2. ¿Qué cambias?",
+          "options": [
+            "Tomar 10",
+            "Quitar los responsables",
+            "Tomar menos o reservarles tiempo",
+            "Dejar de hacer retros"
+          ],
+          "correct": 2,
+          "explanation": "Un 40 % indica más promesas que capacidad.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 21 Retrospectivas, foco y trabajo remoto"
+        },
+        {
+          "statement": "Un equipo tiene 9 horas de diferencia horaria. ¿Qué acuerdo ayuda más?",
+          "options": [
+            "Decidir por llamadas",
+            "Comunicación escrita como norma",
+            "Reuniones diarias de 2 horas",
+            "Que todos usen el mismo horario"
+          ],
+          "correct": 1,
+          "explanation": "Las decisiones quedan en un lugar común.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 21 Retrospectivas, foco y trabajo remoto"
+        },
+        {
+          "statement": "¿Cómo se protege el foco?",
+          "options": [
+            "Con más chats",
+            "Con bloques de tiempo sin interrupciones",
+            "Respondiendo al instante",
+            "Con más proyectos a la vez"
+          ],
+          "correct": 1,
+          "explanation": "Cada cambio de contexto tiene un costo.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 21 Retrospectivas, foco y trabajo remoto"
+        },
+        {
+          "statement": "En Azure Boards, ¿cómo se llama la historia en el proceso Scrum?",
+          "options": [
+            "User Story",
+            "Requirement",
+            "Issue",
+            "Product Backlog Item"
+          ],
+          "correct": 3,
+          "explanation": "User Story es del proceso Agile.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 22 Azure Boards: conceptos esenciales",
+          "sourceUrl": "https://learn.microsoft.com/es-es/azure/devops/boards/work-items/guidance/choose-process"
+        },
+        {
+          "statement": "¿Cuál es el orden de mayor a menor en el proceso Agile?",
+          "options": [
+            "Feature, Epic, Task, User Story",
+            "Task, User Story, Feature, Epic",
+            "Epic, Feature, User Story, Task",
+            "User Story, Epic, Feature, Task"
+          ],
+          "correct": 2,
+          "explanation": "Cada nivel agrupa al siguiente.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 22 Azure Boards: conceptos esenciales",
+          "sourceUrl": "https://learn.microsoft.com/es-es/azure/devops/boards/work-items/guidance/choose-process"
+        },
+        {
+          "statement": "El equipo termina ítems, pero no los cierra. ¿Qué se distorsiona?",
+          "options": [
+            "El tiempo de ciclo y el WIP",
+            "El código",
+            "La velocidad de la red",
+            "El nombre del sprint"
+          ],
+          "correct": 0,
+          "explanation": "Y con ellos los pronósticos.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 22 Azure Boards: conceptos esenciales",
+          "sourceUrl": "https://learn.microsoft.com/es-es/azure/devops/boards/work-items/guidance/choose-process"
+        },
+        {
+          "statement": "¿Qué consulta ayuda a detectar atascos?",
+          "options": [
+            "Ítems por orden alfabético",
+            "Todos los ítems",
+            "Ítems activos con más de 7 días",
+            "Ítems cerrados el año pasado"
+          ],
+          "correct": 2,
+          "explanation": "La antigüedad avisa antes que el atraso.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 22 Azure Boards: conceptos esenciales",
+          "sourceUrl": "https://learn.microsoft.com/es-es/azure/devops/boards/work-items/guidance/choose-process"
+        },
+        {
+          "statement": "Backlog, tablero y consultas en Azure Boards son…",
+          "options": [
+            "Vistas de los mismos ítems",
+            "Copias diarias",
+            "Bases separadas",
+            "Productos distintos"
+          ],
+          "correct": 0,
+          "explanation": "Un cambio en una se ve en las demás.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 22 Azure Boards: conceptos esenciales",
+          "sourceUrl": "https://learn.microsoft.com/es-es/azure/devops/boards/work-items/guidance/choose-process"
+        },
+        {
+          "statement": "¿Cuántos canales de comunicación hay entre 6 personas?",
+          "options": [
+            "6",
+            "30",
+            "12",
+            "15"
+          ],
+          "correct": 3,
+          "explanation": "n(n − 1) / 2.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 23 Escalar, liderazgo técnico y uso de IA con límites"
+        },
+        {
+          "statement": "¿Qué no se pega en una herramienta de IA no autorizada?",
+          "options": [
+            "Una duda de sintaxis",
+            "Claves y datos de clientes",
+            "Documentación pública",
+            "Un ejemplo inventado"
+          ],
+          "correct": 1,
+          "explanation": "Una vez enviado, pierdes el control del dato.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 23 Escalar, liderazgo técnico y uso de IA con límites"
+        },
+        {
+          "statement": "¿Por qué no pedirle a un modelo de lenguaje la fecha de entrega?",
+          "options": [
+            "Siempre es pesimista",
+            "No tiene ni verifica tus datos",
+            "No sabe sumar",
+            "Responde muy lento"
+          ],
+          "correct": 1,
+          "explanation": "El pronóstico se calcula con el historial del equipo.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 23 Escalar, liderazgo técnico y uso de IA con límites"
+        },
+        {
+          "statement": "Una decisión se revierte en un día. ¿Quién la toma?",
+          "options": [
+            "El director",
+            "El cliente",
+            "Un comité",
+            "Quien hace el trabajo"
+          ],
+          "correct": 3,
+          "explanation": "Las difíciles de revertir merecen más análisis y registro.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 23 Escalar, liderazgo técnico y uso de IA con límites"
+        },
+        {
+          "statement": "La IA redactó un reporte para el cliente. ¿Quién responde por él?",
+          "options": [
+            "El modelo",
+            "Nadie",
+            "La persona que lo envía",
+            "El proveedor de la IA"
+          ],
+          "correct": 2,
+          "explanation": "La IA propone; una persona revisa y decide.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 23 Escalar, liderazgo técnico y uso de IA con límites"
+        },
+        {
+          "statement": "Un caso duró 22 días y el P85 era 20. ¿Qué haces?",
+          "options": [
+            "Informarlo y analizar la causa",
+            "Cambiar la fecha de inicio",
+            "Dejar de medir",
+            "Ocultarlo"
+          ],
+          "correct": 0,
+          "explanation": "Fuera de rango ocurre; interesa saber por qué.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 24 Proyecto profesional: un caso de la ficha al cierre"
+        },
+        {
+          "statement": "La retro detecta esperas por datos de prueba. ¿Cuál es una buena acción?",
+          "options": [
+            "Ser más proactivos",
+            "Pedir los datos al iniciar el caso",
+            "Probar sin datos",
+            "Quejarse al cliente"
+          ],
+          "correct": 1,
+          "explanation": "Con responsable, fecha y medida: cero días de espera.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 24 Proyecto profesional: un caso de la ficha al cierre"
+        },
+        {
+          "statement": "¿Por qué listar en el cierre lo que no se incluyó?",
+          "options": [
+            "Evita malentendidos posteriores",
+            "Oculta los errores",
+            "Alarga el informe",
+            "Lo pide la herramienta"
+          ],
+          "correct": 0,
+          "explanation": "Deja evidencia de lo acordado.",
+          "difficulty": 1,
+          "source": "Gestión ágil desde cero · Cap. 24 Proyecto profesional: un caso de la ficha al cierre"
+        },
+        {
+          "statement": "¿Qué se hace antes de pronosticar un caso?",
+          "options": [
+            "Cerrar el reporte",
+            "Desplegarlo",
+            "Definir su alcance en una ficha",
+            "Hacer la retrospectiva"
+          ],
+          "correct": 2,
+          "explanation": "No se puede pronosticar lo que no está definido.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 24 Proyecto profesional: un caso de la ficha al cierre"
+        },
+        {
+          "statement": "¿Qué hace creíble un número en el informe de cierre?",
+          "options": [
+            "Que lo diga el jefe",
+            "Que tenga dos decimales",
+            "Que sea alto",
+            "Que se sepa de dónde sale"
+          ],
+          "correct": 3,
+          "explanation": "Cada cifra con su fuente y cada cambio con su registro.",
+          "difficulty": 2,
+          "source": "Gestión ágil desde cero · Cap. 24 Proyecto profesional: un caso de la ficha al cierre"
+        }
+      ]
+    }
+  ]
+}

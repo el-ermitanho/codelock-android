@@ -1,0 +1,1680 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Linux y PowerShell desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "¿Qué es un shell?",
+          "options": [
+            "Un editor de texto",
+            "La ventana donde escribes",
+            "El núcleo del sistema",
+            "El intérprete que ejecuta tus comandos"
+          ],
+          "correct": 3,
+          "explanation": "La ventana es la terminal; el shell corre dentro.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 01 Terminal, shell y dos mundos: PowerShell y bash",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/scripting/whats-new/differences-from-windows-powershell"
+        },
+        {
+          "statement": "¿Qué muestra la versión de PowerShell?",
+          "options": [
+            "$PSVersionTable.PSVersion",
+            "$env:VERSION",
+            "Get-Version",
+            "powershell --info"
+          ],
+          "correct": 0,
+          "explanation": "5.1 y 7 conviven y tienen diferencias.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 01 Terminal, shell y dos mundos: PowerShell y bash",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/scripting/whats-new/differences-from-windows-powershell"
+        },
+        {
+          "statement": "¿Por qué evitar alias como ls o ? en un script?",
+          "options": [
+            "Son más lentos",
+            "Pueden significar otra cosa o no existir",
+            "Ocupan más memoria",
+            "No aceptan parámetros"
+          ],
+          "correct": 1,
+          "explanation": "El nombre completo del cmdlet es estable.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 01 Terminal, shell y dos mundos: PowerShell y bash",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/scripting/whats-new/differences-from-windows-powershell"
+        },
+        {
+          "statement": "En Windows PowerShell 5.1, ¿cómo ejecutas el curl real y no el alias?",
+          "options": [
+            "Invoke-curl",
+            "curl",
+            "curl.exe",
+            "./curl"
+          ],
+          "correct": 2,
+          "explanation": "El alias curl apunta a Invoke-WebRequest.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 01 Terminal, shell y dos mundos: PowerShell y bash",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/scripting/whats-new/differences-from-windows-powershell"
+        },
+        {
+          "statement": "¿Qué viaja por la tubería en PowerShell?",
+          "options": [
+            "Archivos temporales",
+            "Bytes comprimidos",
+            "Líneas de texto",
+            "Objetos con propiedades"
+          ],
+          "correct": 3,
+          "explanation": "En bash viaja texto.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 01 Terminal, shell y dos mundos: PowerShell y bash",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/scripting/whats-new/differences-from-windows-powershell"
+        },
+        {
+          "statement": "¿Qué ruta de WSL corresponde a D:\\logs\\app?",
+          "options": [
+            "/mnt/logs/app",
+            "/d/logs/app",
+            "/mnt/d/logs/app",
+            "/home/d/logs/app"
+          ],
+          "correct": 2,
+          "explanation": "WSL monta cada unidad en /mnt/<letra>.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 02 Sistema de archivos y rutas: Windows frente a Linux",
+          "sourceUrl": "https://learn.microsoft.com/es-es/windows/wsl/filesystems"
+        },
+        {
+          "statement": "¿Qué representa .. en una ruta?",
+          "options": [
+            "La carpeta actual",
+            "La carpeta padre",
+            "La raíz",
+            "La carpeta personal"
+          ],
+          "correct": 1,
+          "explanation": "Un solo punto es la carpeta actual.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 02 Sistema de archivos y rutas: Windows frente a Linux",
+          "sourceUrl": "https://learn.microsoft.com/es-es/windows/wsl/filesystems"
+        },
+        {
+          "statement": "Tienes el archivo lista[2].csv. ¿Qué parámetro lo abre sin sorpresas?",
+          "options": [
+            "-LiteralPath",
+            "-Path",
+            "-Filter",
+            "-Include"
+          ],
+          "correct": 0,
+          "explanation": "Con -Path los corchetes actúan como comodín.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 02 Sistema de archivos y rutas: Windows frente a Linux",
+          "sourceUrl": "https://learn.microsoft.com/es-es/windows/wsl/filesystems"
+        },
+        {
+          "statement": "require('./Config') funciona en Windows y falla en el contenedor. ¿Por qué?",
+          "options": [
+            "Linux distingue mayúsculas",
+            "El contenedor no tiene disco",
+            "Falta la extensión .ts",
+            "Node cambia de versión"
+          ],
+          "correct": 0,
+          "explanation": "El archivo se llama config.js.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 02 Sistema de archivos y rutas: Windows frente a Linux",
+          "sourceUrl": "https://learn.microsoft.com/es-es/windows/wsl/filesystems"
+        },
+        {
+          "statement": "¿Cómo armas una ruta de forma portable en Node.js?",
+          "options": [
+            "'C:/datos/a.csv'",
+            "'datos//a.csv'",
+            "'datos' + '\\\\' + 'a.csv'",
+            "path.join('datos', 'a.csv')"
+          ],
+          "correct": 3,
+          "explanation": "En PowerShell el equivalente es Join-Path.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 02 Sistema de archivos y rutas: Windows frente a Linux",
+          "sourceUrl": "https://learn.microsoft.com/es-es/windows/wsl/filesystems"
+        },
+        {
+          "statement": "¿Cuál es el modo octal de rw-r--r--?",
+          "options": [
+            "664",
+            "644",
+            "600",
+            "755"
+          ],
+          "correct": 1,
+          "explanation": "r vale 4, w vale 2 y x vale 1.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 03 Permisos y usuarios",
+          "sourceUrl": "https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html"
+        },
+        {
+          "statement": "¿Qué permite el permiso x en una carpeta?",
+          "options": [
+            "Listar sus archivos",
+            "Borrarla",
+            "Entrar en ella",
+            "Ejecutar todo su contenido"
+          ],
+          "correct": 2,
+          "explanation": "Listar los nombres requiere r.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 03 Permisos y usuarios",
+          "sourceUrl": "https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html"
+        },
+        {
+          "statement": "./deploy.sh da «Permission denied», pero bash deploy.sh funciona. ¿Qué falta?",
+          "options": [
+            "El permiso de ejecución",
+            "Instalar bash",
+            "Ser root",
+            "El permiso de lectura"
+          ],
+          "correct": 0,
+          "explanation": "Se agrega con chmod +x.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 03 Permisos y usuarios",
+          "sourceUrl": "https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html"
+        },
+        {
+          "statement": "¿Qué permisos debe tener una llave privada SSH?",
+          "options": [
+            "644",
+            "777",
+            "755",
+            "600"
+          ],
+          "correct": 3,
+          "explanation": "Solo su dueño puede leerla y escribirla.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 03 Permisos y usuarios",
+          "sourceUrl": "https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html"
+        },
+        {
+          "statement": "Un contenedor deja archivos de root en tu carpeta. ¿Cómo lo evitas?",
+          "options": [
+            "Usando otra imagen base",
+            "Reiniciando Docker",
+            "Ejecutándolo con tu usuario",
+            "Dando 777 a la carpeta"
+          ],
+          "correct": 2,
+          "explanation": "Con --user o un USER sin privilegios en la imagen.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 03 Permisos y usuarios",
+          "sourceUrl": "https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html"
+        },
+        {
+          "statement": "¿Qué código de salida indica éxito?",
+          "options": [
+            "200",
+            "0",
+            "-1",
+            "1"
+          ],
+          "correct": 1,
+          "explanation": "Cualquier otro valor señala un problema.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 04 Procesos y señales",
+          "sourceUrl": "https://man7.org/linux/man-pages/man7/signal.7.html"
+        },
+        {
+          "statement": "¿Qué es un PID?",
+          "options": [
+            "El puerto que usa",
+            "La prioridad de un proceso",
+            "El número que identifica a un proceso",
+            "Su consumo de memoria"
+          ],
+          "correct": 2,
+          "explanation": "Conviene detener por PID, no por nombre.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 04 Procesos y señales",
+          "sourceUrl": "https://man7.org/linux/man-pages/man7/signal.7.html"
+        },
+        {
+          "statement": "¿Qué señal no puede atrapar un proceso?",
+          "options": [
+            "SIGTERM",
+            "SIGKILL",
+            "SIGHUP",
+            "SIGINT"
+          ],
+          "correct": 1,
+          "explanation": "La aplica el sistema; SIGTERM pide terminar con orden.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 04 Procesos y señales",
+          "sourceUrl": "https://man7.org/linux/man-pages/man7/signal.7.html"
+        },
+        {
+          "statement": "Un contenedor tarda siempre 10 s en detenerse. ¿Qué pasa?",
+          "options": [
+            "Su proceso ignora SIGTERM",
+            "El disco está lleno",
+            "Falta memoria",
+            "La red es lenta"
+          ],
+          "correct": 0,
+          "explanation": "Docker espera ese plazo y envía SIGKILL.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 04 Procesos y señales",
+          "sourceUrl": "https://man7.org/linux/man-pages/man7/signal.7.html"
+        },
+        {
+          "statement": "¿Qué comando de PowerShell muestra procesos con más de 500 MB?",
+          "options": [
+            "Get-Process -MinimumMemory 500MB",
+            "Get-Process | Format-Table 500MB",
+            "Select-Process -Size 500MB",
+            "Get-Process | Where-Object WorkingSet64 -gt 500MB"
+          ],
+          "correct": 3,
+          "explanation": "Filtra por una propiedad del objeto.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 04 Procesos y señales",
+          "sourceUrl": "https://man7.org/linux/man-pages/man7/signal.7.html"
+        },
+        {
+          "statement": "¿Cómo lees la variable de entorno HOME en PowerShell?",
+          "options": [
+            "$env:HOME",
+            "%HOME%",
+            "env(HOME)",
+            "$HOME.env"
+          ],
+          "correct": 0,
+          "explanation": "En bash sería $HOME.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 05 Variables de entorno y PATH",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_environment_variables"
+        },
+        {
+          "statement": "¿Qué separa las carpetas del PATH en Linux?",
+          "options": [
+            "Espacio",
+            "Coma",
+            "Punto y coma",
+            "Dos puntos"
+          ],
+          "correct": 3,
+          "explanation": "En Windows se usa punto y coma.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 05 Variables de entorno y PATH",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_environment_variables"
+        },
+        {
+          "statement": "Instalaste node y una terminal abierta no lo encuentra. ¿Por qué?",
+          "options": [
+            "El PATH se borra al instalar",
+            "Heredó el entorno al abrirse",
+            "La terminal bloquea programas nuevos",
+            "node necesita reiniciar Windows siempre"
+          ],
+          "correct": 1,
+          "explanation": "Abre otra terminal.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 05 Variables de entorno y PATH",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_environment_variables"
+        },
+        {
+          "statement": "Hay dos versiones de python en el PATH. ¿Cuál se ejecuta?",
+          "options": [
+            "La más grande",
+            "La última que aparece",
+            "La primera que aparece",
+            "La más nueva"
+          ],
+          "correct": 2,
+          "explanation": "El PATH se recorre en orden.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 05 Variables de entorno y PATH",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_environment_variables"
+        },
+        {
+          "statement": "¿Qué riesgo hay en imprimir todo el entorno en un error?",
+          "options": [
+            "Filtrar secretos a los logs",
+            "Cerrar la sesión",
+            "Llenar la memoria",
+            "Cambiar el PATH"
+          ],
+          "correct": 0,
+          "explanation": "Muchas apps reciben credenciales por ahí.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 05 Variables de entorno y PATH",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_environment_variables"
+        },
+        {
+          "statement": "¿Qué hace >> en bash?",
+          "options": [
+            "Sobrescribe el archivo",
+            "Lee el archivo",
+            "Compara dos archivos",
+            "Agrega al final del archivo"
+          ],
+          "correct": 3,
+          "explanation": "> lo reemplaza.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 06 Tuberías y redirecciones",
+          "sourceUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html"
+        },
+        {
+          "statement": "¿Qué número tiene la salida de error?",
+          "options": [
+            "3",
+            "0",
+            "2",
+            "1"
+          ],
+          "correct": 2,
+          "explanation": "0 es la entrada y 1 la salida estándar.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 06 Tuberías y redirecciones",
+          "sourceUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html"
+        },
+        {
+          "statement": "¿Qué línea envía salida y error al archivo f?",
+          "options": [
+            "cmd 2>&1 > f",
+            "cmd > f 2>&1",
+            "cmd 2> f 1>&2 > /dev/null",
+            "cmd < f 2>&1"
+          ],
+          "correct": 1,
+          "explanation": "El orden importa: primero se mueve la salida y luego el error la sigue.",
+          "difficulty": 3,
+          "source": "Linux y PowerShell desde cero · Cap. 06 Tuberías y redirecciones",
+          "sourceUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html"
+        },
+        {
+          "statement": "En Windows PowerShell 5.1, ¿qué codificación usa > por defecto?",
+          "options": [
+            "UTF-8 sin BOM",
+            "Latin-1",
+            "UTF-16 LE",
+            "ASCII"
+          ],
+          "correct": 2,
+          "explanation": "PowerShell 7 usa UTF-8 sin BOM.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 06 Tuberías y redirecciones",
+          "sourceUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html"
+        },
+        {
+          "statement": "¿Qué comando cuenta las líneas con ERROR sin cargar el archivo entero?",
+          "options": [
+            "cat app.log > ERROR",
+            "grep -c ERROR app.log",
+            "head ERROR app.log",
+            "wc ERROR app.log"
+          ],
+          "correct": 1,
+          "explanation": "grep procesa línea por línea.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 06 Tuberías y redirecciones",
+          "sourceUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html"
+        },
+        {
+          "statement": "¿Qué bytes forman el BOM de UTF-8?",
+          "options": [
+            "FE FF",
+            "0D 0A",
+            "FF FE",
+            "EF BB BF"
+          ],
+          "correct": 3,
+          "explanation": "FF FE es el de UTF-16 LE.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 07 Codificación UTF-8, BOM y saltos de línea CRLF/LF",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_character_encoding"
+        },
+        {
+          "statement": "¿Qué fin de línea usa Linux?",
+          "options": [
+            "LF",
+            "CRLF",
+            "NUL",
+            "CR"
+          ],
+          "correct": 0,
+          "explanation": "Windows suele usar CRLF.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 07 Codificación UTF-8, BOM y saltos de línea CRLF/LF",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_character_encoding"
+        },
+        {
+          "statement": "Un script falla con «bash\\r: No such file». ¿Cuál es la causa?",
+          "options": [
+            "Tiene fines de línea CRLF",
+            "No tiene permisos",
+            "Falta bash",
+            "Está en UTF-16"
+          ],
+          "correct": 0,
+          "explanation": "El \\r se toma como parte del nombre del intérprete.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 07 Codificación UTF-8, BOM y saltos de línea CRLF/LF",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_character_encoding"
+        },
+        {
+          "statement": "¿Cómo mantiene Git los .sh con LF en un equipo mixto?",
+          "options": [
+            "Con una rama por sistema",
+            "Con chmod",
+            "Con eol=lf en .gitattributes",
+            "Con .gitignore"
+          ],
+          "correct": 2,
+          "explanation": "La regla viaja con el repositorio.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 07 Codificación UTF-8, BOM y saltos de línea CRLF/LF",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_character_encoding"
+        },
+        {
+          "statement": "Un texto muestra «Ã³» en vez de «ó». ¿Qué ocurrió?",
+          "options": [
+            "Falta una fuente",
+            "UTF-8 leído como otra codificación",
+            "El disco está dañado",
+            "El archivo está cifrado"
+          ],
+          "correct": 1,
+          "explanation": "Los bytes están bien; se interpretaron mal.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 07 Codificación UTF-8, BOM y saltos de línea CRLF/LF",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_character_encoding"
+        },
+        {
+          "statement": "¿Qué lista solo los nombres de las variables de entorno?",
+          "options": [
+            "Get-Path",
+            "Get-Secret",
+            "$env:*",
+            "(Get-ChildItem Env:).Name"
+          ],
+          "correct": 3,
+          "explanation": "Un informe no debería mostrar los valores.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 08 Proyecto integrador 1: inventario de entorno de solo lectura"
+        },
+        {
+          "statement": "¿Cómo encuentras carpetas repetidas en el PATH?",
+          "options": [
+            "Borrando la primera",
+            "Reiniciando la terminal",
+            "Ordenando por tamaño",
+            "Agrupando y buscando grupos de más de uno"
+          ],
+          "correct": 3,
+          "explanation": "Con Group-Object, por ejemplo.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 08 Proyecto integrador 1: inventario de entorno de solo lectura"
+        },
+        {
+          "statement": "¿Por qué un inventario debe ser de solo lectura?",
+          "options": [
+            "Se puede ejecutar sin riesgo",
+            "No necesita permisos nunca",
+            "Se ejecuta más rápido",
+            "Es más corto"
+          ],
+          "correct": 0,
+          "explanation": "Primero mirar; los cambios se deciden después.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 08 Proyecto integrador 1: inventario de entorno de solo lectura"
+        },
+        {
+          "statement": "Un script de inventario detecta un problema. ¿Cómo lo sabe el pipeline?",
+          "options": [
+            "Por el color del texto",
+            "Por un código de salida distinto de 0",
+            "Por el nombre del archivo",
+            "Por la hora"
+          ],
+          "correct": 1,
+          "explanation": "Por ejemplo exit 1.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 08 Proyecto integrador 1: inventario de entorno de solo lectura"
+        },
+        {
+          "statement": "¿Qué es mejor para comparar dos equipos?",
+          "options": [
+            "La memoria de cada uno",
+            "Un relato por chat",
+            "Un informe que se pueda repetir",
+            "Una captura de pantalla"
+          ],
+          "correct": 2,
+          "explanation": "Los datos estructurados se comparan solos.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 08 Proyecto integrador 1: inventario de entorno de solo lectura"
+        }
+      ]
+    },
+    {
+      "name": "Linux y PowerShell desde cero · Nivel 2 Texto y scripts",
+      "questions": [
+        {
+          "statement": "¿Qué muestra grep -v ERROR?",
+          "options": [
+            "Las líneas con ERROR",
+            "La versión de grep",
+            "Las líneas sin ERROR",
+            "El número de ERROR"
+          ],
+          "correct": 2,
+          "explanation": "-v invierte la coincidencia.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 09 Texto: grep, sed, awk y sus equivalentes en PowerShell",
+          "sourceUrl": "https://www.gnu.org/software/grep/manual/grep.html"
+        },
+        {
+          "statement": "¿Qué equivale en bash a Select-Object -First 5?",
+          "options": [
+            "head -n 5",
+            "cut -c5",
+            "sort -5",
+            "tail -n 5"
+          ],
+          "correct": 0,
+          "explanation": "tail da las últimas.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 09 Texto: grep, sed, awk y sus equivalentes en PowerShell",
+          "sourceUrl": "https://www.gnu.org/software/grep/manual/grep.html"
+        },
+        {
+          "statement": "¿Qué devuelve 'abc' -replace '.','_' en PowerShell?",
+          "options": [
+            "abc",
+            "abc_",
+            "a_c",
+            "___"
+          ],
+          "correct": 3,
+          "explanation": "El punto es comodín; para uno literal usa '\\.'.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 09 Texto: grep, sed, awk y sus equivalentes en PowerShell",
+          "sourceUrl": "https://www.gnu.org/software/grep/manual/grep.html"
+        },
+        {
+          "statement": "¿Qué opción de grep busca el texto literal, sin regex?",
+          "options": [
+            "-E",
+            "-F",
+            "-i",
+            "-r"
+          ],
+          "correct": 1,
+          "explanation": "En PowerShell es -SimpleMatch.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 09 Texto: grep, sed, awk y sus equivalentes en PowerShell",
+          "sourceUrl": "https://www.gnu.org/software/grep/manual/grep.html"
+        },
+        {
+          "statement": "Un log tiene trazas de varias líneas. ¿Qué límite tiene grep simple?",
+          "options": [
+            "Borra las trazas",
+            "Separa cada línea de su registro",
+            "Cambia el orden",
+            "No lee archivos .log"
+          ],
+          "correct": 1,
+          "explanation": "Agrupa hasta el siguiente encabezado o registra en JSON.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 09 Texto: grep, sed, awk y sus equivalentes en PowerShell",
+          "sourceUrl": "https://www.gnu.org/software/grep/manual/grep.html"
+        },
+        {
+          "statement": "¿Para qué sirve Get-Member?",
+          "options": [
+            "Para ver propiedades y métodos de un objeto",
+            "Para obtener un archivo",
+            "Para listar usuarios del equipo",
+            "Para crear una clase"
+          ],
+          "correct": 0,
+          "explanation": "Es la forma de descubrir qué trae un objeto.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 10 Objetos en PowerShell frente a texto en bash",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/get-member"
+        },
+        {
+          "statement": "¿Qué es $_ dentro de Where-Object?",
+          "options": [
+            "El último error",
+            "El primer argumento",
+            "El objeto actual de la tubería",
+            "La carpeta actual"
+          ],
+          "correct": 2,
+          "explanation": "También se escribe $PSItem.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 10 Objetos en PowerShell frente a texto en bash",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/get-member"
+        },
+        {
+          "statement": "¿Qué da '10' -gt '9' en PowerShell?",
+          "options": [
+            "Un error",
+            "True",
+            "1",
+            "False"
+          ],
+          "correct": 3,
+          "explanation": "Compara como texto: '1' va antes que '9'.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 10 Objetos en PowerShell frente a texto en bash",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/get-member"
+        },
+        {
+          "statement": "¿Por qué Format-Table va al final de la tubería?",
+          "options": [
+            "Es muy lento",
+            "Sus resultados ya no son los objetos originales",
+            "Borra la salida",
+            "Solo admite tres columnas"
+          ],
+          "correct": 1,
+          "explanation": "Después no puedes filtrar ni exportar bien.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 10 Objetos en PowerShell frente a texto en bash",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/get-member"
+        },
+        {
+          "statement": "¿Cuándo suele ser mejor awk que PowerShell?",
+          "options": [
+            "Al leer el registro de Windows",
+            "Al trabajar con objetos .NET",
+            "Al exportar a Excel",
+            "En un servidor Linux mínimo con texto simple"
+          ],
+          "correct": 3,
+          "explanation": "Está disponible casi en cualquier Linux.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 10 Objetos en PowerShell frente a texto en bash",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/get-member"
+        },
+        {
+          "statement": "¿Qué hacen las comillas simples en PowerShell y en bash?",
+          "options": [
+            "Dejan el texto literal",
+            "Interpolan variables",
+            "Convierten a número",
+            "Ejecutan el contenido"
+          ],
+          "correct": 0,
+          "explanation": "Las dobles sí interpolan.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 11 Comillas, escapes, el `$` en cadenas y here-strings",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_quoting_rules"
+        },
+        {
+          "statement": "¿Qué carácter escapa en PowerShell?",
+          "options": [
+            "La almohadilla",
+            "La barra invertida",
+            "El acento grave",
+            "El dólar"
+          ],
+          "correct": 2,
+          "explanation": "En bash se usa la barra invertida.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 11 Comillas, escapes, el `$` en cadenas y here-strings",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_quoting_rules"
+        },
+        {
+          "statement": "¿Por qué falla \"$x: listo\" en PowerShell?",
+          "options": [
+            "Lee $x: como una unidad o ámbito",
+            "$x es reservada",
+            "Falta un punto y coma",
+            "Las tildes no se admiten"
+          ],
+          "correct": 0,
+          "explanation": "Escribe \"${x}: listo\".",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 11 Comillas, escapes, el `$` en cadenas y here-strings",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_quoting_rules"
+        },
+        {
+          "statement": "¿Cómo escribes una comilla simple dentro de '...' en PowerShell?",
+          "options": [
+            "'it\"s'",
+            "Duplicándola: 'it''s'",
+            "'it\\'s'",
+            "'it`'s'"
+          ],
+          "correct": 1,
+          "explanation": "Dentro de comillas simples no hay otro escape.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 11 Comillas, escapes, el `$` en cadenas y here-strings",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_quoting_rules"
+        },
+        {
+          "statement": "¿Cómo pasas un JSON a un .exe desde PowerShell 5.1 sin perder comillas?",
+          "options": [
+            "Quitando las llaves",
+            "En mayúsculas",
+            "Desde un archivo",
+            "Con comillas triples"
+          ],
+          "correct": 2,
+          "explanation": "5.1 altera las comillas de los argumentos.",
+          "difficulty": 3,
+          "source": "Linux y PowerShell desde cero · Cap. 11 Comillas, escapes, el `$` en cadenas y here-strings",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_quoting_rules"
+        },
+        {
+          "statement": "¿Qué hace -Raw en Get-Content?",
+          "options": [
+            "Quita los espacios",
+            "Muestra el archivo cifrado",
+            "Lee solo los bytes nulos",
+            "Lee el archivo como una sola cadena"
+          ],
+          "correct": 3,
+          "explanation": "Útil antes de ConvertFrom-Json.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 12 JSON y CSV desde la terminal",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/convertto-json"
+        },
+        {
+          "statement": "Un objeto muy anidado sale recortado con ConvertTo-Json. ¿Qué ajustas?",
+          "options": [
+            "-Raw",
+            "-Depth",
+            "-Width",
+            "-Force"
+          ],
+          "correct": 1,
+          "explanation": "El valor por defecto es 2.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 12 JSON y CSV desde la terminal",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/convertto-json"
+        },
+        {
+          "statement": "¿De qué tipo son los valores que da Import-Csv?",
+          "options": [
+            "Según la columna",
+            "Números y fechas",
+            "Texto",
+            "Booleanos"
+          ],
+          "correct": 2,
+          "explanation": "Convierte antes de sumar o comparar.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 12 JSON y CSV desde la terminal",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/convertto-json"
+        },
+        {
+          "statement": "¿Qué evita la línea #TYPE al exportar CSV en 5.1?",
+          "options": [
+            "-Clean",
+            "-NoHeader",
+            "-Raw",
+            "-NoTypeInformation"
+          ],
+          "correct": 3,
+          "explanation": "En PowerShell 7 ya no aparece por defecto.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 12 JSON y CSV desde la terminal",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/convertto-json"
+        },
+        {
+          "statement": "¿Por qué cut -d, falla con algunos CSV?",
+          "options": [
+            "No entiende las comillas",
+            "Ordena las columnas",
+            "No lee archivos grandes",
+            "Solo admite tabulaciones"
+          ],
+          "correct": 0,
+          "explanation": "Un campo entre comillas puede contener comas.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 12 JSON y CSV desde la terminal",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/convertto-json"
+        },
+        {
+          "statement": "¿Qué habilita SupportsShouldProcess en una función?",
+          "options": [
+            "Ejecución en paralelo",
+            "Permisos de administrador",
+            "-WhatIf y -Confirm",
+            "-Verbose y -Debug"
+          ],
+          "correct": 2,
+          "explanation": "Permite ver qué haría sin hacerlo.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 13 Scripting: parámetros y funciones",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/scripting/learn/deep-dives/everything-about-shouldprocess"
+        },
+        {
+          "statement": "¿Qué declara un parámetro [switch]?",
+          "options": [
+            "Un número",
+            "Un interruptor que está o no está",
+            "Un parámetro obligatorio",
+            "Una lista de opciones"
+          ],
+          "correct": 1,
+          "explanation": "Por ejemplo -Detallado.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 13 Scripting: parámetros y funciones",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/scripting/learn/deep-dives/everything-about-shouldprocess"
+        },
+        {
+          "statement": "¿Qué hace \"${DIR:?falta DIR}\" en bash si DIR está vacía?",
+          "options": [
+            "Devuelve una cadena vacía",
+            "Pregunta el valor",
+            "Usa la carpeta actual",
+            "Detiene el script con el mensaje"
+          ],
+          "correct": 3,
+          "explanation": "Evita que un rm -rf \"$DIR/\" apunte a la raíz.",
+          "difficulty": 3,
+          "source": "Linux y PowerShell desde cero · Cap. 13 Scripting: parámetros y funciones",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/scripting/learn/deep-dives/everything-about-shouldprocess"
+        },
+        {
+          "statement": "Una función de PowerShell devuelve más valores de los esperados. ¿Por qué?",
+          "options": [
+            "Emite todo lo que no se captura",
+            "return no funciona",
+            "Las funciones devuelven siempre tres cosas",
+            "Falta un punto y coma"
+          ],
+          "correct": 0,
+          "explanation": "Asigna o descarta con $null = ....",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 13 Scripting: parámetros y funciones",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/scripting/learn/deep-dives/everything-about-shouldprocess"
+        },
+        {
+          "statement": "¿Qué comando muestra los verbos aprobados?",
+          "options": [
+            "Show-Verb",
+            "Get-Verb",
+            "Get-Help",
+            "Get-Command"
+          ],
+          "correct": 1,
+          "explanation": "Ayudan a nombrar funciones de forma predecible.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 13 Scripting: parámetros y funciones",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/scripting/learn/deep-dives/everything-about-shouldprocess"
+        },
+        {
+          "statement": "¿Dónde queda el código de salida de un .exe en PowerShell?",
+          "options": [
+            "$Error",
+            "$?",
+            "$LASTEXITCODE",
+            "$EXIT"
+          ],
+          "correct": 2,
+          "explanation": "$? solo dice si hubo éxito.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 14 Errores, códigos de salida e idempotencia",
+          "sourceUrl": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html"
+        },
+        {
+          "statement": "En PowerShell 5.1, ¿atrapa try/catch un .exe que termina con código 1?",
+          "options": [
+            "Sí: con finally",
+            "Sí: siempre",
+            "Solo si es de Microsoft",
+            "No: no lanza una excepción"
+          ],
+          "correct": 3,
+          "explanation": "Hay que comprobar el código de salida.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 14 Errores, códigos de salida e idempotencia",
+          "sourceUrl": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html"
+        },
+        {
+          "statement": "¿Qué consigue set -o pipefail?",
+          "options": [
+            "Que falle la tubería si falla una etapa",
+            "Que se repita la etapa fallida",
+            "Que sea más rápida",
+            "Que se ignore el error"
+          ],
+          "correct": 0,
+          "explanation": "Sin él cuenta solo la última etapa.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 14 Errores, códigos de salida e idempotencia",
+          "sourceUrl": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html"
+        },
+        {
+          "statement": "Un contenedor termina con código 137. ¿Qué lo mató?",
+          "options": [
+            "SIGTERM",
+            "El usuario con Ctrl+C",
+            "Un error de sintaxis",
+            "SIGKILL"
+          ],
+          "correct": 3,
+          "explanation": "128 + 9: a menudo por falta de memoria.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 14 Errores, códigos de salida e idempotencia",
+          "sourceUrl": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html"
+        },
+        {
+          "statement": "¿Qué es un script idempotente?",
+          "options": [
+            "El que se puede repetir sin efectos extra",
+            "El que no usa archivos",
+            "El que corre una sola vez",
+            "El que nunca falla"
+          ],
+          "correct": 0,
+          "explanation": "Por ejemplo, crea la carpeta solo si no existe.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 14 Errores, códigos de salida e idempotencia",
+          "sourceUrl": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html"
+        },
+        {
+          "statement": "¿Cuándo corre */10 * * * * en cron?",
+          "options": [
+            "A las 10 en punto",
+            "Cada 10 horas",
+            "Cada 10 minutos",
+            "El día 10"
+          ],
+          "correct": 2,
+          "explanation": "El primer campo son los minutos.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 15 Tareas programadas y cron",
+          "sourceUrl": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+        },
+        {
+          "statement": "Un script funciona a mano, pero cron dice «node: not found». ¿Por qué?",
+          "options": [
+            "El script está en UTF-8",
+            "cron usa un PATH mínimo",
+            "cron no admite node",
+            "Falta reiniciar"
+          ],
+          "correct": 1,
+          "explanation": "Usa rutas absolutas o define el PATH.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 15 Tareas programadas y cron",
+          "sourceUrl": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+        },
+        {
+          "statement": "El servidor está en UTC y la tarea debe correr a las 8:00 de Bogotá (UTC-5). ¿Qué hora pones?",
+          "options": [
+            "05:00",
+            "08:00",
+            "03:00",
+            "13:00"
+          ],
+          "correct": 3,
+          "explanation": "8 + 5.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 15 Tareas programadas y cron",
+          "sourceUrl": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+        },
+        {
+          "statement": "¿Qué evita que una tarea se solape consigo misma?",
+          "options": [
+            "tee",
+            "nice",
+            "flock",
+            "nohup"
+          ],
+          "correct": 2,
+          "explanation": "Si el bloqueo está tomado, la nueva ejecución no empieza.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 15 Tareas programadas y cron",
+          "sourceUrl": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+        },
+        {
+          "statement": "¿Cómo sabes si una tarea programada falló anoche?",
+          "options": [
+            "Volviéndola a crear",
+            "Porque registra salida y código",
+            "Mirando el PATH",
+            "Porque no hay nadie conectado"
+          ],
+          "correct": 1,
+          "explanation": "Sin registro, el fallo es invisible.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 15 Tareas programadas y cron",
+          "sourceUrl": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+        },
+        {
+          "statement": "¿Por qué contar las líneas que el analizador no entiende?",
+          "options": [
+            "Revelan un cambio de formato",
+            "Para borrarlas",
+            "Hacen más largo el informe",
+            "Son siempre errores graves"
+          ],
+          "correct": 0,
+          "explanation": "Si crecen de golpe, el resumen ya no es fiable.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 16 Proyecto integrador 2: un analizador de logs"
+        },
+        {
+          "statement": "Buscas el nivel ERROR en un log. ¿Por qué anclar el patrón a su posición?",
+          "options": [
+            "Para que sea más corto",
+            "Para leer al revés",
+            "Para no contar la palabra en un mensaje",
+            "Para ignorar mayúsculas"
+          ],
+          "correct": 2,
+          "explanation": "«No hubo ERROR» no es un error.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 16 Proyecto integrador 2: un analizador de logs"
+        },
+        {
+          "statement": "¿Qué lee un archivo grande con menos memoria en PowerShell?",
+          "options": [
+            "[IO.File]::ReadAllText",
+            "switch -File",
+            "Import-Csv en una variable",
+            "Get-Content -Raw"
+          ],
+          "correct": 1,
+          "explanation": "Procesa línea por línea.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 16 Proyecto integrador 2: un analizador de logs"
+        },
+        {
+          "statement": "¿Qué se hace con los correos antes de agrupar mensajes de log?",
+          "options": [
+            "Ordenarlos",
+            "Duplicarlos",
+            "Traducirlos",
+            "Enmascararlos"
+          ],
+          "correct": 3,
+          "explanation": "Protege datos y agrupa mejor los mensajes iguales.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 16 Proyecto integrador 2: un analizador de logs"
+        },
+        {
+          "statement": "¿Qué orden sigue un analizador de logs?",
+          "options": [
+            "Leer, analizar, enmascarar, agregar y emitir",
+            "Emitir, leer y agregar",
+            "Agregar, leer y borrar",
+            "Enmascarar, emitir y leer"
+          ],
+          "correct": 0,
+          "explanation": "Cada etapa se prueba por separado.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 16 Proyecto integrador 2: un analizador de logs"
+        }
+      ]
+    },
+    {
+      "name": "Linux y PowerShell desde cero · Nivel 3 Operación segura",
+      "questions": [
+        {
+          "statement": "¿Qué indica ECONNREFUSED?",
+          "options": [
+            "El DNS no resolvió",
+            "Nadie escucha en ese puerto",
+            "El certificado venció",
+            "La red no tiene ruta"
+          ],
+          "correct": 1,
+          "explanation": "Llegaste al destino, pero rechazó la conexión.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 17 Redes desde la terminal",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/nettcpip/test-netconnection"
+        },
+        {
+          "statement": "¿Qué cmdlet prueba si un puerto responde?",
+          "options": [
+            "Test-Path",
+            "Ping-Port",
+            "Test-NetConnection",
+            "Get-Port"
+          ],
+          "correct": 2,
+          "explanation": "Con -ComputerName y -Port.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 17 Redes desde la terminal",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/nettcpip/test-netconnection"
+        },
+        {
+          "statement": "Un servidor escucha en 127.0.0.1. ¿Desde dónde se alcanza?",
+          "options": [
+            "Desde internet",
+            "Desde cualquier contenedor",
+            "Desde toda la red local",
+            "Solo desde el mismo equipo"
+          ],
+          "correct": 3,
+          "explanation": "0.0.0.0 escucha en todas las interfaces.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 17 Redes desde la terminal",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/nettcpip/test-netconnection"
+        },
+        {
+          "statement": "¿Cómo encuentras el proceso que usa el puerto 3000 en Windows?",
+          "options": [
+            "Get-NetTCPConnection -LocalPort 3000",
+            "Get-Process 3000",
+            "Test-Path 3000",
+            "netsh port 3000"
+          ],
+          "correct": 0,
+          "explanation": "OwningProcess da el PID.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 17 Redes desde la terminal",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/nettcpip/test-netconnection"
+        },
+        {
+          "statement": "Publicaste el puerto, pero la app del contenedor no responde desde fuera. ¿Qué revisas?",
+          "options": [
+            "Que escuche en 0.0.0.0",
+            "Que tenga volumen",
+            "Que use Alpine",
+            "Que tenga nombre corto"
+          ],
+          "correct": 0,
+          "explanation": "En 127.0.0.1 solo la ve el propio contenedor.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 17 Redes desde la terminal",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/nettcpip/test-netconnection"
+        },
+        {
+          "statement": "En free, ¿qué columna indica la memoria que puedes usar?",
+          "options": [
+            "shared",
+            "free",
+            "available",
+            "used"
+          ],
+          "correct": 2,
+          "explanation": "free no cuenta la caché que se puede liberar.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 18 Diagnóstico: memoria, disco y qué consume qué",
+          "sourceUrl": "https://man7.org/linux/man-pages/man1/free.1.html"
+        },
+        {
+          "statement": "¿Qué comando muestra el espacio en disco en Linux?",
+          "options": [
+            "ps -h",
+            "free -h",
+            "ls -h",
+            "df -h"
+          ],
+          "correct": 3,
+          "explanation": "du mide lo que ocupa una carpeta.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 18 Diagnóstico: memoria, disco y qué consume qué",
+          "sourceUrl": "https://man7.org/linux/man-pages/man1/free.1.html"
+        },
+        {
+          "statement": "Hay espacio libre, pero no se pueden crear archivos. ¿Qué revisas?",
+          "options": [
+            "whoami",
+            "df -i",
+            "uptime",
+            "free -m"
+          ],
+          "correct": 1,
+          "explanation": "Pueden haberse agotado los inodes.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 18 Diagnóstico: memoria, disco y qué consume qué",
+          "sourceUrl": "https://man7.org/linux/man-pages/man1/free.1.html"
+        },
+        {
+          "statement": "¿Por qué un servidor Linux sano muestra poca memoria «free»?",
+          "options": [
+            "La memoria está dañada",
+            "El kernel la usa como caché",
+            "Hay una fuga siempre",
+            "Está mal configurado"
+          ],
+          "correct": 1,
+          "explanation": "Se libera cuando un programa la necesita.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 18 Diagnóstico: memoria, disco y qué consume qué",
+          "sourceUrl": "https://man7.org/linux/man-pages/man1/free.1.html"
+        },
+        {
+          "statement": "¿Cómo confirmas que un contenedor murió por memoria?",
+          "options": [
+            "Con docker ps vacío",
+            "Con el tamaño del log",
+            "OOMKilled en docker inspect",
+            "Con docker images"
+          ],
+          "correct": 2,
+          "explanation": "También en el log del kernel.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 18 Diagnóstico: memoria, disco y qué consume qué",
+          "sourceUrl": "https://man7.org/linux/man-pages/man1/free.1.html"
+        },
+        {
+          "statement": "¿Qué comando apaga todas las distribuciones de WSL?",
+          "options": [
+            "wsl --shutdown",
+            "wsl --install",
+            "wsl --update",
+            "wsl --list"
+          ],
+          "correct": 0,
+          "explanation": "Útil tras cambiar .wslconfig.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 19 WSL: Linux dentro de Windows",
+          "sourceUrl": "https://learn.microsoft.com/es-es/windows/wsl/basic-commands"
+        },
+        {
+          "statement": "¿Por qué es lento un proyecto en /mnt/c desde WSL 2?",
+          "options": [
+            "Se copia por internet",
+            "Windows lo comprime",
+            "Linux lo cifra",
+            "Cada acceso cruza entre dos sistemas"
+          ],
+          "correct": 3,
+          "explanation": "Guárdalo en el sistema de archivos de Linux.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 19 WSL: Linux dentro de Windows",
+          "sourceUrl": "https://learn.microsoft.com/es-es/windows/wsl/basic-commands"
+        },
+        {
+          "statement": "Desde PowerShell, ¿por qué wsl echo \"$HOME\" no muestra la carpeta de Linux?",
+          "options": [
+            "PowerShell reemplaza $HOME antes",
+            "WSL no tiene HOME",
+            "echo no existe en Linux",
+            "Falta sudo"
+          ],
+          "correct": 0,
+          "explanation": "Usa comillas simples para que llegue intacto.",
+          "difficulty": 3,
+          "source": "Linux y PowerShell desde cero · Cap. 19 WSL: Linux dentro de Windows",
+          "sourceUrl": "https://learn.microsoft.com/es-es/windows/wsl/basic-commands"
+        },
+        {
+          "statement": "¿Dónde se limita la memoria de WSL 2?",
+          "options": [
+            "En /etc/fstab",
+            "En el Dockerfile",
+            "En el PATH",
+            "En .wslconfig"
+          ],
+          "correct": 3,
+          "explanation": "Está en tu carpeta de usuario de Windows.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 19 WSL: Linux dentro de Windows",
+          "sourceUrl": "https://learn.microsoft.com/es-es/windows/wsl/basic-commands"
+        },
+        {
+          "statement": "¿Qué usa WSL 2 para ejecutar Linux?",
+          "options": [
+            "Un contenedor de Docker",
+            "Un traductor de comandos",
+            "Un kernel real en una VM ligera",
+            "Un navegador"
+          ],
+          "correct": 2,
+          "explanation": "WSL 1 traducía llamadas del sistema.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 19 WSL: Linux dentro de Windows",
+          "sourceUrl": "https://learn.microsoft.com/es-es/windows/wsl/basic-commands"
+        },
+        {
+          "statement": "¿Qué relación hay entre imagen y contenedor?",
+          "options": [
+            "La imagen es un contenedor apagado",
+            "El contenedor es una imagen en ejecución",
+            "Son lo mismo",
+            "La imagen se crea al apagar"
+          ],
+          "correct": 1,
+          "explanation": "De una imagen salen varios contenedores.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 20 Contenedores, Docker y Lambda con imagen",
+          "sourceUrl": "https://docs.docker.com/reference/dockerfile/"
+        },
+        {
+          "statement": "¿Por qué copiar package.json antes que el resto del código?",
+          "options": [
+            "Para reducir los permisos",
+            "Porque Docker lo exige",
+            "Para aprovechar la caché de dependencias",
+            "Para que sea privado"
+          ],
+          "correct": 2,
+          "explanation": "Si solo cambia el código, no se reinstala todo.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 20 Contenedores, Docker y Lambda con imagen",
+          "sourceUrl": "https://docs.docker.com/reference/dockerfile/"
+        },
+        {
+          "statement": "¿Qué problema tiene CMD node app.js frente a CMD [\"node\",\"app.js\"]?",
+          "options": [
+            "No arranca",
+            "El shell puede no reenviar las señales",
+            "Usa otra versión de node",
+            "No admite puertos"
+          ],
+          "correct": 1,
+          "explanation": "En forma exec, node recibe SIGTERM.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 20 Contenedores, Docker y Lambda con imagen",
+          "sourceUrl": "https://docs.docker.com/reference/dockerfile/"
+        },
+        {
+          "statement": "Copiaste un secreto en una capa y lo borraste en la siguiente. ¿Sigue en la imagen?",
+          "options": [
+            "Solo durante la construcción",
+            "No: se borró",
+            "Solo si es público",
+            "Sí: en la capa anterior"
+          ],
+          "correct": 3,
+          "explanation": "Rótalo y usa secretos de construcción.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 20 Contenedores, Docker y Lambda con imagen",
+          "sourceUrl": "https://docs.docker.com/reference/dockerfile/"
+        },
+        {
+          "statement": "La imagen se construyó en un equipo ARM y falla en un servidor x86. ¿Qué falta?",
+          "options": [
+            "Construirla para esa arquitectura",
+            "Otro puerto",
+            "Un volumen",
+            "Más memoria"
+          ],
+          "correct": 0,
+          "explanation": "Se indica con --platform.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 20 Contenedores, Docker y Lambda con imagen",
+          "sourceUrl": "https://docs.docker.com/reference/dockerfile/"
+        },
+        {
+          "statement": "¿Qué verbo de AWS CLI suele ser de solo lectura?",
+          "options": [
+            "delete",
+            "describe",
+            "put",
+            "update"
+          ],
+          "correct": 1,
+          "explanation": "También list y get.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 21 AWS CLI seguro: perfiles, solo lectura y comandos de una línea",
+          "sourceUrl": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html"
+        },
+        {
+          "statement": "¿Por qué indicar siempre --profile y --region?",
+          "options": [
+            "Para no actuar en la cuenta o región equivocada",
+            "Porque son obligatorios",
+            "Para ocultar el comando",
+            "Para que sea más rápido"
+          ],
+          "correct": 0,
+          "explanation": "Los valores por defecto cambian entre equipos.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 21 AWS CLI seguro: perfiles, solo lectura y comandos de una línea",
+          "sourceUrl": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html"
+        },
+        {
+          "statement": "¿Qué comando muestra con qué identidad estás trabajando?",
+          "options": [
+            "aws iam whoami",
+            "aws login --show",
+            "aws sts get-caller-identity",
+            "aws configure user"
+          ],
+          "correct": 2,
+          "explanation": "Confírmalo antes de cambiar algo.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 21 AWS CLI seguro: perfiles, solo lectura y comandos de una línea",
+          "sourceUrl": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html"
+        },
+        {
+          "statement": "¿Por qué get-parameter --with-decryption no es inofensivo?",
+          "options": [
+            "Cambia su versión",
+            "Borra el parámetro",
+            "Lo hace público",
+            "Muestra un secreto en claro"
+          ],
+          "correct": 3,
+          "explanation": "Leer también puede exponer.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 21 AWS CLI seguro: perfiles, solo lectura y comandos de una línea",
+          "sourceUrl": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html"
+        },
+        {
+          "statement": "Un asistente te sugiere un comando aws que no conoces. ¿Qué haces?",
+          "options": [
+            "Ejecutarlo en prod",
+            "Añadirle --force",
+            "Leer qué hace antes de ejecutarlo",
+            "Ejecutarlo dos veces"
+          ],
+          "correct": 2,
+          "explanation": "Fíjate en el verbo, el perfil y la región.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 21 AWS CLI seguro: perfiles, solo lectura y comandos de una línea",
+          "sourceUrl": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html"
+        },
+        {
+          "statement": "¿Es la política de ejecución de PowerShell una barrera de seguridad?",
+          "options": [
+            "No: solo existe en Linux",
+            "Sí: impide todo malware",
+            "Sí: cifra los scripts",
+            "No: evita accidentes y se puede saltar"
+          ],
+          "correct": 3,
+          "explanation": "Microsoft lo documenta así.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 22 Seguridad de la terminal: secretos, scripts descargados y políticas de ejecución",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_execution_policies"
+        },
+        {
+          "statement": "¿Qué riesgo tiene irm https://… | iex?",
+          "options": [
+            "Ejecuta algo que no has leído",
+            "Descarga el archivo dos veces",
+            "Cambia la política de ejecución",
+            "Deja el archivo en el escritorio"
+          ],
+          "correct": 0,
+          "explanation": "Descarga, lee, verifica y después ejecuta.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 22 Seguridad de la terminal: secretos, scripts descargados y políticas de ejecución",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_execution_policies"
+        },
+        {
+          "statement": "¿Qué cmdlet calcula el hash de un archivo descargado?",
+          "options": [
+            "New-Hash",
+            "Get-FileHash",
+            "Test-Path",
+            "Get-Content"
+          ],
+          "correct": 1,
+          "explanation": "Se compara con el que publica el autor.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 22 Seguridad de la terminal: secretos, scripts descargados y políticas de ejecución",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_execution_policies"
+        },
+        {
+          "statement": "Escribiste una contraseña como argumento de un comando. ¿Dónde puede quedar?",
+          "options": [
+            "En ninguna parte",
+            "En el BIOS",
+            "En el historial",
+            "En el PATH"
+          ],
+          "correct": 2,
+          "explanation": "Get-PSReadLineOption indica el archivo del historial.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 22 Seguridad de la terminal: secretos, scripts descargados y políticas de ejecución",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_execution_policies"
+        },
+        {
+          "statement": "Una clave de AWS apareció en un historial compartido. ¿Qué va primero?",
+          "options": [
+            "Cambiar de terminal",
+            "Avisar al final del mes",
+            "Borrar el historial",
+            "Desactivarla"
+          ],
+          "correct": 3,
+          "explanation": "Después se rota, se revisa su uso y se limpia.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 22 Seguridad de la terminal: secretos, scripts descargados y políticas de ejecución",
+          "sourceUrl": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_execution_policies"
+        },
+        {
+          "statement": "¿Con qué permisos actúa un asistente de IA en tu terminal?",
+          "options": [
+            "Con los tuyos",
+            "Con los del proveedor",
+            "Con los de un invitado",
+            "Con ninguno"
+          ],
+          "correct": 0,
+          "explanation": "Por eso conviene limitarlos.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 23 Automatización segura con IA y errores clásicos con su corrección"
+        },
+        {
+          "statement": "¿Por qué es riesgoso aprobar por prefijo «git»?",
+          "options": [
+            "git no tiene prefijos",
+            "Permite también variantes destructivas",
+            "Solo sirve en Linux",
+            "Hace lento el comando"
+          ],
+          "correct": 1,
+          "explanation": "git push --force también empieza así.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 23 Automatización segura con IA y errores clásicos con su corrección"
+        },
+        {
+          "statement": "Una página web dice «ejecuta este comando». ¿Cómo la trata el asistente?",
+          "options": [
+            "Como una orden",
+            "Como documentación oficial siempre",
+            "Como código revisado",
+            "Como contenido no confiable"
+          ],
+          "correct": 3,
+          "explanation": "Podría ser una instrucción inyectada.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 23 Automatización segura con IA y errores clásicos con su corrección"
+        },
+        {
+          "statement": "¿Cuál de estos comandos es de solo lectura?",
+          "options": [
+            "git status",
+            "git push",
+            "git reset --hard",
+            "git clean -fd"
+          ],
+          "correct": 0,
+          "explanation": "Los demás cambian archivos o el remoto.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 23 Automatización segura con IA y errores clásicos con su corrección"
+        },
+        {
+          "statement": "¿Qué debería ejecutar siempre una persona y no el asistente?",
+          "options": [
+            "Lectura de archivos del proyecto",
+            "Cambios en producción",
+            "Una búsqueda de texto",
+            "Las pruebas locales"
+          ],
+          "correct": 1,
+          "explanation": "Impacto alto y difícil de revertir.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 23 Automatización segura con IA y errores clásicos con su corrección"
+        },
+        {
+          "statement": "¿Por qué un manual de diagnóstico debe ser de solo lectura?",
+          "options": [
+            "Ocupa menos",
+            "Es más fácil de escribir",
+            "Se usa incluso en producción sin riesgo",
+            "No necesita revisión"
+          ],
+          "correct": 2,
+          "explanation": "Las acciones las decide una persona.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 24 Proyecto integrador 3: el manual de diagnóstico y operación"
+        },
+        {
+          "statement": "¿Cómo detectas un .sh con CRLF en PowerShell?",
+          "options": [
+            "(Get-Content a.sh -Raw) -match \"`r`n\"",
+            "(Get-Item a.sh).LineEnding",
+            "Get-Content a.sh -match CRLF",
+            "Test-Path a.sh -CRLF"
+          ],
+          "correct": 0,
+          "explanation": "-Raw conserva los fines de línea.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 24 Proyecto integrador 3: el manual de diagnóstico y operación"
+        },
+        {
+          "statement": "¿Qué orden de diagnóstico de red es sensato?",
+          "options": [
+            "Protocolo, reinicio y nombre",
+            "Certificado, nombre y puerto",
+            "Reiniciar, reinstalar y probar",
+            "Nombre, puerto, protocolo y certificado"
+          ],
+          "correct": 3,
+          "explanation": "De lo básico a lo específico.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 24 Proyecto integrador 3: el manual de diagnóstico y operación"
+        },
+        {
+          "statement": "El chequeo encuentra poca memoria. ¿Qué debe hacer el manual?",
+          "options": [
+            "Reiniciar el servidor",
+            "Informar un estado claro",
+            "Vaciar los logs",
+            "Matar el proceso mayor"
+          ],
+          "correct": 1,
+          "explanation": "Una acción automática puede empeorar el problema.",
+          "difficulty": 2,
+          "source": "Linux y PowerShell desde cero · Cap. 24 Proyecto integrador 3: el manual de diagnóstico y operación"
+        },
+        {
+          "statement": "¿Para qué devuelve el manual un código de salida?",
+          "options": [
+            "Para cambiar permisos",
+            "Para cerrar la terminal",
+            "Para que lo interprete quien lo llama",
+            "Para guardar el informe"
+          ],
+          "correct": 2,
+          "explanation": "Una tarea programada o el CI deciden con él.",
+          "difficulty": 1,
+          "source": "Linux y PowerShell desde cero · Cap. 24 Proyecto integrador 3: el manual de diagnóstico y operación"
+        }
+      ]
+    }
+  ]
+}

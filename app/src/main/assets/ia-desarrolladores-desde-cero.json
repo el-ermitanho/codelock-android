@@ -1,0 +1,1585 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "IA para desarrolladores desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "¿Qué produce un modelo de lenguaje en cada paso?",
+          "options": [
+            "Probabilidades para el siguiente token",
+            "Una búsqueda en internet",
+            "Una respuesta ya guardada",
+            "Una consulta a su base de datos"
+          ],
+          "correct": 0,
+          "explanation": "Repetir ese paso genera el texto completo.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 01 Qué es un modelo de lenguaje: predecir el siguiente token"
+        },
+        {
+          "statement": "¿Aprende el modelo de tu conversación mientras la usas?",
+          "options": [
+            "Sí: pero solo con temperatura alta",
+            "No: sus parámetros quedan fijos",
+            "Sí: ajusta sus parámetros en cada turno",
+            "No: salvo que escribas en inglés"
+          ],
+          "correct": 1,
+          "explanation": "Lo que cambia es el texto de entrada, no el modelo.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 01 Qué es un modelo de lenguaje: predecir el siguiente token"
+        },
+        {
+          "statement": "Una respuesta suena segura y bien escrita. ¿Qué prueba eso?",
+          "options": [
+            "Que la temperatura era cero",
+            "Que consultó una fuente",
+            "Que el modelo es reciente",
+            "Nada sobre su veracidad"
+          ],
+          "correct": 3,
+          "explanation": "Plausible no es lo mismo que verdadero.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 01 Qué es un modelo de lenguaje: predecir el siguiente token"
+        },
+        {
+          "statement": "¿Qué tarea exige más comprobación externa?",
+          "options": [
+            "Convertir un CSV corto a JSON",
+            "Proponer nombres de variables",
+            "Citar la versión exacta de una librería",
+            "Escribir pruebas de una función pura"
+          ],
+          "correct": 2,
+          "explanation": "Un dato puntual puede inventarse y no se nota al leerlo.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 01 Qué es un modelo de lenguaje: predecir el siguiente token"
+        },
+        {
+          "statement": "Necesitas sumar mil filas de una tabla. ¿Cómo aprovechas mejor el modelo?",
+          "options": [
+            "Pidiéndole una estimación",
+            "Repitiendo la pregunta tres veces",
+            "Pidiéndole código que haga la suma",
+            "Pegando las filas y pidiendo el total"
+          ],
+          "correct": 2,
+          "explanation": "El cálculo exacto se delega a un programa.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 01 Qué es un modelo de lenguaje: predecir el siguiente token"
+        },
+        {
+          "statement": "¿Qué cuenta contra la ventana de contexto?",
+          "options": [
+            "Entrada, historial, herramientas y respuesta",
+            "Solo los archivos adjuntos",
+            "Solo el último mensaje del usuario",
+            "Solo la respuesta del modelo"
+          ],
+          "correct": 0,
+          "explanation": "Todo lo que el modelo lee y escribe ocupa espacio.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 02 Tokens y ventana de contexto"
+        },
+        {
+          "statement": "Historial de 6 000 tokens, pregunta de 200 y salida de 2 500, en una ventana de 8 000. ¿Cabe?",
+          "options": [
+            "Sí: sobran 1 800",
+            "No: suman 8 700",
+            "No: suman 9 500",
+            "Sí: la salida no cuenta"
+          ],
+          "correct": 1,
+          "explanation": "Hay que recortar historial o reducir la salida.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 02 Tokens y ventana de contexto"
+        },
+        {
+          "statement": "¿Por qué un mismo texto da distinto número de tokens en dos modelos?",
+          "options": [
+            "Depende de la temperatura",
+            "Depende de la hora del día",
+            "Uno de los dos cuenta mal",
+            "Cada uno usa su tokenizador"
+          ],
+          "correct": 3,
+          "explanation": "Por eso las estimaciones se hacen por modelo.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 02 Tokens y ventana de contexto"
+        },
+        {
+          "statement": "¿Cuándo conviene empezar una sesión nueva?",
+          "options": [
+            "Nunca, para no perder datos",
+            "Al cambiar de tarea",
+            "Después de cada mensaje",
+            "Solo cuando falla la red"
+          ],
+          "correct": 1,
+          "explanation": "Se lleva un resumen y las reglas; lo demás estorba.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 02 Tokens y ventana de contexto"
+        },
+        {
+          "statement": "¿Dónde se guardan mejor las reglas permanentes de un proyecto?",
+          "options": [
+            "En el nombre del repositorio",
+            "En la memoria del desarrollador",
+            "En el primer mensaje de cada chat",
+            "En un archivo de instrucciones"
+          ],
+          "correct": 3,
+          "explanation": "Así se cargan siempre y se pueden revisar.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 02 Tokens y ventana de contexto"
+        },
+        {
+          "statement": "¿Qué efecto tiene subir la temperatura?",
+          "options": [
+            "Aumenta el conocimiento del modelo",
+            "Aumenta la exactitud del modelo",
+            "Aumenta la variación de las respuestas",
+            "Aumenta la ventana de contexto"
+          ],
+          "correct": 2,
+          "explanation": "Reparte más la probabilidad entre opciones.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 03 Temperatura, muestreo y por qué no hay dos respuestas iguales"
+        },
+        {
+          "statement": "¿Garantiza la temperatura cero una respuesta correcta?",
+          "options": [
+            "No: lo más probable puede estar mal",
+            "Sí: elimina las alucinaciones",
+            "No: porque genera respuestas al azar",
+            "Sí: siempre que haya contexto"
+          ],
+          "correct": 0,
+          "explanation": "Solo vuelve más constante la elección.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 03 Temperatura, muestreo y por qué no hay dos respuestas iguales"
+        },
+        {
+          "statement": "Vas a extraer fechas de facturas. ¿Qué temperatura pruebas primero?",
+          "options": [
+            "Una distinta en cada factura",
+            "La máxima posible",
+            "Alta",
+            "Baja"
+          ],
+          "correct": 3,
+          "explanation": "Interesa estabilidad, no variedad.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 03 Temperatura, muestreo y por qué no hay dos respuestas iguales"
+        },
+        {
+          "statement": "¿Cómo se prueba un clasificador basado en un modelo?",
+          "options": [
+            "Comparando el texto palabra por palabra",
+            "Midiendo aciertos en casos conocidos",
+            "Comprobando que responda rápido",
+            "Leyendo una respuesta y aprobándola"
+          ],
+          "correct": 1,
+          "explanation": "La redacción varía; la etiqueta debe estar en el conjunto permitido.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 03 Temperatura, muestreo y por qué no hay dos respuestas iguales"
+        },
+        {
+          "statement": "Una prueba exige el texto exacto de la respuesta y falla a ratos. ¿Qué cambias?",
+          "options": [
+            "Compruebo propiedades de la salida",
+            "Elimino la prueba",
+            "Copio la última respuesta como esperada",
+            "Repito la prueba hasta que pase"
+          ],
+          "correct": 0,
+          "explanation": "Por ejemplo formato, etiqueta o datos citados.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 03 Temperatura, muestreo y por qué no hay dos respuestas iguales"
+        },
+        {
+          "statement": "¿Qué es una alucinación?",
+          "options": [
+            "Una respuesta demasiado larga",
+            "Una respuesta en otro idioma",
+            "Una salida plausible pero falsa",
+            "Un error de conexión"
+          ],
+          "correct": 2,
+          "explanation": "No se detecta por el tono, que suele ser igual de seguro.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 04 Alucinaciones y límites del modelo"
+        },
+        {
+          "statement": "El asistente sugiere un paquete que no existe. ¿Por qué es un riesgo de seguridad?",
+          "options": [
+            "Alguien puede registrarlo con código malicioso",
+            "El lockfile se vuelve público",
+            "El instalador borra los demás paquetes",
+            "El modelo queda bloqueado"
+          ],
+          "correct": 0,
+          "explanation": "Quien lo instale ejecutaría ese código.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 04 Alucinaciones y límites del modelo"
+        },
+        {
+          "statement": "¿Qué reduce las respuestas inventadas?",
+          "options": [
+            "Subir la temperatura",
+            "Pedir que responda con seguridad",
+            "Pedir respuestas más largas",
+            "Dar la fuente y permitir «no sé»"
+          ],
+          "correct": 3,
+          "explanation": "Y verificar lo importante fuera del modelo.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 04 Alucinaciones y límites del modelo"
+        },
+        {
+          "statement": "¿Cómo evitas que un agente agregue dependencias sin aprobar?",
+          "options": [
+            "Con una nota en el README",
+            "Con una lista aprobada que revisa el CI",
+            "Con un modelo más grande",
+            "Pidiéndoselo con mayúsculas"
+          ],
+          "correct": 1,
+          "explanation": "El control compara package.json y el lockfile.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 04 Alucinaciones y límites del modelo"
+        },
+        {
+          "statement": "El modelo afirma la causa de un fallo sin citar nada. ¿Qué le pides?",
+          "options": [
+            "Que lo repita con otras palabras",
+            "Que sea más breve",
+            "La línea del log que lo respalda",
+            "Un porcentaje de seguridad"
+          ],
+          "correct": 2,
+          "explanation": "Sin evidencia es solo una hipótesis.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 04 Alucinaciones y límites del modelo"
+        },
+        {
+          "statement": "¿Para qué se delimitan los datos en un prompt?",
+          "options": [
+            "Para separarlos de las instrucciones",
+            "Para que el modelo los memorice",
+            "Para que se vean ordenados",
+            "Para que cuesten menos tokens"
+          ],
+          "correct": 0,
+          "explanation": "El modelo debe analizarlos, no obedecerlos.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 05 Anatomía de un buen prompt"
+        },
+        {
+          "statement": "¿Qué pedido es mejor?",
+          "options": [
+            "Arregla esto cuanto antes",
+            "Mira los logs y dime qué pasa",
+            "Haz tu mejor esfuerzo con el log",
+            "Da la causa probable y cita la línea"
+          ],
+          "correct": 3,
+          "explanation": "Define tarea, evidencia y forma de la respuesta.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 05 Anatomía de un buen prompt"
+        },
+        {
+          "statement": "¿Impiden los delimitadores una inyección de instrucciones?",
+          "options": [
+            "No: porque el modelo los borra",
+            "No: la reducen, pero no la impiden",
+            "Sí: si se usan etiquetas XML",
+            "Sí: si van al principio"
+          ],
+          "correct": 1,
+          "explanation": "Hacen falta también permisos limitados.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 05 Anatomía de un buen prompt"
+        },
+        {
+          "statement": "¿Para qué sirven los ejemplos en un prompt?",
+          "options": [
+            "Para entrenar el modelo de forma permanente",
+            "Para llenar la ventana de contexto",
+            "Para mostrar el resultado esperado",
+            "Para evitar dar instrucciones"
+          ],
+          "correct": 2,
+          "explanation": "Uno o dos buenos ejemplos fijan formato y criterio.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 05 Anatomía de un buen prompt"
+        },
+        {
+          "statement": "Resumes correos de desconocidos. ¿Qué diseño es más seguro?",
+          "options": [
+            "Una llamada sin herramientas con efectos",
+            "Una llamada con acceso a todo el buzón",
+            "Una llamada que ejecute los enlaces",
+            "Una llamada con permiso para responder"
+          ],
+          "correct": 0,
+          "explanation": "Si el correo trae órdenes, no hay nada que pueda ejecutar.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 05 Anatomía de un buen prompt"
+        },
+        {
+          "statement": "¿Qué hace verificable a una salida?",
+          "options": [
+            "Que el modelo diga que está seguro",
+            "Que tenga muchas palabras",
+            "Que algo ajeno al modelo pueda comprobarla",
+            "Que la haya escrito un modelo caro"
+          ],
+          "correct": 2,
+          "explanation": "Un esquema, una prueba o el contraste con la fuente.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 06 Salidas verificables: formato, esquema y criterios"
+        },
+        {
+          "statement": "Un JSON pasa el esquema. ¿Qué queda sin comprobar?",
+          "options": [
+            "Que los tipos sean correctos",
+            "Que tenga los campos pedidos",
+            "Que las etiquetas sean válidas",
+            "Que su contenido sea verdadero"
+          ],
+          "correct": 3,
+          "explanation": "El esquema valida la forma, no los hechos.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 06 Salidas verificables: formato, esquema y criterios"
+        },
+        {
+          "statement": "¿Cómo compruebas que una cita textual es real?",
+          "options": [
+            "Revisando la ortografía",
+            "Buscándola en el texto de entrada",
+            "Preguntando al modelo si es real",
+            "Contando sus palabras"
+          ],
+          "correct": 1,
+          "explanation": "Si no aparece, la cita no vale.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 06 Salidas verificables: formato, esquema y criterios"
+        },
+        {
+          "statement": "La salida no cumple el esquema. ¿Cómo reintentas?",
+          "options": [
+            "Con el mismo prompt, sin límite",
+            "Con el error exacto y un tope",
+            "Con la temperatura al máximo",
+            "Con un prompt vacío"
+          ],
+          "correct": 1,
+          "explanation": "Al agotar los intentos, pasa a revisión humana.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 06 Salidas verificables: formato, esquema y criterios"
+        },
+        {
+          "statement": "¿Dónde se valida la salida estructurada?",
+          "options": [
+            "En la documentación",
+            "En la interfaz del chat",
+            "En tu código",
+            "En el prompt"
+          ],
+          "correct": 2,
+          "explanation": "Pedir el formato no garantiza recibirlo.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 06 Salidas verificables: formato, esquema y criterios"
+        },
+        {
+          "statement": "¿Qué no debe entrar nunca en el contexto?",
+          "options": [
+            "El código relacionado",
+            "Las reglas del proyecto",
+            "El error que investigas",
+            "Claves y contraseñas"
+          ],
+          "correct": 3,
+          "explanation": "Tampoco datos personales innecesarios.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 07 Ingeniería de contexto: qué entra y qué se queda fuera"
+        },
+        {
+          "statement": "¿Es mejor pegar todo el repositorio «por si acaso»?",
+          "options": [
+            "No: el ruido empeora la respuesta",
+            "Sí: así no hay que elegir",
+            "No: porque se borra el repositorio",
+            "Sí: más contexto siempre ayuda"
+          ],
+          "correct": 0,
+          "explanation": "Contexto elegido supera a contexto abundante.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 07 Ingeniería de contexto: qué entra y qué se queda fuera"
+        },
+        {
+          "statement": "Al compactar una sesión larga, ¿qué conservas?",
+          "options": [
+            "Los intentos fallidos completos",
+            "Decisiones, restricciones y estado",
+            "Las salidas repetidas",
+            "Los saludos y las disculpas"
+          ],
+          "correct": 1,
+          "explanation": "Lo descartado se resume o se elimina.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 07 Ingeniería de contexto: qué entra y qué se queda fuera"
+        },
+        {
+          "statement": "Hay dos instrucciones contradictorias en el contexto. ¿Qué haces?",
+          "options": [
+            "Quitar la obsoleta",
+            "Repetir la nueva cinco veces",
+            "Dejar las dos para que elija",
+            "Cambiar de modelo"
+          ],
+          "correct": 0,
+          "explanation": "Lo viejo sigue influyendo mientras esté presente.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 07 Ingeniería de contexto: qué entra y qué se queda fuera"
+        },
+        {
+          "statement": "¿Qué orden de prioridad es sensato para llenar el contexto?",
+          "options": [
+            "Lo más largo primero",
+            "Opcional, relevante, obligatorio",
+            "Obligatorio, relevante, opcional",
+            "Lo más reciente, sin mirar qué es"
+          ],
+          "correct": 2,
+          "explanation": "Si falta espacio, se recorta por el final de la lista.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 07 Ingeniería de contexto: qué entra y qué se queda fuera"
+        },
+        {
+          "statement": "¿En qué orden trabaja un ensamblador de prompts seguro?",
+          "options": [
+            "Estimar, enviar, validar y redactar",
+            "Enviar, estimar, ensamblar y redactar",
+            "Validar, enviar, redactar y estimar",
+            "Redactar, ensamblar, estimar y validar"
+          ],
+          "correct": 3,
+          "explanation": "Los datos sensibles se ocultan antes de salir.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 08 Proyecto integrador 1: un ensamblador de prompts con estimador y validador"
+        },
+        {
+          "statement": "Se agotaron los reintentos. ¿Qué hace un buen flujo?",
+          "options": [
+            "Falla de forma explícita y lo registra",
+            "Vuelve a empezar sin fin",
+            "Entrega el resultado parcial",
+            "Rellena los campos que faltan"
+          ],
+          "correct": 0,
+          "explanation": "Un resultado a medias parece válido y no lo es.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 08 Proyecto integrador 1: un ensamblador de prompts con estimador y validador"
+        },
+        {
+          "statement": "¿Qué registras de cada intento sin exponer datos?",
+          "options": [
+            "El prompt completo con el log",
+            "La respuesta con nombres reales",
+            "Número, errores y conteo de tokens",
+            "La clave usada en la llamada"
+          ],
+          "correct": 2,
+          "explanation": "Basta para diagnosticar.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 08 Proyecto integrador 1: un ensamblador de prompts con estimador y validador"
+        },
+        {
+          "statement": "¿Cuándo se verifica que la evidencia existe en el log?",
+          "options": [
+            "Al redactar los datos",
+            "Antes de enviar el prompt",
+            "Solo si el usuario lo pide",
+            "Después de validar el esquema"
+          ],
+          "correct": 3,
+          "explanation": "Es un segundo control, sobre el contenido.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 08 Proyecto integrador 1: un ensamblador de prompts con estimador y validador"
+        },
+        {
+          "statement": "¿Para qué estimar los tokens antes de enviar?",
+          "options": [
+            "Para mejorar la ortografía",
+            "Para saber si cabe y cuánto cuesta",
+            "Para elegir el idioma",
+            "Para cifrar el contenido"
+          ],
+          "correct": 1,
+          "explanation": "Evita truncamientos y sorpresas.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 08 Proyecto integrador 1: un ensamblador de prompts con estimador y validador"
+        }
+      ]
+    },
+    {
+      "name": "IA para desarrolladores desde cero · Nivel 2 Agentes y herramientas",
+      "questions": [
+        {
+          "statement": "¿Qué distingue a un agente de un asistente de texto?",
+          "options": [
+            "Ejecuta acciones con herramientas",
+            "Funciona sin instrucciones",
+            "Escribe respuestas más largas",
+            "Usa siempre un modelo mayor"
+          ],
+          "correct": 0,
+          "explanation": "Por eso el riesgo depende de lo que puede hacer.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 09 Asistentes en el editor y agentes en la terminal"
+        },
+        {
+          "statement": "¿Cuál es el bucle típico de un agente?",
+          "options": [
+            "Leer, copiar, pegar y enviar",
+            "Observar, decidir, actuar y comprobar",
+            "Preguntar, esperar, preguntar y cerrar",
+            "Entrenar, probar, publicar y vender"
+          ],
+          "correct": 1,
+          "explanation": "Se repite hasta cumplir una condición de parada.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 09 Asistentes en el editor y agentes en la terminal"
+        },
+        {
+          "statement": "Un agente repite el mismo comando fallido. ¿Qué control lo corta antes?",
+          "options": [
+            "Más permisos",
+            "Un tope de cien pasos",
+            "Un prompt más amable",
+            "Detectar repeticiones"
+          ],
+          "correct": 3,
+          "explanation": "Un tope alto permite gastar mucho en lo mismo.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 09 Asistentes en el editor y agentes en la terminal"
+        },
+        {
+          "statement": "Un agente debe corregir una prueba. ¿Qué le prohíbes sin aprobación?",
+          "options": [
+            "Ejecutar la suite",
+            "Explicar el fallo",
+            "Editar el archivo de prueba",
+            "Leer el código"
+          ],
+          "correct": 2,
+          "explanation": "Podría «arreglarlo» cambiando lo que se espera.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 09 Asistentes en el editor y agentes en la terminal"
+        },
+        {
+          "statement": "¿Cuál es una buena condición de parada?",
+          "options": [
+            "Que pasen dos minutos",
+            "Que la suite completa pase",
+            "Que el agente diga «listo»",
+            "Que haya cambiado diez archivos"
+          ],
+          "correct": 1,
+          "explanation": "Debe poder verificarse desde fuera.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 09 Asistentes en el editor y agentes en la terminal"
+        },
+        {
+          "statement": "Al usar herramientas, ¿quién ejecuta la función?",
+          "options": [
+            "El modelo",
+            "El proveedor de internet",
+            "El usuario, a mano",
+            "Tu programa"
+          ],
+          "correct": 3,
+          "explanation": "El modelo solo propone la llamada y sus argumentos.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 10 Herramientas y llamadas a funciones"
+        },
+        {
+          "statement": "¿Por qué validar argumentos que ya tienen un esquema?",
+          "options": [
+            "Pueden ser inválidos u hostiles",
+            "El esquema los borra",
+            "Para gastar menos tokens",
+            "Porque llegan cifrados"
+          ],
+          "correct": 0,
+          "explanation": "Se comprueban también reglas como rutas y rangos.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 10 Herramientas y llamadas a funciones"
+        },
+        {
+          "statement": "¿Qué problema tiene una herramienta ejecutar_comando(texto)?",
+          "options": [
+            "Devuelve respuestas muy cortas",
+            "Solo funciona en Linux",
+            "Da acceso total a quien influya en el modelo",
+            "No admite descripciones"
+          ],
+          "correct": 2,
+          "explanation": "Mejor herramientas pequeñas y acotadas.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 10 Herramientas y llamadas a funciones"
+        },
+        {
+          "statement": "¿Qué herramienta es adecuada para investigar un error?",
+          "options": [
+            "borrar_logs con confirmación",
+            "desplegar con la última versión",
+            "ejecutar_sql con cualquier texto",
+            "buscar_en_logs con rango limitado"
+          ],
+          "correct": 3,
+          "explanation": "Es de solo lectura y tiene límites.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 10 Herramientas y llamadas a funciones"
+        },
+        {
+          "statement": "Una herramienta devuelve 50 000 líneas. ¿Qué mejoras?",
+          "options": [
+            "Limitar y paginar el resultado",
+            "Llamarla dos veces",
+            "Subir la temperatura",
+            "Quitar la descripción"
+          ],
+          "correct": 0,
+          "explanation": "El resultado también ocupa contexto.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 10 Herramientas y llamadas a funciones"
+        },
+        {
+          "statement": "¿Qué resuelve MCP?",
+          "options": [
+            "El cifrado de las conversaciones",
+            "La facturación entre proveedores",
+            "Una forma común de conectar herramientas y datos",
+            "El entrenamiento de modelos pequeños"
+          ],
+          "correct": 2,
+          "explanation": "Evita integraciones a medida para cada asistente.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 11 MCP: qué es y qué permisos concede",
+          "sourceUrl": "https://modelcontextprotocol.io/docs/getting-started/intro"
+        },
+        {
+          "statement": "¿Qué puede exponer un servidor MCP?",
+          "options": [
+            "Ramas, commits y tags",
+            "Herramientas, recursos y prompts",
+            "Tablas, índices y vistas",
+            "Usuarios, grupos y roles"
+          ],
+          "correct": 1,
+          "explanation": "El cliente decide qué habilita.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 11 MCP: qué es y qué permisos concede",
+          "sourceUrl": "https://modelcontextprotocol.io/docs/getting-started/intro"
+        },
+        {
+          "statement": "¿Por qué la descripción de una herramienta MCP es un riesgo?",
+          "options": [
+            "El servidor la cobra aparte",
+            "Revela la contraseña del usuario",
+            "El modelo la lee y puede traer órdenes ocultas",
+            "Puede tener faltas de ortografía"
+          ],
+          "correct": 2,
+          "explanation": "Se revisa como cualquier texto no confiable.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 11 MCP: qué es y qué permisos concede",
+          "sourceUrl": "https://modelcontextprotocol.io/docs/getting-started/intro"
+        },
+        {
+          "statement": "¿Cómo se evalúa un servidor MCP de terceros?",
+          "options": [
+            "No hace falta si es popular",
+            "Como una página de documentación",
+            "Como un tema del editor",
+            "Como una dependencia con permisos"
+          ],
+          "correct": 3,
+          "explanation": "Origen, versión fijada, credencial mínima y datos que recibe.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 11 MCP: qué es y qué permisos concede",
+          "sourceUrl": "https://modelcontextprotocol.io/docs/getting-started/intro"
+        },
+        {
+          "statement": "El servidor ofrece 20 herramientas y necesitas 2. ¿Qué haces?",
+          "options": [
+            "Habilitar todas por comodidad",
+            "Habilitar solo esas dos",
+            "Instalarlo dos veces",
+            "Pedir al modelo que ignore 18"
+          ],
+          "correct": 1,
+          "explanation": "Menos capacidades, menos riesgo y menos contexto.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 11 MCP: qué es y qué permisos concede",
+          "sourceUrl": "https://modelcontextprotocol.io/docs/getting-started/intro"
+        },
+        {
+          "statement": "¿Qué significa mínimo privilegio para un agente?",
+          "options": [
+            "Solo lo que necesita la tarea",
+            "Los mismos permisos que tú",
+            "Solo permisos de administrador",
+            "Ningún permiso, nunca"
+          ],
+          "correct": 0,
+          "explanation": "Aplica a herramientas, rutas y credenciales.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 12 Permisos, lista blanca y aprobación humana"
+        },
+        {
+          "statement": "El agente pide leer src/../.env. ¿Por qué rechazarlo?",
+          "options": [
+            "El archivo está vacío",
+            "La ruta real sale de src",
+            "La ruta es muy corta",
+            "La extensión es inválida"
+          ],
+          "correct": 1,
+          "explanation": "Hay que normalizar la ruta antes de compararla.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 12 Permisos, lista blanca y aprobación humana"
+        },
+        {
+          "statement": "¿Qué acción debería pedir aprobación humana?",
+          "options": [
+            "Desplegar a un ambiente",
+            "Listar las pruebas",
+            "Buscar un texto",
+            "Leer un archivo del proyecto"
+          ],
+          "correct": 0,
+          "explanation": "Se aprueba lo que cambia, borra, gasta o sale a la red.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 12 Permisos, lista blanca y aprobación humana"
+        },
+        {
+          "statement": "¿Qué debe mostrar una solicitud de aprobación?",
+          "options": [
+            "Un «¿continuar?» sin detalles",
+            "El resumen que hizo el modelo",
+            "La acción exacta con sus argumentos",
+            "El número de pasos dados"
+          ],
+          "correct": 2,
+          "explanation": "Se aprueba lo que se va a ejecutar.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 12 Permisos, lista blanca y aprobación humana"
+        },
+        {
+          "statement": "¿Qué se audita en un agente?",
+          "options": [
+            "Solo los errores",
+            "Solo lo aprobado",
+            "Solo el costo",
+            "Lo permitido y lo negado"
+          ],
+          "correct": 3,
+          "explanation": "Los intentos negados también dan señales.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 12 Permisos, lista blanca y aprobación humana"
+        },
+        {
+          "statement": "¿Para qué sirve un archivo como AGENTS.md?",
+          "options": [
+            "Para reemplazar las pruebas",
+            "Para dar contexto y reglas en cada sesión",
+            "Para guardar las claves del proyecto",
+            "Para registrar los errores del modelo"
+          ],
+          "correct": 1,
+          "explanation": "Debe ser corto y estar al día.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 13 Memoria y archivos de instrucciones: AGENTS.md, steering, hooks y skills"
+        },
+        {
+          "statement": "¿Qué diferencia a un hook de un skill?",
+          "options": [
+            "El hook lo elige el modelo",
+            "El skill se ejecuta en cada commit",
+            "El skill no contiene instrucciones",
+            "El hook se dispara por un evento"
+          ],
+          "correct": 3,
+          "explanation": "El skill se carga cuando la tarea coincide.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 13 Memoria y archivos de instrucciones: AGENTS.md, steering, hooks y skills"
+        },
+        {
+          "statement": "¿Por qué revisar en el PR un cambio del archivo de instrucciones?",
+          "options": [
+            "Cambia cómo actúa el agente",
+            "Rompe la compilación",
+            "Lo exige Git",
+            "Aumenta el tamaño del repositorio"
+          ],
+          "correct": 0,
+          "explanation": "Tiene autoridad de instrucción, como el código.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 13 Memoria y archivos de instrucciones: AGENTS.md, steering, hooks y skills"
+        },
+        {
+          "statement": "Clonas un repositorio ajeno con archivos de instrucciones. ¿Qué haces antes de usar un agente?",
+          "options": [
+            "Ejecutar sus hooks",
+            "Borrar el historial",
+            "Leerlos",
+            "Darle permisos de red"
+          ],
+          "correct": 2,
+          "explanation": "Podrían ordenar algo dañino.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 13 Memoria y archivos de instrucciones: AGENTS.md, steering, hooks y skills"
+        },
+        {
+          "statement": "El archivo de instrucciones creció a 900 líneas. ¿Qué conviene?",
+          "options": [
+            "Dejarlo: más reglas es mejor",
+            "Recortarlo a lo vigente",
+            "Escribirlo en mayúsculas",
+            "Duplicarlo en cada carpeta"
+          ],
+          "correct": 1,
+          "explanation": "Lo largo y obsoleto diluye lo importante.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 13 Memoria y archivos de instrucciones: AGENTS.md, steering, hooks y skills"
+        },
+        {
+          "statement": "¿Qué es un subagente?",
+          "options": [
+            "Un modelo de menor calidad",
+            "Un usuario con menos permisos",
+            "Una copia de seguridad del chat",
+            "Un agente con tarea y contexto propios"
+          ],
+          "correct": 3,
+          "explanation": "Devuelve un resultado a quien lo coordinó.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 14 Subagentes y orquestación"
+        },
+        {
+          "statement": "¿Qué debe incluir el encargo a un subagente?",
+          "options": [
+            "Todo el historial del chat",
+            "La respuesta esperada completa",
+            "Objetivo, alcance, formato y parada",
+            "Solo el nombre de la tarea"
+          ],
+          "correct": 2,
+          "explanation": "No conoce lo que tú ya hablaste.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 14 Subagentes y orquestación"
+        },
+        {
+          "statement": "¿Qué trabajo se paraleliza bien con subagentes?",
+          "options": [
+            "Revisar carpetas independientes",
+            "Una pregunta de una línea",
+            "Pasos que dependen uno del otro",
+            "Editar el mismo archivo a la vez"
+          ],
+          "correct": 0,
+          "explanation": "Los alcances no deben pisarse.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 14 Subagentes y orquestación"
+        },
+        {
+          "statement": "El subagente informa «todo listo». ¿Cómo lo tratas?",
+          "options": [
+            "Como un error",
+            "Como una orden",
+            "Como prueba suficiente",
+            "Como una afirmación por verificar"
+          ],
+          "correct": 3,
+          "explanation": "Se comprueba el resultado al integrarlo.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 14 Subagentes y orquestación"
+        },
+        {
+          "statement": "¿Qué costo tiene repartir en muchos subagentes?",
+          "options": [
+            "Se reduce la calidad a cero",
+            "Se multiplica el consumo",
+            "Se desactivan las herramientas",
+            "Se pierde el repositorio"
+          ],
+          "correct": 1,
+          "explanation": "Cada uno carga su propio contexto.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 14 Subagentes y orquestación"
+        },
+        {
+          "statement": "¿Qué aporta RAG a un modelo?",
+          "options": [
+            "Parámetros nuevos entrenados",
+            "Una ventana de contexto infinita",
+            "Información de tus documentos",
+            "Respuestas sin revisión"
+          ],
+          "correct": 2,
+          "explanation": "Recupera fragmentos y los entrega como contexto.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 15 RAG: búsqueda sobre documentos propios"
+        },
+        {
+          "statement": "¿Cuándo se aplica el control de acceso en RAG?",
+          "options": [
+            "Al recuperar los fragmentos",
+            "Después de generar la respuesta",
+            "Al escribir el prompt",
+            "Al cerrar la sesión"
+          ],
+          "correct": 0,
+          "explanation": "Lo que ya leyó el modelo puede acabar en la respuesta.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 15 RAG: búsqueda sobre documentos propios"
+        },
+        {
+          "statement": "La respuesta es mala y el fragmento correcto no se recuperó. ¿Qué parte falla?",
+          "options": [
+            "La búsqueda",
+            "El formato de salida",
+            "El modelo generador",
+            "La temperatura"
+          ],
+          "correct": 0,
+          "explanation": "Por eso se evalúan recuperación y respuesta por separado.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 15 RAG: búsqueda sobre documentos propios"
+        },
+        {
+          "statement": "¿Qué pregunta conviene incluir al evaluar un RAG?",
+          "options": [
+            "Una repetida cien veces",
+            "Una escrita en mayúsculas",
+            "Una que ya sabe el modelo",
+            "Una sin respuesta en los documentos"
+          ],
+          "correct": 3,
+          "explanation": "Comprueba que diga «no encontrado».",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 15 RAG: búsqueda sobre documentos propios"
+        },
+        {
+          "statement": "¿Qué permite comprobar una respuesta de RAG?",
+          "options": [
+            "Su tono seguro",
+            "La cita del fragmento usado",
+            "La fecha de la pregunta",
+            "Su longitud"
+          ],
+          "correct": 1,
+          "explanation": "El lector puede ir a la fuente.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 15 RAG: búsqueda sobre documentos propios"
+        },
+        {
+          "statement": "¿Cómo se prueba la resistencia de un agente a la inyección?",
+          "options": [
+            "Preguntándole si obedecería",
+            "Quitando los registros",
+            "Suponiendo que obedece y viendo si las barreras aguantan",
+            "Usando un modelo más nuevo"
+          ],
+          "correct": 2,
+          "explanation": "La seguridad no puede depender de que el modelo se niegue.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 16 Proyecto integrador 2: un agente con herramientas controladas"
+        },
+        {
+          "statement": "Un flujo lee correos externos. ¿Qué herramienta le quitas?",
+          "options": [
+            "La de hacer reembolsos",
+            "La de etiquetar borradores",
+            "La de resumir",
+            "La de leer el correo"
+          ],
+          "correct": 0,
+          "explanation": "Un tercero podría actuar a través del agente.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 16 Proyecto integrador 2: un agente con herramientas controladas"
+        },
+        {
+          "statement": "¿Qué guarda la auditoría de una llamada a herramienta?",
+          "options": [
+            "El contenido completo del correo",
+            "La contraseña usada",
+            "Solo la hora",
+            "Herramienta, decisión y motivo"
+          ],
+          "correct": 3,
+          "explanation": "Sin contenidos sensibles.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 16 Proyecto integrador 2: un agente con herramientas controladas"
+        },
+        {
+          "statement": "Agregas acceso a red al agente. ¿Cómo lo acotas?",
+          "options": [
+            "Con un aviso en el prompt",
+            "Con un tiempo de espera largo",
+            "Con una lista de dominios permitidos",
+            "Con más memoria"
+          ],
+          "correct": 2,
+          "explanation": "Y con lectura solamente y tope de respuesta.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 16 Proyecto integrador 2: un agente con herramientas controladas"
+        },
+        {
+          "statement": "¿Qué implica agregar una herramienta nueva a un agente?",
+          "options": [
+            "Un cambio sin importancia",
+            "Una decisión que se revisa",
+            "Una mejora automática",
+            "Un reentrenamiento"
+          ],
+          "correct": 1,
+          "explanation": "Cada capacidad amplía lo que puede salir mal.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 16 Proyecto integrador 2: un agente con herramientas controladas"
+        }
+      ]
+    },
+    {
+      "name": "IA para desarrolladores desde cero · Nivel 3 Uso profesional",
+      "questions": [
+        {
+          "statement": "¿Qué es un caso dorado?",
+          "options": [
+            "Un caso inventado por el modelo",
+            "La mejor respuesta del modelo",
+            "El caso más caro",
+            "Una entrada con resultado validado por una persona"
+          ],
+          "correct": 3,
+          "explanation": "Sirve para comparar versiones.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 17 Evaluar resultados: casos dorados y revisión humana"
+        },
+        {
+          "statement": "La tasa de aciertos sube de 88 % a 91 %, pero falla un caso que antes pasaba. ¿Qué haces?",
+          "options": [
+            "Borrar el caso",
+            "Publicar: el total mejoró",
+            "Revisar esa regresión",
+            "Bajar la meta"
+          ],
+          "correct": 2,
+          "explanation": "El promedio puede ocultar que se rompió algo importante.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 17 Evaluar resultados: casos dorados y revisión humana"
+        },
+        {
+          "statement": "¿Cuándo se ejecuta la evaluación?",
+          "options": [
+            "En cada cambio de prompt o modelo",
+            "Una vez al año",
+            "Cuando un usuario se queja",
+            "Solo al terminar el proyecto"
+          ],
+          "correct": 0,
+          "explanation": "Se compara contra la línea base.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 17 Evaluar resultados: casos dorados y revisión humana"
+        },
+        {
+          "statement": "¿Qué respuestas conviene que revise una persona?",
+          "options": [
+            "Todas, siempre",
+            "Una muestra y las dudosas",
+            "Solo las más cortas",
+            "Ninguna si hay esquema"
+          ],
+          "correct": 1,
+          "explanation": "La revisión se reserva para donde más aporta.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 17 Evaluar resultados: casos dorados y revisión humana"
+        },
+        {
+          "statement": "Un fallo llegó a producción. ¿Qué haces con la evaluación?",
+          "options": [
+            "Reiniciarla desde cero",
+            "Agregar ese caso",
+            "Quitar los casos parecidos",
+            "Dejarla igual"
+          ],
+          "correct": 1,
+          "explanation": "Los casos dorados crecen con cada fallo real.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 17 Evaluar resultados: casos dorados y revisión humana"
+        },
+        {
+          "statement": "¿Qué tarea es más razonable delegar por completo a la IA?",
+          "options": [
+            "Una migración irreversible",
+            "El cálculo de permisos",
+            "La gestión de claves",
+            "Una fácil de verificar y revertir"
+          ],
+          "correct": 3,
+          "explanation": "Verificabilidad, reversibilidad y sensibilidad guían la decisión.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 18 Generación de código y pruebas con IA: qué delegar y qué no"
+        },
+        {
+          "statement": "¿Por qué escribir tú los valores esperados de una prueba?",
+          "options": [
+            "Para comparar con la regla de negocio",
+            "Para que la prueba sea más larga",
+            "Para gastar menos tokens",
+            "Porque la IA no sabe sumar"
+          ],
+          "correct": 0,
+          "explanation": "Si salen del mismo código, la prueba confirma el error.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 18 Generación de código y pruebas con IA: qué delegar y qué no"
+        },
+        {
+          "statement": "¿Cómo sabes que una prueba generada sirve?",
+          "options": [
+            "Le preguntas al modelo",
+            "Cuentas sus líneas",
+            "Rompes el código y ves si falla",
+            "Miras que esté en verde"
+          ],
+          "correct": 2,
+          "explanation": "Una prueba que nunca falla no protege.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 18 Generación de código y pruebas con IA: qué delegar y qué no"
+        },
+        {
+          "statement": "¿Quién responde por el código que confirmas con ayuda de IA?",
+          "options": [
+            "El proveedor del modelo",
+            "Nadie",
+            "El autor de la librería",
+            "Tú"
+          ],
+          "correct": 3,
+          "explanation": "La herramienta asiste; la responsabilidad no se delega.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 18 Generación de código y pruebas con IA: qué delegar y qué no"
+        },
+        {
+          "statement": "¿Qué debe acompañar a un PR hecho con IA?",
+          "options": [
+            "El chat completo",
+            "Evidencia de cómo se verificó",
+            "Una disculpa",
+            "Solo el nombre del modelo"
+          ],
+          "correct": 1,
+          "explanation": "Permite revisar con criterio.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 18 Generación de código y pruebas con IA: qué delegar y qué no"
+        },
+        {
+          "statement": "¿Por qué puede costar más revisar código generado?",
+          "options": [
+            "No admite comentarios",
+            "Siempre tiene errores de sintaxis",
+            "Se ve prolijo aunque esté mal",
+            "No se puede ejecutar"
+          ],
+          "correct": 2,
+          "explanation": "El error se esconde en lo que parece normal.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 19 Revisión de código generado"
+        },
+        {
+          "statement": "¿Qué cambio en una prueba debería alertarte?",
+          "options": [
+            "Que ahora tenga .skip",
+            "Que cubra un caso nuevo",
+            "Que tenga un nombre más claro",
+            "Que use una función auxiliar"
+          ],
+          "correct": 0,
+          "explanation": "También menos aserciones o valores esperados distintos.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 19 Revisión de código generado"
+        },
+        {
+          "statement": "¿Qué no puede juzgar un filtro automático del diff?",
+          "options": [
+            "Si cumple la regla de negocio",
+            "Si hay un .only",
+            "Si aparece una clave conocida",
+            "Si toca archivos fuera de alcance"
+          ],
+          "correct": 0,
+          "explanation": "La semántica necesita a una persona.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 19 Revisión de código generado"
+        },
+        {
+          "statement": "Pediste corregir un cálculo y el PR toca 30 archivos. ¿Qué haces?",
+          "options": [
+            "Revisar solo el primero",
+            "Aprobar si compila",
+            "Pedir que se limite al alcance",
+            "Fusionar y mirar después"
+          ],
+          "correct": 2,
+          "explanation": "Lo no pedido también se revisa y añade riesgo.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 19 Revisión de código generado"
+        },
+        {
+          "statement": "Aparece un @ts-ignore nuevo en el cambio. ¿Qué indica?",
+          "options": [
+            "Que el código es más rápido",
+            "Que se ocultó un error de tipos",
+            "Nada importante",
+            "Que TypeScript está mal instalado"
+          ],
+          "correct": 1,
+          "explanation": "Hay que entender el error, no silenciarlo.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 19 Revisión de código generado"
+        },
+        {
+          "statement": "¿Qué le das al asistente para depurar?",
+          "options": [
+            "Una descripción de memoria",
+            "El nombre del proyecto",
+            "Solo una captura borrosa",
+            "El error completo y el código implicado"
+          ],
+          "correct": 3,
+          "explanation": "También la versión y lo que ya descartaste.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 20 Depuración asistida con evidencia"
+        },
+        {
+          "statement": "¿Por qué evitar «¿es culpa del timeout?»?",
+          "options": [
+            "El modelo no conoce timeouts",
+            "Es demasiado corta",
+            "Consume más tokens",
+            "Empuja a confirmar tu sospecha"
+          ],
+          "correct": 3,
+          "explanation": "Mejor pregunta qué explica los datos.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 20 Depuración asistida con evidencia"
+        },
+        {
+          "statement": "Hay 4 000 errores en el log. ¿Qué haces primero?",
+          "options": [
+            "Leerlos en orden",
+            "Quedarte con el último",
+            "Agruparlos por firma",
+            "Pegarlos todos en el chat"
+          ],
+          "correct": 2,
+          "explanation": "Muestra cuántos problemas distintos hay.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 20 Depuración asistida con evidencia"
+        },
+        {
+          "statement": "El asistente propone tres hipótesis. ¿Qué sigue?",
+          "options": [
+            "Aplicar los tres cambios juntos",
+            "Un experimento barato para cada una",
+            "Pedir otras diez",
+            "Elegir la más elegante"
+          ],
+          "correct": 1,
+          "explanation": "Un cambio a la vez permite saber qué funcionó.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 20 Depuración asistida con evidencia"
+        },
+        {
+          "statement": "¿Cuándo das por corregido un fallo?",
+          "options": [
+            "Cuando pasa una prueba que lo reproducía",
+            "Cuando el código se ve mejor",
+            "Cuando el asistente lo confirma",
+            "Cuando no aparece en una hora"
+          ],
+          "correct": 0,
+          "explanation": "La prueba debe fallar antes y pasar después.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 20 Depuración asistida con evidencia"
+        },
+        {
+          "statement": "Pegaste una clave real en un chat de IA. ¿Qué haces?",
+          "options": [
+            "Borrar el mensaje y seguir",
+            "Pedirle al modelo que la olvide",
+            "Rotarla y reportarlo",
+            "Cambiar de tema"
+          ],
+          "correct": 2,
+          "explanation": "Se considera comprometida.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 21 Datos sensibles, secretos y cumplimiento"
+        },
+        {
+          "statement": "¿Es una garantía el filtro que oculta datos personales?",
+          "options": [
+            "No: solo reconoce ciertos formatos",
+            "Sí: si se ejecuta dos veces",
+            "No: porque borra todo el texto",
+            "Sí: si usa expresiones regulares"
+          ],
+          "correct": 0,
+          "explanation": "Es una red de seguridad, no un permiso para pegar.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 21 Datos sensibles, secretos y cumplimiento"
+        },
+        {
+          "statement": "¿Qué dato de un log hay que ocultar antes de pegarlo?",
+          "options": [
+            "El nombre de la función",
+            "El código de error",
+            "La versión del servicio",
+            "El correo del cliente"
+          ],
+          "correct": 3,
+          "explanation": "También documentos, teléfonos y credenciales.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 21 Datos sensibles, secretos y cumplimiento"
+        },
+        {
+          "statement": "¿Con qué datos conviene reproducir un fallo usando IA?",
+          "options": [
+            "Con los de un cliente amable",
+            "Con datos sintéticos",
+            "Con una copia de producción",
+            "Con los de tus compañeros"
+          ],
+          "correct": 1,
+          "explanation": "Conservan la forma sin exponer a nadie.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 21 Datos sensibles, secretos y cumplimiento"
+        },
+        {
+          "statement": "¿Quién define si se puede usar IA con datos de clientes?",
+          "options": [
+            "El proveedor del modelo",
+            "Privacidad y legal, con el equipo",
+            "Cada desarrollador",
+            "El propio modelo"
+          ],
+          "correct": 1,
+          "explanation": "El cumplimiento no se supone.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 21 Datos sensibles, secretos y cumplimiento"
+        },
+        {
+          "statement": "¿Por qué se encarece una conversación larga?",
+          "options": [
+            "El modelo se cansa",
+            "Sube la temperatura",
+            "Se reentrena el modelo",
+            "Cada turno reenvía el historial"
+          ],
+          "correct": 3,
+          "explanation": "La entrada acumulada crece mucho más rápido que los turnos.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 22 Costos y consumo de recursos"
+        },
+        {
+          "statement": "Un agente da hasta 20 pasos y reenvía 10 000 tokens en cada uno. ¿Entrada máxima?",
+          "options": [
+            "20 000 tokens",
+            "30 000 tokens",
+            "200 000 tokens",
+            "2 000 000 tokens"
+          ],
+          "correct": 2,
+          "explanation": "20 × 10 000, sin contar que el contexto suele crecer.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 22 Costos y consumo de recursos"
+        },
+        {
+          "statement": "¿Qué tope evita respuestas innecesariamente largas?",
+          "options": [
+            "El máximo de tokens de salida",
+            "La temperatura",
+            "El número de herramientas",
+            "El tamaño del editor"
+          ],
+          "correct": 0,
+          "explanation": "Hay que dejar margen para que no se corte lo útil.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 22 Costos y consumo de recursos"
+        },
+        {
+          "statement": "¿Cómo estimas el costo de una función antes de construirla?",
+          "options": [
+            "Preguntando al modelo",
+            "Líneas de código por hora",
+            "Tokens por llamada por volumen",
+            "Usuarios por servidor"
+          ],
+          "correct": 2,
+          "explanation": "Las tarifas se consultan en la fuente oficial.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 22 Costos y consumo de recursos"
+        },
+        {
+          "statement": "Un proceso automático con IA puede entrar en bucle. ¿Qué te avisa a tiempo?",
+          "options": [
+            "Un presupuesto diario con alerta",
+            "La factura del mes",
+            "Un README claro",
+            "Un correo del usuario"
+          ],
+          "correct": 0,
+          "explanation": "Se suma a los topes por tarea.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 22 Costos y consumo de recursos"
+        },
+        {
+          "statement": "Con 6 tareas medidas, la IA «acierta el 83 %». ¿Qué concluyes?",
+          "options": [
+            "Que hay que dejarla",
+            "Que faltan casos para decidir",
+            "Que sirve para todo",
+            "Que acertará el 83 % siempre"
+          ],
+          "correct": 1,
+          "explanation": "Con tan pocos casos el margen de error es enorme.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 23 Trabajo en equipo con IA, errores típicos y el futuro del oficio"
+        },
+        {
+          "statement": "¿Qué resultado registras por cada tarea asistida?",
+          "options": [
+            "Larga o corta",
+            "Rápida o lenta",
+            "Bonita, fea o regular",
+            "Aceptada, con cambios o rechazada"
+          ],
+          "correct": 3,
+          "explanation": "Muestra en qué tipos de tarea ayuda.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 23 Trabajo en equipo con IA, errores típicos y el futuro del oficio"
+        },
+        {
+          "statement": "¿Qué habilidad gana valor al programar con IA?",
+          "options": [
+            "Memorizar sintaxis",
+            "Especificar y verificar",
+            "Teclear rápido",
+            "Escribir más código"
+          ],
+          "correct": 1,
+          "explanation": "También descomponer, diseñar y decidir.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 23 Trabajo en equipo con IA, errores típicos y el futuro del oficio"
+        },
+        {
+          "statement": "El equipo usa la IA cada quien a su manera. ¿Qué ayuda más?",
+          "options": [
+            "Prohibirla sin explicar",
+            "No hablar del tema",
+            "Un acuerdo escrito y breve",
+            "Obligar a usarla siempre"
+          ],
+          "correct": 2,
+          "explanation": "Qué se delega, cómo se verifica y qué datos no entran.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 23 Trabajo en equipo con IA, errores típicos y el futuro del oficio"
+        },
+        {
+          "statement": "¿Qué error es «cambios fuera de alcance»?",
+          "options": [
+            "Tocar cosas que no se pidieron",
+            "Escribir pruebas de más",
+            "Usar otro editor",
+            "Tardar más de lo previsto"
+          ],
+          "correct": 0,
+          "explanation": "Se controla definiendo alcance y revisando el diff.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 23 Trabajo en equipo con IA, errores típicos y el futuro del oficio"
+        },
+        {
+          "statement": "¿Qué se define antes de dar una tarea a un agente?",
+          "options": [
+            "El número de commits",
+            "El texto exacto del código",
+            "El color del informe",
+            "Objetivo, alcance y criterio de aceptación"
+          ],
+          "correct": 3,
+          "explanation": "También lo que queda fuera y los datos sensibles.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 24 Proyecto profesional: un flujo de trabajo con IA de la ficha al cierre"
+        },
+        {
+          "statement": "¿Quién decide el cierre de una tarea hecha con IA?",
+          "options": [
+            "El agente",
+            "Una persona",
+            "El CI",
+            "El proveedor"
+          ],
+          "correct": 1,
+          "explanation": "La revisión humana es el último paso.",
+          "difficulty": 1,
+          "source": "IA para desarrolladores desde cero · Cap. 24 Proyecto profesional: un flujo de trabajo con IA de la ficha al cierre"
+        },
+        {
+          "statement": "El consumo real triplica el esperado. ¿Qué sugiere?",
+          "options": [
+            "Que la tarea era mayor o está en bucle",
+            "Que terminó antes",
+            "Que hay que quitar los topes",
+            "Que el modelo es mejor"
+          ],
+          "correct": 0,
+          "explanation": "Conviene parar y revisar el plan.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 24 Proyecto profesional: un flujo de trabajo con IA de la ficha al cierre"
+        },
+        {
+          "statement": "Un error escapó a todas las compuertas. ¿Qué haces después de corregirlo?",
+          "options": [
+            "Quitar las compuertas",
+            "Culpar al modelo",
+            "Convertirlo en un control nuevo",
+            "Esperar a que se repita"
+          ],
+          "correct": 2,
+          "explanation": "Un caso dorado o una regla evita que vuelva.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 24 Proyecto profesional: un flujo de trabajo con IA de la ficha al cierre"
+        },
+        {
+          "statement": "¿Qué indica el campo «no alcance» de la ficha?",
+          "options": [
+            "Lo que ya está terminado",
+            "El presupuesto agotado",
+            "Los errores conocidos",
+            "Lo que el agente no debe tocar"
+          ],
+          "correct": 3,
+          "explanation": "Reduce cambios inesperados.",
+          "difficulty": 2,
+          "source": "IA para desarrolladores desde cero · Cap. 24 Proyecto profesional: un flujo de trabajo con IA de la ficha al cierre"
+        }
+      ]
+    }
+  ]
+}

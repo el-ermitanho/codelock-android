@@ -1,0 +1,1600 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Sistemas distribuidos desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "Además de éxito y error, ¿qué resultado puede tener una llamada de red?",
+          "options": [
+            "Cancelarse sola",
+            "No saber si se ejecutó",
+            "Ejecutarse a medias siempre",
+            "Devolver dos respuestas"
+          ],
+          "correct": 1,
+          "explanation": "Ocurre con un timeout o una conexión cortada.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 01 Qué hace distinto a un sistema distribuido"
+        },
+        {
+          "statement": "¿Qué es una falla parcial?",
+          "options": [
+            "Un error de compilación",
+            "Un usuario sin permisos",
+            "Una parte falla y el resto sigue",
+            "Todo falla a la vez"
+          ],
+          "correct": 2,
+          "explanation": "Deja estados intermedios.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 01 Qué hace distinto a un sistema distribuido"
+        },
+        {
+          "statement": "Un pago da timeout y reintentas. ¿Cuál es el riesgo?",
+          "options": [
+            "Perder la conexión",
+            "Ninguno",
+            "Borrar el pago",
+            "Cobrar dos veces"
+          ],
+          "correct": 3,
+          "explanation": "El primero pudo haberse ejecutado.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 01 Qué hace distinto a un sistema distribuido"
+        },
+        {
+          "statement": "¿Qué hace seguro repetir una creación?",
+          "options": [
+            "Una clave de idempotencia guardada con el resultado",
+            "Un timeout más largo",
+            "Un servidor más rápido",
+            "Un mensaje de error claro"
+          ],
+          "correct": 0,
+          "explanation": "Se guarda en la misma transacción.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 01 Qué hace distinto a un sistema distribuido"
+        },
+        {
+          "statement": "¿Qué suposición sobre la red es falsa?",
+          "options": [
+            "Que tiene un costo",
+            "Que tiene latencia",
+            "Que siempre es fiable",
+            "Que puede fallar"
+          ],
+          "correct": 2,
+          "explanation": "Es una de las falacias clásicas.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 01 Qué hace distinto a un sistema distribuido"
+        },
+        {
+          "statement": "Tres componentes en serie tienen 99,9 % de disponibilidad. ¿Cuál es la total?",
+          "options": [
+            "99,9 %",
+            "97 %",
+            "99,99 %",
+            "99,7 %"
+          ],
+          "correct": 3,
+          "explanation": "Se multiplican: 0,999³.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 02 Fallas parciales y latencia"
+        },
+        {
+          "statement": "Llamas en paralelo a 20 servicios, cada uno lento el 0,5 % de las veces. ¿Con qué frecuencia será lenta la petición?",
+          "options": [
+            "Cerca del 9,5 %",
+            "20 %",
+            "1 %",
+            "0,5 %"
+          ],
+          "correct": 0,
+          "explanation": "1 − 0,995²⁰.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 02 Fallas parciales y latencia"
+        },
+        {
+          "statement": "¿Por qué el promedio describe mal la latencia?",
+          "options": [
+            "Cuenta los errores",
+            "Esconde los casos lentos",
+            "Siempre es mayor",
+            "Es difícil de calcular"
+          ],
+          "correct": 1,
+          "explanation": "Se usan percentiles.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 02 Fallas parciales y latencia"
+        },
+        {
+          "statement": "¿Cómo se escalonan los timeouts?",
+          "options": [
+            "Todos iguales",
+            "Sin límite en la más baja",
+            "Cada capa menos que la de arriba",
+            "Cada capa más que la de arriba"
+          ],
+          "correct": 2,
+          "explanation": "Así quien llama puede reaccionar.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 02 Fallas parciales y latencia"
+        },
+        {
+          "statement": "¿Qué efecto tiene un servicio lento sin timeout?",
+          "options": [
+            "Reduce la carga",
+            "Mejora la calidad",
+            "Se cancela solo",
+            "Agota los recursos de quien espera"
+          ],
+          "correct": 3,
+          "explanation": "Lento puede ser peor que caído.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 02 Fallas parciales y latencia"
+        },
+        {
+          "statement": "¿Qué estilo tiene un solo despliegue y módulos con fronteras estrictas?",
+          "options": [
+            "Monolito modular",
+            "Cliente pesado",
+            "Serverless",
+            "Microservicios"
+          ],
+          "correct": 0,
+          "explanation": "Suele ser un buen punto de partida.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 03 Estilos de arquitectura"
+        },
+        {
+          "statement": "¿Es distribuido un flujo de varias Lambdas?",
+          "options": [
+            "No: es una sola cuenta",
+            "Sí: sus pasos se comunican por red",
+            "No: no hay servidores",
+            "Solo si usa contenedores"
+          ],
+          "correct": 1,
+          "explanation": "Tiene las mismas fallas parciales.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 03 Estilos de arquitectura"
+        },
+        {
+          "statement": "¿Qué razón justifica mejor separar un servicio?",
+          "options": [
+            "Necesita escalar de forma distinta",
+            "Tiene muchas líneas",
+            "Es más moderno",
+            "Lo hizo otra empresa"
+          ],
+          "correct": 0,
+          "explanation": "También equipos que se bloquean entre sí.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 03 Estilos de arquitectura"
+        },
+        {
+          "statement": "¿Qué costo trae extraer un módulo a un servicio?",
+          "options": [
+            "Menos pruebas",
+            "Red, contrato y consistencia",
+            "Menos despliegues",
+            "Ninguno"
+          ],
+          "correct": 1,
+          "explanation": "Una llamada local pasa a poder fallar.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 03 Estilos de arquitectura"
+        },
+        {
+          "statement": "¿Qué es un monolito distribuido?",
+          "options": [
+            "Una sola base grande",
+            "Un monolito en dos zonas",
+            "Servicios que deben desplegarse juntos",
+            "Un respaldo"
+          ],
+          "correct": 2,
+          "explanation": "Tiene los costos de ambos estilos.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 03 Estilos de arquitectura"
+        },
+        {
+          "statement": "¿Qué se busca en un buen diseño de módulos?",
+          "options": [
+            "Baja cohesión y alto acoplamiento",
+            "Un solo módulo",
+            "Muchos módulos pequeños",
+            "Alta cohesión y bajo acoplamiento"
+          ],
+          "correct": 3,
+          "explanation": "Lo que cambia junto, vive junto.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 04 Acoplamiento, cohesión y SOLID"
+        },
+        {
+          "statement": "Dos servicios escriben la misma tabla. ¿Cómo se corrige?",
+          "options": [
+            "Un solo dueño de la tabla",
+            "Un bloqueo eterno",
+            "Una copia manual",
+            "Dos índices"
+          ],
+          "correct": 0,
+          "explanation": "El otro accede por contrato o eventos.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 04 Acoplamiento, cohesión y SOLID"
+        },
+        {
+          "statement": "¿Qué valor de inestabilidad tiene un módulo del que todos dependen y que no depende de nadie?",
+          "options": [
+            "100",
+            "1",
+            "0,5",
+            "0"
+          ],
+          "correct": 3,
+          "explanation": "Es estable: cambiarlo afecta a todos.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 04 Acoplamiento, cohesión y SOLID"
+        },
+        {
+          "statement": "¿Qué permite la inversión de dependencias al probar?",
+          "options": [
+            "Quitar las reglas",
+            "Probar en producción",
+            "Usar un repositorio en memoria",
+            "Evitar escribir pruebas"
+          ],
+          "correct": 2,
+          "explanation": "El caso de uso depende de una interfaz.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 04 Acoplamiento, cohesión y SOLID"
+        },
+        {
+          "statement": "A importa B y B importa A. ¿Qué problema hay?",
+          "options": [
+            "Falta de memoria",
+            "Un ciclo: no pueden cambiar por separado",
+            "Un error de red",
+            "Ninguno"
+          ],
+          "correct": 1,
+          "explanation": "Extrae lo común o invierte una dependencia.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 04 Acoplamiento, cohesión y SOLID"
+        },
+        {
+          "statement": "En arquitectura hexagonal, ¿qué es un puerto?",
+          "options": [
+            "Un servidor",
+            "Una interfaz que define el núcleo",
+            "Una base de datos",
+            "Un número de red"
+          ],
+          "correct": 1,
+          "explanation": "El adaptador la implementa.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 05 Capas y arquitectura hexagonal"
+        },
+        {
+          "statement": "¿Por qué el dominio no importa el SDK de AWS?",
+          "options": [
+            "Porque es lento",
+            "Porque es de pago",
+            "Para probar y cambiar la infraestructura aparte",
+            "Porque pesa mucho"
+          ],
+          "correct": 2,
+          "explanation": "Las reglas no dependen de la tecnología.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 05 Capas y arquitectura hexagonal"
+        },
+        {
+          "statement": "¿Dónde va el timeout de una API externa?",
+          "options": [
+            "En el adaptador de salida",
+            "En el caso de uso",
+            "En la entidad",
+            "En el front"
+          ],
+          "correct": 0,
+          "explanation": "Es un detalle de la tecnología.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 05 Capas y arquitectura hexagonal"
+        },
+        {
+          "statement": "El desembolso sale bien y falla el guardado. ¿Qué lo resuelve?",
+          "options": [
+            "Ignorarlo",
+            "Un try/catch vacío",
+            "Repetir sin clave",
+            "Registrar la intención e idempotencia"
+          ],
+          "correct": 3,
+          "explanation": "O una saga con compensación.",
+          "difficulty": 3,
+          "source": "Sistemas distribuidos desde cero · Cap. 05 Capas y arquitectura hexagonal"
+        },
+        {
+          "statement": "¿Qué capa puede conocer HTTP?",
+          "options": [
+            "La entidad",
+            "El dominio",
+            "El adaptador de entrada",
+            "El valor monetario"
+          ],
+          "correct": 2,
+          "explanation": "Traduce la petición al caso de uso.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 05 Capas y arquitectura hexagonal"
+        },
+        {
+          "statement": "¿Qué cambio en una respuesta es compatible?",
+          "options": [
+            "Agregar un campo opcional",
+            "Quitar un campo",
+            "Renombrar un campo",
+            "Cambiar un tipo"
+          ],
+          "correct": 0,
+          "explanation": "Los consumidores existentes siguen funcionando.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 06 Contratos entre servicios"
+        },
+        {
+          "statement": "¿Quién valida un mensaje recibido de SQS?",
+          "options": [
+            "AWS IAM",
+            "La cola",
+            "El navegador",
+            "El consumidor"
+          ],
+          "correct": 3,
+          "explanation": "La cola no impone esquema.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 06 Contratos entre servicios"
+        },
+        {
+          "statement": "¿Cuál es el primer paso para renombrar un campo de un mensaje?",
+          "options": [
+            "Borrar la cola",
+            "Emitir el viejo y el nuevo",
+            "Quitar el viejo",
+            "Cambiar a todos el mismo minuto"
+          ],
+          "correct": 1,
+          "explanation": "Luego migran los lectores y se retira el viejo.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 06 Contratos entre servicios"
+        },
+        {
+          "statement": "Agregas un valor a un enum. ¿Por qué puede romper a un consumidor?",
+          "options": [
+            "Se pierde el orden",
+            "Falla el JSON",
+            "No sabe qué hacer con él",
+            "Cambia el tamaño"
+          ],
+          "correct": 2,
+          "explanation": "Conviene un caso por defecto.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 06 Contratos entre servicios"
+        },
+        {
+          "statement": "¿Qué debe hacer un consumidor con campos que no conoce?",
+          "options": [
+            "Ignorarlos",
+            "Pedir permiso",
+            "Borrarlos del origen",
+            "Fallar siempre"
+          ],
+          "correct": 0,
+          "explanation": "Así el productor puede evolucionar.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 06 Contratos entre servicios"
+        },
+        {
+          "statement": "¿Qué significa responder 202?",
+          "options": [
+            "No hay permisos",
+            "Hubo un error",
+            "Todo terminó",
+            "Se aceptó, pero no ha terminado"
+          ],
+          "correct": 3,
+          "explanation": "El cliente consulta el estado después.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 07 Comunicación síncrona y asíncrona"
+        },
+        {
+          "statement": "El siguiente paso necesita el saldo recién actualizado. ¿Qué comunicación usas?",
+          "options": [
+            "Un lote nocturno",
+            "Síncrona",
+            "Un evento sin espera",
+            "Un correo"
+          ],
+          "correct": 1,
+          "explanation": "La continuación depende del resultado.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 07 Comunicación síncrona y asíncrona"
+        },
+        {
+          "statement": "¿Qué ventaja da una cola entre dos servicios?",
+          "options": [
+            "Uno sigue aunque el otro caiga",
+            "El orden es siempre global",
+            "El resultado es inmediato",
+            "No hay duplicados"
+          ],
+          "correct": 0,
+          "explanation": "Absorbe picos y fallas.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 07 Comunicación síncrona y asíncrona"
+        },
+        {
+          "statement": "¿Qué costo tiene lo asíncrono?",
+          "options": [
+            "Ninguno",
+            "Estados intermedios que hay que mostrar",
+            "Más acoplamiento temporal",
+            "Menos resistencia"
+          ],
+          "correct": 1,
+          "explanation": "También duplicados y desorden.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 07 Comunicación síncrona y asíncrona"
+        },
+        {
+          "statement": "El cliente consulta una negociación a medio procesar. ¿Qué respondes?",
+          "options": [
+            "404",
+            "COMPLETADA",
+            "Nada",
+            "EN_PROCESO"
+          ],
+          "correct": 3,
+          "explanation": "El estado real, quizá con un tiempo estimado.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 07 Comunicación síncrona y asíncrona"
+        },
+        {
+          "statement": "¿En qué orden trabaja un manejador?",
+          "options": [
+            "Traducir, ejecutar y validar",
+            "Validar después de guardar",
+            "Parsear, validar, ejecutar y traducir",
+            "Ejecutar, validar y parsear"
+          ],
+          "correct": 2,
+          "explanation": "La validación protege al núcleo.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 08 Proyecto integrador 1: un manejador con contrato y núcleo hexagonal"
+        },
+        {
+          "statement": "¿Qué código devuelves si falta un campo obligatorio?",
+          "options": [
+            "500",
+            "400",
+            "200",
+            "503"
+          ],
+          "correct": 1,
+          "explanation": "Con la lista de errores.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 08 Proyecto integrador 1: un manejador con contrato y núcleo hexagonal"
+        },
+        {
+          "statement": "¿Qué no debe llevar un error 500?",
+          "options": [
+            "El código HTTP",
+            "Un mensaje genérico",
+            "La traza interna",
+            "Un identificador de seguimiento"
+          ],
+          "correct": 2,
+          "explanation": "Los detalles van al log.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 08 Proyecto integrador 1: un manejador con contrato y núcleo hexagonal"
+        },
+        {
+          "statement": "¿Para qué validar también tu respuesta en las pruebas?",
+          "options": [
+            "Para cumplir tu propio contrato",
+            "Para ir más rápido",
+            "Para medir latencia",
+            "Para probar la red"
+          ],
+          "correct": 0,
+          "explanation": "El cambio accidental se detecta antes.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 08 Proyecto integrador 1: un manejador con contrato y núcleo hexagonal"
+        },
+        {
+          "statement": "¿Qué falla queda si no hay idempotencia en un desembolso?",
+          "options": [
+            "Un 404",
+            "Un log de más",
+            "Un JSON inválido",
+            "Un reintento que lo duplica"
+          ],
+          "correct": 3,
+          "explanation": "Se cierra con una clave por negociación.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 08 Proyecto integrador 1: un manejador con contrato y núcleo hexagonal"
+        }
+      ]
+    },
+    {
+      "name": "Sistemas distribuidos desde cero · Nivel 2 Mensajes y resiliencia",
+      "questions": [
+        {
+          "statement": "¿Qué garantiza «al menos una vez»?",
+          "options": [
+            "Que el mensaje puede llegar repetido",
+            "Que llega en orden",
+            "Que nunca falla",
+            "Que llega exactamente una vez"
+          ],
+          "correct": 0,
+          "explanation": "El consumidor debe tolerarlo.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 09 Colas y entrega al menos una vez",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html"
+        },
+        {
+          "statement": "Procesas un mensaje y no lo borras. ¿Qué pasa?",
+          "options": [
+            "Se borra solo al leerlo",
+            "Vuelve a aparecer",
+            "Bloquea la cola para siempre",
+            "Va directo al archivo"
+          ],
+          "correct": 1,
+          "explanation": "Al vencer la visibilidad.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 09 Colas y entrega al menos una vez",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html"
+        },
+        {
+          "statement": "La función tiene timeout de 30 s. ¿Qué visibilidad se recomienda?",
+          "options": [
+            "45 s",
+            "10 s",
+            "30 s",
+            "180 s"
+          ],
+          "correct": 3,
+          "explanation": "Seis veces el timeout.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 09 Colas y entrega al menos una vez",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html"
+        },
+        {
+          "statement": "¿Por qué una cola FIFO no elimina la necesidad de idempotencia?",
+          "options": [
+            "FIFO no ordena",
+            "FIFO pierde mensajes",
+            "El consumidor puede fallar tras actuar",
+            "FIFO no permite grupos"
+          ],
+          "correct": 2,
+          "explanation": "El mensaje se entrega de nuevo.",
+          "difficulty": 3,
+          "source": "Sistemas distribuidos desde cero · Cap. 09 Colas y entrega al menos una vez",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html"
+        },
+        {
+          "statement": "En una cola FIFO, ¿qué ordena MessageGroupId?",
+          "options": [
+            "Todas las colas",
+            "Los consumidores",
+            "Los errores",
+            "Los mensajes del mismo grupo"
+          ],
+          "correct": 3,
+          "explanation": "Grupos distintos avanzan en paralelo.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 09 Colas y entrega al menos una vez",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html"
+        },
+        {
+          "statement": "¿Cuál operación es idempotente?",
+          "options": [
+            "Sumar 100 al saldo",
+            "Poner el estado en PAGADA",
+            "Insertar una fila sin clave",
+            "Enviar un correo"
+          ],
+          "correct": 1,
+          "explanation": "Repetirla deja el mismo resultado.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 10 Idempotencia"
+        },
+        {
+          "statement": "¿Quién genera la clave de idempotencia y cuándo?",
+          "options": [
+            "El cliente, una vez por intención",
+            "El servidor, en cada intento",
+            "El balanceador",
+            "La cola, al azar"
+          ],
+          "correct": 0,
+          "explanation": "Los reintentos usan la misma.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 10 Idempotencia"
+        },
+        {
+          "statement": "Llega la misma clave con otro monto. ¿Qué respondes?",
+          "options": [
+            "404",
+            "201",
+            "409",
+            "200 con el nuevo monto"
+          ],
+          "correct": 2,
+          "explanation": "No es un reintento, es un uso incorrecto.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 10 Idempotencia"
+        },
+        {
+          "statement": "Dos consumidores reciben la misma clave a la vez. ¿Qué decide quién ejecuta?",
+          "options": [
+            "El reloj de cada uno",
+            "Una inserción condicional atómica",
+            "Una lectura previa",
+            "El más rápido en responder"
+          ],
+          "correct": 1,
+          "explanation": "Solo uno logra insertar.",
+          "difficulty": 3,
+          "source": "Sistemas distribuidos desde cero · Cap. 10 Idempotencia"
+        },
+        {
+          "statement": "¿Hasta dónde debe llegar la clave?",
+          "options": [
+            "Hasta el sistema donde ocurre el efecto",
+            "Solo al log",
+            "Hasta la caché",
+            "Solo hasta el front"
+          ],
+          "correct": 0,
+          "explanation": "Si no, el duplicado ocurre allí.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 10 Idempotencia"
+        },
+        {
+          "statement": "¿Qué es una actualización perdida?",
+          "options": [
+            "Un despliegue fallido",
+            "Un mensaje borrado",
+            "Una escritura pisa a otra concurrente",
+            "Una fila sin índice"
+          ],
+          "correct": 2,
+          "explanation": "Las dos partieron de la misma lectura.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 11 Orden y concurrencia optimista"
+        },
+        {
+          "statement": "¿Qué condición agrega el control optimista al UPDATE?",
+          "options": [
+            "ORDER BY fecha",
+            "LIMIT 1",
+            "FOR UPDATE",
+            "WHERE version = la leída"
+          ],
+          "correct": 3,
+          "explanation": "Si afecta 0 filas, alguien cambió antes.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 11 Orden y concurrencia optimista"
+        },
+        {
+          "statement": "Llega un evento con versión 2 y ya tienes la 3. ¿Qué haces?",
+          "options": [
+            "Descartarlo",
+            "Aplicarlo",
+            "Volver a la 2",
+            "Fallar siempre"
+          ],
+          "correct": 0,
+          "explanation": "Es un evento atrasado.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 11 Orden y concurrencia optimista"
+        },
+        {
+          "statement": "Un cupo tiene muchísima contención. ¿Qué evita reintentos sin fin?",
+          "options": [
+            "Más réplicas de lectura",
+            "Un TTL menor",
+            "Procesar en serie por cliente",
+            "Quitar la versión"
+          ],
+          "correct": 2,
+          "explanation": "Por ejemplo, una cola FIFO por cliente.",
+          "difficulty": 3,
+          "source": "Sistemas distribuidos desde cero · Cap. 11 Orden y concurrencia optimista"
+        },
+        {
+          "statement": "¿Qué orden conviene garantizar?",
+          "options": [
+            "El alfabético",
+            "Ninguno nunca",
+            "El global de todo el sistema",
+            "El de cada entidad"
+          ],
+          "correct": 3,
+          "explanation": "El orden global es caro y rara vez hace falta.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 11 Orden y concurrencia optimista"
+        },
+        {
+          "statement": "En un consumidor de mensajes, ¿qué error no conviene reintentar?",
+          "options": [
+            "Un timeout",
+            "400",
+            "429",
+            "503"
+          ],
+          "correct": 1,
+          "explanation": "Repetir una petición inválida da lo mismo.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 12 Reintentos con backoff y jitter",
+          "sourceUrl": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+        },
+        {
+          "statement": "Base 1 s, factor 2 y tope 16 s. ¿Cuál es la espera máxima del cuarto reintento?",
+          "options": [
+            "6 s",
+            "8 s",
+            "4 s",
+            "16 s"
+          ],
+          "correct": 1,
+          "explanation": "1 × 2³.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 12 Reintentos con backoff y jitter",
+          "sourceUrl": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+        },
+        {
+          "statement": "Tres capas hacen 3 intentos cada una. ¿Cuántas llamadas llegan ante una falla total?",
+          "options": [
+            "27",
+            "3",
+            "6",
+            "9"
+          ],
+          "correct": 0,
+          "explanation": "Reintenta en un solo nivel.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 12 Reintentos con backoff y jitter",
+          "sourceUrl": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+        },
+        {
+          "statement": "¿Qué problema resuelve el jitter?",
+          "options": [
+            "Que la red sea lenta",
+            "Que falte memoria",
+            "Que haya duplicados",
+            "Que todos reintenten a la vez"
+          ],
+          "correct": 3,
+          "explanation": "Dispersa la carga.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 12 Reintentos con backoff y jitter",
+          "sourceUrl": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+        },
+        {
+          "statement": "¿Qué límites necesita una política de reintentos?",
+          "options": [
+            "Solo de intentos",
+            "Solo de tamaño",
+            "De intentos y de tiempo total",
+            "Ninguno"
+          ],
+          "correct": 2,
+          "explanation": "El tiempo restante puede no alcanzar.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 12 Reintentos con backoff y jitter",
+          "sourceUrl": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+        },
+        {
+          "statement": "¿Qué controla maxReceiveCount?",
+          "options": [
+            "Cuántos consumidores hay",
+            "Cuántas recepciones antes de ir a la DLQ",
+            "La retención",
+            "El tamaño del lote"
+          ],
+          "correct": 1,
+          "explanation": "Aísla lo que no se puede procesar.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 13 DLQ y mensajes venenosos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+        },
+        {
+          "statement": "Falla 1 de 10 mensajes y no usas respuesta parcial. ¿Qué pasa?",
+          "options": [
+            "Vuelve solo ese",
+            "Se pierden todos",
+            "Se borran los 10",
+            "Vuelven los 10"
+          ],
+          "correct": 3,
+          "explanation": "Usa batchItemFailures.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 13 DLQ y mensajes venenosos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+        },
+        {
+          "statement": "¿Qué debe cumplirse antes de un redrive?",
+          "options": [
+            "Causa corregida y consumidor idempotente",
+            "Que la DLQ esté llena",
+            "Que lo pida el usuario",
+            "Que pase un mes"
+          ],
+          "correct": 0,
+          "explanation": "Si no, volverán a fallar.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 13 DLQ y mensajes venenosos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+        },
+        {
+          "statement": "¿Qué retención conviene a la DLQ?",
+          "options": [
+            "La mínima",
+            "Un minuto",
+            "Mayor que la de la cola original",
+            "Igual al timeout"
+          ],
+          "correct": 2,
+          "explanation": "Da tiempo para investigar.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 13 DLQ y mensajes venenosos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+        },
+        {
+          "statement": "¿Cuándo debe sonar la alarma de una DLQ?",
+          "options": [
+            "Con mil mensajes",
+            "Nunca",
+            "Con el primer mensaje",
+            "Cada mañana"
+          ],
+          "correct": 2,
+          "explanation": "Un mensaje ahí es trabajo sin hacer.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 13 DLQ y mensajes venenosos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+        },
+        {
+          "statement": "¿Qué hace un circuit breaker abierto?",
+          "options": [
+            "Borra la cola",
+            "Rechaza sin llamar al destino",
+            "Duplica las llamadas",
+            "Reintenta sin parar"
+          ],
+          "correct": 1,
+          "explanation": "Da tiempo a que se recupere.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 14 Timeouts y circuit breakers"
+        },
+        {
+          "statement": "¿Qué ocurre en el estado semiabierto?",
+          "options": [
+            "Se prueba con pocas llamadas",
+            "Se rechaza todo",
+            "Se acepta todo",
+            "Se reinicia el servicio"
+          ],
+          "correct": 0,
+          "explanation": "Si va bien, se cierra.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 14 Timeouts y circuit breakers"
+        },
+        {
+          "statement": "¿Qué error no debe contar para abrir el circuito?",
+          "options": [
+            "Un timeout",
+            "Una conexión caída",
+            "Un 503",
+            "Un 400"
+          ],
+          "correct": 3,
+          "explanation": "Es culpa de la petición, no del destino.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 14 Timeouts y circuit breakers"
+        },
+        {
+          "statement": "Un consumidor de SQS sigue recibiendo con el circuito abierto. ¿Qué efecto tiene?",
+          "options": [
+            "Gasta intentos y acaba en la DLQ",
+            "Cierra el circuito",
+            "Ninguno",
+            "Acelera la cola"
+          ],
+          "correct": 0,
+          "explanation": "Pausa el consumo.",
+          "difficulty": 3,
+          "source": "Sistemas distribuidos desde cero · Cap. 14 Timeouts y circuit breakers"
+        },
+        {
+          "statement": "¿Qué se ofrece mientras el destino no responde?",
+          "options": [
+            "Una espera infinita",
+            "Datos inventados",
+            "Una página en blanco",
+            "Una respuesta degradada y clara"
+          ],
+          "correct": 3,
+          "explanation": "Por ejemplo, el último valor conocido con su fecha.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 14 Timeouts y circuit breakers"
+        },
+        {
+          "statement": "¿Qué es un invariante en una prueba de fallas?",
+          "options": [
+            "Un error esperado",
+            "Algo que siempre debe cumplirse",
+            "Un valor aleatorio",
+            "Un servidor fijo"
+          ],
+          "correct": 1,
+          "explanation": "Por ejemplo: un efecto por clave como máximo.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 15 Pruebas de contrato y de caos",
+          "sourceUrl": "https://docs.pact.io/"
+        },
+        {
+          "statement": "En una prueba de contrato dirigida por el consumidor, ¿quién define la expectativa?",
+          "options": [
+            "El usuario final",
+            "El balanceador",
+            "El consumidor",
+            "El proveedor"
+          ],
+          "correct": 2,
+          "explanation": "El proveedor la verifica en su pipeline.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 15 Pruebas de contrato y de caos",
+          "sourceUrl": "https://docs.pact.io/"
+        },
+        {
+          "statement": "¿Para qué fijar una semilla en una prueba de caos?",
+          "options": [
+            "Para hacerla más rápida",
+            "Para cifrarla",
+            "Para repetir la misma secuencia",
+            "Para que nunca falle"
+          ],
+          "correct": 2,
+          "explanation": "Permite depurar.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 15 Pruebas de contrato y de caos",
+          "sourceUrl": "https://docs.pact.io/"
+        },
+        {
+          "statement": "¿Qué falla revela mejor la falta de idempotencia?",
+          "options": [
+            "Perder la respuesta tras ejecutar",
+            "Un 404",
+            "Un log vacío",
+            "Un DNS lento"
+          ],
+          "correct": 0,
+          "explanation": "El cliente reintenta algo ya hecho.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 15 Pruebas de contrato y de caos",
+          "sourceUrl": "https://docs.pact.io/"
+        },
+        {
+          "statement": "¿Qué ventaja tiene el contrato sobre una prueba de extremo a extremo?",
+          "options": [
+            "No necesita consumidores",
+            "Reemplaza las unitarias",
+            "Prueba la red real",
+            "Es rápida y señala al culpable"
+          ],
+          "correct": 3,
+          "explanation": "No exige levantar todo el sistema.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 15 Pruebas de contrato y de caos",
+          "sourceUrl": "https://docs.pact.io/"
+        },
+        {
+          "statement": "¿Cuándo borra el mensaje un consumidor?",
+          "options": [
+            "Antes de validar",
+            "Después de confirmar el efecto",
+            "Nunca",
+            "Al recibirlo"
+          ],
+          "correct": 1,
+          "explanation": "Si falla, el mensaje debe volver.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 16 Proyecto integrador 2: un consumidor resiliente"
+        },
+        {
+          "statement": "Un mensaje está en la DLQ, pero su efecto quizá ocurrió. ¿Qué haces?",
+          "options": [
+            "Consultar al externo por la clave",
+            "Reprocesarlo sin mirar",
+            "Borrarlo",
+            "Suponer que falló"
+          ],
+          "correct": 0,
+          "explanation": "El dueño del efecto tiene la respuesta.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 16 Proyecto integrador 2: un consumidor resiliente"
+        },
+        {
+          "statement": "¿Qué métrica avisa que el consumidor se detuvo?",
+          "options": [
+            "La versión",
+            "El número de despliegues",
+            "La edad del mensaje más antiguo",
+            "El tamaño del código"
+          ],
+          "correct": 2,
+          "explanation": "Aunque no haya errores.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 16 Proyecto integrador 2: un consumidor resiliente"
+        },
+        {
+          "statement": "El mensaje no cumple el contrato. ¿Qué haces?",
+          "options": [
+            "Ignorarlo en silencio",
+            "Apartarlo sin reintentar",
+            "Corregirlo a mano en la cola",
+            "Reintentarlo cien veces"
+          ],
+          "correct": 1,
+          "explanation": "Repetirlo no lo hará válido.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 16 Proyecto integrador 2: un consumidor resiliente"
+        },
+        {
+          "statement": "¿Para qué se concilia a diario?",
+          "options": [
+            "Para vaciar la cola",
+            "Para medir latencia",
+            "Para cambiar claves",
+            "Para encontrar diferencias con el externo"
+          ],
+          "correct": 3,
+          "explanation": "Confirma que nada se perdió ni duplicó.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 16 Proyecto integrador 2: un consumidor resiliente"
+        }
+      ]
+    },
+    {
+      "name": "Sistemas distribuidos desde cero · Nivel 3 Consistencia y evolución",
+      "questions": [
+        {
+          "statement": "¿Qué es la consistencia eventual?",
+          "options": [
+            "Todo es inmediato",
+            "Las copias nunca coinciden",
+            "Los datos se pierden",
+            "Las copias acaban iguales con el tiempo"
+          ],
+          "correct": 3,
+          "explanation": "Mientras tanto puedes leer un valor viejo.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 17 Consistencia: CAP y consistencia eventual"
+        },
+        {
+          "statement": "Hay una partición de red. ¿Qué sacrifica un sistema CP?",
+          "options": [
+            "Consistencia",
+            "Disponibilidad",
+            "Los datos",
+            "La partición"
+          ],
+          "correct": 1,
+          "explanation": "Rechaza lo que no puede confirmar.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 17 Consistencia: CAP y consistencia eventual"
+        },
+        {
+          "statement": "¿Qué garantiza «leer tus propias escrituras»?",
+          "options": [
+            "Ver lo que acabas de guardar",
+            "Escribir más rápido",
+            "No usar réplicas",
+            "Ver lo de todos al instante"
+          ],
+          "correct": 0,
+          "explanation": "Se logra leyendo de la primaria o por versión.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 17 Consistencia: CAP y consistencia eventual"
+        },
+        {
+          "statement": "Un cupo se reserva desde dos regiones durante una partición. ¿Qué eliges?",
+          "options": [
+            "Aceptar en ambas",
+            "Sumar los dos",
+            "Rechazar en el lado minoritario",
+            "Ignorar el cupo"
+          ],
+          "correct": 2,
+          "explanation": "Un sobregiro no se deshace fácilmente.",
+          "difficulty": 3,
+          "source": "Sistemas distribuidos desde cero · Cap. 17 Consistencia: CAP y consistencia eventual"
+        },
+        {
+          "statement": "¿Qué dato tolera bien la consistencia eventual?",
+          "options": [
+            "Un contador de visitas",
+            "Un cupo de crédito",
+            "El estado de un pago",
+            "El saldo disponible"
+          ],
+          "correct": 0,
+          "explanation": "El costo de verlo atrasado es bajo.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 17 Consistencia: CAP y consistencia eventual"
+        },
+        {
+          "statement": "¿Qué es una compensación en una saga?",
+          "options": [
+            "Un pago al cliente",
+            "Una acción que deshace un paso confirmado",
+            "Un ROLLBACK de la base",
+            "Un reintento"
+          ],
+          "correct": 1,
+          "explanation": "Es otro hecho de negocio.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 18 Transacciones distribuidas y sagas"
+        },
+        {
+          "statement": "Falla el cuarto paso de una saga. ¿En qué orden compensas?",
+          "options": [
+            "Del primero al tercero",
+            "Todos a la vez, sin orden",
+            "Del tercero al primero",
+            "Solo el cuarto"
+          ],
+          "correct": 2,
+          "explanation": "En orden inverso.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 18 Transacciones distribuidas y sagas"
+        },
+        {
+          "statement": "¿Por qué debe ser idempotente una compensación?",
+          "options": [
+            "Para ahorrar mensajes",
+            "Lo exige HTTP",
+            "Es más rápida",
+            "Puede ejecutarse más de una vez"
+          ],
+          "correct": 3,
+          "explanation": "Devolver el dinero dos veces sería otro error.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 18 Transacciones distribuidas y sagas"
+        },
+        {
+          "statement": "Cinco pasos con compensaciones. ¿Orquestación o coreografía?",
+          "options": [
+            "Las dos a la vez",
+            "Ninguna",
+            "Coreografía",
+            "Orquestación"
+          ],
+          "correct": 3,
+          "explanation": "El flujo y su estado quedan visibles.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 18 Transacciones distribuidas y sagas"
+        },
+        {
+          "statement": "¿Qué distingue a la coreografía?",
+          "options": [
+            "Hay un coordinador central",
+            "Usa una transacción global",
+            "Cada servicio reacciona a eventos",
+            "No usa mensajes"
+          ],
+          "correct": 2,
+          "explanation": "Menos acoplada, más difícil de seguir.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 18 Transacciones distribuidas y sagas"
+        },
+        {
+          "statement": "¿Qué problema resuelve el patrón outbox?",
+          "options": [
+            "Guardar y publicar sin quedar a medias",
+            "La falta de índices",
+            "El orden alfabético",
+            "La lentitud de la base"
+          ],
+          "correct": 0,
+          "explanation": "Es la escritura doble.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 19 Outbox y CDC"
+        },
+        {
+          "statement": "¿Dónde se guarda el evento en un outbox?",
+          "options": [
+            "En la cola, antes del COMMIT",
+            "En la misma transacción que el estado",
+            "En un archivo temporal",
+            "En el navegador"
+          ],
+          "correct": 1,
+          "explanation": "O se guardan los dos, o ninguno.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 19 Outbox y CDC"
+        },
+        {
+          "statement": "¿Qué garantía da el relevo del outbox?",
+          "options": [
+            "Exactamente una vez",
+            "Como máximo una vez",
+            "Ninguna",
+            "Al menos una vez"
+          ],
+          "correct": 3,
+          "explanation": "El consumidor deduplica por eventoId.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 19 Outbox y CDC"
+        },
+        {
+          "statement": "¿Qué ventaja tiene CDC frente a consultar la tabla?",
+          "options": [
+            "No necesita operación",
+            "Lee los cambios sin sondear",
+            "Oculta el esquema físico",
+            "Evita duplicados"
+          ],
+          "correct": 1,
+          "explanation": "A cambio, hay que operar la herramienta.",
+          "difficulty": 3,
+          "source": "Sistemas distribuidos desde cero · Cap. 19 Outbox y CDC"
+        },
+        {
+          "statement": "¿Qué alarma pones a un outbox?",
+          "options": [
+            "Filas ya enviadas",
+            "Tamaño del código",
+            "Filas pendientes antiguas",
+            "Número de lectores"
+          ],
+          "correct": 2,
+          "explanation": "Indica que el relevo se detuvo.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 19 Outbox y CDC"
+        },
+        {
+          "statement": "¿Por qué no ordenar eventos con la hora de cada servidor?",
+          "options": [
+            "Los relojes no coinciden",
+            "No tienen milisegundos",
+            "UTC no lo permite",
+            "La hora ocupa mucho"
+          ],
+          "correct": 0,
+          "explanation": "Pueden adelantarse, atrasarse o corregirse.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 20 Relojes y orden de eventos"
+        },
+        {
+          "statement": "¿Qué garantiza un reloj de Lamport?",
+          "options": [
+            "Que no hay concurrencia",
+            "Si L(A) < L(B), A causó B",
+            "Si A causó B, L(A) < L(B)",
+            "La hora exacta"
+          ],
+          "correct": 2,
+          "explanation": "La inversa no es cierta.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 20 Relojes y orden de eventos"
+        },
+        {
+          "statement": "Compara los vectores {A:2,B:1} y {A:1,B:2}. ¿Qué relación tienen?",
+          "options": [
+            "El primero es anterior",
+            "Son concurrentes",
+            "Son iguales",
+            "El segundo es anterior"
+          ],
+          "correct": 1,
+          "explanation": "Cada uno es mayor en una componente.",
+          "difficulty": 3,
+          "source": "Sistemas distribuidos desde cero · Cap. 20 Relojes y orden de eventos"
+        },
+        {
+          "statement": "¿Qué basta cuando una sola base escribe cada entidad?",
+          "options": [
+            "La hora del cliente",
+            "Un reloj vectorial",
+            "Un orden global",
+            "Una versión por entidad"
+          ],
+          "correct": 3,
+          "explanation": "La base asigna el número.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 20 Relojes y orden de eventos"
+        },
+        {
+          "statement": "¿Qué aporta un reloj vectorial frente a Lamport?",
+          "options": [
+            "Detecta concurrencia",
+            "No necesita mensajes",
+            "Ocupa menos",
+            "Da la hora real"
+          ],
+          "correct": 0,
+          "explanation": "A cambio, crece con los nodos.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 20 Relojes y orden de eventos"
+        },
+        {
+          "statement": "¿Qué diferencia hay entre replicar y particionar?",
+          "options": [
+            "Particionar es un respaldo",
+            "Replicar reparte; particionar copia",
+            "Son lo mismo",
+            "Replicar copia; particionar reparte"
+          ],
+          "correct": 3,
+          "explanation": "Se pueden combinar.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 21 Particionamiento, replicación y caché"
+        },
+        {
+          "statement": "¿Qué es un punto caliente?",
+          "options": [
+            "Una partición con demasiado tráfico",
+            "Un servidor sin ventilación",
+            "Un nodo nuevo",
+            "Una caché vacía"
+          ],
+          "correct": 0,
+          "explanation": "Suele venir de una mala clave de partición.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 21 Particionamiento, replicación y caché"
+        },
+        {
+          "statement": "¿Qué problema tiene hash % N al agregar un nodo?",
+          "options": [
+            "No reparte nada",
+            "Se pierden los datos",
+            "Casi todas las claves se mueven",
+            "Repite las claves"
+          ],
+          "correct": 2,
+          "explanation": "El hashing consistente mueve cerca de 1/N.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 21 Particionamiento, replicación y caché"
+        },
+        {
+          "statement": "Los eventos de cambio pueden repetirse. ¿Qué invalidación de caché es más segura?",
+          "options": [
+            "Escribir sin mirar la versión",
+            "Borrar la entrada",
+            "Sumar al valor",
+            "Ignorar los eventos"
+          ],
+          "correct": 1,
+          "explanation": "Borrar dos veces da lo mismo.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 21 Particionamiento, replicación y caché"
+        },
+        {
+          "statement": "¿Qué dato no conviene leer de una caché?",
+          "options": [
+            "La lista de países",
+            "El logo",
+            "Un texto de ayuda",
+            "El cupo disponible al reservar"
+          ],
+          "correct": 3,
+          "explanation": "Una decisión de dinero necesita el dato vigente.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 21 Particionamiento, replicación y caché"
+        },
+        {
+          "statement": "¿Qué hace una capa anticorrupción?",
+          "options": [
+            "Traduce el modelo externo al tuyo",
+            "Detecta fraudes",
+            "Cifra los mensajes",
+            "Limpia la base"
+          ],
+          "correct": 0,
+          "explanation": "Protege tu dominio de sus rarezas.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 22 Integración con sistemas externos y legados"
+        },
+        {
+          "statement": "El externo devuelve un código desconocido. ¿Qué haces?",
+          "options": [
+            "Repetir la llamada sin fin",
+            "Marcarlo para revisión",
+            "Ignorarlo",
+            "Tomarlo como éxito"
+          ],
+          "correct": 1,
+          "explanation": "Nunca se supone que salió bien.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 22 Integración con sistemas externos y legados"
+        },
+        {
+          "statement": "En una conciliación, ¿cuál es la diferencia más grave?",
+          "options": [
+            "El nombre lleva otra tilde",
+            "Tienes un registro repetido en un informe",
+            "El externo pagó y tú no lo registras",
+            "La hora difiere un segundo"
+          ],
+          "correct": 2,
+          "explanation": "Hay dinero movido sin control.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 22 Integración con sistemas externos y legados"
+        },
+        {
+          "statement": "¿Quién aprueba una corrección masiva tras conciliar?",
+          "options": [
+            "Nadie",
+            "Una persona",
+            "El cron",
+            "El externo"
+          ],
+          "correct": 1,
+          "explanation": "Automatiza la detección, no la decisión delicada.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 22 Integración con sistemas externos y legados"
+        },
+        {
+          "statement": "¿Qué significa tener un único dueño por dato?",
+          "options": [
+            "No hay copias",
+            "Se guarda en un archivo",
+            "Solo una persona lo ve",
+            "Un sistema decide su valor"
+          ],
+          "correct": 3,
+          "explanation": "Los demás tienen copias.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 22 Integración con sistemas externos y legados"
+        },
+        {
+          "statement": "¿Por qué una firma no impide repetir un mensaje?",
+          "options": [
+            "El hash cambia",
+            "Las firmas caducan al leerse",
+            "El mensaje copiado conserva su firma",
+            "La firma se borra"
+          ],
+          "correct": 2,
+          "explanation": "Se agregan marca de tiempo y nonce.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 23 Seguridad entre servicios y observabilidad de flujos"
+        },
+        {
+          "statement": "¿Cuándo se guarda el nonce?",
+          "options": [
+            "Después de validar la firma",
+            "Antes de validar",
+            "Al enviar la respuesta",
+            "Nunca"
+          ],
+          "correct": 0,
+          "explanation": "Así los mensajes falsos no llenan el almacén.",
+          "difficulty": 3,
+          "source": "Sistemas distribuidos desde cero · Cap. 23 Seguridad entre servicios y observabilidad de flujos"
+        },
+        {
+          "statement": "Un flujo se detuvo sin errores. ¿Qué alarma lo detecta?",
+          "options": [
+            "Errores 500",
+            "Flujos sin su hito final a tiempo",
+            "Uso de CPU",
+            "Número de despliegues"
+          ],
+          "correct": 1,
+          "explanation": "Se alarma por antigüedad.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 23 Seguridad entre servicios y observabilidad de flujos"
+        },
+        {
+          "statement": "¿Para qué viaja un correlationId entre servicios?",
+          "options": [
+            "Para ordenar la cola",
+            "Para autenticar",
+            "Para cifrar",
+            "Para reconstruir el flujo completo"
+          ],
+          "correct": 3,
+          "explanation": "Va en cada log y mensaje.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 23 Seguridad entre servicios y observabilidad de flujos"
+        },
+        {
+          "statement": "¿Qué rol debe tener cada Lambda?",
+          "options": [
+            "El mismo para todas",
+            "Administrador",
+            "Uno propio con lo mínimo",
+            "Ninguno"
+          ],
+          "correct": 2,
+          "explanation": "Un fallo queda contenido.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 23 Seguridad entre servicios y observabilidad de flujos"
+        },
+        {
+          "statement": "¿Qué registra un ADR?",
+          "options": [
+            "Una decisión y su porqué",
+            "Un error de producción",
+            "Una lista de tareas",
+            "El costo mensual"
+          ],
+          "correct": 0,
+          "explanation": "Contexto, alternativas y consecuencias.",
+          "difficulty": 1,
+          "source": "Sistemas distribuidos desde cero · Cap. 24 Proyecto profesional: decisiones, evolución y el flujo completo"
+        },
+        {
+          "statement": "Agregas un formato nuevo de mensaje. ¿Quién se despliega primero?",
+          "options": [
+            "El front",
+            "Los productores",
+            "Todos a la vez",
+            "Los consumidores"
+          ],
+          "correct": 3,
+          "explanation": "Deben entenderlo antes de recibirlo.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 24 Proyecto profesional: decisiones, evolución y el flujo completo"
+        },
+        {
+          "statement": "¿Qué permite volver atrás en una migración de tabla?",
+          "options": [
+            "Escribir en ambas y un interruptor de lectura",
+            "Borrar la vieja el primer día",
+            "Un respaldo del código",
+            "Una ventana corta"
+          ],
+          "correct": 0,
+          "explanation": "Se retira la vieja al final.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 24 Proyecto profesional: decisiones, evolución y el flujo completo"
+        },
+        {
+          "statement": "¿Cuándo se elimina un campo antiguo?",
+          "options": [
+            "Cuando moleste",
+            "Al crear el nuevo",
+            "Cuando nadie lo lee",
+            "A los siete días exactos"
+          ],
+          "correct": 2,
+          "explanation": "Compruébalo con datos de uso.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 24 Proyecto profesional: decisiones, evolución y el flujo completo"
+        },
+        {
+          "statement": "¿Cómo validas un flujo completo?",
+          "options": [
+            "Con una revisión visual",
+            "Con invariantes bajo fallas y conciliación",
+            "Con más memoria",
+            "Con una prueba feliz"
+          ],
+          "correct": 1,
+          "explanation": "Debe resistir pérdidas y duplicados.",
+          "difficulty": 2,
+          "source": "Sistemas distribuidos desde cero · Cap. 24 Proyecto profesional: decisiones, evolución y el flujo completo"
+        }
+      ]
+    }
+  ]
+}

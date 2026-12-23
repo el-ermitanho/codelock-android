@@ -132,6 +132,31 @@ seguridad** y **Nivel 3 Equipo y entrega**. Cada pregunta cita su capítulo («G
 cero · Cap. 11 …») y, cuando aplica, enlaza la documentación oficial (Git, SemVer, Azure DevOps…).
 Es el mismo archivo que usa CodeLock para Windows en `preguntas/`.
 
+### Bancos de la biblioteca «desde cero»
+
+Otros 15 libros de la biblioteca, cada uno en su archivo de `assets/`: 120 preguntas por libro
+(5 por capítulo, 24 capítulos), 1.800 en total. Cada libro trae tres temas, uno por nivel. Cada
+pregunta cita su capítulo («MySQL desde cero · Cap. 10 …») y, cuando aplica, enlaza la
+documentación oficial. Son los mismos archivos que usa CodeLock para Windows en `preguntas/`.
+
+| Archivo | Libro | Niveles 1, 2 y 3 |
+| --- | --- | --- |
+| `angular-desde-cero.json` | Angular desde cero | Fundamentos · Aplicaciones reales · Profundización |
+| `aws-serverless-desde-cero.json` | AWS serverless desde cero | Fundamentos · Servicios y flujos · Operación y producción |
+| `ciberseguridad-aplicada-desde-cero.json` | Ciberseguridad desde cero | Fundamentos · Aplicaciones seguras · Sistemas y equipo |
+| `datos-sql-analitico-desde-cero.json` | Datos y SQL desde cero | Fundamentos · Análisis con SQL · Del dato al informe |
+| `devsecops-desde-cero.json` | DevSecOps desde cero | Fundamentos · Controles del pipeline · Entrega segura |
+| `gestion-agil-desde-cero.json` | Gestión ágil desde cero | Fundamentos · Planificar y priorizar · Métricas y equipo |
+| `ia-desarrolladores-desde-cero.json` | IA para desarrolladores desde cero | Fundamentos · Agentes y herramientas · Uso profesional |
+| `iac-desde-cero.json` | Infraestructura como código desde cero | Fundamentos · Ambientes y herramientas · Entrega segura |
+| `linux-powershell-desde-cero.json` | Linux y PowerShell desde cero | Fundamentos · Texto y scripts · Operación segura |
+| `mysql-desde-cero.json` | MySQL desde cero | Fundamentos · Consultas y transacciones · Producción |
+| `observabilidad-desde-cero.json` | Observabilidad desde cero | Fundamentos · Métricas, trazas y alarmas · Operación e incidentes |
+| `privacidad-cumplimiento-desde-cero.json` | Privacidad y cumplimiento desde cero | Fundamentos y ley · Controles técnicos · Programa y evidencia |
+| `redes-desde-cero.json` | Redes desde cero | Fundamentos · HTTP, TLS y servicios · Redes en la nube |
+| `sistemas-distribuidos-desde-cero.json` | Sistemas distribuidos desde cero | Fundamentos · Mensajes y resiliencia · Consistencia y evolución |
+| `typescript-nodejs-desde-cero.json` | TypeScript y Node.js desde cero | Fundamentos · Asincronía y datos · Calidad y producción |
+
 ## Pruebas automáticas
 
 ```bash

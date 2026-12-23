@@ -1,0 +1,1685 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "TypeScript y Node.js desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "¿Qué valor da 0 ?? 5?",
+          "options": [
+            "0",
+            "null",
+            "undefined",
+            "5"
+          ],
+          "correct": 0,
+          "explanation": "?? solo reemplaza null y undefined; 0 || 5 daría 5.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 01 JavaScript moderno sin trampas",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+        },
+        {
+          "statement": "¿Qué devuelve [10, 9, 1].sort()?",
+          "options": [
+            "[9, 10, 1]",
+            "[10, 9, 1]",
+            "[1, 10, 9]",
+            "[1, 9, 10]"
+          ],
+          "correct": 2,
+          "explanation": "Sin comparador ordena como texto.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 01 JavaScript moderno sin trampas",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+        },
+        {
+          "statement": "const b = { ...a } y luego cambias b.cliente.nombre. ¿Qué pasa con a?",
+          "options": [
+            "Queda congelado",
+            "También cambia",
+            "Se vuelve null",
+            "No cambia"
+          ],
+          "correct": 1,
+          "explanation": "Spread copia solo el primer nivel.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 01 JavaScript moderno sin trampas",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+        },
+        {
+          "statement": "¿Qué queda de una fecha tras JSON.parse(JSON.stringify({ f: new Date() }))?",
+          "options": [
+            "Un número",
+            "undefined",
+            "Un Date",
+            "Un texto ISO"
+          ],
+          "correct": 3,
+          "explanation": "JSON no tiene tipo fecha.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 01 JavaScript moderno sin trampas",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+        },
+        {
+          "statement": "¿Qué da p?.cliente?.tel si p es undefined?",
+          "options": [
+            "Un TypeError",
+            "null",
+            "Una cadena vacía",
+            "undefined"
+          ],
+          "correct": 3,
+          "explanation": "La cadena se detiene sin fallar.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 01 JavaScript moderno sin trampas",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+        },
+        {
+          "statement": "¿Qué tipo infiere TypeScript para const x = 'a'?",
+          "options": [
+            "unknown",
+            "any",
+            "'a'",
+            "string"
+          ],
+          "correct": 2,
+          "explanation": "Con let sería string.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 02 Tipos básicos, inferencia, interfaces y alias",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "statement": "Con ROLES = ['admin','lector'] as const, ¿cómo obtienes la unión de roles?",
+          "options": [
+            "typeof ROLES.length",
+            "(typeof ROLES)[number]",
+            "ROLES[string]",
+            "keyof ROLES"
+          ],
+          "correct": 1,
+          "explanation": "Da 'admin' | 'lector'.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 02 Tipos básicos, inferencia, interfaces y alias",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "statement": "Llega { \"total\": \"10\" } y la interfaz dice number. ¿Quién lo detecta?",
+          "options": [
+            "Una validación en ejecución",
+            "JSON.parse",
+            "El compilador",
+            "La interfaz"
+          ],
+          "correct": 0,
+          "explanation": "Los tipos se borran al compilar.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 02 Tipos básicos, inferencia, interfaces y alias",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "statement": "¿Dónde conviene anotar el tipo de retorno?",
+          "options": [
+            "Solo en las pruebas",
+            "En funciones exportadas",
+            "En cada variable local",
+            "En ningún sitio"
+          ],
+          "correct": 1,
+          "explanation": "Fija el contrato entre módulos.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 02 Tipos básicos, inferencia, interfaces y alias",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "statement": "¿Qué queda de una interfaz en el JavaScript generado?",
+          "options": [
+            "Nada",
+            "Un comentario",
+            "Una clase",
+            "Un objeto vacío"
+          ],
+          "correct": 0,
+          "explanation": "Solo existe al compilar.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 02 Tipos básicos, inferencia, interfaces y alias",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "statement": "x es string | number. ¿Qué tipo tiene dentro de if (typeof x === 'number')?",
+          "options": [
+            "never",
+            "string",
+            "number",
+            "any"
+          ],
+          "correct": 2,
+          "explanation": "Es el estrechamiento de tipos.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 03 Uniones, literales y narrowing",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "statement": "¿Para qué asignar a never en el default de un switch?",
+          "options": [
+            "Para devolver null",
+            "Para acelerar",
+            "Para ignorar el caso",
+            "Para que falle al compilar si falta un caso"
+          ],
+          "correct": 3,
+          "explanation": "Avisa al agregar un valor nuevo.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 03 Uniones, literales y narrowing",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "statement": "¿Qué necesita una unión discriminada?",
+          "options": [
+            "Un campo común con valores literales",
+            "Un enum numérico",
+            "Una clase base",
+            "Un any"
+          ],
+          "correct": 0,
+          "explanation": "Por ejemplo ok: true u ok: false.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 03 Uniones, literales y narrowing",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "statement": "¿Qué riesgo tiene una guarda x is Pedido mal escrita?",
+          "options": [
+            "Se ejecuta dos veces",
+            "No compila",
+            "El compilador le cree",
+            "Cambia el objeto"
+          ],
+          "correct": 2,
+          "explanation": "Eres tú quien garantiza la comprobación.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 03 Uniones, literales y narrowing",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "statement": "¿Qué pasa con 'a' in 5 en ejecución?",
+          "options": [
+            "Da true",
+            "Da false",
+            "Da undefined",
+            "Lanza TypeError"
+          ],
+          "correct": 3,
+          "explanation": "in necesita un objeto a la derecha.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 03 Uniones, literales y narrowing",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "statement": "¿Qué devuelve function primero<T>(l: readonly T[]) si la lista puede estar vacía?",
+          "options": [
+            "T[]",
+            "T | undefined",
+            "T",
+            "any"
+          ],
+          "correct": 1,
+          "explanation": "Hay que contemplar la lista vacía.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 04 Genéricos",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+        },
+        {
+          "statement": "¿Qué expresa <T extends { id: string }>?",
+          "options": [
+            "Que T debe tener un id de texto",
+            "Que id es opcional",
+            "Que T es un string",
+            "Que T hereda de una clase"
+          ],
+          "correct": 0,
+          "explanation": "Es una restricción.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 04 Genéricos",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+        },
+        {
+          "statement": "Un parámetro de tipo aparece una sola vez en la firma. ¿Qué indica?",
+          "options": [
+            "Que es obligatorio",
+            "Que probablemente sobra",
+            "Que es un error de sintaxis",
+            "Que falta un any"
+          ],
+          "correct": 1,
+          "explanation": "No relaciona nada con nada.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 04 Genéricos",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+        },
+        {
+          "statement": "¿Qué ventaja tiene Resultado<T, E> frente a lanzar?",
+          "options": [
+            "Es más rápido siempre",
+            "No hay que tratarlo",
+            "El error esperado queda en el tipo",
+            "Evita las pruebas"
+          ],
+          "correct": 2,
+          "explanation": "Quien llama debe considerar ambos casos.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 04 Genéricos",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+        },
+        {
+          "statement": "¿Qué oculta return x as T en una función genérica?",
+          "options": [
+            "Un error de red",
+            "Una fuga de memoria",
+            "Un bucle",
+            "Que el tipo no está garantizado"
+          ],
+          "correct": 3,
+          "explanation": "as silencia al compilador, no convierte.",
+          "difficulty": 3,
+          "source": "TypeScript y Node.js desde cero · Cap. 04 Genéricos",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+        },
+        {
+          "statement": "¿Qué hace Partial<Pedido>?",
+          "options": [
+            "Quita la mitad",
+            "Vuelve opcionales sus propiedades",
+            "Las vuelve null",
+            "Las hace de solo lectura"
+          ],
+          "correct": 1,
+          "explanation": "Required hace lo contrario.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 05 Tipos utilitarios y tipos calculados",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+        },
+        {
+          "statement": "¿Qué da Awaited<Promise<string>>?",
+          "options": [
+            "void",
+            "unknown",
+            "Promise<string>",
+            "string"
+          ],
+          "correct": 3,
+          "explanation": "Extrae el tipo que resuelve la promesa.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 05 Tipos utilitarios y tipos calculados",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+        },
+        {
+          "statement": "¿Cómo obtienes Pedido sin el campo interno?",
+          "options": [
+            "Omit<Pedido, 'interno'>",
+            "Pick<Pedido, 'interno'>",
+            "Exclude<Pedido, 'interno'>",
+            "Partial<Pedido>"
+          ],
+          "correct": 0,
+          "explanation": "Exclude trabaja con uniones.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 05 Tipos utilitarios y tipos calculados",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+        },
+        {
+          "statement": "¿Qué quita -readonly en un tipo mapeado?",
+          "options": [
+            "La propiedad",
+            "El tipo",
+            "El modificador de solo lectura",
+            "El valor undefined"
+          ],
+          "correct": 2,
+          "explanation": "-? quita lo opcional.",
+          "difficulty": 3,
+          "source": "TypeScript y Node.js desde cero · Cap. 05 Tipos utilitarios y tipos calculados",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+        },
+        {
+          "statement": "¿Borra Omit el campo del objeto en ejecución?",
+          "options": [
+            "No: solo cambia el tipo",
+            "Lo vuelve null",
+            "Sí: si es opcional",
+            "Sí: lo elimina"
+          ],
+          "correct": 0,
+          "explanation": "Si no debe salir, quítalo del dato.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 05 Tipos utilitarios y tipos calculados",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+        },
+        {
+          "statement": "¿Qué evita strictNullChecks?",
+          "options": [
+            "Escribir any",
+            "Usar clases",
+            "Usar null como si fuera un valor válido",
+            "Importar módulos"
+          ],
+          "correct": 2,
+          "explanation": "Obliga a contemplar la ausencia.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 06 El modo `strict` y `tsconfig`",
+          "sourceUrl": "https://www.typescriptlang.org/tsconfig/"
+        },
+        {
+          "statement": "¿Qué diferencia a unknown de any?",
+          "options": [
+            "Acepta menos valores",
+            "Es más rápido",
+            "Es un alias",
+            "Obliga a comprobar antes de usar"
+          ],
+          "correct": 3,
+          "explanation": "any apaga la verificación.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 06 El modo `strict` y `tsconfig`",
+          "sourceUrl": "https://www.typescriptlang.org/tsconfig/"
+        },
+        {
+          "statement": "Con noUncheckedIndexedAccess, ¿qué tipo tiene lista[0]?",
+          "options": [
+            "T",
+            "T | undefined",
+            "any",
+            "never"
+          ],
+          "correct": 1,
+          "explanation": "El índice puede no existir.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 06 El modo `strict` y `tsconfig`",
+          "sourceUrl": "https://www.typescriptlang.org/tsconfig/"
+        },
+        {
+          "statement": "¿Cómo activas strict en 500 archivos sin parar el equipo?",
+          "options": [
+            "Nunca",
+            "Con any en todas partes",
+            "Todo un viernes",
+            "Una bandera a la vez"
+          ],
+          "correct": 3,
+          "explanation": "Y el CI impide retroceder.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 06 El modo `strict` y `tsconfig`",
+          "sourceUrl": "https://www.typescriptlang.org/tsconfig/"
+        },
+        {
+          "statement": "¿De qué tipo es el error en un catch con strict?",
+          "options": [
+            "unknown",
+            "Error",
+            "any",
+            "string"
+          ],
+          "correct": 0,
+          "explanation": "Compruébalo con instanceof Error.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 06 El modo `strict` y `tsconfig`",
+          "sourceUrl": "https://www.typescriptlang.org/tsconfig/"
+        },
+        {
+          "statement": "¿Qué extensión fuerza CommonJS en un paquete con \"type\": \"module\"?",
+          "options": [
+            ".mjs",
+            ".ts",
+            ".cjs",
+            ".json"
+          ],
+          "correct": 2,
+          "explanation": ".mjs fuerza ESM.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 07 Módulos: CommonJS y ESM",
+          "sourceUrl": "https://nodejs.org/api/esm.html"
+        },
+        {
+          "statement": "¿Qué forma de cargar ESM desde CommonJS funciona en cualquier versión con ESM?",
+          "options": [
+            "require() siempre",
+            "import() dinámico",
+            "load()",
+            "include()"
+          ],
+          "correct": 1,
+          "explanation": "Las versiones recientes también admiten require() de ESM síncrono.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 07 Módulos: CommonJS y ESM",
+          "sourceUrl": "https://nodejs.org/api/esm.html"
+        },
+        {
+          "statement": "¿Cuántas veces se evalúa un módulo importado en diez archivos?",
+          "options": [
+            "Ninguna",
+            "Una",
+            "Diez",
+            "Depende del tamaño"
+          ],
+          "correct": 1,
+          "explanation": "Queda en caché.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 07 Módulos: CommonJS y ESM",
+          "sourceUrl": "https://nodejs.org/api/esm.html"
+        },
+        {
+          "statement": "En una Lambda, ¿cuándo corre el código fuera del handler?",
+          "options": [
+            "En cada invocación",
+            "Al desplegar",
+            "Nunca",
+            "Una vez por entorno de ejecución"
+          ],
+          "correct": 3,
+          "explanation": "Ideal para crear clientes.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 07 Módulos: CommonJS y ESM",
+          "sourceUrl": "https://nodejs.org/api/esm.html"
+        },
+        {
+          "statement": "En ESM nativo de Node.js, ¿qué exige import './util'?",
+          "options": [
+            "Comillas dobles",
+            "Un punto y coma",
+            "La extensión del archivo",
+            "Un default"
+          ],
+          "correct": 2,
+          "explanation": "Se escribe './util.js'.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 07 Módulos: CommonJS y ESM",
+          "sourceUrl": "https://nodejs.org/api/esm.html"
+        },
+        {
+          "statement": "¿De qué tipo debe ser un dato que llega de fuera?",
+          "options": [
+            "unknown",
+            "object",
+            "any",
+            "string"
+          ],
+          "correct": 0,
+          "explanation": "Obliga a validarlo.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 08 Proyecto integrador 1: lector tipado de pedidos"
+        },
+        {
+          "statement": "Un lote trae 100 pedidos y uno es inválido. ¿Qué haces?",
+          "options": [
+            "Procesar 99 y reportar ese",
+            "Corregirlo solo",
+            "Ignorarlo en silencio",
+            "Rechazar todos"
+          ],
+          "correct": 0,
+          "explanation": "Con su posición y un código de error.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 08 Proyecto integrador 1: lector tipado de pedidos"
+        },
+        {
+          "statement": "El tipo Estado se deriva de la constante ESTADOS. ¿Qué ventaja tiene?",
+          "options": [
+            "Evita validar",
+            "Se agrega un estado en un solo lugar",
+            "Es más rápido",
+            "Ocupa menos memoria"
+          ],
+          "correct": 1,
+          "explanation": "El tipo y la validación no se separan.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 08 Proyecto integrador 1: lector tipado de pedidos"
+        },
+        {
+          "statement": "¿Qué error le devuelves a quien envió el lote?",
+          "options": [
+            "Solo «error»",
+            "El nombre de la tabla",
+            "La traza completa",
+            "TOTAL_INVALIDO en la posición 7"
+          ],
+          "correct": 3,
+          "explanation": "Útil y sin datos internos.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 08 Proyecto integrador 1: lector tipado de pedidos"
+        },
+        {
+          "statement": "¿Dónde se valida un pedido?",
+          "options": [
+            "En cada función",
+            "Solo en el front",
+            "Al entrar al sistema",
+            "Al guardarlo en el log"
+          ],
+          "correct": 2,
+          "explanation": "Dentro se confía en el tipo.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 08 Proyecto integrador 1: lector tipado de pedidos"
+        }
+      ]
+    },
+    {
+      "name": "TypeScript y Node.js desde cero · Nivel 2 Asincronía y datos",
+      "questions": [
+        {
+          "statement": "¿Qué corre antes: Promise.resolve().then(f) o setTimeout(g, 0)?",
+          "options": [
+            "A la vez",
+            "g",
+            "Es aleatorio",
+            "f"
+          ],
+          "correct": 3,
+          "explanation": "Las microtareas van antes que los temporizadores.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 09 El event loop",
+          "sourceUrl": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+        },
+        {
+          "statement": "¿Qué efecto tiene un cálculo síncrono de 3 segundos?",
+          "options": [
+            "Solo su petición",
+            "Bloquea todas las peticiones",
+            "Crea otro hilo",
+            "Ninguno"
+          ],
+          "correct": 1,
+          "explanation": "JavaScript usa un solo hilo.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 09 El event loop",
+          "sourceUrl": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+        },
+        {
+          "statement": "En un script CommonJS, ¿qué corre primero tras el código síncrono?",
+          "options": [
+            "process.nextTick",
+            "Promise.then",
+            "setTimeout",
+            "setImmediate"
+          ],
+          "correct": 0,
+          "explanation": "En ESM las promesas pendientes pueden ir antes.",
+          "difficulty": 3,
+          "source": "TypeScript y Node.js desde cero · Cap. 09 El event loop",
+          "sourceUrl": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+        },
+        {
+          "statement": "¿Cómo procesas un millón de elementos sin bloquear?",
+          "options": [
+            "Con más console.log",
+            "Con JSON.stringify",
+            "Por tandas, cediendo el turno",
+            "Con un for y await vacío"
+          ],
+          "correct": 2,
+          "explanation": "O con un worker.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 09 El event loop",
+          "sourceUrl": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+        },
+        {
+          "statement": "¿Vuelve paralelo un cálculo marcarlo como async?",
+          "options": [
+            "No: sigue en el mismo hilo",
+            "Solo en Node 20",
+            "Sí: si tiene await",
+            "Sí: usa otro núcleo"
+          ],
+          "correct": 0,
+          "explanation": "async sirve para esperar E/S.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 09 El event loop",
+          "sourceUrl": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+        },
+        {
+          "statement": "¿Qué devuelve una función async que retorna 5?",
+          "options": [
+            "Una función",
+            "5",
+            "undefined",
+            "Una promesa que resuelve 5"
+          ],
+          "correct": 3,
+          "explanation": "Hay que esperarla con await.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 10 Promesas y async/await",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+        },
+        {
+          "statement": "¿Cómo esperas todas las llamadas de lista.map(f) asíncrono?",
+          "options": [
+            "lista.map(await f)",
+            "lista.forEach(await f)",
+            "await Promise.all(lista.map(f))",
+            "await lista.map(f)"
+          ],
+          "correct": 2,
+          "explanation": "map devuelve un arreglo de promesas.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 10 Promesas y async/await",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+        },
+        {
+          "statement": "En un lote, un fallo no debe tapar a los demás. ¿Qué usas?",
+          "options": [
+            "Promise.all",
+            "Promise.allSettled",
+            "Promise.any",
+            "Promise.race"
+          ],
+          "correct": 1,
+          "explanation": "Devuelve el resultado de cada una.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 10 Promesas y async/await",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+        },
+        {
+          "statement": "Desde Node 15, ¿qué pasa con un rechazo sin capturar?",
+          "options": [
+            "Solo se escribe en debug",
+            "Se reintenta",
+            "Se ignora",
+            "Termina el proceso"
+          ],
+          "correct": 3,
+          "explanation": "Node 14 solo avisaba.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 10 Promesas y async/await",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+        },
+        {
+          "statement": "Pierde una promesa en Promise.race. ¿Se cancela?",
+          "options": [
+            "Sí: al instante",
+            "Sí: si es fetch",
+            "No: sigue ejecutándose",
+            "Se repite"
+          ],
+          "correct": 2,
+          "explanation": "Para cancelar se usa AbortController.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 10 Promesas y async/await",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+        },
+        {
+          "statement": "¿Qué es una promesa flotante?",
+          "options": [
+            "Una ya resuelta",
+            "Una que nadie espera ni captura",
+            "Una que tarda mucho",
+            "Una anidada"
+          ],
+          "correct": 1,
+          "explanation": "Sus errores se pierden o tumban el proceso.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 11 Promesas flotantes y errores sin `await`",
+          "sourceUrl": "https://typescript-eslint.io/rules/no-floating-promises/"
+        },
+        {
+          "statement": "¿Por qué lista.forEach(async …) no espera?",
+          "options": [
+            "forEach ignora lo que devuelve",
+            "Falta un return",
+            "Es muy rápido",
+            "async no funciona en listas"
+          ],
+          "correct": 0,
+          "explanation": "Usa for…of o Promise.all.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 11 Promesas flotantes y errores sin `await`",
+          "sourceUrl": "https://typescript-eslint.io/rules/no-floating-promises/"
+        },
+        {
+          "statement": "Una Lambda guarda sin await y termina. ¿Qué puede pasar?",
+          "options": [
+            "Da un 404",
+            "El dato no se guarda",
+            "Se guarda dos veces",
+            "La función tarda más"
+          ],
+          "correct": 1,
+          "explanation": "El entorno puede congelarse antes.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 11 Promesas flotantes y errores sin `await`",
+          "sourceUrl": "https://typescript-eslint.io/rules/no-floating-promises/"
+        },
+        {
+          "statement": "¿Qué regla del linter detecta estos casos?",
+          "options": [
+            "no-floating-promises",
+            "prefer-const",
+            "eqeqeq",
+            "no-console"
+          ],
+          "correct": 0,
+          "explanation": "Es de typescript-eslint y necesita tipos.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 11 Promesas flotantes y errores sin `await`",
+          "sourceUrl": "https://typescript-eslint.io/rules/no-floating-promises/"
+        },
+        {
+          "statement": "Faltan registros y no hay errores. ¿Qué comparas?",
+          "options": [
+            "Versiones de npm",
+            "Commits contra PR",
+            "Memoria contra CPU",
+            "Recibidos contra guardados"
+          ],
+          "correct": 3,
+          "explanation": "Y buscas un await olvidado.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 11 Promesas flotantes y errores sin `await`",
+          "sourceUrl": "https://typescript-eslint.io/rules/no-floating-promises/"
+        },
+        {
+          "statement": "¿Por qué lanzar new Error('x') y no 'x'?",
+          "options": [
+            "Evita el catch",
+            "Es más corto",
+            "Conserva la traza",
+            "Es obligatorio"
+          ],
+          "correct": 2,
+          "explanation": "Además permite instanceof.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 12 Manejo de errores",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Error"
+        },
+        {
+          "statement": "¿Qué error conviene reintentar?",
+          "options": [
+            "Una conexión cortada",
+            "Un permiso denegado",
+            "Un campo faltante",
+            "Un JSON inválido"
+          ],
+          "correct": 0,
+          "explanation": "Solo lo transitorio.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 12 Manejo de errores",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Error"
+        },
+        {
+          "statement": "¿Por qué usar return await dentro de un try?",
+          "options": [
+            "Para ir más rápido",
+            "Para evitar promesas",
+            "Por estilo",
+            "Para que el catch vea el rechazo"
+          ],
+          "correct": 3,
+          "explanation": "Sin await, el error sale después del try.",
+          "difficulty": 3,
+          "source": "TypeScript y Node.js desde cero · Cap. 12 Manejo de errores",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Error"
+        },
+        {
+          "statement": "¿Para qué sirve new Error('msg', { cause: e })?",
+          "options": [
+            "Para traducirlo",
+            "Para conservar el error original",
+            "Para ocultarlo",
+            "Para reintentar"
+          ],
+          "correct": 1,
+          "explanation": "Facilita el diagnóstico.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 12 Manejo de errores",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Error"
+        },
+        {
+          "statement": "¿Qué límite tienen los reintentos en una Lambda?",
+          "options": [
+            "El tamaño del log",
+            "El número de archivos",
+            "El tiempo que le queda",
+            "La memoria"
+          ],
+          "correct": 2,
+          "explanation": "context.getRemainingTimeInMillis().",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 12 Manejo de errores",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Error"
+        },
+        {
+          "statement": "¿Cuántos bytes ocupa 'ñ' en UTF-8?",
+          "options": [
+            "2",
+            "1",
+            "4",
+            "3"
+          ],
+          "correct": 0,
+          "explanation": "Bytes y caracteres no son lo mismo.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 13 Streams, buffers, archivos y JSON",
+          "sourceUrl": "https://nodejs.org/api/stream.html"
+        },
+        {
+          "statement": "¿Qué devuelve JSON.stringify({ a: undefined })?",
+          "options": [
+            "{\"a\":\"undefined\"}",
+            "Un error",
+            "{\"a\":null}",
+            "{}"
+          ],
+          "correct": 3,
+          "explanation": "undefined se omite en objetos.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 13 Streams, buffers, archivos y JSON",
+          "sourceUrl": "https://nodejs.org/api/stream.html"
+        },
+        {
+          "statement": "¿Por qué preferir pipeline a .pipe()?",
+          "options": [
+            "Usa más memoria",
+            "Propaga errores y libera recursos",
+            "Evita los buffers",
+            "Es síncrono"
+          ],
+          "correct": 1,
+          "explanation": "Un error en .pipe() puede dejar streams abiertos.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 13 Streams, buffers, archivos y JSON",
+          "sourceUrl": "https://nodejs.org/api/stream.html"
+        },
+        {
+          "statement": "Un archivo de 2 GB y 512 MB de memoria. ¿Cómo lo lees?",
+          "options": [
+            "Con JSON.parse",
+            "Con readFile",
+            "Como stream",
+            "Con readFileSync"
+          ],
+          "correct": 2,
+          "explanation": "Se procesa por trozos.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 13 Streams, buffers, archivos y JSON",
+          "sourceUrl": "https://nodejs.org/api/stream.html"
+        },
+        {
+          "statement": "Lees un CSV por trozos. ¿Qué cuidas?",
+          "options": [
+            "Que los trozos sean pares",
+            "Que llegue ordenado al revés",
+            "Que un trozo puede cortar una línea",
+            "Que no tenga cabecera"
+          ],
+          "correct": 2,
+          "explanation": "Guarda el resto para el siguiente.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 13 Streams, buffers, archivos y JSON",
+          "sourceUrl": "https://nodejs.org/api/stream.html"
+        },
+        {
+          "statement": "¿Qué guarda un Date por dentro?",
+          "options": [
+            "Un texto ISO",
+            "Milisegundos desde 1970 en UTC",
+            "La zona del usuario",
+            "Día, mes y año"
+          ],
+          "correct": 1,
+          "explanation": "La zona se aplica al mostrar.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 14 Fechas y zonas horarias",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Date"
+        },
+        {
+          "statement": "¿Cómo interpreta JavaScript '2026-03-01T10:00:00'?",
+          "options": [
+            "Como error",
+            "Como UTC",
+            "Como medianoche",
+            "Como hora local"
+          ],
+          "correct": 3,
+          "explanation": "Con Z sería UTC.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 14 Fechas y zonas horarias",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Date"
+        },
+        {
+          "statement": "¿A qué instante equivale 2026-03-01 23:30 en UTC-5?",
+          "options": [
+            "2026-03-02T04:30Z",
+            "2026-03-02T05:30Z",
+            "2026-03-01T18:30Z",
+            "2026-03-01T23:30Z"
+          ],
+          "correct": 0,
+          "explanation": "Se suman 5 horas.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 14 Fechas y zonas horarias",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Date"
+        },
+        {
+          "statement": "Tienes usuarios en tres zonas. ¿Qué guardas?",
+          "options": [
+            "UTC y su zona IANA",
+            "Solo la fecha",
+            "La hora local de cada uno",
+            "El desfase actual"
+          ],
+          "correct": 0,
+          "explanation": "El desfase puede cambiar durante el año.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 14 Fechas y zonas horarias",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Date"
+        },
+        {
+          "statement": "¿Cómo muestras una fecha en la zona de Bogotá?",
+          "options": [
+            "Cambiando la zona del servidor",
+            "Con toString",
+            "Restando 5 a getHours",
+            "Con Intl.DateTimeFormat y timeZone"
+          ],
+          "correct": 3,
+          "explanation": "Es solo presentación.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 14 Fechas y zonas horarias",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Date"
+        },
+        {
+          "statement": "¿Por qué 0.1 + 0.2 no es exactamente 0.3?",
+          "options": [
+            "Falta redondear",
+            "No se representan exacto en binario",
+            "Es un error de Node",
+            "Son textos"
+          ],
+          "correct": 1,
+          "explanation": "Por eso no se usan para dinero.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 15 Números, decimales y dinero",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/BigInt"
+        },
+        {
+          "statement": "¿Cómo guardas dinero en el código?",
+          "options": [
+            "En number con decimales",
+            "En porcentajes",
+            "En centavos enteros",
+            "En texto con comas"
+          ],
+          "correct": 2,
+          "explanation": "O con una librería de decimales.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 15 Números, decimales y dinero",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/BigInt"
+        },
+        {
+          "statement": "Repartes 100 centavos entre 3. ¿Qué resultado es correcto?",
+          "options": [
+            "34, 33 y 33",
+            "34, 34 y 34",
+            "33.3 cada uno",
+            "33, 33 y 33"
+          ],
+          "correct": 0,
+          "explanation": "El resto se asigna, no se pierde.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 15 Números, decimales y dinero",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/BigInt"
+        },
+        {
+          "statement": "Un id de 64 bits llega como number. ¿Qué puede pasar?",
+          "options": [
+            "Que se vuelva negativo",
+            "Nada",
+            "Que pierda precisión",
+            "Que no compile"
+          ],
+          "correct": 2,
+          "explanation": "Usa texto o BigInt por encima de 2^53 − 1.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 15 Números, decimales y dinero",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/BigInt"
+        },
+        {
+          "statement": "¿Qué devuelve 1n + 1?",
+          "options": [
+            "2",
+            "Un TypeError",
+            "'1n1'",
+            "2n"
+          ],
+          "correct": 1,
+          "explanation": "No se mezclan BigInt y number.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 15 Números, decimales y dinero",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/BigInt"
+        },
+        {
+          "statement": "¿Qué ventaja da batchItemFailures?",
+          "options": [
+            "Ordena los mensajes",
+            "Evita la DLQ",
+            "Se procesan más rápido",
+            "Solo vuelven los que fallaron"
+          ],
+          "correct": 3,
+          "explanation": "Los exitosos no se repiten.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 16 Proyecto integrador 2: procesador de lotes al estilo SQS",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+        },
+        {
+          "statement": "¿Por qué limitar la concurrencia al procesar un lote?",
+          "options": [
+            "Porque Node no puede",
+            "Para no saturar la base",
+            "Para ordenar",
+            "Para ahorrar código"
+          ],
+          "correct": 1,
+          "explanation": "Cien promesas a la vez son cien consultas.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 16 Proyecto integrador 2: procesador de lotes al estilo SQS",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+        },
+        {
+          "statement": "Un pedido se reenvía con otro messageId. ¿Qué clave de idempotencia usas?",
+          "options": [
+            "El id del pedido",
+            "La hora",
+            "El messageId",
+            "El receiptHandle"
+          ],
+          "correct": 0,
+          "explanation": "Debe identificar al negocio, no al envío.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 16 Proyecto integrador 2: procesador de lotes al estilo SQS",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+        },
+        {
+          "statement": "¿Dónde se recuerda qué pedidos ya se procesaron?",
+          "options": [
+            "En una variable global",
+            "En /tmp",
+            "En una base compartida",
+            "En el log"
+          ],
+          "correct": 2,
+          "explanation": "Hay varios entornos a la vez.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 16 Proyecto integrador 2: procesador de lotes al estilo SQS",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+        },
+        {
+          "statement": "¿Qué ganas al inyectar guardar() en el procesador?",
+          "options": [
+            "Más memoria",
+            "Un tipo más",
+            "Menos archivos",
+            "Probarlo sin base de datos"
+          ],
+          "correct": 3,
+          "explanation": "La prueba pasa una función simulada.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 16 Proyecto integrador 2: procesador de lotes al estilo SQS",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+        }
+      ]
+    },
+    {
+      "name": "TypeScript y Node.js desde cero · Nivel 3 Calidad y producción",
+      "questions": [
+        {
+          "statement": "¿Qué es una función pura?",
+          "options": [
+            "Una sin parámetros",
+            "Una que no falla",
+            "Misma entrada, misma salida y sin efectos",
+            "Una de una línea"
+          ],
+          "correct": 2,
+          "explanation": "Se prueba sin simulaciones.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 17 Validación en fronteras y funciones puras"
+        },
+        {
+          "statement": "¿Cuándo validas las variables de entorno?",
+          "options": [
+            "Nunca",
+            "Al usarlas la primera vez",
+            "En las pruebas solamente",
+            "Al arrancar"
+          ],
+          "correct": 3,
+          "explanation": "Falla pronto y con un mensaje claro.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 17 Validación en fronteras y funciones puras"
+        },
+        {
+          "statement": "Una función usa Date.now() por dentro. ¿Cómo la haces fácil de probar?",
+          "options": [
+            "Recibiendo el reloj como parámetro",
+            "Quitando la fecha",
+            "Esperando en la prueba",
+            "Cambiando la hora del equipo"
+          ],
+          "correct": 0,
+          "explanation": "Igual con el azar.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 17 Validación en fronteras y funciones puras"
+        },
+        {
+          "statement": "¿Qué ventaja tiene derivar el tipo del esquema?",
+          "options": [
+            "Es más corto siempre",
+            "No se desincronizan",
+            "Evita validar",
+            "Compila más rápido"
+          ],
+          "correct": 1,
+          "explanation": "Librerías como Zod lo permiten.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 17 Validación en fronteras y funciones puras"
+        },
+        {
+          "statement": "¿Qué capa concentra los efectos?",
+          "options": [
+            "Los tipos",
+            "Las constantes",
+            "El núcleo de reglas",
+            "La exterior"
+          ],
+          "correct": 3,
+          "explanation": "El núcleo queda puro.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 17 Validación en fronteras y funciones puras"
+        },
+        {
+          "statement": "¿Qué usas para comparar dos objetos por contenido?",
+          "options": [
+            "toBe",
+            "toEqual",
+            "toBeTruthy",
+            "toHaveLength"
+          ],
+          "correct": 1,
+          "explanation": "toBe compara identidad.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 18 Pruebas con Jest: fundamentos, fixtures y mocks",
+          "sourceUrl": "https://jestjs.io/es-ES/docs/expect"
+        },
+        {
+          "statement": "Una prueba asíncrona sin await pasa siempre. ¿Por qué?",
+          "options": [
+            "Termina antes de la aserción",
+            "Jest la ignora",
+            "Está en caché",
+            "Las promesas no fallan"
+          ],
+          "correct": 0,
+          "explanation": "Espera o devuelve la promesa.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 18 Pruebas con Jest: fundamentos, fixtures y mocks",
+          "sourceUrl": "https://jestjs.io/es-ES/docs/expect"
+        },
+        {
+          "statement": "¿Qué permite beforeEach?",
+          "options": [
+            "Medir cobertura",
+            "Correr una sola vez",
+            "Empezar cada prueba con estado limpio",
+            "Saltar pruebas"
+          ],
+          "correct": 2,
+          "explanation": "Evita que una prueba dependa de otra.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 18 Pruebas con Jest: fundamentos, fixtures y mocks",
+          "sourceUrl": "https://jestjs.io/es-ES/docs/expect"
+        },
+        {
+          "statement": "¿Cuándo usas jest.mock en lugar de inyectar?",
+          "options": [
+            "Si el módulo no se puede inyectar",
+            "Para tipos",
+            "En funciones puras",
+            "Siempre"
+          ],
+          "correct": 0,
+          "explanation": "La inyección es más simple y clara.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 18 Pruebas con Jest: fundamentos, fixtures y mocks",
+          "sourceUrl": "https://jestjs.io/es-ES/docs/expect"
+        },
+        {
+          "statement": "¿Qué orden sigue una buena prueba?",
+          "options": [
+            "Medir y borrar",
+            "Verificar, actuar y limpiar",
+            "Preparar, actuar y verificar",
+            "Actuar, preparar y medir"
+          ],
+          "correct": 2,
+          "explanation": "Una idea por prueba.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 18 Pruebas con Jest: fundamentos, fixtures y mocks",
+          "sourceUrl": "https://jestjs.io/es-ES/docs/expect"
+        },
+        {
+          "statement": "En el SDK v3 de AWS, ¿cómo se ejecuta una operación?",
+          "options": [
+            "cliente.operacion().promise()",
+            "cliente.send(new Comando())",
+            "AWS.run()",
+            "new Cliente().go()"
+          ],
+          "correct": 1,
+          "explanation": ".promise() era del SDK v2.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 19 Jest con el SDK de AWS y eventos de Lambda y SQS",
+          "sourceUrl": "https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/welcome.html"
+        },
+        {
+          "statement": "¿Cómo pruebas que un mensaje inválido no se publica?",
+          "options": [
+            "Leyendo el log",
+            "expect(send).toThrow()",
+            "expect(send).toBe(0)",
+            "expect(send).not.toHaveBeenCalled()"
+          ],
+          "correct": 3,
+          "explanation": "Con el cliente simulado.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 19 Jest con el SDK de AWS y eventos de Lambda y SQS",
+          "sourceUrl": "https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/welcome.html"
+        },
+        {
+          "statement": "¿Qué contiene cada elemento de Records en un evento SQS?",
+          "options": [
+            "messageId y body",
+            "path y method",
+            "id y total",
+            "statusCode y headers"
+          ],
+          "correct": 0,
+          "explanation": "body es texto: hay que parsearlo.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 19 Jest con el SDK de AWS y eventos de Lambda y SQS",
+          "sourceUrl": "https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/welcome.html"
+        },
+        {
+          "statement": "¿Qué casos pruebas además del éxito?",
+          "options": [
+            "Solo mensajes más largos",
+            "El fallo de cada dependencia",
+            "El color del log",
+            "La consola de AWS"
+          ],
+          "correct": 1,
+          "explanation": "Los errores del servicio también son parte del flujo.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 19 Jest con el SDK de AWS y eventos de Lambda y SQS",
+          "sourceUrl": "https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/welcome.html"
+        },
+        {
+          "statement": "¿Deben las pruebas unitarias llamar a AWS?",
+          "options": [
+            "Solo los viernes",
+            "Sí: siempre",
+            "Sí: a producción",
+            "No: usan dobles"
+          ],
+          "correct": 3,
+          "explanation": "La integración se prueba aparte.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 19 Jest con el SDK de AWS y eventos de Lambda y SQS",
+          "sourceUrl": "https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/welcome.html"
+        },
+        {
+          "statement": "¿Qué mide la cobertura de ramas?",
+          "options": [
+            "Los errores hallados",
+            "Las ramas de Git",
+            "Los caminos de decisión ejecutados",
+            "Los archivos importados"
+          ],
+          "correct": 2,
+          "explanation": "No dice si se verificó el resultado.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 20 Cobertura, pruebas de mutación y linting",
+          "sourceUrl": "https://stryker-mutator.io/docs/"
+        },
+        {
+          "statement": "¿Qué indica un mutante superviviente?",
+          "options": [
+            "Ninguna prueba notó el cambio",
+            "La prueba falló",
+            "El código es seguro",
+            "Hay un virus"
+          ],
+          "correct": 0,
+          "explanation": "Falta una aserción o un caso.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 20 Cobertura, pruebas de mutación y linting",
+          "sourceUrl": "https://stryker-mutator.io/docs/"
+        },
+        {
+          "statement": "¿Qué valores pruebas para total >= 1000?",
+          "options": [
+            "Solo 5000",
+            "0, 1 y 2",
+            "999, 1000 y 1001",
+            "500, 600 y 700"
+          ],
+          "correct": 2,
+          "explanation": "Los errores viven en el límite.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 20 Cobertura, pruebas de mutación y linting",
+          "sourceUrl": "https://stryker-mutator.io/docs/"
+        },
+        {
+          "statement": "El pipeline tarda 40 minutos. ¿Dónde aplicas mutación?",
+          "options": [
+            "En los tipos",
+            "En lo crítico o modificado",
+            "En node_modules",
+            "En todo, siempre"
+          ],
+          "correct": 1,
+          "explanation": "Es costosa.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 20 Cobertura, pruebas de mutación y linting",
+          "sourceUrl": "https://stryker-mutator.io/docs/"
+        },
+        {
+          "statement": "¿Qué detecta el linter que las pruebas pueden no ver?",
+          "options": [
+            "Un servidor caído",
+            "Un cálculo mal pensado",
+            "Un requisito olvidado",
+            "Una promesa sin await"
+          ],
+          "correct": 3,
+          "explanation": "Analiza el código sin ejecutarlo.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 20 Cobertura, pruebas de mutación y linting",
+          "sourceUrl": "https://stryker-mutator.io/docs/"
+        },
+        {
+          "statement": "¿Qué se hace antes de optimizar?",
+          "options": [
+            "Medir",
+            "Reescribir",
+            "Subir de versión",
+            "Agregar caché"
+          ],
+          "correct": 0,
+          "explanation": "La intuición suele fallar.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 21 Rendimiento y memoria en Node.js",
+          "sourceUrl": "https://nodejs.org/en/learn/diagnostics/memory"
+        },
+        {
+          "statement": "¿Por qué es lento reduce con [...acc, x]?",
+          "options": [
+            "No usa índices",
+            "x es muy grande",
+            "Copia todo en cada vuelta",
+            "reduce es asíncrono"
+          ],
+          "correct": 2,
+          "explanation": "El costo crece al cuadrado; usa push.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 21 Rendimiento y memoria en Node.js",
+          "sourceUrl": "https://nodejs.org/en/learn/diagnostics/memory"
+        },
+        {
+          "statement": "¿Dónde creas el cliente de base de datos en una Lambda?",
+          "options": [
+            "En cada consulta",
+            "En el evento",
+            "En el catch",
+            "Fuera del handler"
+          ],
+          "correct": 3,
+          "explanation": "Se reutiliza entre invocaciones.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 21 Rendimiento y memoria en Node.js",
+          "sourceUrl": "https://nodejs.org/en/learn/diagnostics/memory"
+        },
+        {
+          "statement": "Una caché en un Map crece sin parar. ¿Qué falta?",
+          "options": [
+            "Un tipo",
+            "Un límite o expiración",
+            "Más memoria",
+            "Un await"
+          ],
+          "correct": 1,
+          "explanation": "Es una fuga clásica.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 21 Rendimiento y memoria en Node.js",
+          "sourceUrl": "https://nodejs.org/en/learn/diagnostics/memory"
+        },
+        {
+          "statement": "Subir la memoria de una Lambda también aumenta…",
+          "options": [
+            "El tamaño del evento",
+            "La CPU",
+            "La retención",
+            "El timeout"
+          ],
+          "correct": 1,
+          "explanation": "Por eso puede salir igual o más barato.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 21 Rendimiento y memoria en Node.js",
+          "sourceUrl": "https://nodejs.org/en/learn/diagnostics/memory"
+        },
+        {
+          "statement": "¿Agrega target: ES2023 funciones nuevas a un Node viejo?",
+          "options": [
+            "No: solo cambia la sintaxis generada",
+            "Sí: las de arreglos",
+            "Sí: todas",
+            "Solo en Lambda"
+          ],
+          "correct": 0,
+          "explanation": "El runtime debe tenerlas.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 22 Versiones de Node.js (14, 20, 24) y migración",
+          "sourceUrl": "https://nodejs.org/en/about/previous-releases"
+        },
+        {
+          "statement": "¿Qué cambia al pasar de aws-sdk v2 a v3?",
+          "options": [
+            "Solo el nombre",
+            "La cuenta de AWS",
+            "El lenguaje",
+            "Paquetes por servicio y comandos"
+          ],
+          "correct": 3,
+          "explanation": "@aws-sdk/client-s3, por ejemplo.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 22 Versiones de Node.js (14, 20, 24) y migración",
+          "sourceUrl": "https://nodejs.org/en/about/previous-releases"
+        },
+        {
+          "statement": "¿Qué riesgo sale a la luz al migrar desde Node 14?",
+          "options": [
+            "Archivos más grandes",
+            "Menos memoria",
+            "Rechazos sin capturar que cierran el proceso",
+            "Pérdida de tipos"
+          ],
+          "correct": 2,
+          "explanation": "Antes solo dejaban un aviso.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 22 Versiones de Node.js (14, 20, 24) y migración",
+          "sourceUrl": "https://nodejs.org/en/about/previous-releases"
+        },
+        {
+          "statement": "¿Dónde confirmas qué versión de Node tiene soporte?",
+          "options": [
+            "En la memoria",
+            "En el código",
+            "En el calendario oficial",
+            "En un foro"
+          ],
+          "correct": 2,
+          "explanation": "Las fechas cambian; consúltalas.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 22 Versiones de Node.js (14, 20, 24) y migración",
+          "sourceUrl": "https://nodejs.org/en/about/previous-releases"
+        },
+        {
+          "statement": "¿Cómo reduces el riesgo de migrar de versión?",
+          "options": [
+            "Con CI en ambas versiones",
+            "Migrando un viernes",
+            "Sin pruebas",
+            "Cambiando todo a la vez"
+          ],
+          "correct": 0,
+          "explanation": "Y desplegando gradualmente.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 22 Versiones de Node.js (14, 20, 24) y migración",
+          "sourceUrl": "https://nodejs.org/en/about/previous-releases"
+        },
+        {
+          "statement": "¿Qué hace el tree-shaking?",
+          "options": [
+            "Comprueba tipos",
+            "Quita el código que nadie usa",
+            "Ordena los archivos",
+            "Cifra el paquete"
+          ],
+          "correct": 1,
+          "explanation": "Aprovecha los import estáticos.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 23 Empaquetado con webpack y esbuild",
+          "sourceUrl": "https://esbuild.github.io/content-types/#typescript"
+        },
+        {
+          "statement": "¿Comprueba esbuild los tipos de TypeScript?",
+          "options": [
+            "Sí: siempre",
+            "Sí: en modo estricto",
+            "Solo en .tsx",
+            "No: solo los elimina"
+          ],
+          "correct": 3,
+          "explanation": "Ejecuta también tsc --noEmit.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 23 Empaquetado con webpack y esbuild",
+          "sourceUrl": "https://esbuild.github.io/content-types/#typescript"
+        },
+        {
+          "statement": "¿Qué se deja fuera del paquete de una Lambda?",
+          "options": [
+            "Lo que el runtime ya incluye",
+            "El handler",
+            "Tu código",
+            "Las validaciones"
+          ],
+          "correct": 0,
+          "explanation": "Decide si prefieres fijar tu propia versión del SDK.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 23 Empaquetado con webpack y esbuild",
+          "sourceUrl": "https://esbuild.github.io/content-types/#typescript"
+        },
+        {
+          "statement": "El código fuente funciona y el paquete falla. ¿Qué te faltó?",
+          "options": [
+            "Otro editor",
+            "Probar el artefacto",
+            "Un README",
+            "Más tipos"
+          ],
+          "correct": 1,
+          "explanation": "Se despliega el paquete, no el fuente.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 23 Empaquetado con webpack y esbuild",
+          "sourceUrl": "https://esbuild.github.io/content-types/#typescript"
+        },
+        {
+          "statement": "¿Para qué se generan source maps?",
+          "options": [
+            "Para reducir el paquete",
+            "Para acelerar",
+            "Para cifrar",
+            "Para ver la línea original en la traza"
+          ],
+          "correct": 3,
+          "explanation": "Útiles al depurar producción.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 23 Empaquetado con webpack y esbuild",
+          "sourceUrl": "https://esbuild.github.io/content-types/#typescript"
+        },
+        {
+          "statement": "¿Qué orden sigue un handler robusto?",
+          "options": [
+            "Responder y validar",
+            "Registrar todo y guardar",
+            "Validar, aplicar reglas y guardar",
+            "Guardar, validar y responder"
+          ],
+          "correct": 2,
+          "explanation": "Los efectos van al final.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 24 Proyecto profesional: un handler de pedidos listo para producción"
+        },
+        {
+          "statement": "¿Qué haces con un error de validación en una cola?",
+          "options": [
+            "Reintentar diez veces",
+            "Ignorarlo",
+            "Lanzarlo igual siempre",
+            "Apartarlo, sin reintentar"
+          ],
+          "correct": 3,
+          "explanation": "Repetirlo no lo corrige.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 24 Proyecto profesional: un handler de pedidos listo para producción"
+        },
+        {
+          "statement": "Llega el mismo pedido dos veces. ¿Qué debe ocurrir?",
+          "options": [
+            "Un pedido con el doble",
+            "Dos pedidos",
+            "El mismo estado final",
+            "Un error 500"
+          ],
+          "correct": 2,
+          "explanation": "Es la idempotencia.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 24 Proyecto profesional: un handler de pedidos listo para producción"
+        },
+        {
+          "statement": "¿De dónde sale el identificador de correlación?",
+          "options": [
+            "Del mensaje, o se crea al entrar",
+            "Del usuario",
+            "De la base",
+            "Siempre del log"
+          ],
+          "correct": 0,
+          "explanation": "Y se copia a lo que publiques.",
+          "difficulty": 2,
+          "source": "TypeScript y Node.js desde cero · Cap. 24 Proyecto profesional: un handler de pedidos listo para producción"
+        },
+        {
+          "statement": "¿Qué se revisa antes de desplegar?",
+          "options": [
+            "El número de líneas",
+            "Pruebas, tipos y configuración",
+            "El color del editor",
+            "Solo el nombre"
+          ],
+          "correct": 1,
+          "explanation": "Una lista corta evita olvidos.",
+          "difficulty": 1,
+          "source": "TypeScript y Node.js desde cero · Cap. 24 Proyecto profesional: un handler de pedidos listo para producción"
+        }
+      ]
+    }
+  ]
+}

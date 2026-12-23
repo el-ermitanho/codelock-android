@@ -1,0 +1,1660 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Infraestructura como código desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "¿Qué ventaja da describir la infraestructura en archivos?",
+          "options": [
+            "Se puede revisar y repetir",
+            "Deja de necesitar permisos",
+            "Se vuelve gratuita",
+            "Se despliega sin errores"
+          ],
+          "correct": 0,
+          "explanation": "Además queda historial de cada cambio.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 01 Por qué infraestructura como código"
+        },
+        {
+          "statement": "¿Qué es la deriva entre ambientes?",
+          "options": [
+            "Una copia de respaldo",
+            "Un cambio de región",
+            "Un retraso en el despliegue",
+            "Diferencias que nadie decidió"
+          ],
+          "correct": 3,
+          "explanation": "Dev, stage y prod dejan de parecerse.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 01 Por qué infraestructura como código"
+        },
+        {
+          "statement": "La plantilla está en Git. ¿Puede un despliegue borrar datos?",
+          "options": [
+            "No: Git guarda los datos",
+            "Sí: si el cambio reemplaza el recurso",
+            "No: CloudFormation lo impide",
+            "Sí: pero solo en dev"
+          ],
+          "correct": 1,
+          "explanation": "Git conserva la plantilla, no el contenido de la tabla.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 01 Por qué infraestructura como código"
+        },
+        {
+          "statement": "Hubo que cambiar algo a mano en una urgencia. ¿Qué sigue?",
+          "options": [
+            "Borrar la pila",
+            "Dejarlo así si funciona",
+            "Replicarlo pronto en el código",
+            "Quitar los permisos a todos"
+          ],
+          "correct": 2,
+          "explanation": "Si no, el próximo despliegue puede pisarlo.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 01 Por qué infraestructura como código"
+        },
+        {
+          "statement": "¿Qué no reemplaza la infraestructura como código?",
+          "options": [
+            "Los pasos manuales",
+            "Los clics en la consola",
+            "Las notas de instalación",
+            "La revisión de los cambios"
+          ],
+          "correct": 3,
+          "explanation": "También hacen falta diseño y pruebas.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 01 Por qué infraestructura como código"
+        },
+        {
+          "statement": "¿Qué describe un enfoque declarativo?",
+          "options": [
+            "El tiempo de ejecución",
+            "Los pasos en orden",
+            "El resultado deseado",
+            "Los errores posibles"
+          ],
+          "correct": 2,
+          "explanation": "La herramienta calcula cómo llegar.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 02 Declarativo frente a imperativo"
+        },
+        {
+          "statement": "¿Qué significa que un despliegue sea idempotente?",
+          "options": [
+            "Repetirlo deja el mismo resultado",
+            "Solo se puede hacer una vez",
+            "Crea copias cada vez",
+            "No necesita credenciales"
+          ],
+          "correct": 0,
+          "explanation": "Repetir no debe duplicar recursos.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 02 Declarativo frente a imperativo"
+        },
+        {
+          "statement": "¿Cómo se clasifica CDK?",
+          "options": [
+            "Panel gráfico con exportación",
+            "Código imperativo que genera una plantilla declarativa",
+            "Lenguaje declarativo puro",
+            "Script que llama a la API paso a paso"
+          ],
+          "correct": 1,
+          "explanation": "El programa produce CloudFormation.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 02 Declarativo frente a imperativo"
+        },
+        {
+          "statement": "¿Para qué necesita el estado actual una herramienta declarativa?",
+          "options": [
+            "Para calcular la factura",
+            "Para calcular qué crear, cambiar o borrar",
+            "Para mostrar un gráfico",
+            "Para adivinar el lenguaje"
+          ],
+          "correct": 1,
+          "explanation": "Compara lo deseado con lo existente.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 02 Declarativo frente a imperativo"
+        },
+        {
+          "statement": "Cambias una propiedad que el recurso no permite modificar. ¿Qué ocurre?",
+          "options": [
+            "Se crea uno nuevo y se borra el anterior",
+            "Se pide la contraseña raíz",
+            "Se modifica igual con una pausa",
+            "Se ignora el cambio"
+          ],
+          "correct": 0,
+          "explanation": "Es un reemplazo: cuidado si guarda datos.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 02 Declarativo frente a imperativo"
+        },
+        {
+          "statement": "¿Qué sección es obligatoria en una plantilla de CloudFormation?",
+          "options": [
+            "Parameters",
+            "Outputs",
+            "Resources",
+            "Metadata"
+          ],
+          "correct": 2,
+          "explanation": "Las demás son opcionales.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 03 CloudFormation: plantillas, parámetros y recursos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html"
+        },
+        {
+          "statement": "¿Qué devuelve Fn::GetAtt?",
+          "options": [
+            "El historial del recurso",
+            "El nombre de la pila",
+            "El costo del recurso",
+            "Un atributo del recurso, como su ARN"
+          ],
+          "correct": 3,
+          "explanation": "Ref suele devolver el nombre o el id.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 03 CloudFormation: plantillas, parámetros y recursos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html"
+        },
+        {
+          "statement": "Cambias solo el ID lógico de una cola. ¿Qué hace CloudFormation?",
+          "options": [
+            "Le cambia el nombre sin más",
+            "No hace nada",
+            "Muestra un error de sintaxis",
+            "Crea otra y elimina la anterior"
+          ],
+          "correct": 3,
+          "explanation": "El ID lógico es la identidad del recurso en la pila.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 03 CloudFormation: plantillas, parámetros y recursos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html"
+        },
+        {
+          "statement": "A depende de B y B depende de A. ¿Qué pasa al desplegar?",
+          "options": [
+            "Se crean a la vez",
+            "Se crea A dos veces",
+            "Falla por dependencia circular",
+            "Se ignora B"
+          ],
+          "correct": 2,
+          "explanation": "Suele resolverse separando parte de la configuración en otro recurso.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 03 CloudFormation: plantillas, parámetros y recursos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html"
+        },
+        {
+          "statement": "Una pila se acerca al límite de 500 recursos. ¿Cómo la divides?",
+          "options": [
+            "Por orden alfabético",
+            "Por ciclo de vida: datos, red y cómputo",
+            "Por el autor de cada recurso",
+            "En dos mitades iguales"
+          ],
+          "correct": 1,
+          "explanation": "Lo que cambia junto, vive junto.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 03 CloudFormation: plantillas, parámetros y recursos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html"
+        },
+        {
+          "statement": "¿Qué muestra un change set?",
+          "options": [
+            "Los cambios previstos y si hay reemplazos",
+            "Los logs del despliegue",
+            "Los usuarios de la cuenta",
+            "El costo exacto del mes"
+          ],
+          "correct": 0,
+          "explanation": "Se lee antes de ejecutarlo.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 04 Pilas, change sets y reemplazos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+        },
+        {
+          "statement": "¿Qué consigue DeletionPolicy: Retain?",
+          "options": [
+            "Hacer un respaldo diario",
+            "Conservar el recurso al quitarlo de la pila",
+            "Impedir cualquier actualización",
+            "Bloquear la lectura de datos"
+          ],
+          "correct": 1,
+          "explanation": "El recurso queda fuera de la pila y hay que gestionarlo.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 04 Pilas, change sets y reemplazos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+        },
+        {
+          "statement": "¿Qué política protege el recurso viejo cuando un cambio lo reemplaza?",
+          "options": [
+            "UpdatePolicy",
+            "CreationPolicy",
+            "DependsOn",
+            "UpdateReplacePolicy"
+          ],
+          "correct": 3,
+          "explanation": "DeletionPolicy actúa al borrar; conviene definir las dos.",
+          "difficulty": 3,
+          "source": "Infraestructura como código desde cero · Cap. 04 Pilas, change sets y reemplazos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+        },
+        {
+          "statement": "¿Por qué un nombre físico fijo complica un reemplazo?",
+          "options": [
+            "El nuevo se crea antes de borrar el viejo",
+            "CloudFormation cambia el nombre",
+            "Los nombres fijos cuestan más",
+            "El nombre se cifra"
+          ],
+          "correct": 0,
+          "explanation": "Ambos querrían el mismo nombre a la vez.",
+          "difficulty": 3,
+          "source": "Infraestructura como código desde cero · Cap. 04 Pilas, change sets y reemplazos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+        },
+        {
+          "statement": "¿Qué cambio debería exigir aprobación manual?",
+          "options": [
+            "Más retención de logs",
+            "Un comentario",
+            "El reemplazo de una tabla",
+            "Una etiqueta nueva"
+          ],
+          "correct": 2,
+          "explanation": "Podría perder datos.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 04 Pilas, change sets y reemplazos",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+        },
+        {
+          "statement": "Falló la primera creación de una pila y quedó en ROLLBACK_COMPLETE. ¿Qué puedes hacer?",
+          "options": [
+            "Eliminarla y crearla de nuevo",
+            "Renombrarla",
+            "Reanudarla",
+            "Actualizarla"
+          ],
+          "correct": 0,
+          "explanation": "En ese estado no admite actualizaciones.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 05 Deriva, rollback y límites de las pilas",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+        },
+        {
+          "statement": "¿Por qué puede fallar un rollback?",
+          "options": [
+            "La pila es muy pequeña",
+            "La plantilla tiene comentarios",
+            "Falta un parámetro opcional",
+            "Un recurso se cambió por fuera de la pila"
+          ],
+          "correct": 3,
+          "explanation": "CloudFormation no logra volver al estado anterior.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 05 Deriva, rollback y límites de las pilas",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+        },
+        {
+          "statement": "¿Qué va en una pila estable y protegida?",
+          "options": [
+            "Roles temporales",
+            "Alarmas de prueba",
+            "Tablas y buckets",
+            "Funciones que cambian a diario"
+          ],
+          "correct": 2,
+          "explanation": "Los datos tienen otro ritmo que el cómputo.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 05 Deriva, rollback y límites de las pilas",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+        },
+        {
+          "statement": "Se detecta deriva en producción. ¿Qué haces?",
+          "options": [
+            "Borrar el recurso",
+            "Decidir cuál es lo correcto y alinearlos",
+            "Desplegar sin mirar",
+            "Desactivar la detección"
+          ],
+          "correct": 1,
+          "explanation": "A veces el cambio manual era necesario y hay que llevarlo al código.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 05 Deriva, rollback y límites de las pilas",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+        },
+        {
+          "statement": "¿Qué se gana dividiendo pilas?",
+          "options": [
+            "Se elimina la necesidad de IAM",
+            "Los recursos cuestan la mitad",
+            "Se despliega sin pruebas",
+            "Un error afecta a menos recursos"
+          ],
+          "correct": 3,
+          "explanation": "Se reduce el radio de daño.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 05 Deriva, rollback y límites de las pilas",
+          "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+        },
+        {
+          "statement": "En CDK, ¿qué es un constructo L1?",
+          "options": [
+            "Un patrón con varios servicios",
+            "Un ambiente completo",
+            "El recurso de CloudFormation tal cual",
+            "Una prueba"
+          ],
+          "correct": 2,
+          "explanation": "Los L2 agregan valores por defecto y ayudas.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 06 AWS CDK: constructos L1, L2 y L3",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/constructs.html"
+        },
+        {
+          "statement": "¿Qué hace cola.grantConsumeMessages(funcion)?",
+          "options": [
+            "Da a la función los permisos para consumir",
+            "Lee un mensaje de prueba",
+            "Conecta la cola con otra cuenta",
+            "Crea una cola de respaldo"
+          ],
+          "correct": 0,
+          "explanation": "Evita escribir la política a mano.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 06 AWS CDK: constructos L1, L2 y L3",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/constructs.html"
+        },
+        {
+          "statement": "El L2 no ofrece una propiedad nueva. ¿Cómo la configuras?",
+          "options": [
+            "Esperando sin alternativa",
+            "Con un override sobre el recurso L1",
+            "Cambiándola en la consola",
+            "Editando cdk.out a mano"
+          ],
+          "correct": 1,
+          "explanation": "Por ejemplo, addPropertyOverride sobre defaultChild.",
+          "difficulty": 3,
+          "source": "Infraestructura como código desde cero · Cap. 06 AWS CDK: constructos L1, L2 y L3",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/constructs.html"
+        },
+        {
+          "statement": "¿Qué efecto tiene cambiar el id de un constructo?",
+          "options": [
+            "Acelera la síntesis",
+            "Cambia su ID lógico y puede reemplazarlo",
+            "Cambia la región",
+            "Solo cambia un comentario"
+          ],
+          "correct": 1,
+          "explanation": "Es una refactorización peligrosa si hay datos.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 06 AWS CDK: constructos L1, L2 y L3",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/constructs.html"
+        },
+        {
+          "statement": "Una pila de 5 constructos genera 30 recursos. ¿Por qué?",
+          "options": [
+            "CDK duplica por seguridad",
+            "Hay un error de sintaxis",
+            "Se incluyen los de otras pilas",
+            "Los constructos altos crean recursos de apoyo"
+          ],
+          "correct": 3,
+          "explanation": "Roles, políticas y permisos: revísalos en la plantilla.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 06 AWS CDK: constructos L1, L2 y L3",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/constructs.html"
+        },
+        {
+          "statement": "¿Qué hace cdk synth?",
+          "options": [
+            "Borra la pila",
+            "Instala las dependencias",
+            "Genera la plantilla sin desplegar",
+            "Despliega en dev"
+          ],
+          "correct": 2,
+          "explanation": "El resultado queda en cdk.out.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 07 CDK: contexto, synth, diff, deploy y bootstrap",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html"
+        },
+        {
+          "statement": "¿Para qué se hace el bootstrap?",
+          "options": [
+            "Para crear los recursos de apoyo de CDK",
+            "Para compilar TypeScript",
+            "Para crear la cuenta de AWS",
+            "Para ejecutar las pruebas"
+          ],
+          "correct": 0,
+          "explanation": "Se hace por cuenta y región.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 07 CDK: contexto, synth, diff, deploy y bootstrap",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html"
+        },
+        {
+          "statement": "¿Por qué se versiona cdk.context.json?",
+          "options": [
+            "Contiene la plantilla final",
+            "Guarda valores consultados a la cuenta",
+            "Es obligatorio en Git",
+            "Guarda las contraseñas"
+          ],
+          "correct": 1,
+          "explanation": "Sin él, otra máquina podría sintetizar algo distinto.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 07 CDK: contexto, synth, diff, deploy y bootstrap",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html"
+        },
+        {
+          "statement": "¿Qué orden es el correcto?",
+          "options": [
+            "synth, diff, deploy",
+            "deploy, synth, diff",
+            "diff, deploy, synth",
+            "deploy, diff, synth"
+          ],
+          "correct": 0,
+          "explanation": "El diff se lee antes de cambiar nada.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 07 CDK: contexto, synth, diff, deploy y bootstrap",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html"
+        },
+        {
+          "statement": "¿Cómo evitas desplegar en la cuenta equivocada?",
+          "options": [
+            "Con nombres largos",
+            "Desplegando de noche",
+            "Fijando cuenta y región por ambiente",
+            "Usando la credencial que esté activa"
+          ],
+          "correct": 2,
+          "explanation": "El destino debe ser explícito.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 07 CDK: contexto, synth, diff, deploy y bootstrap",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html"
+        },
+        {
+          "statement": "¿Qué debe decir un hallazgo del revisor de plantillas?",
+          "options": [
+            "Solo «error»",
+            "El nombre del autor",
+            "La fecha de creación",
+            "Recurso, regla y valor encontrado"
+          ],
+          "correct": 3,
+          "explanation": "Sin eso no se sabe qué corregir.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 08 Proyecto integrador 1: un revisor de plantillas"
+        },
+        {
+          "statement": "¿Qué hallazgo merece bloquear?",
+          "options": [
+            "Una descripción ausente",
+            "Un nombre poco claro",
+            "Una etiqueta en minúsculas",
+            "Un permiso IAM con comodín"
+          ],
+          "correct": 3,
+          "explanation": "Junto con datos sin retención.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 08 Proyecto integrador 1: un revisor de plantillas"
+        },
+        {
+          "statement": "¿Para qué incluir el stage en el nombre de los recursos?",
+          "options": [
+            "Para ordenar la factura",
+            "Para que varios ambientes no choquen",
+            "Para que cueste menos",
+            "Para que sea más corto"
+          ],
+          "correct": 1,
+          "explanation": "Dos ambientes pueden convivir en una cuenta.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 08 Proyecto integrador 1: un revisor de plantillas"
+        },
+        {
+          "statement": "¿Cómo mejora con el tiempo un revisor automático?",
+          "options": [
+            "Agregando una regla por cada error real",
+            "Quitando reglas cada mes",
+            "Haciendo que todo sea advertencia",
+            "Cambiando de lenguaje"
+          ],
+          "correct": 0,
+          "explanation": "Los errores pasados se vuelven controles.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 08 Proyecto integrador 1: un revisor de plantillas"
+        },
+        {
+          "statement": "¿Qué compara un revisor de reemplazos?",
+          "options": [
+            "Dos cuentas de AWS",
+            "El costo de dos meses",
+            "La plantilla nueva con la anterior",
+            "Dos commits de la app"
+          ],
+          "correct": 2,
+          "explanation": "Marca los tipos con datos que cambiarían de identidad.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 08 Proyecto integrador 1: un revisor de plantillas"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura como código desde cero · Nivel 2 Ambientes y herramientas",
+      "questions": [
+        {
+          "statement": "¿Qué valor toma ${opt:stage, 'dev'} si no pasas --stage?",
+          "options": [
+            "prod",
+            "dev",
+            "Da error",
+            "Una cadena vacía"
+          ],
+          "correct": 1,
+          "explanation": "Es el valor por defecto.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 09 Serverless Framework: serverless.yml, variables y stages",
+          "sourceUrl": "https://www.serverless.com/framework/docs/guides/variables"
+        },
+        {
+          "statement": "Alguien despliega con --stage pord por error. ¿Qué comportamiento conviene?",
+          "options": [
+            "Que cree el ambiente pord",
+            "Que use prod",
+            "Que lo ignore",
+            "Que falle"
+          ],
+          "correct": 3,
+          "explanation": "Si no, aparecen recursos con nombres inesperados.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 09 Serverless Framework: serverless.yml, variables y stages",
+          "sourceUrl": "https://www.serverless.com/framework/docs/guides/variables"
+        },
+        {
+          "statement": "¿En qué se convierte serverless.yml al empaquetar?",
+          "options": [
+            "En una plantilla de CloudFormation",
+            "En código TypeScript",
+            "En una imagen de disco",
+            "En un contenedor"
+          ],
+          "correct": 0,
+          "explanation": "serverless package permite revisarla.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 09 Serverless Framework: serverless.yml, variables y stages",
+          "sourceUrl": "https://www.serverless.com/framework/docs/guides/variables"
+        },
+        {
+          "statement": "¿Cómo evitas despliegues a prod desde un portátil?",
+          "options": [
+            "Con un alias en la terminal",
+            "Con un aviso en el README",
+            "Solo el pipeline tiene esas credenciales",
+            "Pidiendo cuidado"
+          ],
+          "correct": 2,
+          "explanation": "Lo que no se puede hacer, no pasa por accidente.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 09 Serverless Framework: serverless.yml, variables y stages",
+          "sourceUrl": "https://www.serverless.com/framework/docs/guides/variables"
+        },
+        {
+          "statement": "Por defecto, ¿cómo se llama la pila que crea Serverless Framework?",
+          "options": [
+            "stage-region",
+            "servicio-stage",
+            "cuenta-servicio",
+            "funcion-handler"
+          ],
+          "correct": 1,
+          "explanation": "Por ejemplo pedidos-dev.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 09 Serverless Framework: serverless.yml, variables y stages",
+          "sourceUrl": "https://www.serverless.com/framework/docs/guides/variables"
+        },
+        {
+          "statement": "En Serverless Framework, ¿qué ID lógico genera la función enviar-correo?",
+          "options": [
+            "enviar-correoLambdaFunction",
+            "LambdaEnviarCorreo",
+            "EnviarDashcorreoLambdaFunction",
+            "EnviarCorreoLambdaFunction"
+          ],
+          "correct": 2,
+          "explanation": "El guion se convierte en Dash.",
+          "difficulty": 3,
+          "source": "Infraestructura como código desde cero · Cap. 10 Serverless: plugins, IDs lógicos y colisiones"
+        },
+        {
+          "statement": "¿Qué ocurre al renombrar una función en serverless.yml?",
+          "options": [
+            "Se borra la vieja y se crea otra",
+            "Se conserva el historial",
+            "Se duplica la memoria",
+            "Solo cambia la etiqueta"
+          ],
+          "correct": 0,
+          "explanation": "Cambia el ID lógico.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 10 Serverless: plugins, IDs lógicos y colisiones"
+        },
+        {
+          "statement": "¿Qué debes hacer después de agregar un plugin?",
+          "options": [
+            "Subir la memoria",
+            "Borrar el lockfile",
+            "Desplegar a prod",
+            "Revisar la plantilla que resulta"
+          ],
+          "correct": 3,
+          "explanation": "El plugin puede modificarla.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 10 Serverless: plugins, IDs lógicos y colisiones"
+        },
+        {
+          "statement": "¿Cómo renombras una función con cola sin perder servicio?",
+          "options": [
+            "Creando la nueva y quitando luego la vieja",
+            "Vaciando la cola a mano",
+            "Borrando la vieja primero",
+            "Cambiando el nombre en la consola"
+          ],
+          "correct": 0,
+          "explanation": "Dos despliegues, con verificación en medio.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 10 Serverless: plugins, IDs lógicos y colisiones"
+        },
+        {
+          "statement": "¿Para qué sirve un gancho before:package:finalize?",
+          "options": [
+            "Para borrar la caché",
+            "Para notificar a los usuarios",
+            "Para ejecutar código antes de cerrar el paquete",
+            "Para revertir un despliegue"
+          ],
+          "correct": 2,
+          "explanation": "Por ejemplo, ajustar la plantilla.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 10 Serverless: plugins, IDs lógicos y colisiones"
+        },
+        {
+          "statement": "Migras de Serverless a CDK. ¿Qué es lo más importante conservar?",
+          "options": [
+            "El nombre de las ramas",
+            "La identidad de los recursos",
+            "Los comentarios",
+            "El orden de los archivos"
+          ],
+          "correct": 1,
+          "explanation": "Si cambian los ID lógicos, se reemplazan.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 11 Migrar de Serverless a CDK sin romper producción",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/migrate.html"
+        },
+        {
+          "statement": "¿Para qué se usa overrideLogicalId en una migración?",
+          "options": [
+            "Para evitar el bootstrap",
+            "Para ocultar el recurso",
+            "Para acortar los nombres",
+            "Para que coincida con el recurso existente"
+          ],
+          "correct": 3,
+          "explanation": "CloudFormation lo reconoce como el mismo.",
+          "difficulty": 3,
+          "source": "Infraestructura como código desde cero · Cap. 11 Migrar de Serverless a CDK sin romper producción",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/migrate.html"
+        },
+        {
+          "statement": "¿Qué esperas del primer diff tras migrar?",
+          "options": [
+            "Que esté lleno de borrados",
+            "Que todo sea nuevo",
+            "Que no haya reemplazos",
+            "Que falle siempre"
+          ],
+          "correct": 2,
+          "explanation": "Pueden aparecer metadatos y recursos auxiliares.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 11 Migrar de Serverless a CDK sin romper producción",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/migrate.html"
+        },
+        {
+          "statement": "¿Qué aplicas a una tabla antes de empezar la migración?",
+          "options": [
+            "Retención",
+            "Una réplica pública",
+            "Un nombre nuevo",
+            "Más capacidad"
+          ],
+          "correct": 0,
+          "explanation": "Si algo sale mal, los datos permanecen.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 11 Migrar de Serverless a CDK sin romper producción",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/migrate.html"
+        },
+        {
+          "statement": "¿Qué autoriza pasar de stage a prod en una migración?",
+          "options": [
+            "Que dev siga encendido",
+            "Diff limpio, pruebas verdes y reversa probada",
+            "Que lo pida el cliente",
+            "Que hayan pasado dos semanas"
+          ],
+          "correct": 1,
+          "explanation": "Y métricas estables durante un período acordado.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 11 Migrar de Serverless a CDK sin romper producción",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/migrate.html"
+        },
+        {
+          "statement": "¿Qué debe ser igual en dev, stage y prod?",
+          "options": [
+            "La cantidad de datos",
+            "La memoria asignada",
+            "El número de usuarios",
+            "La estructura de la configuración"
+          ],
+          "correct": 3,
+          "explanation": "Cambian los valores, no la forma.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 12 Una estructura, tres ambientes: envs.yaml y contexto"
+        },
+        {
+          "statement": "¿Qué problema trae if (stage === 'prod') al crear recursos?",
+          "options": [
+            "Dev deja de parecerse a prod",
+            "El código no compila",
+            "Prod se vuelve más lento",
+            "Se duplican los costos"
+          ],
+          "correct": 0,
+          "explanation": "Los errores aparecen solo en producción.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 12 Una estructura, tres ambientes: envs.yaml y contexto"
+        },
+        {
+          "statement": "memoria es 512 en dev y \"512\" en prod. ¿Qué tipo de diferencia es?",
+          "options": [
+            "De valor: es normal",
+            "No hay diferencia",
+            "De estructura: cambia el tipo",
+            "De orden"
+          ],
+          "correct": 2,
+          "explanation": "Se detecta comparando tipos además de claves.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 12 Una estructura, tres ambientes: envs.yaml y contexto"
+        },
+        {
+          "statement": "¿Cuándo debe fallar un envs.yaml inválido?",
+          "options": [
+            "Durante el despliegue a prod",
+            "Al leer la factura",
+            "Al ejecutar la función",
+            "Antes de sintetizar"
+          ],
+          "correct": 3,
+          "explanation": "Un esquema con tipos y rangos lo detecta temprano.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 12 Una estructura, tres ambientes: envs.yaml y contexto"
+        },
+        {
+          "statement": "¿Qué es el esqueleto de una plantilla?",
+          "options": [
+            "La lista de errores",
+            "Sus claves y tipos, sin valores",
+            "Un diagrama",
+            "Su primera versión"
+          ],
+          "correct": 1,
+          "explanation": "Sirve para comparar ambientes.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 12 Una estructura, tres ambientes: envs.yaml y contexto"
+        },
+        {
+          "statement": "¿Qué distingue a un parámetro SecureString?",
+          "options": [
+            "Se guarda cifrado",
+            "No tiene nombre",
+            "Es público",
+            "Es más largo"
+          ],
+          "correct": 0,
+          "explanation": "Leerlo descifrado requiere permiso.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 13 Secretos y parámetros: SSM y Secrets Manager",
+          "sourceUrl": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+        },
+        {
+          "statement": "¿Qué se pasa a la función en una variable de entorno?",
+          "options": [
+            "La clave de cifrado",
+            "El valor del secreto",
+            "El nombre del secreto",
+            "El usuario raíz"
+          ],
+          "correct": 2,
+          "explanation": "El valor lo lee al ejecutarse.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 13 Secretos y parámetros: SSM y Secrets Manager",
+          "sourceUrl": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+        },
+        {
+          "statement": "Usas una caché de secretos con TTL de 24 horas. ¿Qué inconveniente hay?",
+          "options": [
+            "Expone el secreto",
+            "Gasta más llamadas",
+            "Impide usar IAM",
+            "Tarda en ver una rotación"
+          ],
+          "correct": 3,
+          "explanation": "Mientras tanto usa la credencial anterior.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 13 Secretos y parámetros: SSM y Secrets Manager",
+          "sourceUrl": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+        },
+        {
+          "statement": "Se subió un secreto al repositorio. ¿Basta con borrarlo?",
+          "options": [
+            "No: hay que cambiar de lenguaje",
+            "No: hay que rotarlo",
+            "Sí: si se borra rápido",
+            "Sí: si el repo es privado"
+          ],
+          "correct": 1,
+          "explanation": "Sigue en el historial y en los clones.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 13 Secretos y parámetros: SSM y Secrets Manager",
+          "sourceUrl": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+        },
+        {
+          "statement": "¿Cómo rotas una credencial sin redesplegar?",
+          "options": [
+            "Creando otra función",
+            "La función la relee al vencer la caché",
+            "Editando la plantilla",
+            "Reiniciando la cuenta"
+          ],
+          "correct": 1,
+          "explanation": "La versión anterior se mantiene válida unos minutos.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 13 Secretos y parámetros: SSM y Secrets Manager",
+          "sourceUrl": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+        },
+        {
+          "statement": "¿Qué riesgo tiene un rol compartido por diez funciones?",
+          "options": [
+            "Las funciones se llaman igual",
+            "Se agota la memoria",
+            "Los logs se mezclan",
+            "Cada una hereda permisos de las otras"
+          ],
+          "correct": 3,
+          "explanation": "Un fallo en una abre la puerta a todo.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 14 IAM por función y mínimo privilegio",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        },
+        {
+          "statement": "¿Cuándo es aceptable Resource: \"*\"?",
+          "options": [
+            "Si lo pide el equipo",
+            "Si es solo en dev",
+            "Si la acción no admite recursos concretos",
+            "Si es urgente"
+          ],
+          "correct": 2,
+          "explanation": "Y se documenta la excepción.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 14 IAM por función y mínimo privilegio",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        },
+        {
+          "statement": "¿Qué exiges en un PR que toca permisos IAM?",
+          "options": [
+            "Un revisor adicional y una justificación",
+            "Que lo apruebe su autor",
+            "Que sea corto",
+            "Que se fusione de noche"
+          ],
+          "correct": 0,
+          "explanation": "Los permisos amplios se cuelan en diffs largos.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 14 IAM por función y mínimo privilegio",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        },
+        {
+          "statement": "Una función solo escribe en una cola. ¿Qué acción necesita?",
+          "options": [
+            "sqs:ReceiveMessage",
+            "sqs:SendMessage",
+            "sqs:*",
+            "sqs:PurgeQueue"
+          ],
+          "correct": 1,
+          "explanation": "Sobre el ARN de esa cola.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 14 IAM por función y mínimo privilegio",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        },
+        {
+          "statement": "¿Qué control detecta comodines antes de desplegar?",
+          "options": [
+            "Una regla automática sobre la plantilla",
+            "La documentación",
+            "El monitoreo de costos",
+            "La memoria del revisor"
+          ],
+          "correct": 0,
+          "explanation": "Las personas se cansan; la regla no.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 14 IAM por función y mínimo privilegio",
+          "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        },
+        {
+          "statement": "Una Lambda está en una subred pública de tu VPC. ¿Tiene internet?",
+          "options": [
+            "Sí: por ser pública",
+            "No: Lambda nunca usa internet",
+            "Sí: si tiene más memoria",
+            "No: no recibe IP pública"
+          ],
+          "correct": 3,
+          "explanation": "Necesita una subred privada con salida por NAT.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 15 Redes y VPC para Lambda",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+        },
+        {
+          "statement": "¿Cuándo prefieres un endpoint de VPC a un NAT?",
+          "options": [
+            "Para recibir tráfico de usuarios",
+            "Para unir dos cuentas",
+            "Para hablar con servicios de AWS concretos",
+            "Para navegar por internet"
+          ],
+          "correct": 2,
+          "explanation": "El tráfico no sale a internet y puede costar menos.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 15 Redes y VPC para Lambda",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+        },
+        {
+          "statement": "¿Cuántas direcciones reserva AWS en cada subred?",
+          "options": [
+            "10",
+            "3",
+            "2",
+            "5"
+          ],
+          "correct": 3,
+          "explanation": "Un /28 deja 11 utilizables.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 15 Redes y VPC para Lambda",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+        },
+        {
+          "statement": "Una Lambda en VPC da timeout al llamar a una API externa. ¿Qué revisas?",
+          "options": [
+            "La retención de logs",
+            "Las rutas de salida",
+            "El nombre de la función",
+            "El idioma del código"
+          ],
+          "correct": 1,
+          "explanation": "Suele faltar el NAT, una ruta o una regla.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 15 Redes y VPC para Lambda",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+        },
+        {
+          "statement": "¿Cuándo pones una Lambda en tu VPC?",
+          "options": [
+            "Siempre",
+            "Cuando usa Node.js",
+            "Cuando necesita recursos privados",
+            "Cuando tiene poco tráfico"
+          ],
+          "correct": 2,
+          "explanation": "Si no, agrega complejidad sin beneficio.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 15 Redes y VPC para Lambda",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+        },
+        {
+          "statement": "¿Qué diferencia entre dev y prod es normal?",
+          "options": [
+            "La retención de los logs",
+            "Que cambie el tipo de un campo",
+            "Que falte la alarma en dev",
+            "Que falte una cola en dev"
+          ],
+          "correct": 0,
+          "explanation": "Cambia el valor; el recurso existe en ambos.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 16 Proyecto integrador 2: tres ambientes desde un solo archivo"
+        },
+        {
+          "statement": "Quieres que las alarmas no molesten en dev. ¿Qué haces?",
+          "options": [
+            "Cambiarles el nombre",
+            "Borrarlas cada noche",
+            "Crearlas con las acciones desactivadas",
+            "No crearlas en dev"
+          ],
+          "correct": 2,
+          "explanation": "Así la estructura se prueba en todos los ambientes.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 16 Proyecto integrador 2: tres ambientes desde un solo archivo"
+        },
+        {
+          "statement": "¿Qué ventaja tiene un solo generador para tres ambientes?",
+          "options": [
+            "No hace falta stage",
+            "Desaparecen los errores",
+            "Se despliega todo a la vez",
+            "Las diferencias quedan en un archivo de valores"
+          ],
+          "correct": 3,
+          "explanation": "Lo que cambia se ve de un vistazo.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 16 Proyecto integrador 2: tres ambientes desde un solo archivo"
+        },
+        {
+          "statement": "¿Cómo se comprueba que los tres ambientes tienen la misma forma?",
+          "options": [
+            "Comparando esqueletos en cada PR",
+            "Mirando la consola",
+            "Desplegando prod primero",
+            "Preguntando al equipo"
+          ],
+          "correct": 0,
+          "explanation": "Es una prueba rápida y automática.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 16 Proyecto integrador 2: tres ambientes desde un solo archivo"
+        },
+        {
+          "statement": "envs.yaml pide memoria: 64. ¿Qué debería ocurrir?",
+          "options": [
+            "Que Lambda use 64 MB",
+            "Que la validación lo rechace",
+            "Que falle en prod",
+            "Que se redondee solo"
+          ],
+          "correct": 1,
+          "explanation": "El mínimo de Lambda es 128 MB.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 16 Proyecto integrador 2: tres ambientes desde un solo archivo"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura como código desde cero · Nivel 3 Entrega segura",
+      "questions": [
+        {
+          "statement": "¿Qué es un event source mapping?",
+          "options": [
+            "Una tabla de rutas",
+            "Un tipo de alarma",
+            "Un mapa de la red",
+            "El recurso que conecta una fuente con una Lambda"
+          ],
+          "correct": 3,
+          "explanation": "Lee de la cola e invoca la función.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 17 Colas, crons y event source mappings: duplicados entre herramientas",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html"
+        },
+        {
+          "statement": "Dos pilas consumen la misma cola por error. ¿Qué sucede?",
+          "options": [
+            "Se reparten los mensajes",
+            "Cada una recibe todos",
+            "Gana la más nueva",
+            "La cola se bloquea"
+          ],
+          "correct": 0,
+          "explanation": "Parte del trabajo lo hace código que quizá ya es viejo.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 17 Colas, crons y event source mappings: duplicados entre herramientas",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html"
+        },
+        {
+          "statement": "La función tiene timeout de 30 s. ¿Qué visibilidad mínima recomienda AWS?",
+          "options": [
+            "30 s",
+            "15 s",
+            "180 s",
+            "60 s"
+          ],
+          "correct": 2,
+          "explanation": "Seis veces el timeout, más la ventana de lote si la hay.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 17 Colas, crons y event source mappings: duplicados entre herramientas",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html"
+        },
+        {
+          "statement": "Mueves el consumidor de una pila a otra. ¿Cómo evitas que trabajen los dos?",
+          "options": [
+            "Borrando la cola",
+            "Desplegando el nuevo deshabilitado",
+            "Subiendo la concurrencia",
+            "Desplegando ambos a la vez"
+          ],
+          "correct": 1,
+          "explanation": "Luego se quita el viejo y se habilita el nuevo.",
+          "difficulty": 3,
+          "source": "Infraestructura como código desde cero · Cap. 17 Colas, crons y event source mappings: duplicados entre herramientas",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html"
+        },
+        {
+          "statement": "Un cron aparece definido en dos herramientas. ¿Qué efecto tiene?",
+          "options": [
+            "Corre a mitad de tiempo",
+            "Se cancela solo",
+            "Da error al desplegar",
+            "La tarea corre dos veces"
+          ],
+          "correct": 3,
+          "explanation": "Cada recurso de eventos debe tener un único dueño.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 17 Colas, crons y event source mappings: duplicados entre herramientas",
+          "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html"
+        },
+        {
+          "statement": "En API Gateway REST, ¿qué es un deployment?",
+          "options": [
+            "Un servidor",
+            "Una foto de la configuración de la API",
+            "Una copia de la base",
+            "Un usuario"
+          ],
+          "correct": 1,
+          "explanation": "El stage apunta a una de esas fotos.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 18 API Gateway y despliegue de stage",
+          "sourceUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-deploy-api.html"
+        },
+        {
+          "statement": "Cambiaste un método y la API sigue igual. ¿Qué falta?",
+          "options": [
+            "Un deployment nuevo",
+            "Más memoria",
+            "Otro dominio",
+            "Borrar el stage"
+          ],
+          "correct": 0,
+          "explanation": "Los cambios no se publican hasta desplegarlos.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 18 API Gateway y despliegue de stage",
+          "sourceUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-deploy-api.html"
+        },
+        {
+          "statement": "¿Por qué CloudFormation puede no crear un deployment nuevo?",
+          "options": [
+            "Solo se permite uno",
+            "Está prohibido",
+            "Ese recurso no cambió en la plantilla",
+            "Falta un tag"
+          ],
+          "correct": 2,
+          "explanation": "Se suele incluir un hash de la API en su ID lógico.",
+          "difficulty": 3,
+          "source": "Infraestructura como código desde cero · Cap. 18 API Gateway y despliegue de stage",
+          "sourceUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-deploy-api.html"
+        },
+        {
+          "statement": "¿Dónde se configuran límites y logs por ambiente en una API REST?",
+          "options": [
+            "En el navegador",
+            "En el método HTTP del cliente",
+            "En el stage",
+            "En la tabla de rutas de la VPC"
+          ],
+          "correct": 2,
+          "explanation": "También es código y se versiona.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 18 API Gateway y despliegue de stage",
+          "sourceUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-deploy-api.html"
+        },
+        {
+          "statement": "¿Qué son las variables de stage?",
+          "options": [
+            "Valores propios de cada stage",
+            "Contraseñas de usuarios",
+            "Métricas",
+            "Versiones de Node"
+          ],
+          "correct": 0,
+          "explanation": "No son lugar para secretos.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 18 API Gateway y despliegue de stage",
+          "sourceUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-deploy-api.html"
+        },
+        {
+          "statement": "¿Qué orden conviene en el pipeline de infraestructura?",
+          "options": [
+            "Sintetizar, desplegar y probar",
+            "Diff, instalar y desplegar",
+            "Desplegar, probar y sintetizar",
+            "Instalar, probar, sintetizar, diff y desplegar"
+          ],
+          "correct": 3,
+          "explanation": "En prod, con aprobación tras el diff.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 19 Pipelines y Jenkins/CI para infraestructura",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/cdk-pipeline.html"
+        },
+        {
+          "statement": "¿Qué opción de cdk deploy no usarías en prod sin otro control?",
+          "options": [
+            "--context",
+            "--require-approval never",
+            "--profile",
+            "--outputs-file"
+          ],
+          "correct": 1,
+          "explanation": "Omite la confirmación de cambios sensibles.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 19 Pipelines y Jenkins/CI para infraestructura",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/cdk-pipeline.html"
+        },
+        {
+          "statement": "¿Para qué archivar el diff de cada despliegue?",
+          "options": [
+            "Para acelerar el siguiente",
+            "Para ahorrar espacio",
+            "Para saber qué se aprobó",
+            "Para evitar pruebas"
+          ],
+          "correct": 2,
+          "explanation": "Ayuda a investigar un incidente.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 19 Pipelines y Jenkins/CI para infraestructura",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/cdk-pipeline.html"
+        },
+        {
+          "statement": "¿Cómo obtiene credenciales el pipeline sin llaves largas?",
+          "options": [
+            "Con las del jefe",
+            "Sin credenciales",
+            "Con un archivo en el repositorio",
+            "Asumiendo un rol temporal"
+          ],
+          "correct": 3,
+          "explanation": "Un rol por ambiente, asumible solo por el pipeline.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 19 Pipelines y Jenkins/CI para infraestructura",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/cdk-pipeline.html"
+        },
+        {
+          "statement": "¿Por qué instalar con npm ci en el pipeline?",
+          "options": [
+            "Respeta exactamente el lockfile",
+            "No descarga nada",
+            "Omite las pruebas",
+            "Actualiza a lo último"
+          ],
+          "correct": 0,
+          "explanation": "Todos sintetizan con las mismas versiones.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 19 Pipelines y Jenkins/CI para infraestructura",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/cdk-pipeline.html"
+        },
+        {
+          "statement": "¿Qué es un recurso huérfano?",
+          "options": [
+            "Uno recién creado",
+            "Uno que existe sin pila que lo gestione",
+            "Uno sin etiquetas",
+            "Uno sin tráfico"
+          ],
+          "correct": 1,
+          "explanation": "Suele quedar tras un Retain y sigue costando.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 20 Revisión de diffs de plantillas y errores clásicos"
+        },
+        {
+          "statement": "¿Qué cambio lees primero en un diff largo?",
+          "options": [
+            "Descripciones",
+            "Cambios de memoria",
+            "Reemplazos y borrados de datos",
+            "Etiquetas nuevas"
+          ],
+          "correct": 2,
+          "explanation": "Se lee por orden de gravedad.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 20 Revisión de diffs de plantillas y errores clásicos"
+        },
+        {
+          "statement": "¿Es Retain una estrategia de datos completa?",
+          "options": [
+            "No: porque borra la tabla",
+            "No: falta el respaldo y su restauración",
+            "Sí: evita todo riesgo",
+            "Sí: si hay etiquetas"
+          ],
+          "correct": 1,
+          "explanation": "Evita un borrado, no una corrupción.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 20 Revisión de diffs de plantillas y errores clásicos"
+        },
+        {
+          "statement": "El diff muestra una tabla con «replace». ¿Qué haces?",
+          "options": [
+            "Ignorar si es stage",
+            "Desplegar rápido",
+            "Aceptar: es normal",
+            "Detener y averiguar la causa"
+          ],
+          "correct": 3,
+          "explanation": "Suele ser un cambio de clave, nombre o ID.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 20 Revisión de diffs de plantillas y errores clásicos"
+        },
+        {
+          "statement": "¿Qué exige un cambio de riesgo alto?",
+          "options": [
+            "Dos aprobaciones y reversa probada",
+            "Un comentario",
+            "Nada especial",
+            "Un nombre nuevo"
+          ],
+          "correct": 0,
+          "explanation": "Los de riesgo bajo pueden seguir solos.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 20 Revisión de diffs de plantillas y errores clásicos"
+        },
+        {
+          "statement": "¿Qué detecta una prueba de instantánea?",
+          "options": [
+            "Que la función es lenta",
+            "Que la plantilla cambió",
+            "Que falta presupuesto",
+            "Que hay usuarios nuevos"
+          ],
+          "correct": 1,
+          "explanation": "Alguien decide si el cambio era el esperado.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 21 Pruebas de infraestructura: assertions y snapshots",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/testing.html"
+        },
+        {
+          "statement": "¿Qué es un invariante en estas pruebas?",
+          "options": [
+            "Un recurso sin nombre",
+            "Un valor secreto",
+            "Una variable constante",
+            "Una regla que toda versión debe cumplir"
+          ],
+          "correct": 3,
+          "explanation": "Por ejemplo: ninguna cola sin DLQ.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 21 Pruebas de infraestructura: assertions y snapshots",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/testing.html"
+        },
+        {
+          "statement": "¿Por qué normalizar los hashes en una instantánea?",
+          "options": [
+            "CDK no los admite",
+            "Son secretos",
+            "Cambian sin que cambie la infraestructura",
+            "Ocupan demasiado"
+          ],
+          "correct": 2,
+          "explanation": "Quitan ruido a la comparación.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 21 Pruebas de infraestructura: assertions y snapshots",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/testing.html"
+        },
+        {
+          "statement": "¿Qué prueba documenta que la cola tiene visibilidad de 180 s?",
+          "options": [
+            "Una aserción sobre esa propiedad",
+            "Una prueba de carga",
+            "Una prueba del front",
+            "Una captura de la consola"
+          ],
+          "correct": 0,
+          "explanation": "Explica una decisión concreta.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 21 Pruebas de infraestructura: assertions y snapshots",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/testing.html"
+        },
+        {
+          "statement": "Falla una instantánea y alguien la actualiza sin mirar. ¿Qué se pierde?",
+          "options": [
+            "El aviso de un cambio no deseado",
+            "El lockfile",
+            "La cobertura",
+            "La plantilla"
+          ],
+          "correct": 0,
+          "explanation": "Actualizar a ciegas anula la prueba.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 21 Pruebas de infraestructura: assertions y snapshots",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/testing.html"
+        },
+        {
+          "statement": "¿Para qué sirven etiquetas como servicio y centro-costo?",
+          "options": [
+            "Para ocultar recursos",
+            "Para acelerar los recursos",
+            "Para cifrar datos",
+            "Para saber de quién es cada gasto"
+          ],
+          "correct": 3,
+          "explanation": "También ayudan a encontrar al dueño.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 22 Políticas como código, escaneo, etiquetado y costos",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/tagging.html"
+        },
+        {
+          "statement": "Duplicas la memoria de una Lambda y tarda la mitad. ¿Qué pasa con el costo de cómputo?",
+          "options": [
+            "Se duplica",
+            "Queda igual",
+            "Baja a la mitad",
+            "Se cuadruplica"
+          ],
+          "correct": 1,
+          "explanation": "Se cobra memoria por duración.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 22 Políticas como código, escaneo, etiquetado y costos",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/tagging.html"
+        },
+        {
+          "statement": "¿Cómo permites una excepción a una política sin apagarla?",
+          "options": [
+            "Avisando por chat",
+            "Cambiando de herramienta",
+            "Registrándola con motivo y vencimiento",
+            "Comentando la regla"
+          ],
+          "correct": 2,
+          "explanation": "La regla sigue activa para el resto.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 22 Políticas como código, escaneo, etiquetado y costos",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/tagging.html"
+        },
+        {
+          "statement": "¿Qué es política como código?",
+          "options": [
+            "Un manual de estilo",
+            "Un correo de seguridad",
+            "Un contrato en PDF",
+            "Reglas versionadas que se evalúan solas"
+          ],
+          "correct": 3,
+          "explanation": "Se prueban y se revisan como el resto.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 22 Políticas como código, escaneo, etiquetado y costos",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/tagging.html"
+        },
+        {
+          "statement": "¿Cómo haces cumplir las etiquetas obligatorias?",
+          "options": [
+            "Pidiéndolo en reuniones",
+            "Poniéndolas a mano después",
+            "Fallando el pipeline si faltan",
+            "Revisando la factura cada año"
+          ],
+          "correct": 2,
+          "explanation": "Lo automático no se olvida.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 22 Políticas como código, escaneo, etiquetado y costos",
+          "sourceUrl": "https://docs.aws.amazon.com/cdk/v2/guide/tagging.html"
+        },
+        {
+          "statement": "¿Qué limita un despliegue canario?",
+          "options": [
+            "Cuánto tráfico ve un posible error",
+            "La memoria",
+            "El número de desarrolladores",
+            "El tamaño del código"
+          ],
+          "correct": 0,
+          "explanation": "Con una alarma que revierte.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 23 Control de cambios, estrategias de despliegue y rollback",
+          "sourceUrl": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"
+        },
+        {
+          "statement": "El despliegue terminó bien, pero la función calcula mal. ¿Lo revierte CloudFormation solo?",
+          "options": [
+            "Sí: siempre",
+            "No: solo reacciona a fallos del despliegue",
+            "Sí: en cinco minutos",
+            "No: porque no guarda versiones"
+          ],
+          "correct": 1,
+          "explanation": "Hace falta una alarma o una reversa manual.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 23 Control de cambios, estrategias de despliegue y rollback",
+          "sourceUrl": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"
+        },
+        {
+          "statement": "¿Qué debe tener un plan de reversa?",
+          "options": [
+            "El código fuente impreso",
+            "Pasos, responsable, duración y verificación",
+            "La esperanza de no usarlo",
+            "Un teléfono"
+          ],
+          "correct": 1,
+          "explanation": "Y se ensaya en stage.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 23 Control de cambios, estrategias de despliegue y rollback",
+          "sourceUrl": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"
+        },
+        {
+          "statement": "¿Cuál es el último paso de «expandir y contraer» al renombrar una columna?",
+          "options": [
+            "Crear la columna nueva",
+            "Copiar los datos",
+            "Eliminar la columna vieja",
+            "Leer de la nueva"
+          ],
+          "correct": 2,
+          "explanation": "En un despliegue posterior, cuando nadie la usa.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 23 Control de cambios, estrategias de despliegue y rollback",
+          "sourceUrl": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"
+        },
+        {
+          "statement": "¿Cuándo se ensaya la reversa?",
+          "options": [
+            "Antes de necesitarla",
+            "Durante el incidente",
+            "Nunca, trae mala suerte",
+            "Al año siguiente"
+          ],
+          "correct": 0,
+          "explanation": "Una reversa sin probar es una suposición.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 23 Control de cambios, estrategias de despliegue y rollback",
+          "sourceUrl": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"
+        },
+        {
+          "statement": "¿Qué hace la puerta ante un hallazgo de nivel alto?",
+          "options": [
+            "Lo baja a medio",
+            "Aprueba con nota",
+            "Pide aprobación",
+            "Bloquea"
+          ],
+          "correct": 3,
+          "explanation": "Lo ambiguo es lo que va a revisión humana.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 24 Proyecto profesional: la puerta de despliegue"
+        },
+        {
+          "statement": "¿Qué significa que la puerta diga «requiere aprobación»?",
+          "options": [
+            "Que falta código",
+            "Que todo está bien",
+            "Que el despliegue falló",
+            "Que una persona debe revisar los motivos"
+          ],
+          "correct": 3,
+          "explanation": "La máquina señala; la persona decide.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 24 Proyecto profesional: la puerta de despliegue"
+        },
+        {
+          "statement": "¿Quién aprueba saltarse la puerta en una urgencia?",
+          "options": [
+            "Nadie: se apaga",
+            "El pipeline",
+            "Alguien distinto del autor",
+            "El propio autor"
+          ],
+          "correct": 2,
+          "explanation": "Con motivo, alcance y caducidad registrados.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 24 Proyecto profesional: la puerta de despliegue"
+        },
+        {
+          "statement": "¿Qué va junto a cada decisión de la puerta?",
+          "options": [
+            "El sueldo del autor",
+            "Los motivos",
+            "Una clave",
+            "Un emoji"
+          ],
+          "correct": 1,
+          "explanation": "Sirven a quien aprueba y a quien audita.",
+          "difficulty": 2,
+          "source": "Infraestructura como código desde cero · Cap. 24 Proyecto profesional: la puerta de despliegue"
+        },
+        {
+          "statement": "Hubo un incidente que la puerta no vio. ¿Qué haces con ella?",
+          "options": [
+            "Agregar una regla",
+            "Aprobar todo a mano",
+            "Dejarla igual",
+            "Eliminarla"
+          ],
+          "correct": 0,
+          "explanation": "Aprende de cada fallo.",
+          "difficulty": 1,
+          "source": "Infraestructura como código desde cero · Cap. 24 Proyecto profesional: la puerta de despliegue"
+        }
+      ]
+    }
+  ]
+}

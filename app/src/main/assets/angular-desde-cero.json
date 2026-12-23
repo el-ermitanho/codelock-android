@@ -1,0 +1,1690 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Angular desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "¿Qué elemento usas para ejecutar una acción, como abrir un diálogo?",
+          "options": [
+            "<a> sin href",
+            "<span role=\"link\">",
+            "<button type=\"button\">",
+            "<div> con evento click"
+          ],
+          "correct": 2,
+          "explanation": "El botón ya trae foco, teclado y rol; los enlaces son para navegar.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 01 El navegador, el DOM y HTML esencial",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTML"
+        },
+        {
+          "statement": "Un <button> sin type está dentro de un <form>. ¿Qué hace al pulsarlo?",
+          "options": [
+            "Solo ejecuta su evento click",
+            "Envía el formulario",
+            "Nada, hasta que declares el type",
+            "Limpia los campos"
+          ],
+          "correct": 1,
+          "explanation": "Dentro de un formulario el tipo por defecto es submit; declara type=\"button\" si no quieres enviar.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 01 El navegador, el DOM y HTML esencial",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTML"
+        },
+        {
+          "statement": "¿Qué aporta una <label> asociada a un <input>?",
+          "options": [
+            "Nombre accesible y más área de clic",
+            "Un valor por defecto para el campo",
+            "Cifrado del dato al enviarlo",
+            "Validación automática del valor"
+          ],
+          "correct": 0,
+          "explanation": "También permite localizar el campo por su etiqueta en las pruebas.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 01 El navegador, el DOM y HTML esencial",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTML"
+        },
+        {
+          "statement": "¿En qué se diferencia index.html del DOM que ves en el inspector?",
+          "options": [
+            "Son lo mismo, con otro formato",
+            "El DOM vive en el servidor",
+            "index.html se reescribe con cada cambio",
+            "El primero es el documento inicial; el DOM es el árbol vivo"
+          ],
+          "correct": 3,
+          "explanation": "Angular construye y modifica el DOM después de cargar un documento casi vacío.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 01 El navegador, el DOM y HTML esencial",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTML"
+        },
+        {
+          "statement": "Un lector de pantalla anuncia «botón» sin nombre en un icono. ¿Qué agregas?",
+          "options": [
+            "Un id único",
+            "Un color con más contraste",
+            "tabindex=\"0\"",
+            "aria-label con la acción"
+          ],
+          "correct": 3,
+          "explanation": "Falta el nombre accesible: sirve aria-label o un texto visualmente oculto dentro del botón.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 01 El navegador, el DOM y HTML esencial",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/HTML"
+        },
+        {
+          "statement": "¿Cuál es la especificidad del selector .a .b?",
+          "options": [
+            "(2, 0, 0)",
+            "(0, 0, 2)",
+            "(0, 2, 0)",
+            "(0, 1, 1)"
+          ],
+          "correct": 2,
+          "explanation": "Cada clase suma uno en la posición central.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 02 CSS esencial: cascada, caja, flex, grid y variables",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/CSS"
+        },
+        {
+          "statement": "¿Qué hace box-sizing: border-box?",
+          "options": [
+            "Incluye relleno y borde en el ancho declarado",
+            "Quita los bordes del elemento",
+            "Centra la caja en su contenedor",
+            "Suma el margen al ancho declarado"
+          ],
+          "correct": 0,
+          "explanation": "Así los cálculos de ancho son previsibles.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 02 CSS esencial: cascada, caja, flex, grid y variables",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/CSS"
+        },
+        {
+          "statement": "Dos reglas de igual especificidad afectan al mismo elemento. ¿Cuál gana?",
+          "options": [
+            "La que aparece primero",
+            "La que aparece después",
+            "La más corta",
+            "Ninguna: se anulan"
+          ],
+          "correct": 1,
+          "explanation": "A igual importancia y especificidad, decide el orden.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 02 CSS esencial: cascada, caja, flex, grid y variables",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/CSS"
+        },
+        {
+          "statement": "¿Cómo comparten dos apps un botón con distinto color de acento sin duplicar CSS?",
+          "options": [
+            "Con !important en cada app",
+            "Con dos copias del componente",
+            "Con selectores de id en la librería",
+            "Con una variable CSS que cada app define"
+          ],
+          "correct": 3,
+          "explanation": "El componente usa var(--acento) y cada app da su valor en :root.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 02 CSS esencial: cascada, caja, flex, grid y variables",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/CSS"
+        },
+        {
+          "statement": "¿Qué criterio general ayuda a elegir entre flex y grid?",
+          "options": [
+            "Flex para móvil, grid para escritorio",
+            "Flex para texto, grid para imágenes",
+            "Flex para una dimensión, grid para dos",
+            "Flex es antiguo y grid lo reemplaza"
+          ],
+          "correct": 2,
+          "explanation": "Filas o columnas sueltas van bien con flex; una cuadrícula completa, con grid.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 02 CSS esencial: cascada, caja, flex, grid y variables",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/CSS"
+        },
+        {
+          "statement": "¿Qué le hace await al hilo principal?",
+          "options": [
+            "Crea un hilo nuevo",
+            "No lo bloquea: suspende solo la función actual",
+            "Reinicia el bucle de eventos",
+            "Lo bloquea hasta tener el resultado"
+          ],
+          "correct": 1,
+          "explanation": "El hilo sigue atendiendo clics y otros eventos mientras espera.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 03 JavaScript esencial: eventos, promesas, módulos y fetch",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Using_promises"
+        },
+        {
+          "statement": "Necesitas el resultado de cinco peticiones aunque alguna falle. ¿Qué usas?",
+          "options": [
+            "Promise.allSettled",
+            "Promise.race",
+            "Un try sin catch",
+            "Promise.all"
+          ],
+          "correct": 0,
+          "explanation": "allSettled espera a todas y da el estado de cada una; all rechaza en cuanto una falla.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 03 JavaScript esencial: eventos, promesas, módulos y fetch",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Using_promises"
+        },
+        {
+          "statement": "¿Por qué lista.forEach(async x => await guardar(x)) no espera?",
+          "options": [
+            "Las funciones flecha no admiten await",
+            "await solo funciona con fetch",
+            "forEach ignora la promesa que devuelve el callback",
+            "forEach ejecuta en otro hilo"
+          ],
+          "correct": 2,
+          "explanation": "Usa for...of o Promise.all con map.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 03 JavaScript esencial: eventos, promesas, módulos y fetch",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Using_promises"
+        },
+        {
+          "statement": "¿Cuál de estos errores tiene sentido reintentar?",
+          "options": [
+            "404",
+            "400",
+            "403",
+            "503"
+          ],
+          "correct": 3,
+          "explanation": "Se reintenta lo transitorio (red o 5xx), con tope y pausa creciente; un 4xx suele repetirse igual.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 03 JavaScript esencial: eventos, promesas, módulos y fetch",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Using_promises"
+        },
+        {
+          "statement": "Un buscador muestra resultados de la búsqueda anterior con red lenta. ¿Cuál es la causa?",
+          "options": [
+            "Las respuestas llegan en distinto orden",
+            "El servidor ignora la última petición",
+            "El navegador ordena mal las peticiones",
+            "JSON guarda en caché la respuesta"
+          ],
+          "correct": 0,
+          "explanation": "Hay que cancelar o descartar las respuestas viejas.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 03 JavaScript esencial: eventos, promesas, módulos y fetch",
+          "sourceUrl": "https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Using_promises"
+        },
+        {
+          "statement": "¿Qué garantiza http.get<Pedido[]>() sobre los datos recibidos?",
+          "options": [
+            "Que la lista no llega vacía",
+            "Nada en ejecución",
+            "Que el servidor usa el mismo tipo",
+            "Que cada campo tiene el tipo correcto"
+          ],
+          "correct": 1,
+          "explanation": "El genérico solo existe al compilar; la respuesta es lo que mande el servidor.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 04 TypeScript en el front: tipos de dominio y datos que vienen de la red",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "statement": "¿Por qué conviene guardar el dinero en centavos enteros?",
+          "options": [
+            "Los decimales binarios acumulan error",
+            "TypeScript no tiene decimales",
+            "Las API no aceptan decimales",
+            "Los enteros ocupan menos en el JSON"
+          ],
+          "correct": 0,
+          "explanation": "Los enteros son exactos en ese rango.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 04 TypeScript en el front: tipos de dominio y datos que vienen de la red",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "statement": "¿Para qué se asigna el valor a una variable never en el default de un switch?",
+          "options": [
+            "Para permitir valores desconocidos",
+            "Para capturar errores en ejecución",
+            "Para acelerar el switch",
+            "Para que compile solo si se tratan todos los casos"
+          ],
+          "correct": 3,
+          "explanation": "Si alguien agrega un valor a la unión, la compilación falla donde falta tratarlo.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 04 TypeScript en el front: tipos de dominio y datos que vienen de la red",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "statement": "¿Qué hace «as Pedido» sobre una respuesta de la red?",
+          "options": [
+            "Elimina los campos sobrantes",
+            "Convierte los campos al tipo correcto",
+            "Silencia al compilador sin validar",
+            "Lanza un error si falta un campo"
+          ],
+          "correct": 2,
+          "explanation": "Una aserción no produce ninguna comprobación en ejecución.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 04 TypeScript en el front: tipos de dominio y datos que vienen de la red",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "statement": "¿Qué datos conviene validar en ejecución?",
+          "options": [
+            "Todos los argumentos de todas las funciones",
+            "Los que cruzan una frontera: API, URL, almacenamiento",
+            "Solo los que escribe el usuario",
+            "Ninguno si strict está activado"
+          ],
+          "correct": 1,
+          "explanation": "Lo interno ya está tipado; lo de fuera es unknown hasta comprobarlo.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 04 TypeScript en el front: tipos de dominio y datos que vienen de la red",
+          "sourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "statement": "¿Cómo recibe datos un componente hijo de su padre?",
+          "options": [
+            "Leyendo la plantilla del padre",
+            "Por una entrada enlazada con [nombre]",
+            "Por una salida enlazada con (nombre)",
+            "Con una variable global"
+          ],
+          "correct": 1,
+          "explanation": "Los datos bajan por entradas y los avisos suben por salidas.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 05 Componentes y plantillas: enlaces, entradas y salidas",
+          "sourceUrl": "https://angular.dev/guide/components"
+        },
+        {
+          "statement": "¿Qué hace {{ valor }} si el valor contiene etiquetas HTML?",
+          "options": [
+            "Las elimina",
+            "Lanza un error de plantilla",
+            "Las ejecuta",
+            "Las muestra como texto"
+          ],
+          "correct": 3,
+          "explanation": "La interpolación escapa el contenido.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 05 Componentes y plantillas: enlaces, entradas y salidas",
+          "sourceUrl": "https://angular.dev/guide/components"
+        },
+        {
+          "statement": "¿Qué inconveniente tiene {{ calcular() }} con una función costosa?",
+          "options": [
+            "Se ejecuta en cada revisión de la plantilla",
+            "Bloquea las salidas del componente",
+            "Angular no permite llamar funciones",
+            "Se ejecuta solo una vez y queda desactualizada"
+          ],
+          "correct": 0,
+          "explanation": "Un computed solo recalcula cuando cambian sus dependencias.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 05 Componentes y plantillas: enlaces, entradas y salidas",
+          "sourceUrl": "https://angular.dev/guide/components"
+        },
+        {
+          "statement": "Quieres respetar los saltos de línea de un comentario de usuario. ¿Qué opción es segura?",
+          "options": [
+            "Convertirlo en plantilla de Angular",
+            "Escribirlo con element.innerHTML",
+            "Mostrarlo como texto con white-space: pre-line",
+            "Usar bypassSecurityTrustHtml"
+          ],
+          "correct": 2,
+          "explanation": "Con texto y CSS no se abre la puerta a XSS.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 05 Componentes y plantillas: enlaces, entradas y salidas",
+          "sourceUrl": "https://angular.dev/guide/components"
+        },
+        {
+          "statement": "FilaPedido debe permitir anular sin conocer el servicio de datos. ¿Cómo lo hace?",
+          "options": [
+            "Modifica el pedido recibido",
+            "Inyecta el servicio y anula directamente",
+            "Emite una salida con el id y el padre llama al servicio",
+            "Llama a la API con fetch"
+          ],
+          "correct": 2,
+          "explanation": "Así el componente es reutilizable y fácil de probar.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 05 Componentes y plantillas: enlaces, entradas y salidas",
+          "sourceUrl": "https://angular.dev/guide/components"
+        },
+        {
+          "statement": "¿Cómo se lee el valor de una señal llamada total?",
+          "options": [
+            "total()",
+            "total.get()",
+            "total.value",
+            "await total"
+          ],
+          "correct": 0,
+          "explanation": "Una señal se lee llamándola; se cambia con set o update.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 06 Señales y control de flujo moderno",
+          "sourceUrl": "https://angular.dev/guide/signals"
+        },
+        {
+          "statement": "filas es una señal con un arreglo. ¿Cómo agregas una fila para que la vista se entere?",
+          "options": [
+            "filas().push(nueva)",
+            "filas.update(l => [...l, nueva])",
+            "filas.push(nueva)",
+            "filas().concat(nueva)"
+          ],
+          "correct": 1,
+          "explanation": "push muta el mismo arreglo y concat devuelve otro que nadie guarda; hay que reemplazar el valor.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 06 Señales y control de flujo moderno",
+          "sourceUrl": "https://angular.dev/guide/signals"
+        },
+        {
+          "statement": "¿Para qué exige track el bloque @for?",
+          "options": [
+            "Para ordenar la lista",
+            "Para registrar los cambios en consola",
+            "Para limitar el número de filas",
+            "Para identificar cada elemento y reutilizar su nodo"
+          ],
+          "correct": 3,
+          "explanation": "Con una identidad estable, solo se crean o mueven los nodos necesarios.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 06 Señales y control de flujo moderno",
+          "sourceUrl": "https://angular.dev/guide/signals"
+        },
+        {
+          "statement": "Necesitas el total de un carrito a partir de sus líneas. ¿Qué usas?",
+          "options": [
+            "effect que escribe otra señal",
+            "Un signal actualizado a mano",
+            "Un setInterval",
+            "computed"
+          ],
+          "correct": 3,
+          "explanation": "computed deriva valores; effect sincroniza con algo externo.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 06 Señales y control de flujo moderno",
+          "sourceUrl": "https://angular.dev/guide/signals"
+        },
+        {
+          "statement": "¿Qué problema da track $index en una lista editable que se reordena?",
+          "options": [
+            "Los campos de texto quedan en la fila equivocada",
+            "Se duplican las filas",
+            "La lista no se dibuja",
+            "El orden se pierde al recargar"
+          ],
+          "correct": 0,
+          "explanation": "El índice no sigue al elemento; usa su identificador de negocio.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 06 Señales y control de flujo moderno",
+          "sourceUrl": "https://angular.dev/guide/signals"
+        },
+        {
+          "statement": "¿Qué consigues con providedIn: 'root'?",
+          "options": [
+            "Que el servicio se cargue antes que la app",
+            "Una sola instancia, y fuera del paquete si no se usa",
+            "Una instancia por componente",
+            "Que el servicio sea privado"
+          ],
+          "correct": 1,
+          "explanation": "Es un singleton de la app que el empaquetador puede eliminar si nadie lo inyecta.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 07 Standalone, NgModules e inyección de dependencias",
+          "sourceUrl": "https://angular.dev/guide/di"
+        },
+        {
+          "statement": "¿Para qué sirve un InjectionToken?",
+          "options": [
+            "Para cifrar la configuración",
+            "Para autenticar peticiones HTTP",
+            "Para inyectar valores que no son clases",
+            "Para evitar usar constructores"
+          ],
+          "correct": 2,
+          "explanation": "Por ejemplo, un objeto de configuración que cada app define.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 07 Standalone, NgModules e inyección de dependencias",
+          "sourceUrl": "https://angular.dev/guide/di"
+        },
+        {
+          "statement": "¿Qué pierdes al crear un servicio con new Servicio()?",
+          "options": [
+            "La posibilidad de usar señales",
+            "Solo unas líneas de código",
+            "La inyección de sus dependencias y poder sustituirlo",
+            "La comprobación de tipos"
+          ],
+          "correct": 2,
+          "explanation": "Te saltas el inyector y en pruebas ya no puedes poner un doble.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 07 Standalone, NgModules e inyección de dependencias",
+          "sourceUrl": "https://angular.dev/guide/di"
+        },
+        {
+          "statement": "Un servicio está registrado en la raíz y también en providers de un componente. ¿Cuál recibe ese componente?",
+          "options": [
+            "Los dos, en un arreglo",
+            "El del componente",
+            "El de la raíz",
+            "Ninguno: es un error"
+          ],
+          "correct": 1,
+          "explanation": "Gana el registro más cercano; por eso dos pantallas pueden no compartir estado.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 07 Standalone, NgModules e inyección de dependencias",
+          "sourceUrl": "https://angular.dev/guide/di"
+        },
+        {
+          "statement": "¿Por dónde empezar a migrar un NgModule a standalone sin romper las rutas?",
+          "options": [
+            "Por el componente raíz y todo de una vez",
+            "Borrando el NgModule primero",
+            "Reescribiendo todas las rutas",
+            "Por los componentes hoja, con pruebas en cada paso"
+          ],
+          "correct": 3,
+          "explanation": "Ambos estilos conviven, así que se puede avanzar por pasos.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 07 Standalone, NgModules e inyección de dependencias",
+          "sourceUrl": "https://angular.dev/guide/di"
+        },
+        {
+          "statement": "¿Qué cuatro estados debe cubrir una pantalla de listado?",
+          "options": [
+            "Cargando, con datos, vacío y error",
+            "Inicio, medio, fin y pausa",
+            "Nuevo, editado, borrado y guardado",
+            "Abierto, cerrado, activo e inactivo"
+          ],
+          "correct": 0,
+          "explanation": "Sin ellos, una pantalla en blanco no dice si espera o falló.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 08 Proyecto integrador 1: un mini runtime de señales y plantillas",
+          "sourceUrl": "https://angular.dev/guide/templates/control-flow"
+        },
+        {
+          "statement": "Con track p.id, llega un pedido nuevo al principio. ¿Qué pasa con las filas existentes?",
+          "options": [
+            "Cambian de contenido y se agrega una al final",
+            "Se destruyen y se crean todas",
+            "Se reutilizan y solo se crea la nueva",
+            "Se ocultan hasta recargar"
+          ],
+          "correct": 2,
+          "explanation": "La clave permite reconocer cada fila aunque cambie de posición.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 08 Proyecto integrador 1: un mini runtime de señales y plantillas",
+          "sourceUrl": "https://angular.dev/guide/templates/control-flow"
+        },
+        {
+          "statement": "El computed visibles depende de filtro y pedidos. ¿Cuándo se recalcula?",
+          "options": [
+            "Solo al crear el componente",
+            "En cada ciclo del navegador",
+            "Cada vez que se lee, siempre",
+            "Al leerlo después de que cambie alguno de los dos"
+          ],
+          "correct": 3,
+          "explanation": "computed guarda el resultado hasta que cambia una dependencia.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 08 Proyecto integrador 1: un mini runtime de señales y plantillas",
+          "sourceUrl": "https://angular.dev/guide/templates/control-flow"
+        },
+        {
+          "statement": "En una plantilla con error, cargando y datos, ¿qué conviene comprobar primero?",
+          "options": [
+            "El error",
+            "El título",
+            "El vacío",
+            "Los datos"
+          ],
+          "correct": 0,
+          "explanation": "Así un fallo no queda tapado por un indicador de carga eterno.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 08 Proyecto integrador 1: un mini runtime de señales y plantillas",
+          "sourceUrl": "https://angular.dev/guide/templates/control-flow"
+        },
+        {
+          "statement": "¿Qué representa el mini runtime de señales que construye el capítulo?",
+          "options": [
+            "Un reemplazo de Angular para producción",
+            "Una simplificación para razonar",
+            "Una librería oficial",
+            "El código interno de Angular"
+          ],
+          "correct": 1,
+          "explanation": "Ayuda a entender la idea; no reproduce el marco real.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 08 Proyecto integrador 1: un mini runtime de señales y plantillas",
+          "sourceUrl": "https://angular.dev/guide/templates/control-flow"
+        }
+      ]
+    },
+    {
+      "name": "Angular desde cero · Nivel 2 Aplicaciones reales",
+      "questions": [
+        {
+          "statement": "¿Qué distingue un parámetro de ruta de uno de consulta?",
+          "options": [
+            "El de ruta identifica un recurso; el de consulta, el estado de la vista",
+            "El de ruta es opcional; el de consulta, obligatorio",
+            "El de ruta es numérico; el de consulta, texto",
+            "El de ruta es secreto; el de consulta, público"
+          ],
+          "correct": 0,
+          "explanation": "/pedidos/42 frente a ?pagina=3.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 09 Enrutamiento y carga perezosa",
+          "sourceUrl": "https://angular.dev/guide/routing"
+        },
+        {
+          "statement": "¿Dónde va la ruta comodín ** ?",
+          "options": [
+            "Al principio",
+            "Al final",
+            "En cualquier lugar",
+            "Fuera de la tabla de rutas"
+          ],
+          "correct": 1,
+          "explanation": "Gana la primera que coincide y el comodín coincide con todo.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 09 Enrutamiento y carga perezosa",
+          "sourceUrl": "https://angular.dev/guide/routing"
+        },
+        {
+          "statement": "¿Qué se gana guardando la página de una tabla en la URL?",
+          "options": [
+            "La consulta al servidor es más rápida",
+            "El usuario no puede cambiarla",
+            "Atrás, compartir y refrescar conservan el estado",
+            "Se evita validar el valor"
+          ],
+          "correct": 2,
+          "explanation": "La URL se vuelve la fuente del estado de la vista, y por eso se valida al entrar.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 09 Enrutamiento y carga perezosa",
+          "sourceUrl": "https://angular.dev/guide/routing"
+        },
+        {
+          "statement": "Una ruta usa loadComponent, pero otro archivo importa ese componente con import estático. ¿Qué ocurre?",
+          "options": [
+            "Se carga dos veces",
+            "Sigue siendo perezoso",
+            "Angular lanza un error",
+            "Acaba en el paquete inicial"
+          ],
+          "correct": 3,
+          "explanation": "Un import estático basta para que el empaquetador lo incluya.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 09 Enrutamiento y carga perezosa",
+          "sourceUrl": "https://angular.dev/guide/routing"
+        },
+        {
+          "statement": "¿Qué falta en una redirección de la ruta vacía que captura rutas de más?",
+          "options": [
+            "outlet: 'primary'",
+            "data: { root: true }",
+            "pathMatch: 'full'",
+            "canActivate"
+          ],
+          "correct": 2,
+          "explanation": "El prefijo vacío coincide con cualquier URL.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 09 Enrutamiento y carga perezosa",
+          "sourceUrl": "https://angular.dev/guide/routing"
+        },
+        {
+          "statement": "¿Qué devuelve un guard para enviar al usuario a otra ruta?",
+          "options": [
+            "null",
+            "La cadena 'redirect'",
+            "Un código 302",
+            "Un UrlTree"
+          ],
+          "correct": 3,
+          "explanation": "Por ejemplo, el resultado de router.createUrlTree.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 10 Guards, resolvers y por qué el front no es la seguridad",
+          "sourceUrl": "https://angular.dev/guide/routing/route-guards"
+        },
+        {
+          "statement": "¿Por qué ocultar un botón no protege la operación?",
+          "options": [
+            "El usuario controla el cliente y puede llamar a la API",
+            "Angular vuelve a mostrarlo",
+            "Los lectores de pantalla lo ven",
+            "El botón sigue en la caché"
+          ],
+          "correct": 0,
+          "explanation": "El servidor debe validar el permiso en cada solicitud.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 10 Guards, resolvers y por qué el front no es la seguridad",
+          "sourceUrl": "https://angular.dev/guide/routing/route-guards"
+        },
+        {
+          "statement": "¿Cómo se evita un redireccionamiento abierto con returnUrl?",
+          "options": [
+            "Acortando la URL",
+            "Aceptando solo rutas internas",
+            "Cifrando el parámetro",
+            "Usando POST"
+          ],
+          "correct": 1,
+          "explanation": "Si se acepta un destino externo, un atacante puede llevar a la víctima a su sitio.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 10 Guards, resolvers y por qué el front no es la seguridad",
+          "sourceUrl": "https://angular.dev/guide/routing/route-guards"
+        },
+        {
+          "statement": "Un resolver carga una lista grande. ¿Qué nota el usuario?",
+          "options": [
+            "El menú desaparece",
+            "La lista llega incompleta",
+            "La pantalla tarda en aparecer",
+            "La URL no cambia nunca"
+          ],
+          "correct": 2,
+          "explanation": "La navegación espera al resolver; mejor cargar en el componente con estado de carga.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 10 Guards, resolvers y por qué el front no es la seguridad",
+          "sourceUrl": "https://angular.dev/guide/routing/route-guards"
+        },
+        {
+          "statement": "¿Dónde conviene manejar un 401 por sesión expirada?",
+          "options": [
+            "En el resolver de cada ruta",
+            "En un interceptor único",
+            "En cada componente",
+            "En la plantilla"
+          ],
+          "correct": 1,
+          "explanation": "Redirige a ingresar y conserva la ruta, en un solo lugar.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 10 Guards, resolvers y por qué el front no es la seguridad",
+          "sourceUrl": "https://angular.dev/guide/routing/route-guards"
+        },
+        {
+          "statement": "¿Qué devuelve un validador cuando el valor es válido?",
+          "options": [
+            "true",
+            "'ok'",
+            "{}",
+            "null"
+          ],
+          "correct": 3,
+          "explanation": "Si hay problemas devuelve un objeto con los códigos de error.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 11 Formularios reactivos y validación",
+          "sourceUrl": "https://angular.dev/guide/forms/reactive-forms"
+        },
+        {
+          "statement": "¿Cuándo conviene mostrar el error de un campo?",
+          "options": [
+            "Cuando fue tocado o modificado, o al intentar enviar",
+            "Apenas carga el formulario",
+            "Solo después de guardar en el servidor",
+            "Cuando el usuario pide ayuda"
+          ],
+          "correct": 0,
+          "explanation": "Mostrar errores antes de escribir ahuyenta.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 11 Formularios reactivos y validación",
+          "sourceUrl": "https://angular.dev/guide/forms/reactive-forms"
+        },
+        {
+          "statement": "La fecha final debe ser posterior a la inicial. ¿Dónde va esa regla?",
+          "options": [
+            "En un validador de grupo",
+            "En un pipe",
+            "En el validador del primer campo",
+            "En la plantilla"
+          ],
+          "correct": 0,
+          "explanation": "Compara varios campos, así que se aplica al FormGroup.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 11 Formularios reactivos y validación",
+          "sourceUrl": "https://angular.dev/guide/forms/reactive-forms"
+        },
+        {
+          "statement": "Validas «usuario disponible» contra la API. ¿Qué evita respuestas viejas?",
+          "options": [
+            "shareReplay",
+            "mergeMap",
+            "tap",
+            "switchMap"
+          ],
+          "correct": 3,
+          "explanation": "Cancela la consulta anterior; debounceTime reduce además el número de peticiones.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 11 Formularios reactivos y validación",
+          "sourceUrl": "https://angular.dev/guide/forms/reactive-forms"
+        },
+        {
+          "statement": "¿Qué evita el doble envío de un formulario válido?",
+          "options": [
+            "Validar otra vez los campos",
+            "Limpiar el formulario al abrirlo",
+            "Deshabilitar el botón mientras se envía",
+            "Comprobar solo form.valid"
+          ],
+          "correct": 2,
+          "explanation": "El formulario sigue válido durante el envío; hace falta el estado «enviando».",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 11 Formularios reactivos y validación",
+          "sourceUrl": "https://angular.dev/guide/forms/reactive-forms"
+        },
+        {
+          "statement": "¿Por qué un interceptor usa req.clone()?",
+          "options": [
+            "Porque clone la cifra",
+            "Las solicitudes son inmutables",
+            "Para guardarla en caché",
+            "Para enviarla dos veces"
+          ],
+          "correct": 1,
+          "explanation": "Cada interceptor crea una copia modificada y la pasa al siguiente.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 12 HttpClient, interceptores y manejo de errores",
+          "sourceUrl": "https://angular.dev/guide/http/interceptors"
+        },
+        {
+          "statement": "¿Por qué no se reintenta un POST sin más?",
+          "options": [
+            "El navegador lo prohíbe",
+            "POST no admite respuesta",
+            "Puede crear o cobrar dos veces",
+            "Siempre devuelve 4xx"
+          ],
+          "correct": 2,
+          "explanation": "Los reintentos automáticos son seguros en lecturas; en escrituras hace falta idempotencia.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 12 HttpClient, interceptores y manejo de errores",
+          "sourceUrl": "https://angular.dev/guide/http/interceptors"
+        },
+        {
+          "statement": "Un interceptor envía Authorization a una URL firmada de otro host. ¿Qué riesgo hay?",
+          "options": [
+            "Ninguno: el host lo ignora",
+            "Filtrar el token e invalidar la descarga",
+            "Que la descarga sea más lenta",
+            "Que el archivo llegue sin nombre"
+          ],
+          "correct": 1,
+          "explanation": "El token solo debe viajar a tu API.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 12 HttpClient, interceptores y manejo de errores",
+          "sourceUrl": "https://angular.dev/guide/http/interceptors"
+        },
+        {
+          "statement": "¿Qué campo del error del servidor debe usar el front para elegir el mensaje?",
+          "options": [
+            "La traza",
+            "La hora",
+            "El texto del mensaje",
+            "Un código estable"
+          ],
+          "correct": 3,
+          "explanation": "El texto puede cambiar, revelar detalles o estar en otro idioma.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 12 HttpClient, interceptores y manejo de errores",
+          "sourceUrl": "https://angular.dev/guide/http/interceptors"
+        },
+        {
+          "statement": "La plantilla usa dos veces async con el mismo observable de HttpClient. ¿Qué pasa?",
+          "options": [
+            "Se hacen dos peticiones",
+            "Falla la segunda",
+            "Se cancela la primera",
+            "Se hace una y se comparte"
+          ],
+          "correct": 0,
+          "explanation": "Cada suscripción a un observable frío dispara su petición.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 12 HttpClient, interceptores y manejo de errores",
+          "sourceUrl": "https://angular.dev/guide/http/interceptors"
+        },
+        {
+          "statement": "¿Por qué no usar el texto en español como clave de traducción?",
+          "options": [
+            "Ocupa más memoria",
+            "Las claves no admiten tildes",
+            "Al cambiar la redacción se rompe la clave",
+            "El navegador lo traduce solo"
+          ],
+          "correct": 2,
+          "explanation": "Mejor claves estables y jerárquicas.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 13 i18n: es.json, en.json y códigos CODE.<código> con respaldo genérico",
+          "sourceUrl": "https://angular.dev/guide/i18n"
+        },
+        {
+          "statement": "Según la convención del libro, ¿qué clave corresponde al código ENLACE_VENCIDO?",
+          "options": [
+            "ENLACE_VENCIDO.es",
+            "enlace.vencido",
+            "ERROR_ENLACE_VENCIDO",
+            "CODE.ENLACE_VENCIDO"
+          ],
+          "correct": 3,
+          "explanation": "El prefijo CODE agrupa los códigos que envía el back.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 13 i18n: es.json, en.json y códigos CODE.<código> con respaldo genérico",
+          "sourceUrl": "https://angular.dev/guide/i18n"
+        },
+        {
+          "statement": "El back envía un código que el diccionario no tiene. ¿Qué debería ver el usuario?",
+          "options": [
+            "Nada",
+            "Un mensaje genérico con el código como referencia",
+            "La clave cruda",
+            "El mensaje interno del servidor"
+          ],
+          "correct": 1,
+          "explanation": "El respaldo genérico cubre el tiempo hasta que se agrega la clave.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 13 i18n: es.json, en.json y códigos CODE.<código> con respaldo genérico",
+          "sourceUrl": "https://angular.dev/guide/i18n"
+        },
+        {
+          "statement": "¿Por qué evitar 'Mostrando ' + n + ' de ' + total?",
+          "options": [
+            "Cada idioma puede ordenar la frase distinto",
+            "Es más lento que un parámetro",
+            "No funciona con señales",
+            "n podría ser cero"
+          ],
+          "correct": 0,
+          "explanation": "Una sola clave con parámetros deja que el traductor ordene la frase.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 13 i18n: es.json, en.json y códigos CODE.<código> con respaldo genérico",
+          "sourceUrl": "https://angular.dev/guide/i18n"
+        },
+        {
+          "statement": "¿Qué detecta antes de producción que falta una clave en un idioma?",
+          "options": [
+            "El compilador de CSS",
+            "Un interceptor HTTP",
+            "Un guard de rutas",
+            "Una prueba de CI que compara los diccionarios"
+          ],
+          "correct": 3,
+          "explanation": "También puede comparar la lista de códigos publicada por el back.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 13 i18n: es.json, en.json y códigos CODE.<código> con respaldo genérico",
+          "sourceUrl": "https://angular.dev/guide/i18n"
+        },
+        {
+          "statement": "Creas un observable de HttpClient y nadie se suscribe. ¿Qué pasa?",
+          "options": [
+            "No se envía la petición",
+            "Se envía y se descarta la respuesta",
+            "Se envía al cerrar la página",
+            "Lanza un error"
+          ],
+          "correct": 0,
+          "explanation": "Esos observables son perezosos.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 14 RxJS: operadores, suscripciones y fugas",
+          "sourceUrl": "https://rxjs.dev/guide/overview"
+        },
+        {
+          "statement": "¿Cuál de estos flujos puede causar una fuga si no lo cierras?",
+          "options": [
+            "from([1, 2])",
+            "interval(5000)",
+            "Un get de HttpClient ya respondido",
+            "of(1, 2, 3)"
+          ],
+          "correct": 1,
+          "explanation": "interval no completa nunca; los otros terminan solos.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 14 RxJS: operadores, suscripciones y fugas",
+          "sourceUrl": "https://rxjs.dev/guide/overview"
+        },
+        {
+          "statement": "¿Qué operador conviene en un botón Guardar para ignorar clics mientras guarda?",
+          "options": [
+            "map",
+            "mergeMap",
+            "exhaustMap",
+            "switchMap"
+          ],
+          "correct": 2,
+          "explanation": "switchMap cancelaría el guardado en curso; exhaustMap ignora los nuevos hasta terminar.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 14 RxJS: operadores, suscripciones y fugas",
+          "sourceUrl": "https://rxjs.dev/guide/overview"
+        },
+        {
+          "statement": "¿Para qué sirve takeUntilDestroyed()?",
+          "options": [
+            "Reinicia el flujo tras un error",
+            "Destruye el componente al terminar el flujo",
+            "Cierra la suscripción al destruirse el componente",
+            "Limita el flujo a un valor"
+          ],
+          "correct": 2,
+          "explanation": "Evita que queden intervalos o eventos vivos.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 14 RxJS: operadores, suscripciones y fugas",
+          "sourceUrl": "https://rxjs.dev/guide/overview"
+        },
+        {
+          "statement": "¿Qué problema tiene un subscribe dentro de otro subscribe?",
+          "options": [
+            "Se pierde el control de la cancelación",
+            "Solo se ejecuta el primero",
+            "No compila",
+            "Duplica los valores siempre"
+          ],
+          "correct": 0,
+          "explanation": "Los operadores de aplanado como switchMap o concatMap lo resuelven.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 14 RxJS: operadores, suscripciones y fugas",
+          "sourceUrl": "https://rxjs.dev/guide/overview"
+        },
+        {
+          "statement": "¿Qué significa que el estado sea inmutable?",
+          "options": [
+            "Se guarda en el servidor",
+            "Cada cambio crea un objeto nuevo",
+            "Nunca puede cambiar",
+            "Solo cambia al recargar"
+          ],
+          "correct": 1,
+          "explanation": "El objeto anterior queda intacto y los cambios se detectan por referencia.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 15 Gestión de estado con señales y stores",
+          "sourceUrl": "https://angular.dev/guide/signals"
+        },
+        {
+          "statement": "¿Para qué se memoiza un selector?",
+          "options": [
+            "Para guardar el estado en disco",
+            "Para ordenar las acciones",
+            "Para impedir que lo modifiquen",
+            "Para no recalcular si su entrada no cambió"
+          ],
+          "correct": 3,
+          "explanation": "Devuelve el resultado anterior mientras el estado del que depende sea el mismo.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 15 Gestión de estado con señales y stores",
+          "sourceUrl": "https://angular.dev/guide/signals"
+        },
+        {
+          "statement": "Una pantalla de configuración tiene diez campos. ¿Qué suele bastar?",
+          "options": [
+            "Un servicio con señales y un formulario reactivo",
+            "NgRx con efectos y entidades",
+            "Un store global por campo",
+            "Variables globales"
+          ],
+          "correct": 0,
+          "explanation": "NgRx se justifica por complejidad compartida, no por cantidad de campos.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 15 Gestión de estado con señales y stores",
+          "sourceUrl": "https://angular.dev/guide/signals"
+        },
+        {
+          "statement": "¿Qué debe guardar el store de una tabla con 50.000 pedidos?",
+          "options": [
+            "Todos los pedidos",
+            "La página actual y la consulta",
+            "Una copia por cada filtro",
+            "Solo el primer pedido"
+          ],
+          "correct": 1,
+          "explanation": "Lo demás vive en el servidor, que pagina y filtra.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 15 Gestión de estado con señales y stores",
+          "sourceUrl": "https://angular.dev/guide/signals"
+        },
+        {
+          "statement": "¿Qué pasa si el mismo dato vive en dos stores?",
+          "options": [
+            "Se cargan más rápido",
+            "Angular los fusiona",
+            "Gana siempre el último creado",
+            "Tarde o temprano se desincroniza"
+          ],
+          "correct": 3,
+          "explanation": "Debe haber una sola fuente de verdad.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 15 Gestión de estado con señales y stores",
+          "sourceUrl": "https://angular.dev/guide/signals"
+        },
+        {
+          "statement": "Además de los elementos de la página, ¿qué necesita el front para calcular cuántas páginas hay?",
+          "options": [
+            "El tamaño en bytes",
+            "La versión de la API",
+            "El total que cumple el filtro",
+            "El id del último usuario"
+          ],
+          "correct": 2,
+          "explanation": "Con total y tamaño se calcula el número de páginas.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 16 Proyecto integrador 2: tabla con paginación del lado del servidor"
+        },
+        {
+          "statement": "¿Por qué no filtrar en el cliente una tabla paginada por el servidor?",
+          "options": [
+            "Es menos seguro",
+            "JavaScript no sabe filtrar",
+            "El filtro cambiaría la URL",
+            "El cliente solo tiene una página"
+          ],
+          "correct": 3,
+          "explanation": "Daría resultados incompletos.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 16 Proyecto integrador 2: tabla con paginación del lado del servidor"
+        },
+        {
+          "statement": "El usuario está en la página 40 y aplica un filtro con 11 resultados. ¿Qué haces?",
+          "options": [
+            "Mantener la 40 y mostrar vacío",
+            "Volver a la primera página y pedir de nuevo",
+            "Quitar el filtro",
+            "Pedir todas las páginas"
+          ],
+          "correct": 1,
+          "explanation": "Al cambiar el filtro, la página anterior puede no existir.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 16 Proyecto integrador 2: tabla con paginación del lado del servidor"
+        },
+        {
+          "statement": "La URL trae tamano=100000. ¿Quién debe impedir que se sirva todo?",
+          "options": [
+            "El servidor, con un tamaño máximo",
+            "El componente, ocultando filas",
+            "El navegador",
+            "La hoja de estilos"
+          ],
+          "correct": 0,
+          "explanation": "El límite del cliente se puede saltar.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 16 Proyecto integrador 2: tabla con paginación del lado del servidor"
+        },
+        {
+          "statement": "¿Por qué el campo de orden debe salir de una lista blanca en el servidor?",
+          "options": [
+            "Permite ordenar en el cliente",
+            "Hace que el orden sea estable",
+            "Evita inyección y consultas lentas",
+            "Reduce el tamaño del JSON"
+          ],
+          "correct": 2,
+          "explanation": "Un nombre de columna arbitrario no debe llegar a la consulta.",
+          "difficulty": 3,
+          "source": "Angular desde cero · Cap. 16 Proyecto integrador 2: tabla con paginación del lado del servidor"
+        }
+      ]
+    },
+    {
+      "name": "Angular desde cero · Nivel 3 Profundización",
+      "questions": [
+        {
+          "statement": "¿Quién debe generar la URL firmada de una descarga?",
+          "options": [
+            "El front, con la clave de la app",
+            "El back, tras comprobar identidad y permiso",
+            "El usuario",
+            "El navegador"
+          ],
+          "correct": 1,
+          "explanation": "La firma y la caducidad no pueden depender del cliente.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 17 Descarga de archivos por URL firmada",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html"
+        },
+        {
+          "statement": "¿Por qué pedir un enlace firmado nuevo en cada clic?",
+          "options": [
+            "Porque el navegador lo borra",
+            "Porque el archivo cambia de nombre",
+            "Porque así pesa menos",
+            "Porque vence"
+          ],
+          "correct": 3,
+          "explanation": "Guardarlo lleva a errores y a reutilización indebida.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 17 Descarga de archivos por URL firmada",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html"
+        },
+        {
+          "statement": "Un usuario sin permiso llama directamente a la API de descarga. ¿Qué debe responder?",
+          "options": [
+            "403 con un código",
+            "500",
+            "200 con un enlace vencido",
+            "302 al inicio"
+          ],
+          "correct": 0,
+          "explanation": "El back revalida siempre; el front traduce el código.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 17 Descarga de archivos por URL firmada",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html"
+        },
+        {
+          "statement": "¿Qué se comprueba antes de abrir la URL recibida?",
+          "options": [
+            "Que sea corta",
+            "Que termine en .pdf",
+            "Protocolo y host permitidos",
+            "Que no tenga parámetros"
+          ],
+          "correct": 2,
+          "explanation": "Evita abrir un javascript: o un host ajeno.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 17 Descarga de archivos por URL firmada",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html"
+        },
+        {
+          "statement": "Un reporte tarda un minuto en generarse. ¿Qué flujo conviene?",
+          "options": [
+            "Mostrar un enlace fijo",
+            "Pedirlo, recibir un id y consultar su estado",
+            "Dejar la petición abierta sin límite",
+            "Generarlo en el navegador"
+          ],
+          "correct": 1,
+          "explanation": "La consulta debe ser acotada y cancelable; al estar listo, se pide el enlace.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 17 Descarga de archivos por URL firmada",
+          "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html"
+        },
+        {
+          "statement": "En Nx, ¿qué es un proyecto?",
+          "options": [
+            "Un repositorio completo",
+            "Un componente",
+            "Una app o librería con su configuración",
+            "Una rama de Git"
+          ],
+          "correct": 2,
+          "explanation": "Los proyectos y sus dependencias forman el grafo.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 18 Monorepo Nx: apps, libs, límites y caché",
+          "sourceUrl": "https://nx.dev/features/enforce-module-boundaries"
+        },
+        {
+          "statement": "¿Para qué se etiquetan los proyectos en Nx?",
+          "options": [
+            "Para traducirlos",
+            "Para ordenarlos en el editor",
+            "Para versionar las apps",
+            "Para reglas de quién puede depender de quién"
+          ],
+          "correct": 3,
+          "explanation": "La regla enforce-module-boundaries lee esas etiquetas.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 18 Monorepo Nx: apps, libs, límites y caché",
+          "sourceUrl": "https://nx.dev/features/enforce-module-boundaries"
+        },
+        {
+          "statement": "Cambia la librería util. ¿Qué incluye affected?",
+          "options": [
+            "util y todo lo que depende de ella, directa o indirectamente",
+            "Solo util",
+            "Solo lo que util importa",
+            "Todas las apps siempre"
+          ],
+          "correct": 0,
+          "explanation": "Se recorre el grafo hacia los que la usan.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 18 Monorepo Nx: apps, libs, límites y caché",
+          "sourceUrl": "https://nx.dev/features/enforce-module-boundaries"
+        },
+        {
+          "statement": "La caché de Nx devuelve un build viejo tras cambiar una variable de entorno. ¿Por qué?",
+          "options": [
+            "La variable no estaba declarada como entrada",
+            "La variable era demasiado larga",
+            "La caché caduca cada hora",
+            "Nx ignora los builds"
+          ],
+          "correct": 0,
+          "explanation": "La clave de la caché solo considera las entradas declaradas.",
+          "difficulty": 3,
+          "source": "Angular desde cero · Cap. 18 Monorepo Nx: apps, libs, límites y caché",
+          "sourceUrl": "https://nx.dev/features/enforce-module-boundaries"
+        },
+        {
+          "statement": "¿Qué problema trae importar otra librería por ruta relativa?",
+          "options": [
+            "Impide usar TypeScript",
+            "Salta su punto de entrada público",
+            "Aumenta el tamaño del archivo",
+            "Duplica las pruebas"
+          ],
+          "correct": 1,
+          "explanation": "Se acopla a detalles internos y se evaden los límites.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 18 Monorepo Nx: apps, libs, límites y caché",
+          "sourceUrl": "https://nx.dev/features/enforce-module-boundaries"
+        },
+        {
+          "statement": "¿Qué provoca que se revise un componente OnPush?",
+          "options": [
+            "Abrir el inspector",
+            "Cambiar una variable global",
+            "Una entrada con referencia nueva",
+            "Mutar un objeto de su entrada"
+          ],
+          "correct": 2,
+          "explanation": "También un evento propio, una señal leída que cambia o una marca manual.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 19 Rendimiento: detección de cambios, OnPush y carga perezosa",
+          "sourceUrl": "https://angular.dev/best-practices/skipping-subtrees"
+        },
+        {
+          "statement": "Con OnPush haces pedido.estado = 'PAGADO' y la fila no cambia. ¿Cómo lo corriges?",
+          "options": [
+            "Usando un setTimeout",
+            "Llamando a la función dos veces",
+            "Quitando track",
+            "Reemplazando el objeto por uno nuevo"
+          ],
+          "correct": 3,
+          "explanation": "La referencia no cambió, así que el componente no se revisa.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 19 Rendimiento: detección de cambios, OnPush y carga perezosa",
+          "sourceUrl": "https://angular.dev/best-practices/skipping-subtrees"
+        },
+        {
+          "statement": "¿Qué ayuda a reducir el paquete inicial?",
+          "options": [
+            "track en las listas",
+            "OnPush en todos los componentes",
+            "Carga perezosa por rutas y @defer",
+            "Más señales"
+          ],
+          "correct": 2,
+          "explanation": "OnPush y track reducen trabajo al pintar, no lo que se descarga.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 19 Rendimiento: detección de cambios, OnPush y carga perezosa",
+          "sourceUrl": "https://angular.dev/best-practices/skipping-subtrees"
+        },
+        {
+          "statement": "Una pantalla tarda 4 s en ser interactiva. ¿Qué haces primero?",
+          "options": [
+            "Reescribirla",
+            "Medir dónde se va el tiempo",
+            "Agregar caché",
+            "Activar OnPush en todo"
+          ],
+          "correct": 1,
+          "explanation": "Sin perfil se optimiza a ciegas; luego se ataca el mayor costo y se vuelve a medir.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 19 Rendimiento: detección de cambios, OnPush y carga perezosa",
+          "sourceUrl": "https://angular.dev/best-practices/skipping-subtrees"
+        },
+        {
+          "statement": "¿Resuelve OnPush una lista de 50.000 filas?",
+          "options": [
+            "Solo en producción",
+            "Sí, si usa señales",
+            "Sí, siempre",
+            "No: hay que paginar"
+          ],
+          "correct": 3,
+          "explanation": "El costo está en traer y pintar tantas filas.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 19 Rendimiento: detección de cambios, OnPush y carga perezosa",
+          "sourceUrl": "https://angular.dev/best-practices/skipping-subtrees"
+        },
+        {
+          "statement": "¿Qué contraste mínimo pide el nivel AA para texto normal?",
+          "options": [
+            "4,5:1",
+            "3:1",
+            "7:1",
+            "2:1"
+          ],
+          "correct": 0,
+          "explanation": "3:1 vale para texto grande y 7:1 es el nivel AAA.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 20 Accesibilidad, estilos y sistema de diseño",
+          "sourceUrl": "https://www.w3.org/WAI/WCAG22/quickref/"
+        },
+        {
+          "statement": "¿Qué te falta programar con <div role=\"button\"> que <button> ya trae?",
+          "options": [
+            "Foco y teclado",
+            "El evento click",
+            "El color",
+            "El texto"
+          ],
+          "correct": 0,
+          "explanation": "El rol solo cambia cómo se anuncia.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 20 Accesibilidad, estilos y sistema de diseño",
+          "sourceUrl": "https://www.w3.org/WAI/WCAG22/quickref/"
+        },
+        {
+          "statement": "¿Cómo anuncias a un lector de pantalla que cambió la página de una tabla?",
+          "options": [
+            "Cambiando el color de la fila",
+            "Con un alert()",
+            "Recargando la página",
+            "Con una región aria-live=\"polite\""
+          ],
+          "correct": 3,
+          "explanation": "Recibe un texto como «Mostrando 26 a 50 de 1000».",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 20 Accesibilidad, estilos y sistema de diseño",
+          "sourceUrl": "https://www.w3.org/WAI/WCAG22/quickref/"
+        },
+        {
+          "statement": "¿Por qué no basta un error solo en rojo?",
+          "options": [
+            "El navegador lo ignora",
+            "No se traduce",
+            "Hay quien no percibe el color",
+            "El rojo no cumple AA nunca"
+          ],
+          "correct": 2,
+          "explanation": "Agrega texto y un anuncio, por ejemplo role=\"alert\".",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 20 Accesibilidad, estilos y sistema de diseño",
+          "sourceUrl": "https://www.w3.org/WAI/WCAG22/quickref/"
+        },
+        {
+          "statement": "¿Cómo se garantiza el contraste de un tema claro y uno oscuro?",
+          "options": [
+            "Con una captura al publicar",
+            "Con una prueba que lo calcula por cada par de tokens",
+            "Con la opinión del diseñador",
+            "Usando solo blanco y negro"
+          ],
+          "correct": 1,
+          "explanation": "El contraste se calcula, no se opina.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 20 Accesibilidad, estilos y sistema de diseño",
+          "sourceUrl": "https://www.w3.org/WAI/WCAG22/quickref/"
+        },
+        {
+          "statement": "¿Qué hace la interpolación con una etiqueta <script> guardada por un usuario?",
+          "options": [
+            "La envía al servidor",
+            "La ejecuta",
+            "La borra de la base",
+            "La muestra como texto"
+          ],
+          "correct": 3,
+          "explanation": "Angular escapa lo que interpola.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 21 Seguridad del front: XSS, sanitización, tokens y CSP",
+          "sourceUrl": "https://angular.dev/best-practices/security"
+        },
+        {
+          "statement": "¿Por qué no guardar el token de sesión en localStorage?",
+          "options": [
+            "Cualquier script de la página puede leerlo",
+            "Tiene un límite de 100 bytes",
+            "Se borra al cerrar la pestaña",
+            "No funciona con HTTPS"
+          ],
+          "correct": 0,
+          "explanation": "Un solo XSS expondría la sesión; una cookie HttpOnly no es legible por JavaScript.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 21 Seguridad del front: XSS, sanitización, tokens y CSP",
+          "sourceUrl": "https://angular.dev/best-practices/security"
+        },
+        {
+          "statement": "¿Qué permite 'unsafe-inline' en script-src?",
+          "options": [
+            "Peticiones a otra API",
+            "Solo estilos en línea",
+            "Los scripts incrustados que inyecta un XSS",
+            "Imágenes de otros dominios"
+          ],
+          "correct": 2,
+          "explanation": "Anula buena parte de la protección de la CSP.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 21 Seguridad del front: XSS, sanitización, tokens y CSP",
+          "sourceUrl": "https://angular.dev/best-practices/security"
+        },
+        {
+          "statement": "Usas cookie de sesión. ¿Contra qué ataque necesitas además SameSite y un token?",
+          "options": [
+            "Suplantación de DNS",
+            "CSRF",
+            "Inyección SQL",
+            "Fuerza bruta"
+          ],
+          "correct": 1,
+          "explanation": "El navegador envía la cookie sola, también en peticiones provocadas por otro sitio.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 21 Seguridad del front: XSS, sanitización, tokens y CSP",
+          "sourceUrl": "https://angular.dev/best-practices/security"
+        },
+        {
+          "statement": "¿Es seguro poner una clave secreta en environment.ts?",
+          "options": [
+            "Sí, en la versión de producción",
+            "No: se publica con el paquete",
+            "Sí, porque se minifica",
+            "Sí, si el repositorio es privado"
+          ],
+          "correct": 1,
+          "explanation": "Todo lo que llega al navegador es público.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 21 Seguridad del front: XSS, sanitización, tokens y CSP",
+          "sourceUrl": "https://angular.dev/best-practices/security"
+        },
+        {
+          "statement": "¿Qué ventaja tiene buscar por rol y nombre en una prueba?",
+          "options": [
+            "Se parece al uso real y resiste cambios de estilo",
+            "Hace innecesarias las pruebas e2e",
+            "Es la única forma que funciona",
+            "Evita renderizar el componente"
+          ],
+          "correct": 0,
+          "explanation": "Además delata elementos sin nombre accesible.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 22 Pruebas: Jest, Testing Library y Playwright",
+          "sourceUrl": "https://testing-library.com/docs/queries/about"
+        },
+        {
+          "statement": "¿Cómo sustituyes un servicio en una prueba de componente?",
+          "options": [
+            "Editando el servicio real",
+            "Borrando el import",
+            "Con un proveedor de prueba para el mismo token",
+            "Con una variable de entorno"
+          ],
+          "correct": 2,
+          "explanation": "El inyector entrega el doble en lugar del real.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 22 Pruebas: Jest, Testing Library y Playwright",
+          "sourceUrl": "https://testing-library.com/docs/queries/about"
+        },
+        {
+          "statement": "¿Qué merece una prueba e2e?",
+          "options": [
+            "Los estilos de cada botón",
+            "Cada función auxiliar",
+            "Cada combinación de validación",
+            "Los flujos críticos de punta a punta"
+          ],
+          "correct": 3,
+          "explanation": "La lógica fina va en unitarias y de componente.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 22 Pruebas: Jest, Testing Library y Playwright",
+          "sourceUrl": "https://testing-library.com/docs/queries/about"
+        },
+        {
+          "statement": "¿Con qué reemplazas un sleep(3000) en una prueba?",
+          "options": [
+            "Con un comentario",
+            "Con un sleep más largo",
+            "Con un reintento de toda la suite",
+            "Con una espera automática de la condición"
+          ],
+          "correct": 3,
+          "explanation": "Las esperas fijas son lentas y frágiles.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 22 Pruebas: Jest, Testing Library y Playwright",
+          "sourceUrl": "https://testing-library.com/docs/queries/about"
+        },
+        {
+          "statement": "Probaste solo el camino feliz de una descarga. ¿Qué falta con seguridad?",
+          "options": [
+            "La versión de Node",
+            "El color del botón",
+            "Los errores, como 403 y 500",
+            "Otra prueba igual"
+          ],
+          "correct": 2,
+          "explanation": "También el doble clic y el host permitido.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 22 Pruebas: Jest, Testing Library y Playwright",
+          "sourceUrl": "https://testing-library.com/docs/queries/about"
+        },
+        {
+          "statement": "¿Por qué un archivo con hash en el nombre puede cachearse un año?",
+          "options": [
+            "Si cambia el contenido, cambia el nombre",
+            "Porque está comprimido",
+            "Porque nunca se modifica el proyecto",
+            "Porque el navegador lo revisa cada día"
+          ],
+          "correct": 0,
+          "explanation": "Un contenido nuevo tiene otra URL.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 23 Builds, despliegue estático y actualización de versiones de Angular",
+          "sourceUrl": "https://angular.dev/tools/cli/deployment"
+        },
+        {
+          "statement": "Tras desplegar, algunos usuarios ven pantalla en blanco y 404 de archivos con hash. ¿Qué se cacheó de más?",
+          "options": [
+            "Las imágenes",
+            "index.html",
+            "El favicon",
+            "La respuesta de la API"
+          ],
+          "correct": 1,
+          "explanation": "Su copia vieja apunta a archivos que ya no existen; debe ir con no-cache.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 23 Builds, despliegue estático y actualización de versiones de Angular",
+          "sourceUrl": "https://angular.dev/tools/cli/deployment"
+        },
+        {
+          "statement": "¿Cómo se actualiza Angular de la 19 a la 22?",
+          "options": [
+            "Cambiando solo TypeScript",
+            "Una versión mayor a la vez, con pruebas",
+            "Directo a la 22",
+            "Borrando node_modules"
+          ],
+          "correct": 1,
+          "explanation": "Las migraciones de cada mayor asumen el paso anterior.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 23 Builds, despliegue estático y actualización de versiones de Angular",
+          "sourceUrl": "https://angular.dev/tools/cli/deployment"
+        },
+        {
+          "statement": "¿Cómo se promueve el mismo artefacto de QA a producción?",
+          "options": [
+            "Compilando otra vez con otro environment",
+            "Editando el JavaScript generado",
+            "Con una rama por ambiente",
+            "Leyendo la configuración al arrancar"
+          ],
+          "correct": 3,
+          "explanation": "Cada ambiente publica su config.json junto al mismo build.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 23 Builds, despliegue estático y actualización de versiones de Angular",
+          "sourceUrl": "https://angular.dev/tools/cli/deployment"
+        },
+        {
+          "statement": "¿Qué riesgo tiene quedarse en una versión sin soporte?",
+          "options": [
+            "Deja de compilar",
+            "El navegador la bloquea",
+            "No recibe parches de seguridad",
+            "Pierde las traducciones"
+          ],
+          "correct": 2,
+          "explanation": "Cuando aparece una vulnerabilidad, no hay arreglo oficial.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 23 Builds, despliegue estático y actualización de versiones de Angular",
+          "sourceUrl": "https://angular.dev/tools/cli/deployment"
+        },
+        {
+          "statement": "En el revisor del libro, ¿qué diferencia hay entre una regla error y una warn?",
+          "options": [
+            "error bloquea el PR; warn solo comenta",
+            "Ninguna",
+            "error se ignora; warn bloquea",
+            "error es de estilo; warn, de seguridad"
+          ],
+          "correct": 0,
+          "explanation": "Se bloquea solo lo que de verdad debe impedir la fusión.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 24 Proyecto profesional: revisor de pull requests del portal"
+        },
+        {
+          "statement": "¿Por qué revisar solo los archivos cambiados en el PR?",
+          "options": [
+            "Es rápido y no carga deuda antigua",
+            "Los demás no tienen errores",
+            "Para ocultar problemas",
+            "Git no permite otra cosa"
+          ],
+          "correct": 0,
+          "explanation": "Aplicarlo a todo de golpe produce cientos de avisos que nadie atiende.",
+          "difficulty": 1,
+          "source": "Angular desde cero · Cap. 24 Proyecto profesional: revisor de pull requests del portal"
+        },
+        {
+          "statement": "Una regla automática da muchos falsos positivos. ¿Qué haces?",
+          "options": [
+            "Subirla a error",
+            "Desactivar el revisor completo",
+            "Ignorar sus avisos",
+            "Afinarla o retirarla"
+          ],
+          "correct": 3,
+          "explanation": "Si el equipo se acostumbra a ignorarla, deja de servir.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 24 Proyecto profesional: revisor de pull requests del portal"
+        },
+        {
+          "statement": "¿Qué debe acompañar a una excepción como «// permitido:»?",
+          "options": [
+            "Una fecha en otro archivo",
+            "Un motivo que se pueda revisar",
+            "La firma del compilador",
+            "Nada"
+          ],
+          "correct": 1,
+          "explanation": "Sin razón escrita nadie sabe si sigue siendo válida.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 24 Proyecto profesional: revisor de pull requests del portal"
+        },
+        {
+          "statement": "Un incidente de producción se convierte en regla del revisor. ¿Qué necesita la regla?",
+          "options": [
+            "Solo un nombre corto",
+            "Aprobación del proveedor",
+            "Ejemplo bueno y malo, prueba y dueño",
+            "Aplicarse a todo el código antiguo"
+          ],
+          "correct": 2,
+          "explanation": "Las reglas sin dueño ni prueba acaban desactivadas.",
+          "difficulty": 2,
+          "source": "Angular desde cero · Cap. 24 Proyecto profesional: revisor de pull requests del portal"
+        }
+      ]
+    }
+  ]
+}

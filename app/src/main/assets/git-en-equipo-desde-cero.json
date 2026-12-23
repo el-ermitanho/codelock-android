@@ -1,0 +1,1622 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Git en equipo desde cero · Nivel 1 Fundamentos",
+      "questions": [
+        {
+          "statement": "¿Qué guarda un blob en Git?",
+          "options": [
+            "El contenido de un archivo, sin su nombre",
+            "La lista de archivos de una carpeta",
+            "La diferencia entre dos versiones",
+            "El nombre y la ruta de un archivo"
+          ],
+          "correct": 0,
+          "explanation": "El nombre vive en el árbol; el blob es solo contenido.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 01 Qué guarda Git: objetos e instantáneas",
+          "sourceUrl": "https://git-scm.com/book/es/v2/Los-entresijos-internos-de-Git-Los-objetos-Git"
+        },
+        {
+          "statement": "Dos archivos idénticos están en carpetas distintas. ¿Cuántos blobs guarda Git?",
+          "options": [
+            "Uno por cada rama",
+            "Dos",
+            "Uno",
+            "Ninguno hasta hacer push"
+          ],
+          "correct": 2,
+          "explanation": "El mismo contenido produce el mismo id, así que comparten blob.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 01 Qué guarda Git: objetos e instantáneas",
+          "sourceUrl": "https://git-scm.com/book/es/v2/Los-entresijos-internos-de-Git-Los-objetos-Git"
+        },
+        {
+          "statement": "¿Por qué cambiar un commit antiguo cambia el id de todos sus descendientes?",
+          "options": [
+            "Porque se vuelve a comprimir el repositorio",
+            "Porque Git renumera los commits por fecha",
+            "Porque el remoto asigna ids nuevos",
+            "Porque el id del padre forma parte del hash de cada commit"
+          ],
+          "correct": 3,
+          "explanation": "Cada commit incluye a su padre en el hash: el cambio se propaga en cascada.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 01 Qué guarda Git: objetos e instantáneas"
+        },
+        {
+          "statement": "¿Cómo trata Git un archivo renombrado?",
+          "options": [
+            "Lo rechaza hasta que uses un comando aparte",
+            "Lo detecta al comparar instantáneas por parecido de contenido",
+            "Duplica siempre su contenido con otro id",
+            "Guarda un registro especial de renombrado"
+          ],
+          "correct": 1,
+          "explanation": "Git no registra renombrados; los deduce al comparar.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 01 Qué guarda Git: objetos e instantáneas"
+        },
+        {
+          "statement": "¿Qué garantiza el hash de un commit?",
+          "options": [
+            "Que las pruebas pasaron",
+            "Que nadie más puede leerlo",
+            "La identidad de quien lo escribió",
+            "La integridad de su contenido"
+          ],
+          "correct": 3,
+          "explanation": "Para autenticar al autor existen las firmas; el hash solo asegura integridad.",
+          "difficulty": 3,
+          "source": "Git en equipo desde cero · Cap. 01 Qué guarda Git: objetos e instantáneas"
+        },
+        {
+          "statement": "¿Qué es realmente una rama?",
+          "options": [
+            "Un archivo comprimido con la historia",
+            "Una copia de todos los archivos",
+            "Un puntero al id de un commit",
+            "Una carpeta dentro del proyecto"
+          ],
+          "correct": 2,
+          "explanation": "Por eso crear una rama es casi gratis, sin importar el tamaño del repositorio.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 02 Commits, ramas y HEAD",
+          "sourceUrl": "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-%c2%bfQu%c3%a9-es-una-rama%3f"
+        },
+        {
+          "statement": "Haces un commit estando en una rama. ¿Qué pasa con el puntero de esa rama?",
+          "options": [
+            "Avanza al commit nuevo",
+            "Se mueve a la rama principal",
+            "Se queda en el commit anterior",
+            "Se borra hasta hacer push"
+          ],
+          "correct": 0,
+          "explanation": "El commit nuevo tiene como padre la punta anterior y la rama avanza.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 02 Commits, ramas y HEAD"
+        },
+        {
+          "statement": "¿Cuántos padres tiene el primer commit de un repositorio?",
+          "options": [
+            "Dos",
+            "Cero",
+            "Uno",
+            "Depende de la rama"
+          ],
+          "correct": 1,
+          "explanation": "El inicial no tiene padre; uno normal tiene uno y uno de merge, dos o más.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 02 Commits, ramas y HEAD"
+        },
+        {
+          "statement": "Estás en HEAD separado y tienes dos commits nuevos. ¿Cómo evitas perderlos?",
+          "options": [
+            "Borrando el índice con git restore",
+            "Creando una rama ahí mismo con git switch -c",
+            "Cambiando de rama cuanto antes",
+            "Ejecutando git fetch"
+          ],
+          "correct": 1,
+          "explanation": "La rama nueva los vuelve alcanzables.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 02 Commits, ramas y HEAD",
+          "sourceUrl": "https://git-scm.com/docs/git-switch"
+        },
+        {
+          "statement": "Borras una rama. ¿Qué se borra en ese momento?",
+          "options": [
+            "Todos sus commits",
+            "Los archivos del disco",
+            "Solo el puntero de la rama",
+            "El historial del remoto"
+          ],
+          "correct": 2,
+          "explanation": "Los commits siguen mientras otro puntero los alcance, y un tiempo por el reflog.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 02 Commits, ramas y HEAD"
+        },
+        {
+          "statement": "¿Para qué sirve el índice (staging area)?",
+          "options": [
+            "Para armar el próximo commit con lo que eliges",
+            "Para listar las ramas remotas",
+            "Para guardar copias de seguridad",
+            "Para acelerar las búsquedas de texto"
+          ],
+          "correct": 0,
+          "explanation": "Hace que un commit sea una decisión y no un volcado de todo lo editado.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 03 El índice y el flujo diario"
+        },
+        {
+          "statement": "¿Qué comando muestra lo que entrará en el próximo commit?",
+          "options": [
+            "git fetch",
+            "git diff",
+            "git log -1",
+            "git diff --staged"
+          ],
+          "correct": 3,
+          "explanation": "git diff a secas muestra lo que aún no está preparado.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 03 El índice y el flujo diario",
+          "sourceUrl": "https://git-scm.com/docs/git-diff"
+        },
+        {
+          "statement": "¿Qué hace git restore --staged archivo?",
+          "options": [
+            "Borra el archivo del repositorio",
+            "Lo confirma en un commit",
+            "Descarta tu edición del archivo",
+            "Lo saca del índice y conserva tu edición"
+          ],
+          "correct": 3,
+          "explanation": "Es seguro. Sin --staged, en cambio, descarta la edición.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 03 El índice y el flujo diario",
+          "sourceUrl": "https://git-scm.com/docs/git-restore"
+        },
+        {
+          "statement": "Editas un archivo, haces git add y lo editas otra vez. Si confirmas ahora, ¿qué contiene el commit?",
+          "options": [
+            "Las dos versiones",
+            "La versión que había al hacer git add",
+            "Ningún cambio del archivo",
+            "La última versión editada"
+          ],
+          "correct": 1,
+          "explanation": "git add captura el archivo en ese momento; lo posterior queda sin preparar.",
+          "difficulty": 3,
+          "source": "Git en equipo desde cero · Cap. 03 El índice y el flujo diario",
+          "sourceUrl": "https://git-scm.com/docs/git-add"
+        },
+        {
+          "statement": "¿Por qué git restore archivo es peligroso?",
+          "options": [
+            "Porque reescribe la historia publicada",
+            "Porque empuja cambios sin avisar",
+            "Porque descarta cambios que nunca se guardaron en Git",
+            "Porque borra la rama actual"
+          ],
+          "correct": 2,
+          "explanation": "Una edición que no se preparó ni confirmó no se puede recuperar.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 03 El índice y el flujo diario",
+          "sourceUrl": "https://git-scm.com/docs/git-restore"
+        },
+        {
+          "statement": "¿Cuál es la señal de que un commit está bien partido?",
+          "options": [
+            "Su motivo cabe en una frase sin la palabra «y»",
+            "Tiene más de cien líneas",
+            "Toca al menos cinco archivos",
+            "Se hizo al final del día"
+          ],
+          "correct": 0,
+          "explanation": "Un commit pequeño tiene un solo motivo.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 04 Commits pequeños y mensajes útiles"
+        },
+        {
+          "statement": "¿Qué debe explicar el cuerpo del mensaje de un commit?",
+          "options": [
+            "Por qué hacía falta el cambio",
+            "Qué editor se usó",
+            "Quién lo va a revisar",
+            "Cuántas horas tomó"
+          ],
+          "correct": 0,
+          "explanation": "La primera línea dice qué hace; el cuerpo, por qué.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 04 Commits pequeños y mensajes útiles"
+        },
+        {
+          "statement": "Renombras una función y actualizas todas sus llamadas en varios archivos. ¿Cómo lo confirmas?",
+          "options": [
+            "En una rama por archivo",
+            "En un solo commit, porque los cambios solo funcionan juntos",
+            "En un commit por archivo, siempre",
+            "Sin commit, directo al remoto"
+          ],
+          "correct": 1,
+          "explanation": "El criterio es que cada commit deje el proyecto funcionando.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 04 Commits pequeños y mensajes útiles"
+        },
+        {
+          "statement": "¿Por qué conviene separar el cambio de formato del cambio de lógica?",
+          "options": [
+            "Porque Git no admite ambos en un commit",
+            "Porque el formato no se puede revertir",
+            "Porque así pesa menos el repositorio",
+            "Porque mezclados no se distingue qué importa al revisar"
+          ],
+          "correct": 3,
+          "explanation": "Además, separados se pueden revertir por su cuenta.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 04 Commits pequeños y mensajes útiles"
+        },
+        {
+          "statement": "¿Hasta cuándo es seguro usar git commit --amend?",
+          "options": [
+            "Hasta que alguien abra un PR",
+            "Durante las primeras 24 horas",
+            "Mientras no hayas publicado el commit",
+            "Siempre, porque conserva el id"
+          ],
+          "correct": 2,
+          "explanation": "Amend fabrica un commit nuevo: sobre algo publicado, reescribe historia.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 04 Commits pequeños y mensajes útiles",
+          "sourceUrl": "https://git-scm.com/docs/git-commit"
+        },
+        {
+          "statement": "¿Qué NO toca git fetch?",
+          "options": [
+            "Las ramas origin/*",
+            "El registro de lo que hay en el remoto",
+            "Los objetos descargados",
+            "Tus ramas locales y tus archivos"
+          ],
+          "correct": 3,
+          "explanation": "Por eso es seguro: descarga y actualiza origin/*, nada más.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 05 Remotos: fetch frente a pull y ramas sin upstream",
+          "sourceUrl": "https://git-scm.com/docs/git-fetch"
+        },
+        {
+          "statement": "¿A qué dos pasos equivale git pull?",
+          "options": [
+            "clone y checkout",
+            "add y commit",
+            "fetch y una integración (merge o rebase)",
+            "stash y push"
+          ],
+          "correct": 2,
+          "explanation": "La integración puede producir conflictos en el acto.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 05 Remotos: fetch frente a pull y ramas sin upstream",
+          "sourceUrl": "https://git-scm.com/docs/git-pull"
+        },
+        {
+          "statement": "¿Qué representa origin/main en tu copia local?",
+          "options": [
+            "El estado de main en el remoto en tiempo real",
+            "Dónde estaba main en el remoto la última vez que consultaste",
+            "Una copia editable de main",
+            "La rama que creaste primero"
+          ],
+          "correct": 1,
+          "explanation": "Solo se actualiza con fetch o pull.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 05 Remotos: fetch frente a pull y ramas sin upstream"
+        },
+        {
+          "statement": "Creas una rama desde origin/dev y hereda ese upstream. ¿Qué riesgo hay?",
+          "options": [
+            "Que un push apunte directo a dev sin revisión",
+            "Que se borre la rama dev",
+            "Que no puedas hacer commits",
+            "Que el fetch deje de funcionar"
+          ],
+          "correct": 0,
+          "explanation": "Se previene con --no-track y verificando con git branch -vv.",
+          "difficulty": 3,
+          "source": "Git en equipo desde cero · Cap. 05 Remotos: fetch frente a pull y ramas sin upstream",
+          "sourceUrl": "https://git-scm.com/docs/git-switch"
+        },
+        {
+          "statement": "El remoto rechaza tu push. ¿Qué suele significar?",
+          "options": [
+            "Que debes usar --force",
+            "Que olvidaste instalar los hooks",
+            "Que el remoto tiene commits que tú no tienes",
+            "Que tu repositorio está dañado"
+          ],
+          "correct": 2,
+          "explanation": "Trae los cambios e intégralos; forzar borraría trabajo ajeno.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 05 Remotos: fetch frente a pull y ramas sin upstream",
+          "sourceUrl": "https://git-scm.com/docs/git-push"
+        },
+        {
+          "statement": "¿Cuándo es posible un fast-forward?",
+          "options": [
+            "Cuando la rama tiene un solo archivo",
+            "Cuando tu rama es ancestro de la que integras",
+            "Cuando hay conflictos",
+            "Cuando ambas ramas avanzaron"
+          ],
+          "correct": 1,
+          "explanation": "Basta mover el puntero hacia adelante.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 06 Merge: fast-forward y tres vías",
+          "sourceUrl": "https://git-scm.com/docs/git-merge"
+        },
+        {
+          "statement": "En un merge de tres vías, ¿contra qué compara Git cada lado?",
+          "options": [
+            "Contra la base común",
+            "Contra el otro lado",
+            "Contra el directorio de trabajo",
+            "Contra el primer commit"
+          ],
+          "correct": 0,
+          "explanation": "La base es el mejor ancestro compartido.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 06 Merge: fast-forward y tres vías"
+        },
+        {
+          "statement": "La base tiene x, tu lado tiene y, el otro lado tiene x. ¿Qué resulta del merge?",
+          "options": [
+            "Las dos líneas",
+            "Un conflicto",
+            "x",
+            "y"
+          ],
+          "correct": 3,
+          "explanation": "Solo cambió tu lado, así que gana tu cambio.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 06 Merge: fast-forward y tres vías"
+        },
+        {
+          "statement": "¿Qué hace git merge --ff-only si no se puede avanzar en fast-forward?",
+          "options": [
+            "Descarta tus cambios",
+            "Falla sin crear un commit",
+            "Crea un commit de merge",
+            "Hace un rebase"
+          ],
+          "correct": 1,
+          "explanation": "Es una forma segura de actualizar una rama compartida.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 06 Merge: fast-forward y tres vías",
+          "sourceUrl": "https://git-scm.com/docs/git-merge"
+        },
+        {
+          "statement": "Un merge terminó sin conflictos. ¿Qué puedes afirmar?",
+          "options": [
+            "Que Git pudo combinar el texto",
+            "Que las pruebas pasaron",
+            "Que ambos cambios son compatibles",
+            "Que el programa funciona"
+          ],
+          "correct": 0,
+          "explanation": "Git funde texto, no significado: hay que probar después de integrar.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 06 Merge: fast-forward y tres vías"
+        },
+        {
+          "statement": "En un merge con conflicto, ¿qué hay entre <<<<<<< y =======?",
+          "options": [
+            "El otro lado",
+            "El resultado final",
+            "Tu lado",
+            "La base común"
+          ],
+          "correct": 2,
+          "explanation": "Después de ======= viene el otro lado, hasta >>>>>>>.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 07 Conflictos: detectarlos y resolverlos"
+        },
+        {
+          "statement": "¿Cómo sales de un merge con conflictos sin resolverlos?",
+          "options": [
+            "git commit --amend",
+            "git push --force",
+            "git stash pop",
+            "git merge --abort"
+          ],
+          "correct": 3,
+          "explanation": "Devuelve todo al estado previo.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 07 Conflictos: detectarlos y resolverlos",
+          "sourceUrl": "https://git-scm.com/docs/git-merge"
+        },
+        {
+          "statement": "¿Qué archivos son candidatos a chocar al integrar dos ramas?",
+          "options": [
+            "Todos los del proyecto",
+            "Los más grandes",
+            "Los que ambos lados cambiaron desde la base común",
+            "Los que cambió solo un lado"
+          ],
+          "correct": 2,
+          "explanation": "Listarlos antes permite coordinarse con la otra persona.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 07 Conflictos: detectarlos y resolverlos"
+        },
+        {
+          "statement": "¿Cómo se resuelve mejor un conflicto en un lockfile?",
+          "options": [
+            "Dejando los marcadores",
+            "Borrándolo del repositorio",
+            "Editándolo a mano línea por línea",
+            "Regenerándolo con su herramienta"
+          ],
+          "correct": 3,
+          "explanation": "Se toma la versión de la base y se repite la instalación.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 07 Conflictos: detectarlos y resolverlos"
+        },
+        {
+          "statement": "Resolviste un conflicto y las pruebas fallan. ¿Qué haces?",
+          "options": [
+            "Forzar el push",
+            "Revisar el resultado contra ambos padres antes de confirmar",
+            "Aceptar tu versión completa",
+            "Confirmar y arreglarlo otro día"
+          ],
+          "correct": 1,
+          "explanation": "Quizá se perdió la intención de un lado: consulta con su autor.",
+          "difficulty": 3,
+          "source": "Git en equipo desde cero · Cap. 07 Conflictos: detectarlos y resolverlos"
+        },
+        {
+          "statement": "¿Por qué el guardián local corre antes del primer push?",
+          "options": [
+            "Porque corregir la historia aún no afecta a nadie",
+            "Porque el servidor no permite pruebas",
+            "Porque después no hay red",
+            "Porque así el push es más rápido"
+          ],
+          "correct": 0,
+          "explanation": "Después del push, corregir implica reescribir historia compartida.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 08 Proyecto integrador 1: un caso completo con guardián local"
+        },
+        {
+          "statement": "Una credencial llegó a un commit publicado. ¿Qué es lo primero?",
+          "options": [
+            "Borrar el archivo en otro commit",
+            "Cambiar el nombre del archivo",
+            "Hacer privado el repositorio",
+            "Rotarla"
+          ],
+          "correct": 3,
+          "explanation": "Ya está comprometida: sigue en el historial y en los clones.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 08 Proyecto integrador 1: un caso completo con guardián local"
+        },
+        {
+          "statement": "¿Por qué repetir las reglas del guardián en el CI?",
+          "options": [
+            "Porque el CI es más rápido que el hook",
+            "Porque los hooks no pueden leer mensajes",
+            "Porque el hook local se puede omitir o no estar instalado",
+            "Porque Git lo exige"
+          ],
+          "correct": 2,
+          "explanation": "El servidor es el control que no depende de cada persona.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 08 Proyecto integrador 1: un caso completo con guardián local"
+        },
+        {
+          "statement": "¿Cuál de estas rutas no debería subirse nunca?",
+          "options": [
+            "README.md",
+            ".env",
+            ".gitignore",
+            "package-lock.json"
+          ],
+          "correct": 1,
+          "explanation": "Suele contener credenciales; se versiona un .env.example sin valores.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 08 Proyecto integrador 1: un caso completo con guardián local"
+        },
+        {
+          "statement": "Un guardián da demasiados falsos positivos. ¿Qué suele pasar?",
+          "options": [
+            "La gente termina desactivándolo",
+            "Los commits salen más pequeños",
+            "Git lo corrige solo",
+            "El repositorio queda más seguro"
+          ],
+          "correct": 0,
+          "explanation": "Conviene tener pocas reglas y que sean claras.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 08 Proyecto integrador 1: un caso completo con guardián local"
+        }
+      ]
+    },
+    {
+      "name": "Git en equipo desde cero · Nivel 2 Historia y seguridad",
+      "questions": [
+        {
+          "statement": "¿Qué hace git rebase con tus commits propios?",
+          "options": [
+            "Los marca como revisados",
+            "Los copia a otra carpeta",
+            "Los une con un commit de dos padres",
+            "Los vuelve a aplicar uno por uno sobre la nueva base"
+          ],
+          "correct": 3,
+          "explanation": "Queda una historia lineal, pero con commits nuevos.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 09 Merge frente a rebase: historial limpio",
+          "sourceUrl": "https://git-scm.com/docs/git-rebase"
+        },
+        {
+          "statement": "¿Cuál es la regla de oro del rebase?",
+          "options": [
+            "Forzar el push después de cada commit",
+            "Reescribir solo historia que nadie más tiene",
+            "Hacer rebase de main cada día",
+            "Usarlo siempre en lugar de merge"
+          ],
+          "correct": 1,
+          "explanation": "En ramas compartidas, usa merge.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 09 Merge frente a rebase: historial limpio"
+        },
+        {
+          "statement": "¿Qué hace --force-with-lease que no hace --force?",
+          "options": [
+            "Avisa por correo al equipo",
+            "Evita que cambien los ids",
+            "Se niega si el remoto cambió desde lo que viste",
+            "Crea una copia de la rama remota"
+          ],
+          "correct": 2,
+          "explanation": "Protege commits ajenos que aún no conoces. Un fetch reciente puede debilitar esa protección.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 09 Merge frente a rebase: historial limpio",
+          "sourceUrl": "https://git-scm.com/docs/git-push"
+        },
+        {
+          "statement": "Compartes tu rama de caso con otra persona. ¿Cómo le traes los cambios de la base?",
+          "options": [
+            "Con merge",
+            "Con rebase y push forzado",
+            "Borrando y recreando la rama",
+            "Con reset --hard"
+          ],
+          "correct": 0,
+          "explanation": "El merge no reescribe los commits que la otra persona ya tiene.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 09 Merge frente a rebase: historial limpio"
+        },
+        {
+          "statement": "¿Qué ventaja tiene merge frente a rebase?",
+          "options": [
+            "Deja siempre un historial lineal",
+            "Reduce el número de commits",
+            "Evita todos los conflictos",
+            "Conserva la historia tal como ocurrió"
+          ],
+          "correct": 3,
+          "explanation": "A cambio, el grafo tiene bifurcaciones.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 09 Merge frente a rebase: historial limpio"
+        },
+        {
+          "statement": "¿Qué diferencia a git stash pop de git stash apply?",
+          "options": [
+            "apply borra todas las entradas",
+            "apply crea una rama",
+            "pop borra la entrada al reaplicarla",
+            "pop solo muestra los cambios"
+          ],
+          "correct": 2,
+          "explanation": "apply reaplica y conserva la entrada. Si hay conflicto, pop tampoco la borra.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 10 Stash y worktrees",
+          "sourceUrl": "https://git-scm.com/docs/git-stash"
+        },
+        {
+          "statement": "Haces git stash con un archivo nuevo sin rastrear. ¿Qué pasa con él?",
+          "options": [
+            "Se queda en el directorio, fuera del stash",
+            "Entra al stash como los demás",
+            "Se borra",
+            "Se confirma en un commit"
+          ],
+          "correct": 0,
+          "explanation": "Para incluirlo hace falta -u.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 10 Stash y worktrees",
+          "sourceUrl": "https://git-scm.com/docs/git-stash"
+        },
+        {
+          "statement": "¿Qué te da git worktree add?",
+          "options": [
+            "Una copia del remoto",
+            "Otro directorio de trabajo del mismo repositorio",
+            "Un clon completo e independiente",
+            "Una entrada nueva en el stash"
+          ],
+          "correct": 1,
+          "explanation": "Comparte los objetos, así que es barato. Ideal para un hotfix.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 10 Stash y worktrees",
+          "sourceUrl": "https://git-scm.com/docs/git-worktree"
+        },
+        {
+          "statement": "¿Por qué Git impide abrir la misma rama en dos worktrees?",
+          "options": [
+            "Porque el remoto lo rechazaría",
+            "Porque una rama solo admite un autor",
+            "Para que dos directorios no muevan el mismo puntero",
+            "Para ahorrar espacio en disco"
+          ],
+          "correct": 2,
+          "explanation": "Cada worktree tiene su propia rama abierta.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 10 Stash y worktrees"
+        },
+        {
+          "statement": "Tu trabajo a medias va a durar varios días. ¿Qué conviene más que un stash?",
+          "options": [
+            "Un commit temporal en una rama",
+            "Un tag anotado",
+            "Dejarlo sin guardar",
+            "Un archivo comprimido"
+          ],
+          "correct": 0,
+          "explanation": "El stash es local y se olvida; el commit queda en la historia de la rama.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 10 Stash y worktrees"
+        },
+        {
+          "statement": "¿Qué comando deshace un commit publicado sin reescribir la historia?",
+          "options": [
+            "git reset --hard",
+            "git clean -fd",
+            "git branch -D",
+            "git revert"
+          ],
+          "correct": 3,
+          "explanation": "Crea un commit nuevo con la operación inversa.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 11 Deshacer con seguridad: restore, revert, reset y reflog",
+          "sourceUrl": "https://git-scm.com/docs/git-revert"
+        },
+        {
+          "statement": "Hiciste reset --hard y perdiste dos commits. ¿Dónde buscas su id?",
+          "options": [
+            "En git status",
+            "En git reflog",
+            "En git stash list",
+            "En .gitignore"
+          ],
+          "correct": 1,
+          "explanation": "Con el id, crea una rama de rescate: git switch -c rescate <id>.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 11 Deshacer con seguridad: restore, revert, reset y reflog",
+          "sourceUrl": "https://git-scm.com/docs/git-reflog"
+        },
+        {
+          "statement": "¿Qué NO puede recuperar el reflog?",
+          "options": [
+            "La posición anterior de HEAD",
+            "Commits de una rama borrada",
+            "Cambios que nunca confirmaste",
+            "Commits perdidos por un reset"
+          ],
+          "correct": 2,
+          "explanation": "Solo registra movimientos de HEAD y de las ramas, y es local.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 11 Deshacer con seguridad: restore, revert, reset y reflog",
+          "sourceUrl": "https://git-scm.com/docs/git-reflog"
+        },
+        {
+          "statement": "¿Para qué sirve -m 1 al revertir un merge?",
+          "options": [
+            "Para revertir solo un archivo",
+            "Para limitarlo a un mes",
+            "Para escribir un mensaje de una línea",
+            "Para indicar qué padre es la línea principal"
+          ],
+          "correct": 3,
+          "explanation": "Un merge tiene dos padres y Git no puede adivinar cuál conservar.",
+          "difficulty": 3,
+          "source": "Git en equipo desde cero · Cap. 11 Deshacer con seguridad: restore, revert, reset y reflog",
+          "sourceUrl": "https://git-scm.com/docs/git-revert"
+        },
+        {
+          "statement": "Revertiste el merge de una rama y ahora quieres reintegrarla. ¿Qué haces antes?",
+          "options": [
+            "Borrar el reflog",
+            "Revertir el revert",
+            "Cambiar el nombre de la rama",
+            "Volver a clonar"
+          ],
+          "correct": 1,
+          "explanation": "Git considera esos commits ya integrados y no los traería de nuevo.",
+          "difficulty": 3,
+          "source": "Git en equipo desde cero · Cap. 11 Deshacer con seguridad: restore, revert, reset y reflog"
+        },
+        {
+          "statement": "¿Qué crea git cherry-pick en la rama actual?",
+          "options": [
+            "Un commit nuevo con el mismo cambio y otro id",
+            "Una rama nueva",
+            "El mismo commit con el mismo id",
+            "Un commit de merge"
+          ],
+          "correct": 0,
+          "explanation": "El padre es distinto, así que el id también.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 12 Cherry-pick y hotfix",
+          "sourceUrl": "https://git-scm.com/docs/git-cherry-pick"
+        },
+        {
+          "statement": "¿Para qué sirve la opción -x de cherry-pick?",
+          "options": [
+            "Para excluir archivos",
+            "Para forzar el push",
+            "Para omitir las pruebas",
+            "Para anotar de qué commit viene"
+          ],
+          "correct": 3,
+          "explanation": "Facilita auditar qué se llevó y desde dónde.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 12 Cherry-pick y hotfix",
+          "sourceUrl": "https://git-scm.com/docs/git-cherry-pick"
+        },
+        {
+          "statement": "¿Por qué hay que llevar un hotfix también a las ramas de abajo?",
+          "options": [
+            "Porque producción no admite ramas",
+            "Porque el próximo despliegue desde ellas reintroduciría el defecto",
+            "Porque así se evita la revisión",
+            "Porque Git borra la rama de hotfix"
+          ],
+          "correct": 1,
+          "explanation": "Retro-portar a stage y dev cierra el ciclo.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 12 Cherry-pick y hotfix"
+        },
+        {
+          "statement": "¿Desde qué rama nace un hotfix en un flujo con ramas de caso?",
+          "options": [
+            "Desde la última rama de caso",
+            "Desde la de desarrollo",
+            "Desde la de producción",
+            "Desde una rama vacía"
+          ],
+          "correct": 2,
+          "explanation": "Así no arrastra funcionalidades a medias.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 12 Cherry-pick y hotfix"
+        },
+        {
+          "statement": "Aplicas un commit que depende de otro que no llevaste. ¿Qué es lo peor que puede pasar?",
+          "options": [
+            "Que se aplique sin chocar en un contexto no probado",
+            "Que Git muestre un conflicto",
+            "Que haya que escribir el mensaje",
+            "Que el commit tenga otro id"
+          ],
+          "correct": 0,
+          "explanation": "Un conflicto al menos avisa. Por eso se prueba en el destino.",
+          "difficulty": 3,
+          "source": "Git en equipo desde cero · Cap. 12 Cherry-pick y hotfix"
+        },
+        {
+          "statement": "Agregas a .gitignore un archivo que Git ya rastrea. ¿Qué ocurre?",
+          "options": [
+            "Git lo sigue rastreando",
+            "Se borra del disco",
+            "Se borra del historial",
+            "Deja de rastrearse de inmediato"
+          ],
+          "correct": 0,
+          "explanation": ".gitignore solo afecta a lo que aún no se sigue.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 13 .gitignore, lockfiles y secretos",
+          "sourceUrl": "https://git-scm.com/docs/gitignore"
+        },
+        {
+          "statement": "¿Qué hace git rm --cached archivo?",
+          "options": [
+            "Lo devuelve a la versión anterior",
+            "Lo borra del disco y del historial",
+            "Limpia la caché del navegador",
+            "Deja de rastrearlo sin borrarlo del disco"
+          ],
+          "correct": 3,
+          "explanation": "Después se añade a .gitignore.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 13 .gitignore, lockfiles y secretos",
+          "sourceUrl": "https://git-scm.com/docs/git-rm"
+        },
+        {
+          "statement": "¿Por qué se versiona el lockfile?",
+          "options": [
+            "Porque contiene las credenciales",
+            "Para que todos instalen las mismas versiones",
+            "Para que la instalación use menos disco",
+            "Porque Git lo necesita para el merge"
+          ],
+          "correct": 1,
+          "explanation": "Fija las versiones exactas de las dependencias.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 13 .gitignore, lockfiles y secretos"
+        },
+        {
+          "statement": "El lockfile aparece modificado y no tocaste dependencias. ¿Qué haces?",
+          "options": [
+            "Editarlo a mano",
+            "Subirlo junto a tu cambio",
+            "Restaurarlo y revisar por qué cambió",
+            "Añadirlo a .gitignore"
+          ],
+          "correct": 2,
+          "explanation": "Suele ser otra versión de la herramienta o de su configuración.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 13 .gitignore, lockfiles y secretos"
+        },
+        {
+          "statement": "¿Por qué .gitignore no es un control de seguridad?",
+          "options": [
+            "Porque cifra los archivos con una clave débil",
+            "Porque git add -f permite subir el archivo igual",
+            "Porque se borra en cada clon",
+            "Porque solo funciona en Windows"
+          ],
+          "correct": 1,
+          "explanation": "Hace falta un escáner de secretos antes del push y en el CI.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 13 .gitignore, lockfiles y secretos"
+        },
+        {
+          "statement": "¿Qué tiene un tag anotado que no tiene uno ligero?",
+          "options": [
+            "Un nombre",
+            "La posibilidad de publicarse",
+            "Autor, fecha y mensaje",
+            "Un commit al que apunta"
+          ],
+          "correct": 2,
+          "explanation": "El ligero es solo un puntero.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 14 Tags y versiones",
+          "sourceUrl": "https://git-scm.com/docs/git-tag"
+        },
+        {
+          "statement": "¿Un git push común publica tus tags?",
+          "options": [
+            "Solo los que empiezan por v",
+            "Solo si la rama es main",
+            "Sí, todos",
+            "No, hay que publicarlos explícitamente"
+          ],
+          "correct": 3,
+          "explanation": "Por ejemplo: git push origin v1.2.0.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 14 Tags y versiones",
+          "sourceUrl": "https://git-scm.com/docs/git-push"
+        },
+        {
+          "statement": "Con versionado semántico, ¿qué sigue a v1.4.2 si añadiste una función compatible?",
+          "options": [
+            "v1.5.0",
+            "v2.0.0",
+            "v1.4.2-1",
+            "v1.4.3"
+          ],
+          "correct": 0,
+          "explanation": "Sube el número menor y el parche vuelve a cero.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 14 Tags y versiones",
+          "sourceUrl": "https://semver.org/lang/es/"
+        },
+        {
+          "statement": "Publicaste v1.4.3 con un error. ¿Qué haces?",
+          "options": [
+            "Borrar el tag sin avisar",
+            "Volver a publicar v1.4.2 con el arreglo",
+            "Corregir y publicar v1.4.4",
+            "Mover el tag v1.4.3"
+          ],
+          "correct": 2,
+          "explanation": "Un tag publicado no se mueve: el mismo nombre sería dos cosas distintas.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 14 Tags y versiones",
+          "sourceUrl": "https://semver.org/lang/es/"
+        },
+        {
+          "statement": "¿Qué determina que un cambio suba la versión mayor?",
+          "options": [
+            "Que lo pida un cliente",
+            "Que toque muchos archivos",
+            "Que haya tomado mucho tiempo",
+            "Que sea incompatible para quien lo consume"
+          ],
+          "correct": 3,
+          "explanation": "Se versiona por impacto, no por tamaño del trabajo.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 14 Tags y versiones",
+          "sourceUrl": "https://semver.org/lang/es/"
+        },
+        {
+          "statement": "¿Qué factor aumenta más la probabilidad de conflictos?",
+          "options": [
+            "El largo del nombre de la rama",
+            "El tiempo que vive la rama",
+            "El número de tags",
+            "El tamaño del equipo de revisión"
+          ],
+          "correct": 1,
+          "explanation": "Cuanto más vive, más cambia la base.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 15 Estrategias de ramas: trunk, GitFlow, ramas de caso y hotfix"
+        },
+        {
+          "statement": "En trunk-based, ¿cómo se integra algo incompleto sin mostrarlo?",
+          "options": [
+            "Con una bandera de funcionalidad",
+            "Con un stash compartido",
+            "Con un tag ligero",
+            "Con una rama de seis meses"
+          ],
+          "correct": 0,
+          "explanation": "El código se integra apagado y se enciende cuando está listo.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 15 Estrategias de ramas: trunk, GitFlow, ramas de caso y hotfix"
+        },
+        {
+          "statement": "¿Qué dos ramas permanentes usa GitFlow?",
+          "options": [
+            "feature y hotfix",
+            "stage y prod",
+            "release y trunk",
+            "main y develop"
+          ],
+          "correct": 3,
+          "explanation": "Las demás (feature, release y hotfix) son temporales.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 15 Estrategias de ramas: trunk, GitFlow, ramas de caso y hotfix"
+        },
+        {
+          "statement": "¿Qué exige trunk-based que otras estrategias toleran no tener?",
+          "options": [
+            "CI rápido y pruebas confiables",
+            "Versiones en paralelo",
+            "Una rama por ambiente",
+            "Fusionar en dos direcciones"
+          ],
+          "correct": 0,
+          "explanation": "Todos integran a diario en la misma rama.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 15 Estrategias de ramas: trunk, GitFlow, ramas de caso y hotfix"
+        },
+        {
+          "statement": "Mantienes varias versiones empaquetadas en paralelo. ¿Qué estrategia encaja mejor?",
+          "options": [
+            "Commits directos a producción",
+            "GitFlow",
+            "Una rama por persona",
+            "Trunk-based sin banderas"
+          ],
+          "correct": 1,
+          "explanation": "Ordena versiones planificadas, a costa de ramas más largas.",
+          "difficulty": 3,
+          "source": "Git en equipo desde cero · Cap. 15 Estrategias de ramas: trunk, GitFlow, ramas de caso y hotfix"
+        },
+        {
+          "statement": "En un guardián, ¿qué diferencia hay entre bloqueo y aviso?",
+          "options": [
+            "El bloqueo solo actúa en el servidor",
+            "El aviso impide el push y el bloqueo informa",
+            "El bloqueo impide el push y el aviso solo informa",
+            "Ninguna, son sinónimos"
+          ],
+          "correct": 2,
+          "explanation": "Las cuestiones de estilo suelen ser avisos.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 16 Proyecto integrador 2: un guardián previo al push"
+        },
+        {
+          "statement": "¿Cómo haces que todo el equipo use los mismos hooks?",
+          "options": [
+            "Copiándolos a .git/hooks y haciendo push",
+            "Añadiéndolos a .gitignore",
+            "Versionándolos en una carpeta y configurando core.hooksPath",
+            "Publicándolos en un tag"
+          ],
+          "correct": 2,
+          "explanation": ".git/hooks no viaja con el clon.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 16 Proyecto integrador 2: un guardián previo al push",
+          "sourceUrl": "https://git-scm.com/docs/githooks"
+        },
+        {
+          "statement": "¿Qué opción permite saltarse un hook pre-push?",
+          "options": [
+            "--staged",
+            "--no-verify",
+            "--no-track",
+            "--ff-only"
+          ],
+          "correct": 1,
+          "explanation": "Por eso la misma regla se repite en el CI.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 16 Proyecto integrador 2: un guardián previo al push",
+          "sourceUrl": "https://git-scm.com/docs/git-push"
+        },
+        {
+          "statement": "¿Qué NO puede detectar un guardián previo al push?",
+          "options": [
+            "Un error en el significado del código",
+            "Un lockfile sin su manifiesto",
+            "Un push a una rama protegida",
+            "Un mensaje sin prefijo"
+          ],
+          "correct": 0,
+          "explanation": "Es una red de seguridad: no reemplaza la revisión humana.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 16 Proyecto integrador 2: un guardián previo al push"
+        },
+        {
+          "statement": "El guardián tarda varios minutos. ¿Cuál es el riesgo?",
+          "options": [
+            "Que cambien los ids",
+            "Que se pierda el índice",
+            "Que Git cancele el commit",
+            "Que la gente lo omita"
+          ],
+          "correct": 3,
+          "explanation": "Debe correr en segundos.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 16 Proyecto integrador 2: un guardián previo al push"
+        }
+      ]
+    },
+    {
+      "name": "Git en equipo desde cero · Nivel 3 Equipo y entrega",
+      "questions": [
+        {
+          "statement": "¿Qué debe incluir la descripción de un PR?",
+          "options": [
+            "Solo el número del caso",
+            "Qué cambia, por qué, cómo se probó y qué riesgos tiene",
+            "La lista completa de líneas cambiadas",
+            "El nombre de todos los revisores"
+          ],
+          "correct": 1,
+          "explanation": "También la tarea vinculada.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 17 Pull requests y revisión de código"
+        },
+        {
+          "statement": "¿Qué significa un comentario [BLOQUEANTE]?",
+          "options": [
+            "Que no se integra sin resolverlo",
+            "Que es opcional",
+            "Que el autor queda bloqueado",
+            "Que el PR se cierra"
+          ],
+          "correct": 0,
+          "explanation": "Una [SUGERENCIA], en cambio, es opcional.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 17 Pull requests y revisión de código"
+        },
+        {
+          "statement": "Un PR mezcla un renombrado masivo con un cambio de lógica. ¿Qué pides?",
+          "options": [
+            "Aprobarlo si compila",
+            "Añadir más revisores",
+            "Quitar las pruebas",
+            "Separarlos en dos PR"
+          ],
+          "correct": 3,
+          "explanation": "El renombrado oculta la lógica y los defectos pasan.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 17 Pull requests y revisión de código"
+        },
+        {
+          "statement": "¿Qué se mira primero al revisar un PR?",
+          "options": [
+            "La hora en que se abrió",
+            "El número de commits",
+            "Si resuelve el problema del caso y nada más",
+            "La sangría y los espacios"
+          ],
+          "correct": 2,
+          "explanation": "El formato lo revisa una herramienta, no una persona.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 17 Pull requests y revisión de código"
+        },
+        {
+          "statement": "El autor cambia el código después de la aprobación. ¿Qué debería hacer la política?",
+          "options": [
+            "Borrar los comentarios",
+            "Cerrar la rama",
+            "Integrar de inmediato",
+            "Reiniciar los votos"
+          ],
+          "correct": 3,
+          "explanation": "La aprobación era para otro código.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 17 Pull requests y revisión de código",
+          "sourceUrl": "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies"
+        },
+        {
+          "statement": "¿Qué ocurre con un push directo a una rama con políticas obligatorias?",
+          "options": [
+            "Se acepta y se avisa después",
+            "Borra las políticas",
+            "Se rechaza, salvo permiso para omitirlas",
+            "Crea un PR ya aprobado"
+          ],
+          "correct": 2,
+          "explanation": "Los cambios entran por pull request.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 18 Protección de ramas, CI/CD y ambientes",
+          "sourceUrl": "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies"
+        },
+        {
+          "statement": "¿Por qué se promueve el mismo artefacto entre ambientes?",
+          "options": [
+            "Para que producción corra exactamente lo que se probó",
+            "Porque el binario guarda la configuración",
+            "Para gastar menos disco",
+            "Para no necesitar pruebas en stage"
+          ],
+          "correct": 0,
+          "explanation": "Se construye una vez; solo cambia la configuración.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 18 Protección de ramas, CI/CD y ambientes"
+        },
+        {
+          "statement": "¿Dónde deben vivir los secretos de cada ambiente?",
+          "options": [
+            "En una rama privada",
+            "Fuera del repositorio",
+            "En el README",
+            "Dentro del artefacto"
+          ],
+          "correct": 1,
+          "explanation": "Junto con la configuración propia de cada ambiente.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 18 Protección de ramas, CI/CD y ambientes"
+        },
+        {
+          "statement": "¿Qué problema tiene dar a todo el equipo permiso para omitir políticas?",
+          "options": [
+            "Se duplican los commits",
+            "Los tags dejan de funcionar",
+            "La protección se vuelve decorativa",
+            "El CI deja de compilar"
+          ],
+          "correct": 2,
+          "explanation": "Mejor un rol de emergencia auditado.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 18 Protección de ramas, CI/CD y ambientes"
+        },
+        {
+          "statement": "¿Para qué sirve el ambiente stage?",
+          "options": [
+            "Para ensayar en condiciones parecidas a producción",
+            "Para guardar copias de seguridad",
+            "Para que cada persona guarde su rama",
+            "Para atender a los clientes"
+          ],
+          "correct": 0,
+          "explanation": "dev puede romperse; prod es para clientes.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 18 Protección de ramas, CI/CD y ambientes"
+        },
+        {
+          "statement": "¿Qué ocurre si editas un changeset de Liquibase ya aplicado?",
+          "options": [
+            "Se ignora sin aviso",
+            "Falla el checksum donde ya corrió",
+            "Se revierte la base",
+            "Se vuelve a aplicar solo"
+          ],
+          "correct": 1,
+          "explanation": "La huella guardada ya no coincide con la calculada.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 19 Migraciones y changelogs de base de datos en equipo",
+          "sourceUrl": "https://docs.liquibase.com/"
+        },
+        {
+          "statement": "Necesitas corregir un changeset ya aplicado. ¿Cuál es el camino correcto?",
+          "options": [
+            "Borrar DATABASECHANGELOG",
+            "Limpiar las huellas guardadas",
+            "Editar el original",
+            "Agregar un changelog nuevo con la corrección"
+          ],
+          "correct": 3,
+          "explanation": "Limpiar huellas tapa el error y puede aplicar cambios dos veces.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 19 Migraciones y changelogs de base de datos en equipo"
+        },
+        {
+          "statement": "¿Qué es «expandir» en el patrón expandir y contraer?",
+          "options": [
+            "Renombrar la tabla en un solo paso",
+            "Aumentar el tamaño del servidor",
+            "Borrar la columna antigua",
+            "Agregar lo nuevo sin quitar lo viejo"
+          ],
+          "correct": 3,
+          "explanation": "Se contrae después, cuando ya nadie usa lo viejo.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 19 Migraciones y changelogs de base de datos en equipo"
+        },
+        {
+          "statement": "¿Por qué borrar una columna en el mismo despliegue que deja de usarla es riesgoso?",
+          "options": [
+            "Porque la versión anterior puede seguir corriendo y la necesita",
+            "Porque Git no guarda el cambio",
+            "Porque el índice crece",
+            "Porque la base no permite borrar columnas"
+          ],
+          "correct": 0,
+          "explanation": "Durante el despliegue conviven código viejo y esquema nuevo.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 19 Migraciones y changelogs de base de datos en equipo"
+        },
+        {
+          "statement": "¿Cómo evitas que dos ramas creen el mismo archivo de changelog?",
+          "options": [
+            "Numerándolos 1, 2, 3",
+            "Con fecha, caso y descripción en el nombre",
+            "Usando un solo archivo para todo",
+            "Haciendo push sin revisar"
+          ],
+          "correct": 1,
+          "explanation": "Los nombres únicos no chocan.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 19 Migraciones y changelogs de base de datos en equipo"
+        },
+        {
+          "statement": "¿Para qué sirve el apartado «fuera de alcance» de una ficha?",
+          "options": [
+            "Para listar errores conocidos",
+            "Para describir la arquitectura",
+            "Para evitar que el caso crezca sin acuerdo",
+            "Para asignar vacaciones"
+          ],
+          "correct": 2,
+          "explanation": "Lo no acordado queda explícito desde el inicio.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 20 Definición de hecho, fichas de alcance y consumo esperado"
+        },
+        {
+          "statement": "Llegan 4 peticiones por segundo y cada una tarda 2 s. ¿Cuántas hay en curso, en promedio?",
+          "options": [
+            "4",
+            "8",
+            "2",
+            "6"
+          ],
+          "correct": 1,
+          "explanation": "Ley de Little: concurrencia = tasa de llegada × duración.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 20 Definición de hecho, fichas de alcance y consumo esperado"
+        },
+        {
+          "statement": "No puedes estimar una integración con un sistema desconocido. ¿Qué haces?",
+          "options": [
+            "Multiplicar por diez",
+            "Empezar sin estimar",
+            "Prometer una fecha amplia",
+            "Un experimento corto con límite de tiempo"
+          ],
+          "correct": 3,
+          "explanation": "Después del spike estimas con lo aprendido.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 20 Definición de hecho, fichas de alcance y consumo esperado"
+        },
+        {
+          "statement": "¿Cómo se expresa mejor una estimación?",
+          "options": [
+            "Como un rango con supuestos",
+            "Como un adjetivo («pronto»)",
+            "Como una fecha exacta",
+            "Como el mejor caso posible"
+          ],
+          "correct": 0,
+          "explanation": "Incluye revisión, pruebas y despliegue.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 20 Definición de hecho, fichas de alcance y consumo esperado"
+        },
+        {
+          "statement": "¿Cuándo se cumple una definición de hecho?",
+          "options": [
+            "Cuando el código compila",
+            "Cuando lo dice el autor",
+            "Cuando se cumplen todos sus puntos",
+            "Cuando se cumple la mayoría"
+          ],
+          "correct": 2,
+          "explanation": "Es una lista completa: o se cumple toda o no se cumple.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 20 Definición de hecho, fichas de alcance y consumo esperado"
+        },
+        {
+          "statement": "¿Qué tres partes tiene el reporte breve del libro?",
+          "options": [
+            "Hecho, Pendiente y Riesgo",
+            "Objetivo, Costo y Equipo",
+            "Autor, Fecha y Firma",
+            "Inicio, Nudo y Final"
+          ],
+          "correct": 0,
+          "explanation": "Con cifras en lugar de adjetivos.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 21 Comunicación técnica, reportes breves y trabajo con IA"
+        },
+        {
+          "statement": "Al pedir ayuda por un error, ¿qué es más útil incluir?",
+          "options": [
+            "Solo «no funciona»",
+            "Una descripción aproximada del error",
+            "El mensaje de error completo y lo que ya probaste",
+            "Una captura del escritorio completo"
+          ],
+          "correct": 2,
+          "explanation": "Añade también la rama, el ambiente y el comando.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 21 Comunicación técnica, reportes breves y trabajo con IA"
+        },
+        {
+          "statement": "¿Cuál de estos comandos es destructivo?",
+          "options": [
+            "git commit",
+            "git clean -fd",
+            "git fetch",
+            "git log"
+          ],
+          "correct": 1,
+          "explanation": "Borra archivos sin rastrear. Con git clean -n lo simulas antes.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 21 Comunicación técnica, reportes breves y trabajo con IA",
+          "sourceUrl": "https://git-scm.com/docs/git-clean"
+        },
+        {
+          "statement": "Una IA propone git push --force a una rama compartida. ¿Qué respondes?",
+          "options": [
+            "Que primero borre la rama",
+            "Que sí, pero de noche",
+            "Que sí, si las pruebas pasan",
+            "Que no, y pides una alternativa como merge o revert"
+          ],
+          "correct": 3,
+          "explanation": "Podría borrar commits de otras personas.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 21 Comunicación técnica, reportes breves y trabajo con IA"
+        },
+        {
+          "statement": "¿Qué tarea NO se delega a una herramienta de IA?",
+          "options": [
+            "Proponer un mensaje de commit",
+            "Resumir un diff",
+            "Aprobar el PR",
+            "Redactar una prueba"
+          ],
+          "correct": 2,
+          "explanation": "La responsabilidad de lo que entra sigue siendo de una persona.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 21 Comunicación técnica, reportes breves y trabajo con IA"
+        },
+        {
+          "statement": "¿Cuál es el orden de las fases de un incidente?",
+          "options": [
+            "Detectar, resolver, mitigar y aprender",
+            "Mitigar, aprender, detectar y resolver",
+            "Aprender, detectar, mitigar y resolver",
+            "Detectar, mitigar, resolver y aprender"
+          ],
+          "correct": 3,
+          "explanation": "Primero se detiene el daño; la causa raíz viene después.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 22 Incidentes y postmortems"
+        },
+        {
+          "statement": "¿Qué es mitigar?",
+          "options": [
+            "Buscar al responsable",
+            "Detener el daño aunque no se conozca la causa",
+            "Escribir el postmortem",
+            "Encontrar la causa raíz"
+          ],
+          "correct": 1,
+          "explanation": "Por ejemplo, revertir al artefacto anterior.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 22 Incidentes y postmortems"
+        },
+        {
+          "statement": "¿Qué busca un postmortem sin culpables?",
+          "options": [
+            "Fallas del sistema y del proceso",
+            "Ocultar el incidente",
+            "A quién sancionar",
+            "Evitar acciones de mejora"
+          ],
+          "correct": 0,
+          "explanation": "Si se culpa a alguien, la gente deja de reportar.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 22 Incidentes y postmortems"
+        },
+        {
+          "statement": "¿Qué necesita una acción de postmortem para existir de verdad?",
+          "options": [
+            "Un tag en Git",
+            "La firma de todo el equipo",
+            "Responsable y fecha",
+            "Un título largo"
+          ],
+          "correct": 2,
+          "explanation": "«Tener más cuidado» no es una acción.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 22 Incidentes y postmortems"
+        },
+        {
+          "statement": "¿Cuál describe mejor una causa de sistema?",
+          "options": [
+            "El proceso permitía desplegar sin verificar la configuración",
+            "El equipo tuvo mala suerte",
+            "Faltó concentración",
+            "Alguien desplegó mal"
+          ],
+          "correct": 0,
+          "explanation": "Señala algo del proceso que se puede cambiar.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 22 Incidentes y postmortems"
+        },
+        {
+          "statement": "¿Qué es el «interés» de la deuda técnica?",
+          "options": [
+            "Lo que cuesta arreglarla",
+            "El sueldo del equipo",
+            "El precio de las licencias",
+            "Lo que cuesta seguir sin arreglarla"
+          ],
+          "correct": 3,
+          "explanation": "Arreglarla es el capital; convivir con ella, el interés.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 23 Onboarding y deuda técnica"
+        },
+        {
+          "statement": "A cuesta 20 h al mes y 4 h arreglarla. B cuesta 10 h al mes y 40 h arreglarla. ¿Cuál va primero?",
+          "options": [
+            "B",
+            "A",
+            "Las dos a la vez",
+            "Ninguna"
+          ],
+          "correct": 1,
+          "explanation": "A tiene más interés y menos esfuerzo.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 23 Onboarding y deuda técnica"
+        },
+        {
+          "statement": "Una persona nueva hace una pregunta frecuente. ¿Qué conviene además de responder?",
+          "options": [
+            "Corregir la documentación",
+            "Enviarle el manual completo",
+            "Esperar a que otra persona pregunte",
+            "Pedirle que no pregunte"
+          ],
+          "correct": 0,
+          "explanation": "Cada pregunta repetida señala un hueco del documento.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 23 Onboarding y deuda técnica"
+        },
+        {
+          "statement": "¿Qué forma tiene un buen onboarding?",
+          "options": [
+            "Una semana solo mirando",
+            "Una lista de tareas reales con resultados",
+            "Un manual largo para leer",
+            "Acceso total a producción"
+          ],
+          "correct": 1,
+          "explanation": "Incluye un commit, un PR de práctica y un despliegue trivial a dev.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 23 Onboarding y deuda técnica"
+        },
+        {
+          "statement": "El equipo quiere reescribir un módulo completo. ¿Qué es más seguro?",
+          "options": [
+            "Congelar todo el proyecto",
+            "Borrar las pruebas viejas",
+            "Reescribirlo de una sola vez",
+            "Reemplazarlo por partes, con pruebas"
+          ],
+          "correct": 3,
+          "explanation": "Las pruebas fijan el comportamiento actual en cada paso.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 23 Onboarding y deuda técnica"
+        },
+        {
+          "statement": "Un cambio ya desplegado falla en producción. ¿Qué comando de Git lo mitiga con menos riesgo?",
+          "options": [
+            "git clean -fd",
+            "git reset --hard",
+            "git revert",
+            "git push --force"
+          ],
+          "correct": 2,
+          "explanation": "No reescribe la historia de la rama de producción.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 24 Proyecto profesional: un caso de la ficha al cierre",
+          "sourceUrl": "https://git-scm.com/docs/git-revert"
+        },
+        {
+          "statement": "¿Cómo compruebas que un commit llegó a dev?",
+          "options": [
+            "git tag -a",
+            "git stash list",
+            "git add -p",
+            "git branch --contains <id>"
+          ],
+          "correct": 3,
+          "explanation": "Si se llevó con cherry-pick, busca el id nuevo.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 24 Proyecto profesional: un caso de la ficha al cierre",
+          "sourceUrl": "https://git-scm.com/docs/git-branch"
+        },
+        {
+          "statement": "Revertiste un cambio en prod. ¿Qué falta?",
+          "options": [
+            "Llevar el revert a dev",
+            "Borrar la rama prod",
+            "Cerrar sin postmortem",
+            "Editar prod a mano"
+          ],
+          "correct": 0,
+          "explanation": "Si no, el siguiente despliegue desde dev lo reintroduce.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 24 Proyecto profesional: un caso de la ficha al cierre"
+        },
+        {
+          "statement": "Tu repositorio no tiene ambiente stage. ¿Cómo lo compensas?",
+          "options": [
+            "Quitando la revisión",
+            "Con un ambiente efímero y despliegue gradual",
+            "Probando solo en producción",
+            "Desplegando más rápido"
+          ],
+          "correct": 1,
+          "explanation": "También con pruebas más estrictas y una reversa ensayada.",
+          "difficulty": 2,
+          "source": "Git en equipo desde cero · Cap. 24 Proyecto profesional: un caso de la ficha al cierre"
+        },
+        {
+          "statement": "¿Qué ocurre antes de abrir el PR en el flujo del libro?",
+          "options": [
+            "La promoción a stage",
+            "El postmortem",
+            "Ficha, rama de caso, commits pequeños y guardián local",
+            "Despliegue a producción"
+          ],
+          "correct": 2,
+          "explanation": "El PR llega cuando el cambio ya está ordenado y revisado por ti.",
+          "difficulty": 1,
+          "source": "Git en equipo desde cero · Cap. 24 Proyecto profesional: un caso de la ficha al cierre"
+        }
+      ]
+    }
+  ]
+}

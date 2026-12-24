@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Diseño de sistemas: guía práctica",
+      "questions": [
+        {
+          "statement": "En una entrevista de diseño, ¿qué pregunta conviene hacer primero?",
+          "options": [
+            "La que puede cambiar el diseño",
+            "La que demuestra más tecnología",
+            "El lenguaje que prefiere el equipo",
+            "El nombre final del producto"
+          ],
+          "correct": 0,
+          "explanation": "Si dos respuestas llevan al mismo dibujo, la pregunta puede esperar.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 01 El método: preguntar, estimar, dibujar y defender"
+        },
+        {
+          "statement": "Hay 20.000 pantallas abiertas que consultan cada 5 s. ¿Cuántas peticiones por segundo son?",
+          "options": [
+            "20.000",
+            "100.000",
+            "4.000",
+            "400"
+          ],
+          "correct": 2,
+          "explanation": "Se divide el número de pantallas entre el intervalo en segundos.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 01 El método: preguntar, estimar, dibujar y defender"
+        },
+        {
+          "statement": "La base está saturada y agregas más servidores de API. ¿Qué pasa?",
+          "options": [
+            "Las consultas se vuelven más baratas",
+            "El índice se crea solo",
+            "La cola en la base no mejora",
+            "La capacidad se duplica"
+          ],
+          "correct": 2,
+          "explanation": "Escalar otra capa no mueve el cuello de botella.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 01 El método: preguntar, estimar, dibujar y defender"
+        },
+        {
+          "statement": "Una base atiende 8 consultas a la vez y cada una tarda 40 ms. ¿Cuál es su capacidad?",
+          "options": [
+            "40 por segundo",
+            "320 por segundo",
+            "4.000 por segundo",
+            "200 por segundo"
+          ],
+          "correct": 3,
+          "explanation": "Ocho puestos divididos entre 0,04 segundos dan 200.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 01 El método: preguntar, estimar, dibujar y defender"
+        },
+        {
+          "statement": "El entrevistador aporta un dato que rompe tu decisión. ¿Qué haces?",
+          "options": [
+            "Pides empezar otro caso",
+            "Cambias el diseño y dices por qué",
+            "Sostienes la decisión sin cambios",
+            "Agregas piezas hasta cubrirlo todo"
+          ],
+          "correct": 1,
+          "explanation": "Una buena defensa muestra de qué número depende cada decisión.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 01 El método: preguntar, estimar, dibujar y defender"
+        },
+        {
+          "statement": "Multiplicas los valores más probables de varios rangos. ¿Qué riesgo tiene?",
+          "options": [
+            "Quedar lejos del resultado típico",
+            "Dar un valor fuera de los rangos",
+            "Obtener siempre el peor caso",
+            "Contar dos veces cada supuesto"
+          ],
+          "correct": 0,
+          "explanation": "Con rangos más largos hacia arriba, la mediana queda por encima de ese producto.",
+          "difficulty": 3,
+          "source": "Diseño de sistemas: guía práctica · Cap. 02 Estimar: tráfico, almacenamiento y márgenes"
+        },
+        {
+          "statement": "Una página hace 30 llamadas en paralelo. ¿Qué pasa con los casos lentos de cada una?",
+          "options": [
+            "Afectan a muchas más páginas",
+            "Se promedian y desaparecen",
+            "Afectan a la misma proporción",
+            "Solo cuentan en la primera"
+          ],
+          "correct": 0,
+          "explanation": "La página tarda lo que tarde la más lenta.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 02 Estimar: tráfico, almacenamiento y márgenes"
+        },
+        {
+          "statement": "¿Sumar los p99 de tres pasos en serie independientes da el p99 total?",
+          "options": [
+            "No: siempre lo subestima",
+            "Sí: los percentiles se suman",
+            "Sí, si los tres son iguales",
+            "No: suele exagerarlo"
+          ],
+          "correct": 3,
+          "explanation": "Es raro que los tres salgan lentos a la vez.",
+          "difficulty": 3,
+          "source": "Diseño de sistemas: guía práctica · Cap. 02 Estimar: tráfico, almacenamiento y márgenes"
+        },
+        {
+          "statement": "Un aviso masivo casi no cambia la media diaria. ¿Con qué dimensionas?",
+          "options": [
+            "Con el segundo más cargado",
+            "Con la media del día",
+            "Con la hora de menos tráfico",
+            "Con la media del mes"
+          ],
+          "correct": 0,
+          "explanation": "El pico corto puede ser muchas veces mayor que la media.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 02 Estimar: tráfico, almacenamiento y márgenes"
+        },
+        {
+          "statement": "Te piden un solo número de almacenamiento y tienes rangos. ¿Qué respondes?",
+          "options": [
+            "Que sin datos exactos no se estima",
+            "El peor caso sin explicar de dónde sale",
+            "El valor más bajo, para no asustar",
+            "Un valor con margen y fecha de revisión"
+          ],
+          "correct": 3,
+          "explanation": "Un número con su margen permite decidir y corregir después.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 02 Estimar: tráfico, almacenamiento y márgenes"
+        },
+        {
+          "statement": "Claves al azar y ya hubo colisiones. ¿Qué evita guardar dos enlaces con la misma?",
+          "options": [
+            "Ordenar las claves por fecha",
+            "Consultar si existe antes de insertarla",
+            "Una restricción única y reintento",
+            "Una caché en cada servidor"
+          ],
+          "correct": 2,
+          "explanation": "La base debe rechazar la repetida; consultar primero deja un hueco.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 03 Acortador de enlaces: claves, caché y lecturas"
+        },
+        {
+          "statement": "¿Qué problema tiene usar un contador como clave de enlaces privados?",
+          "options": [
+            "No cabe en una base relacional",
+            "Se puede adivinar la siguiente",
+            "Impide guardar el destino",
+            "Choca con mucha frecuencia"
+          ],
+          "correct": 1,
+          "explanation": "Quien ve una clave puede recorrer las vecinas.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 03 Acortador de enlaces: claves, caché y lecturas"
+        },
+        {
+          "statement": "El tráfico pasa de muy desigual a parejo. ¿Qué le ocurre a una caché pequeña?",
+          "options": [
+            "No cambia sus aciertos",
+            "Acierta mucho menos",
+            "Responde sin consultar la base",
+            "Acierta mucho más"
+          ],
+          "correct": 1,
+          "explanation": "Sin enlaces dominantes, la caché acierta poco más que la fracción que guarda.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 03 Acortador de enlaces: claves, caché y lecturas"
+        },
+        {
+          "statement": "Vence un enlace muy visitado. ¿Qué evita cientos de consultas iguales a la base?",
+          "options": [
+            "Que una consulte y las demás esperen",
+            "Borrar toda la caché a la vez",
+            "Acortar más la clave",
+            "Reintentar sin ninguna pausa"
+          ],
+          "correct": 0,
+          "explanation": "Se llama un solo vuelo y deja una consulta por servidor.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 03 Acortador de enlaces: claves, caché y lecturas"
+        },
+        {
+          "statement": "Quieres contar cada visita de un enlace. ¿Qué redirección evitas?",
+          "options": [
+            "301, porque puede quedar guardada",
+            "302, porque es temporal",
+            "La que incluye la dirección de destino",
+            "Cualquiera que use HTTPS"
+          ],
+          "correct": 0,
+          "explanation": "Un 301 guardado en el navegador no vuelve a pasar por tu servidor.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 03 Acortador de enlaces: claves, caché y lecturas"
+        },
+        {
+          "statement": "Una campaña tapa los códigos de acceso y el proveedor tiene un cupo fijo. ¿Qué haces?",
+          "options": [
+            "Reintentar la campaña",
+            "Dar prioridad a los códigos",
+            "Agrandar la cola",
+            "Sumar más trabajadores"
+          ],
+          "correct": 1,
+          "explanation": "El límite está en el proveedor: lo que puedes cambiar es el orden.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 04 Notificaciones: colas, reintentos y duplicados"
+        },
+        {
+          "statement": "Un trabajador marca el aviso como enviado y luego lo envía. Si muere en medio, ¿qué pasa?",
+          "options": [
+            "El aviso se pierde",
+            "El proveedor lo recupera",
+            "La cola lo envía sola",
+            "El aviso sale dos veces"
+          ],
+          "correct": 0,
+          "explanation": "Al reentregarse parece ya enviado.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 04 Notificaciones: colas, reintentos y duplicados"
+        },
+        {
+          "statement": "Entran 150 mensajes por segundo y salen 100. ¿Qué hace una cola sin límite?",
+          "options": [
+            "Elimina los mensajes repetidos",
+            "Iguala sola las dos tasas",
+            "Convierte el exceso en retraso",
+            "Aumenta la capacidad de envío"
+          ],
+          "correct": 2,
+          "explanation": "La cola crece mientras dure el exceso y los mensajes envejecen.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 04 Notificaciones: colas, reintentos y duplicados"
+        },
+        {
+          "statement": "¿Cómo se logra que el efecto de un envío ocurra una sola vez?",
+          "options": [
+            "Usando una sola cola muy grande",
+            "Reintentando menos veces",
+            "Quien envía reconoce tu clave",
+            "Marcando siempre antes de enviar"
+          ],
+          "correct": 2,
+          "explanation": "El hueco entre dos sistemas se cierra del lado que ejecuta el efecto.",
+          "difficulty": 3,
+          "source": "Diseño de sistemas: guía práctica · Cap. 04 Notificaciones: colas, reintentos y duplicados"
+        },
+        {
+          "statement": "¿Qué señal avisa mejor de que los códigos llegarán tarde?",
+          "options": [
+            "El total de mensajes del mes",
+            "La cantidad de trabajadores",
+            "El tamaño de cada mensaje",
+            "La antigüedad del más viejo"
+          ],
+          "correct": 3,
+          "explanation": "Comparada con la vida útil del mensaje, muestra lo que siente quien espera.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 04 Notificaciones: colas, reintentos y duplicados"
+        },
+        {
+          "statement": "Un libro de doble entrada suma cero. ¿Qué puede seguir estando mal?",
+          "options": [
+            "Nada: cuadrar lo garantiza",
+            "Un cobro anotado dos veces",
+            "Un asiento con una sola línea",
+            "Líneas que no se compensan"
+          ],
+          "correct": 1,
+          "explanation": "El asiento repetido también suma cero.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 05 Pedidos y pagos: consistencia y auditoría"
+        },
+        {
+          "statement": "La pasarela no responde a tiempo. ¿Cómo tratas el cobro?",
+          "options": [
+            "Rechazado, y cobras de nuevo",
+            "Aprobado, y despachas",
+            "Pendiente, y consultas su estado",
+            "Borrado, como si no existiera"
+          ],
+          "correct": 2,
+          "explanation": "Un tiempo agotado no dice si cobró o no.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 05 Pedidos y pagos: consistencia y auditoría"
+        },
+        {
+          "statement": "Dos clics iguales llegan a la vez. ¿Qué evita el cobro doble?",
+          "options": [
+            "Esperar un segundo antes",
+            "Reservar la clave con UNIQUE",
+            "Un Set en cada servidor",
+            "Consultar y después insertar"
+          ],
+          "correct": 1,
+          "explanation": "La comprobación y la reserva deben ser una sola operación.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 05 Pedidos y pagos: consistencia y auditoría"
+        },
+        {
+          "statement": "Guardas el pedido y luego publicas el evento. Si el proceso muere en medio, ¿qué pasa?",
+          "options": [
+            "Se publica dos veces",
+            "Se avisa algo inexistente",
+            "Se pierde el aviso",
+            "Se borra el pedido"
+          ],
+          "correct": 2,
+          "explanation": "El outbox escribe evento y pedido en la misma transacción.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 05 Pedidos y pagos: consistencia y auditoría"
+        },
+        {
+          "statement": "¿Para qué concilias con el informe de la pasarela?",
+          "options": [
+            "Evitar usar claves únicas",
+            "Acelerar la respuesta del cobro",
+            "Ver lo que tu sistema no anotó",
+            "Convertir montos a decimales"
+          ],
+          "correct": 2,
+          "explanation": "Es la comparación con una fuente externa a tu sistema.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 05 Pedidos y pagos: consistencia y auditoría"
+        },
+        {
+          "statement": "Un cubo tiene capacidad 100 y repone 100 por segundo. Lleno, ¿cuánto puede aceptar en 1 s?",
+          "options": [
+            "Sin ningún tope",
+            "Exactamente 100",
+            "Casi 200",
+            "Menos de 50"
+          ],
+          "correct": 2,
+          "explanation": "El máximo es lo guardado más lo que se repone.",
+          "difficulty": 3,
+          "source": "Diseño de sistemas: guía práctica · Cap. 06 Límites de uso y protección ante picos"
+        },
+        {
+          "statement": "El servicio se vuelve lento y la tasa de llegada no cambia. ¿Qué evita que se acumulen?",
+          "options": [
+            "Un cubo de mayor capacidad",
+            "Una ventana más larga",
+            "Un límite de concurrencia",
+            "Un límite por segundo igual"
+          ],
+          "correct": 2,
+          "explanation": "Solo cuenta lo que está en curso, que crece con la duración.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 06 Límites de uso y protección ante picos"
+        },
+        {
+          "statement": "Con 100 peticiones por segundo de 2 s cada una, ¿cuántas quedan en curso?",
+          "options": [
+            "50",
+            "2",
+            "100",
+            "200"
+          ],
+          "correct": 3,
+          "explanation": "Es llegadas por segundo multiplicado por el tiempo de cada una.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 06 Límites de uso y protección ante picos"
+        },
+        {
+          "statement": "Un cliente envía diez veces más que todos. ¿Qué hace un límite solo global?",
+          "options": [
+            "Deja a los pequeños casi sin cupo",
+            "Reserva cupo para los nuevos",
+            "Protege por igual a cada cliente",
+            "Rechaza únicamente al grande"
+          ],
+          "correct": 0,
+          "explanation": "Cada petición compite igual, y el que más envía ocupa casi todo.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 06 Límites de uso y protección ante picos"
+        },
+        {
+          "statement": "Rechazas por exceso de uso. ¿Qué conviene incluir en la respuesta?",
+          "options": [
+            "Una invitación a repetir ya",
+            "La traza interna del servidor",
+            "La cuota de los demás clientes",
+            "Cuánto esperar para reintentar"
+          ],
+          "correct": 3,
+          "explanation": "El código 429 admite la cabecera Retry-After.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 06 Límites de uso y protección ante picos"
+        },
+        {
+          "statement": "Guardas respuestas usando solo el texto de la pregunta. ¿Qué puede pasar?",
+          "options": [
+            "La caché nunca acierta",
+            "El modelo olvida sus reglas",
+            "Un usuario recibe datos de otro",
+            "Cada respuesta se paga doble"
+          ],
+          "correct": 2,
+          "explanation": "Preguntas iguales como «dónde está mi pedido» tienen respuestas distintas.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 07 Asistente con IA: contexto, costo y calidad"
+        },
+        {
+          "statement": "En una cascada, el verificador empeora y deja pasar errores. ¿Qué verías en la factura?",
+          "options": [
+            "Un costo mucho mayor",
+            "Costo menor",
+            "El mismo costo que antes",
+            "Costo cero"
+          ],
+          "correct": 1,
+          "explanation": "Escala menos, así que el deterioro parece ahorro.",
+          "difficulty": 3,
+          "source": "Diseño de sistemas: guía práctica · Cap. 07 Asistente con IA: contexto, costo y calidad"
+        },
+        {
+          "statement": "La cascada acierta igual en promedio que el modelo caro. ¿Qué más revisas?",
+          "options": [
+            "El nombre de cada modelo usado",
+            "El color de la interfaz",
+            "El acierto en las difíciles",
+            "La longitud del historial"
+          ],
+          "correct": 2,
+          "explanation": "El promedio puede esconder que un tipo de pregunta empeoró.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 07 Asistente con IA: contexto, costo y calidad"
+        },
+        {
+          "statement": "El proveedor del modelo deja las llamadas colgadas. ¿Qué haces?",
+          "options": [
+            "Inventar una respuesta probable",
+            "Esperar sin límite de tiempo",
+            "Reintentar sin parar",
+            "Plazo corto, corte y plan B"
+          ],
+          "correct": 3,
+          "explanation": "El corte evita llamadas inútiles y el plan B ofrece ayuda sin inventar.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 07 Asistente con IA: contexto, costo y calidad"
+        },
+        {
+          "statement": "El contexto no alcanza para todo. ¿Qué entra siempre?",
+          "options": [
+            "Las reglas y la pregunta",
+            "Todo el historial",
+            "La última caché guardada",
+            "Todos los documentos"
+          ],
+          "correct": 0,
+          "explanation": "Sin ellas no hay tarea; lo demás se ajusta al presupuesto.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 07 Asistente con IA: contexto, costo y calidad"
+        },
+        {
+          "statement": "Lees existencias, calculas y escribes el nuevo valor. Con muchos compradores, ¿qué pasa?",
+          "options": [
+            "La base rechaza las lecturas",
+            "Vendes más de lo que hay",
+            "Cada comprador espera turno",
+            "Se agota antes de tiempo"
+          ],
+          "correct": 1,
+          "explanation": "Las escrituras se pisan; hay que restar con una condición.",
+          "difficulty": 1,
+          "source": "Diseño de sistemas: guía práctica · Cap. 08 Simulacro completo: una tienda en día de descuentos"
+        },
+        {
+          "statement": "Todas las reservas bloquean la misma fila durante 5 ms. ¿Cuál es el techo?",
+          "options": [
+            "200 por segundo",
+            "500 por segundo",
+            "5.000 por segundo",
+            "Depende de los servidores"
+          ],
+          "correct": 0,
+          "explanation": "Pasan de una en una: un segundo entre 5 ms.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 08 Simulacro completo: una tienda en día de descuentos"
+        },
+        {
+          "statement": "¿Qué logra una sala de espera que admite menos de lo que la fila soporta?",
+          "options": [
+            "Acortar la espera del comprador",
+            "Eliminar las reservas vencidas",
+            "Crear más unidades en oferta",
+            "Proteger la base, sin acelerar"
+          ],
+          "correct": 3,
+          "explanation": "La cola se muda fuera de la base; el comprador puede esperar más.",
+          "difficulty": 3,
+          "source": "Diseño de sistemas: guía práctica · Cap. 08 Simulacro completo: una tienda en día de descuentos"
+        },
+        {
+          "statement": "Repartes el inventario en varias cubetas. ¿Qué efecto indeseado aparece?",
+          "options": [
+            "Pagos cobrados dos veces",
+            "Ventas por encima del total",
+            "Rechazos habiendo unidades",
+            "Una sola fila más caliente"
+          ],
+          "correct": 2,
+          "explanation": "Una cubeta se vacía mientras otras aún tienen.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 08 Simulacro completo: una tienda en día de descuentos"
+        },
+        {
+          "statement": "Durante una reserva, ¿dónde va la llamada a la pasarela de pago?",
+          "options": [
+            "Dentro, antes de confirmar",
+            "Antes de mirar existencias",
+            "Fuera del bloqueo de la fila",
+            "En la tarea de vencimiento"
+          ],
+          "correct": 2,
+          "explanation": "Con la fila bloqueada, el techo caería a lo que tarde la pasarela.",
+          "difficulty": 2,
+          "source": "Diseño de sistemas: guía práctica · Cap. 08 Simulacro completo: una tienda en día de descuentos"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Terraform y Kubernetes, lo esencial: guía práctica",
+      "questions": [
+        {
+          "statement": "¿Qué guarda el estado de Terraform u OpenTofu?",
+          "options": [
+            "Una copia de la configuración escrita",
+            "Las credenciales del proveedor",
+            "Lo que la herramienta cree que existe",
+            "El historial de commits del código"
+          ],
+          "correct": 2,
+          "explanation": "Es su memoria de lo creado; con ella y la configuración calcula el plan.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 01 Infraestructura declarada: estado, plan y aplicar"
+        },
+        {
+          "statement": "El plan muestra una base de datos con -/+. ¿Qué va a pasar?",
+          "options": [
+            "Se actualiza sin interrupción",
+            "Se borra y se crea otra",
+            "Se copia a otra región",
+            "Se importa al estado actual"
+          ],
+          "correct": 1,
+          "explanation": "Es un reemplazo: trátalo como un borrado y revisa qué lo fuerza.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 01 Infraestructura declarada: estado, plan y aplicar"
+        },
+        {
+          "statement": "Un script de local-exec configura un recurso al crearlo. Cambias un valor. ¿Qué pasa?",
+          "options": [
+            "El recurso se reemplaza siempre",
+            "El script corre otra vez",
+            "El script no vuelve a correr",
+            "El plan falla por el cambio"
+          ],
+          "correct": 2,
+          "explanation": "El provisioner de creación solo corre al crear; el estado puede cambiar y el mundo no.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 01 Infraestructura declarada: estado, plan y aplicar"
+        },
+        {
+          "statement": "Aprobaste un plan guardado y otra persona aplicó antes. ¿Qué pasa al aplicar el tuyo?",
+          "options": [
+            "Revierte el cambio ajeno",
+            "Se rechaza por obsoleto",
+            "Se mezclan los dos planes",
+            "Se aplica encima sin avisar"
+          ],
+          "correct": 1,
+          "explanation": "El plan se calculó sobre un estado anterior. Hay que planear de nuevo y revisar.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 01 Infraestructura declarada: estado, plan y aplicar"
+        },
+        {
+          "statement": "Quitas un bloque que tenía un provisioner de borrado. ¿Se ejecuta la limpieza?",
+          "options": [
+            "No: solo corre al reemplazar",
+            "Sí: corre antes de cada borrado",
+            "Sí: queda guardada en el estado",
+            "No: desapareció con el bloque"
+          ],
+          "correct": 3,
+          "explanation": "La instrucción estaba dentro del bloque quitado, así que puede quedar un huérfano.",
+          "difficulty": 3,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 01 Infraestructura declarada: estado, plan y aplicar"
+        },
+        {
+          "statement": "¿Qué limita el daño de un cambio entre dev y prod?",
+          "options": [
+            "Compartir un módulo entre ambientes",
+            "Nombrar las variables por ambiente",
+            "Tener un estado por ambiente",
+            "Declarar salidas claras en el módulo"
+          ],
+          "correct": 2,
+          "explanation": "El módulo solo reutiliza código; cada estado se planea y aplica por separado.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 02 Módulos, variables y ambientes"
+        },
+        {
+          "statement": "Creas con count desde [dev, stage, prod] y quitas dev. ¿Qué pasa?",
+          "options": [
+            "El plan falla por un índice que no existe",
+            "Se corren posiciones y reemplaza otros",
+            "Se borra solamente el recurso de dev",
+            "No cambia nada hasta el siguiente apply"
+          ],
+          "correct": 1,
+          "explanation": "count identifica por posición. Con for_each cada uno conserva su clave.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 02 Módulos, variables y ambientes"
+        },
+        {
+          "statement": "Un bloque check falla durante el plan. ¿Qué hace el pipeline que mira el código de salida?",
+          "options": [
+            "Se detiene con código 1",
+            "Sigue: el check solo avisa",
+            "Revierte el último apply",
+            "Espera una aprobación manual"
+          ],
+          "correct": 1,
+          "explanation": "check informa sin bloquear. Para detener usa validation o precondition.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 02 Módulos, variables y ambientes"
+        },
+        {
+          "statement": "¿Para qué sirve expect_failures en una prueba?",
+          "options": [
+            "Exigir que una guarda rechace el valor",
+            "Reintentar el apply que haya fallado antes",
+            "Marcar la prueba como todavía pendiente",
+            "Ignorar los errores que dé el proveedor"
+          ],
+          "correct": 0,
+          "explanation": "La prueba pasa solo si la validación indicada falla con esos datos.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 02 Módulos, variables y ambientes"
+        },
+        {
+          "statement": "Tu módulo tiene pruebas que siempre pasan. ¿Cómo sabes si sirven?",
+          "options": [
+            "Rompe el módulo y mira si fallan",
+            "Córrelas varias veces y compara",
+            "Agrega más variables y salidas",
+            "Aplica el módulo en producción"
+          ],
+          "correct": 0,
+          "explanation": "Si un daño a propósito no hace fallar nada, esa parte no está probada.",
+          "difficulty": 3,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 02 Módulos, variables y ambientes"
+        },
+        {
+          "statement": "Una variable tiene sensitive = true. ¿Qué garantiza?",
+          "options": [
+            "Que solo la lea su creador",
+            "Que el plan no la incluya",
+            "Que no se muestre en pantalla",
+            "Que el estado la guarde cifrada"
+          ],
+          "correct": 2,
+          "explanation": "El valor sigue legible en el estado y en el plan si no se cifran aparte.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 03 Estado compartido, deriva e importación"
+        },
+        {
+          "statement": "Recibes Error acquiring the state lock. ¿Qué haces primero?",
+          "options": [
+            "Borrar el estado y empezar de nuevo",
+            "Repetir con el bloqueo desactivado",
+            "Forzar el desbloqueo de inmediato",
+            "Comprobar si alguien está aplicando"
+          ],
+          "correct": 3,
+          "explanation": "El bloqueo evita que dos ejecuciones se pisen; solo se fuerza si el proceso murió.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 03 Estado compartido, deriva e importación"
+        },
+        {
+          "statement": "Dos personas tienen cada una su copia local del estado y aplican. ¿Qué puede pasar?",
+          "options": [
+            "La nube rechaza siempre la segunda",
+            "Se crean duplicados sin ningún error",
+            "Los estados se combinan solos",
+            "La segunda recibe un error de bloqueo"
+          ],
+          "correct": 1,
+          "explanation": "El bloqueo es por archivo de estado. Hace falta un estado remoto común.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 03 Estado compartido, deriva e importación"
+        },
+        {
+          "statement": "Alguien creó una cola a mano en la cuenta. ¿La muestra el plan?",
+          "options": [
+            "No: salvo que uses otro ambiente",
+            "Sí: compara la cuenta completa",
+            "Sí: aparece marcada para borrar",
+            "No: solo mira lo que administra"
+          ],
+          "correct": 3,
+          "explanation": "Para hallar lo sobrante hay que comparar un inventario de la nube con el estado.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 03 Estado compartido, deriva e importación"
+        },
+        {
+          "statement": "Importas un recurso y el plan aún muestra cambios. ¿Qué haces antes de aplicar?",
+          "options": [
+            "Quitar el recurso del estado otra vez",
+            "Aplicar y corregir lo que se rompa",
+            "Activar create_before_destroy",
+            "Ajustar el código a lo que existe"
+          ],
+          "correct": 3,
+          "explanation": "Con un proveedor real esos cambios se aplicarían sobre el recurso que querías conservar.",
+          "difficulty": 3,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 03 Estado compartido, deriva e importación"
+        },
+        {
+          "statement": "Un controlador pierde un aviso de pod caído. ¿Qué diseño lo corrige solo?",
+          "options": [
+            "Comparar cuántos hay y cuántos debería",
+            "Aumentar el tiempo de espera en toda la red",
+            "Reintentar la entrega del aviso que se perdió",
+            "Guardar todos los avisos en una lista local"
+          ],
+          "correct": 0,
+          "explanation": "Al comparar estados, la siguiente vuelta repone la diferencia sin depender del aviso.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 04 Kubernetes: qué resuelve y qué te cobra"
+        },
+        {
+          "statement": "Borras a mano un pod de un Deployment. ¿Qué ocurre?",
+          "options": [
+            "El nodo queda marcado como si estuviera dañado",
+            "Se crea otro para cumplir las réplicas",
+            "No pasa nada hasta volver a aplicar el archivo",
+            "El Deployment reduce en una sus réplicas"
+          ],
+          "correct": 1,
+          "explanation": "El controlador compara lo deseado con lo que existe y repone.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 04 Kubernetes: qué resuelve y qué te cobra"
+        },
+        {
+          "statement": "Una app falla al arrancar por una variable que falta. ¿Qué hace Kubernetes?",
+          "options": [
+            "Vuelve siempre por sí solo a la versión anterior",
+            "La deja detenida para siempre sin más intentos",
+            "La reinicia esperando cada vez más",
+            "Restaura por su cuenta la variable que falta"
+          ],
+          "correct": 2,
+          "explanation": "Reconciliar repone procesos; no corrige errores de configuración ni de código.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 04 Kubernetes: qué resuelve y qué te cobra"
+        },
+        {
+          "statement": "Tres nodos usan el 80 % de su capacidad. ¿Aguantan la caída de uno?",
+          "options": [
+            "Sí: el sistema comprime los pods para que entren",
+            "Sí: queda un veinte por ciento libre en cada uno",
+            "No: la carga no cabe en los otros dos",
+            "No: siempre hacen falta por lo menos diez nodos"
+          ],
+          "correct": 2,
+          "explanation": "Son 2,4 nodos de trabajo y quedarían 2. El margen se calcula sin uno.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 04 Kubernetes: qué resuelve y qué te cobra"
+        },
+        {
+          "statement": "Un escalador propio ve las instancias con atraso. ¿Qué debe recordar?",
+          "options": [
+            "La primera carga que observó al haber arrancado",
+            "El total de peticiones que hubo en el mes",
+            "El nombre de cada usuario que está conectado",
+            "Lo que ya pidió y aún no aparece"
+          ],
+          "correct": 3,
+          "explanation": "Sin contar lo que viene en camino pide de más y puede oscilar.",
+          "difficulty": 3,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 04 Kubernetes: qué resuelve y qué te cobra"
+        },
+        {
+          "statement": "Publicas una imagen rota sin sonda de disponibilidad. ¿Qué puede pasar?",
+          "options": [
+            "Los pods nuevos quedan siempre en espera",
+            "El despliegue se detiene a la mitad solo",
+            "Se vuelve a la versión anterior sin aviso",
+            "Reemplaza a la sana y queda sin servicio"
+          ],
+          "correct": 3,
+          "explanation": "Sin esa sonda un pod cuenta como listo apenas arranca su proceso.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 05 Despliegues: réplicas, sondas y recursos"
+        },
+        {
+          "statement": "Tu app tarda 40 s en arrancar y la sonda de vida tolera 30 s. ¿Qué ocurre?",
+          "options": [
+            "El nodo se marca como no disponible",
+            "La sonda espera hasta que termine",
+            "Se reinicia una y otra vez sin arrancar",
+            "Arranca bien pero sin recibir tráfico"
+          ],
+          "correct": 2,
+          "explanation": "Se mata antes de terminar y empieza de cero. Falta una sonda de arranque.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 05 Despliegues: réplicas, sondas y recursos"
+        },
+        {
+          "statement": "Hay pods pendientes y los nodos usan poca CPU. ¿Qué revisas?",
+          "options": [
+            "Las solicitudes de CPU y memoria",
+            "Los límites de memoria del nodo",
+            "La cantidad de sondas de cada pod",
+            "El nombre de las etiquetas usadas"
+          ],
+          "correct": 0,
+          "explanation": "El planificador coloca según lo solicitado, no según lo que se usa.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 05 Despliegues: réplicas, sondas y recursos"
+        },
+        {
+          "statement": "Latencia alta, poco uso medio de CPU y un límite de 100m. ¿Causa probable?",
+          "options": [
+            "El servicio reparte mal las llamadas",
+            "La memoria está por encima del límite",
+            "La cuota de CPU frena cada petición",
+            "La sonda de vida reinicia el nodo"
+          ],
+          "correct": 2,
+          "explanation": "Al agotar la cuota de cada periodo el proceso espera, aunque el nodo esté libre.",
+          "difficulty": 3,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 05 Despliegues: réplicas, sondas y recursos"
+        },
+        {
+          "statement": "Tienes 4 réplicas y minAvailable: 4. ¿Qué pasa al vaciar un nodo?",
+          "options": [
+            "No se puede desalojar ningún pod",
+            "El presupuesto se ignora en ese caso",
+            "Se desalojan todos de una sola vez",
+            "Se crean cuatro pods adicionales"
+          ],
+          "correct": 0,
+          "explanation": "No queda margen; el mantenimiento se bloquea hasta que alguien lo fuerce.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 05 Despliegues: réplicas, sondas y recursos"
+        },
+        {
+          "statement": "Un Secret muestra su valor en base64. ¿Qué significa?",
+          "options": [
+            "Se borra después de leerlo una vez",
+            "Está cifrado con la clave del clúster",
+            "Cualquiera con el texto puede leerlo",
+            "Solo el pod destino lo puede abrir"
+          ],
+          "correct": 2,
+          "explanation": "Base64 es codificación, no cifrado. Se revierte sin ninguna clave.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 06 Configuración, secretos y red"
+        },
+        {
+          "statement": "El manifiesto pasa la validación de esquema. ¿Qué puede seguir mal?",
+          "options": [
+            "Un campo con un tipo de dato erróneo",
+            "La sintaxis del archivo en formato YAML",
+            "Un selector que no alcanza ningún pod",
+            "La falta de un campo que es obligatorio"
+          ],
+          "correct": 2,
+          "explanation": "El esquema mira cada objeto por separado; las relaciones hay que revisarlas aparte.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 06 Configuración, secretos y red"
+        },
+        {
+          "statement": "Niegas toda la salida y la app dice nombre no encontrado. ¿Qué falta?",
+          "options": [
+            "Cambiar el tipo de Service que usa",
+            "Permitir más entrada a la propia app",
+            "Permitir la salida hacia el DNS",
+            "Aumentar la memoria del contenedor"
+          ],
+          "correct": 2,
+          "explanation": "Al negar la salida también se corta la consulta de nombres por el puerto 53.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 06 Configuración, secretos y red"
+        },
+        {
+          "statement": "Creas una NetworkPolicy y el complemento de red no las implementa. ¿Qué pasa?",
+          "options": [
+            "Se bloquea todo por precaución",
+            "Se acepta y no filtra nada",
+            "La API rechaza el objeto creado",
+            "El pod no llega a arrancar nunca"
+          ],
+          "correct": 1,
+          "explanation": "El objeto existe, pero quien aplica las reglas es el complemento de red.",
+          "difficulty": 3,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 06 Configuración, secretos y red"
+        },
+        {
+          "statement": "Vas a publicar HTTP en un clúster nuevo. ¿Qué API recomienda el proyecto?",
+          "options": [
+            "NodePort",
+            "Gateway API",
+            "NetworkPolicy",
+            "Ingress"
+          ],
+          "correct": 1,
+          "explanation": "La API de Ingress está congelada; sigue disponible, sin funciones nuevas.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 06 Configuración, secretos y red"
+        },
+        {
+          "statement": "Tienes prevent_destroy y alguien borra el bloque completo del recurso. ¿Qué pasa?",
+          "options": [
+            "El plan falla igual que antes",
+            "El recurso queda bloqueado en la nube",
+            "El plan propone borrarlo sin frenar",
+            "Se ignora el cambio del archivo"
+          ],
+          "correct": 2,
+          "explanation": "El candado estaba dentro del bloque; al quitarlo desaparece la protección.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 07 Seguridad y políticas antes de desplegar"
+        },
+        {
+          "statement": "Tu regla bloquea solo acciones iguales a delete. ¿Qué se le escapa?",
+          "options": [
+            "Los reemplazos de un recurso",
+            "Los borrados de un recurso",
+            "Los planes que no cambian",
+            "Los recursos que se crean"
+          ],
+          "correct": 0,
+          "explanation": "Un reemplazo lleva delete y create juntos; hay que buscar delete entre las acciones.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 07 Seguridad y políticas antes de desplegar"
+        },
+        {
+          "statement": "Un valor del plan aún no se conoce. ¿Qué debe hacer una regla de seguridad?",
+          "options": [
+            "Bloquear o pedir revisión",
+            "Ignorar el recurso entero",
+            "Aprobar porque llega vacío",
+            "Suponer el valor anterior"
+          ],
+          "correct": 0,
+          "explanation": "Lo que no se ha visto no se puede aprobar. Conviene fallar cerrado.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 07 Seguridad y políticas antes de desplegar"
+        },
+        {
+          "statement": "¿Cómo sabes si una política molesta más de lo que protege?",
+          "options": [
+            "Probándola con cambios legítimos",
+            "Contando sus líneas de código",
+            "Midiendo cuánto tarda en correr",
+            "Probando solo cambios peligrosos"
+          ],
+          "correct": 0,
+          "explanation": "Sin casos buenos en las pruebas, las falsas alarmas aparecen en producción.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 07 Seguridad y políticas antes de desplegar"
+        },
+        {
+          "statement": "Un pod define solo nombre e imagen. ¿Qué perfil de seguridad suele fallar?",
+          "options": [
+            "Ninguno",
+            "Baseline",
+            "Privileged",
+            "Restricted"
+          ],
+          "correct": 3,
+          "explanation": "Faltan no ser root, sin escalada, soltar capacidades y perfil seccomp.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 07 Seguridad y políticas antes de desplegar"
+        },
+        {
+          "statement": "Una opción saca la mejor nota pero incumple un requisito. ¿Qué haces?",
+          "options": [
+            "La eliges y documentas el fallo",
+            "La descartas antes de puntuar",
+            "Promedias la nota con la segunda",
+            "Subes el peso de otro criterio"
+          ],
+          "correct": 1,
+          "explanation": "Un requisito no cumplido no se compensa con puntos en otra columna.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 08 Proyecto: elegir entre Lambda, contenedores y Kubernetes"
+        },
+        {
+          "statement": "Cambias los pesos miles de veces y siempre gana la misma opción. ¿Qué pruebas?",
+          "options": [
+            "Que las notas son mediciones reales",
+            "Que la decisión es correcta seguro",
+            "Que no faltan criterios por agregar",
+            "Que resiste dentro de tus supuestos"
+          ],
+          "correct": 3,
+          "explanation": "La sensibilidad no revisa criterios ausentes ni requisitos mal planteados.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 08 Proyecto: elegir entre Lambda, contenedores y Kubernetes"
+        },
+        {
+          "statement": "La unidad por uso es 4 veces más cara. ¿Desde qué ocupación conviene reservar?",
+          "options": [
+            "Desde el 25 %",
+            "Desde el 75 %",
+            "Desde el 50 %",
+            "Desde el 4 %"
+          ],
+          "correct": 0,
+          "explanation": "El cruce está en uno dividido por el multiplicador: un cuarto.",
+          "difficulty": 2,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 08 Proyecto: elegir entre Lambda, contenedores y Kubernetes"
+        },
+        {
+          "statement": "Equipo de 4, API con picos y nadie con horas para un clúster. ¿Punto de partida?",
+          "options": [
+            "Dos clústeres para redundancia",
+            "Un clúster de Kubernetes",
+            "Funciones como Lambda",
+            "Servidores administrados a mano"
+          ],
+          "correct": 2,
+          "explanation": "Escala por petición y exige poca operación; se revisa si cambian los requisitos.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 08 Proyecto: elegir entre Lambda, contenedores y Kubernetes"
+        },
+        {
+          "statement": "¿Qué le falta a una decisión que solo dice cuál opción se eligió?",
+          "options": [
+            "El código de la solución final",
+            "El porqué y cuándo se revisa",
+            "El nombre de quien más insistió",
+            "La lista completa de precios"
+          ],
+          "correct": 1,
+          "explanation": "Sin motivos, supuestos frágiles y condición de revisión no se puede corregir.",
+          "difficulty": 1,
+          "source": "Terraform y Kubernetes, lo esencial: guía práctica · Cap. 08 Proyecto: elegir entre Lambda, contenedores y Kubernetes"
+        }
+      ]
+    }
+  ]
+}

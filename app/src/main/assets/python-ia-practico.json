@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Python para backend e IA: guía práctica",
+      "questions": [
+        {
+          "statement": "En Python defines f(x, lista=[]) y la llamas dos veces sin lista. ¿Qué pasa?",
+          "options": [
+            "Ambas usan la misma lista",
+            "La lista se vacía al terminar",
+            "Cada llamada crea su propia lista",
+            "La segunda llamada lanza un error"
+          ],
+          "correct": 0,
+          "explanation": "El valor predeterminado se evalúa una sola vez, al definir la función. Usa None y crea la lista dentro.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 01 Python para quien viene de C# y TypeScript"
+        },
+        {
+          "statement": "Creas en un ciclo tres lambdas que usan p con 10, 20 y 30. Las llamas después. ¿Qué p ven?",
+          "options": [
+            "Ninguna: p ya no existe",
+            "Las tres ven 30",
+            "Cada una ve el suyo",
+            "Las tres ven 10"
+          ],
+          "correct": 1,
+          "explanation": "La clausura lee la variable al ejecutarse. Fija el valor con un parámetro p=p.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 01 Python para quien viene de C# y TypeScript"
+        },
+        {
+          "statement": "¿Cuánto vale -7 // 2 en Python?",
+          "options": [
+            "-3.5",
+            "-3",
+            "3",
+            "-4"
+          ],
+          "correct": 3,
+          "explanation": "El cociente se redondea hacia abajo, no hacia cero como en C# o JavaScript.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 01 Python para quien viene de C# y TypeScript"
+        },
+        {
+          "statement": "El envío gratis vale 0 y el código hace valor or 8000. ¿Qué cobras?",
+          "options": [
+            "Nada: lanza una excepción",
+            "8000, porque 0 cuenta como falso",
+            "0, porque 0 es un número válido",
+            "None, porque or filtra el cero"
+          ],
+          "correct": 1,
+          "explanation": "Pregunta por None de forma explícita cuando cero es un valor legítimo.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 01 Python para quien viene de C# y TypeScript"
+        },
+        {
+          "statement": "mypy en modo estricto no marca nada en una función de dinero. ¿Qué puedes asegurar?",
+          "options": [
+            "Que el resultado calculado es correcto",
+            "Que no habrá excepciones al ejecutar",
+            "Que los tipos son coherentes",
+            "Que no hay estado entre llamadas"
+          ],
+          "correct": 2,
+          "explanation": "Un int mal calculado sigue siendo un int. El comportamiento se comprueba con pruebas.",
+          "difficulty": 3,
+          "source": "Python para backend e IA: guía práctica · Cap. 01 Python para quien viene de C# y TypeScript"
+        },
+        {
+          "statement": "Una función anota cantidad: int y recibe el texto \"2\" desde un JSON. ¿Qué hace Python?",
+          "options": [
+            "La detiene antes de entrar",
+            "La rechaza con TypeError",
+            "La ejecuta con el texto",
+            "Convierte el texto a entero"
+          ],
+          "correct": 2,
+          "explanation": "El intérprete no comprueba las anotaciones. Valida en la frontera con una biblioteca.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 02 Tipos, modelos y validación con Pydantic"
+        },
+        {
+          "statement": "Un cliente envía un campo que tu modelo Pydantic no declara. Sin configurar nada, ¿qué pasa?",
+          "options": [
+            "Se rechaza la petición",
+            "Se ignora en silencio",
+            "Se guarda como texto",
+            "Se agrega al objeto"
+          ],
+          "correct": 1,
+          "explanation": "Para que sea un error configura extra=\"forbid\".",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 02 Tipos, modelos y validación con Pydantic"
+        },
+        {
+          "statement": "Activas el modo estricto, sin reglas. ¿Qué entrada sigue pasando?",
+          "options": [
+            "Una cantidad igual a true",
+            "Una cantidad igual a -3",
+            "Una cantidad igual a 3.0",
+            "Una cantidad igual a \"3\""
+          ],
+          "correct": 1,
+          "explanation": "El estricto controla el tipo. El rango necesita una regla, como ge=1.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 02 Tipos, modelos y validación con Pydantic"
+        },
+        {
+          "statement": "Vas a responder un error de validación. ¿Qué devuelves?",
+          "options": [
+            "La traza de la excepción",
+            "Campo, código y explicación",
+            "El cuerpo que envió el cliente",
+            "El texto completo del error"
+          ],
+          "correct": 1,
+          "explanation": "El texto por defecto repite la entrada y puede incluir datos sensibles.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 02 Tipos, modelos y validación con Pydantic"
+        },
+        {
+          "statement": "Validaste un modelo y luego asignas cantidad = -5. ¿Qué pasa por defecto?",
+          "options": [
+            "Restaura el valor anterior",
+            "Lanza un ValidationError",
+            "Convierte el valor en cero",
+            "Acepta el valor inválido"
+          ],
+          "correct": 3,
+          "explanation": "La asignación solo se revisa con validate_assignment activado.",
+          "difficulty": 3,
+          "source": "Python para backend e IA: guía práctica · Cap. 02 Tipos, modelos y validación con Pydantic"
+        },
+        {
+          "statement": "Dos conjuntos de pruebas cubren el 100 % de las líneas. ¿Detectan lo mismo?",
+          "options": [
+            "Sí: si los dos están en verde",
+            "No: depende de lo que comprueban",
+            "Sí: cubren el mismo código",
+            "No: solo si usan Mock"
+          ],
+          "correct": 1,
+          "explanation": "La cobertura dice qué se ejecutó, no qué resultado se verificó.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 03 pytest: pruebas que explican la falla"
+        },
+        {
+          "statement": "¿Qué resultado da assert (1 + 1 == 3, \"mal\")?",
+          "options": [
+            "Falla con \"mal\"",
+            "Error de sintaxis",
+            "Pasa siempre",
+            "Se omite la prueba"
+          ],
+          "correct": 2,
+          "explanation": "Una tupla no vacía es verdadera. El mensaje va fuera del paréntesis.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 03 pytest: pruebas que explican la falla"
+        },
+        {
+          "statement": "Una fixture de alcance module entrega una lista y una prueba la modifica. ¿Qué pasa?",
+          "options": [
+            "pytest deshace el cambio",
+            "Las siguientes ven el cambio",
+            "Cada prueba recibe otra lista",
+            "La prueba falla al modificarla"
+          ],
+          "correct": 1,
+          "explanation": "El objeto se crea una vez por módulo y se comparte.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 03 pytest: pruebas que explican la falla"
+        },
+        {
+          "statement": "Quieres que un doble falle si llamas un método que el objeto real no tiene. ¿Qué usas?",
+          "options": [
+            "create_autospec",
+            "pytest.raises(Exception)",
+            "Mock sin argumentos",
+            "Un assert dentro de try"
+          ],
+          "correct": 0,
+          "explanation": "Copia la forma del objeto real, incluidas las firmas.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 03 pytest: pruebas que explican la falla"
+        },
+        {
+          "statement": "Escribiste una prueba nueva y pasó a la primera. ¿Qué haces antes de confiar?",
+          "options": [
+            "Romper el código y verla fallar",
+            "Añadirle un try para errores",
+            "Ejecutarla varias veces seguidas",
+            "Medir su cobertura de líneas"
+          ],
+          "correct": 0,
+          "explanation": "Una prueba que no puede ponerse roja no protege nada.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 03 pytest: pruebas que explican la falla"
+        },
+        {
+          "statement": "Dentro de una función async llamas time.sleep(2). ¿Qué pasa con las demás peticiones?",
+          "options": [
+            "Fallan enseguida con TimeoutError",
+            "Siguen atendiéndose normalmente",
+            "Esperan los dos segundos",
+            "Pasan solas a otros hilos libres"
+          ],
+          "correct": 2,
+          "explanation": "El bucle es un solo hilo y esa llamada no le cede el turno.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 04 asyncio sin trampas"
+        },
+        {
+          "statement": "Con asyncio.gather una de dos tareas falla. ¿Qué pasa con la otra?",
+          "options": [
+            "Se reinicia desde cero",
+            "Sigue ejecutándose",
+            "Queda pausada sin terminar",
+            "Se cancela al instante"
+          ],
+          "correct": 1,
+          "explanation": "Si ambas deben fallar juntas, usa TaskGroup, que cancela a las demás.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 04 asyncio sin trampas"
+        },
+        {
+          "statement": "Una corrutina atrapa CancelledError y no lo relanza. ¿Qué pasa con su asyncio.timeout?",
+          "options": [
+            "Mata el proceso entero",
+            "Duplica el plazo una vez",
+            "Puede no avisar",
+            "Lanza TimeoutError igual"
+          ],
+          "correct": 2,
+          "explanation": "Sin la cancelación, la función sigue y devuelve como si nada.",
+          "difficulty": 3,
+          "source": "Python para backend e IA: guía práctica · Cap. 04 asyncio sin trampas"
+        },
+        {
+          "statement": "Vence el plazo de una escritura lanzada con to_thread. ¿Qué puedes asumir?",
+          "options": [
+            "La escritura no llegó a hacerse",
+            "Puede ocurrir igual",
+            "El hilo se detuvo al instante",
+            "La base deshizo la escritura"
+          ],
+          "correct": 1,
+          "explanation": "El plazo deja de esperar; no interrumpe el hilo.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 04 asyncio sin trampas"
+        },
+        {
+          "statement": "Cinco pasos tienen plazo de 1 s cada uno. ¿Cómo garantizas responder en 2 s?",
+          "options": [
+            "Sumando un semáforo de 2",
+            "Usando gather en cada paso",
+            "Con un plazo total",
+            "Bajando cada paso a 1,9 s"
+          ],
+          "correct": 2,
+          "explanation": "Los plazos por paso se suman; solo un plazo exterior limita el conjunto.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 04 asyncio sin trampas"
+        },
+        {
+          "statement": "Una ruta async def llama a una librería bloqueante de 0,2 s. Llegan 20 peticiones. ¿Qué pasa?",
+          "options": [
+            "Se reparten entre 40 hilos libres",
+            "Se atienden de una en una",
+            "Se rechazan con un error 503",
+            "Se atienden todas a la vez sin más"
+          ],
+          "correct": 1,
+          "explanation": "Bloquea el bucle de eventos. Declara la ruta con def o usa to_thread.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 05 FastAPI: un servicio completo"
+        },
+        {
+          "statement": "¿Dónde ejecuta FastAPI una ruta declarada con def normal?",
+          "options": [
+            "En un grupo de hilos",
+            "En el bucle de eventos",
+            "En la cola del sistema",
+            "En un proceso aparte"
+          ],
+          "correct": 0,
+          "explanation": "Por eso el código bloqueante no detiene al resto, hasta agotar los hilos.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 05 FastAPI: un servicio completo"
+        },
+        {
+          "statement": "La fila guarda costo_interno y no quieres publicarlo. ¿Qué declaras en la ruta?",
+          "options": [
+            "Documentar que no se use",
+            "Cambiar el código a 204",
+            "Un response_model",
+            "Borrarlo en el navegador"
+          ],
+          "correct": 2,
+          "explanation": "El modelo de salida actúa como lista de campos permitidos.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 05 FastAPI: un servicio completo"
+        },
+        {
+          "statement": "Un cliente pide un pedido de otra persona. ¿Qué respuesta revela menos?",
+          "options": [
+            "Un 500 sin explicar nada",
+            "Un 403 que nombra al dueño",
+            "El mismo 404",
+            "Un 200 con el cuerpo vacío"
+          ],
+          "correct": 2,
+          "explanation": "Así no se confirma qué identificadores existen.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 05 FastAPI: un servicio completo"
+        },
+        {
+          "statement": "El error 422 por defecto de FastAPI, ¿qué puede filtrar a un registro o respuesta?",
+          "options": [
+            "El código fuente de la ruta",
+            "La contraseña de la base",
+            "Los valores que se enviaron",
+            "Las variables de entorno"
+          ],
+          "correct": 2,
+          "explanation": "Incluye la entrada recibida. Un manejador propio puede omitirla.",
+          "difficulty": 3,
+          "source": "Python para backend e IA: guía práctica · Cap. 05 FastAPI: un servicio completo"
+        },
+        {
+          "statement": "La API responde 400 a tu petición. ¿Qué haces?",
+          "options": [
+            "Corregir la petición",
+            "Reintentar tres veces",
+            "Subir el plazo",
+            "Esperar y repetirla"
+          ],
+          "correct": 0,
+          "explanation": "El mismo cuerpo dará el mismo error. Solo se reintentan fallos transitorios.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 06 Llamar a modelos: flujo, reintentos y salidas validadas"
+        },
+        {
+          "statement": "Tu cliente intenta 3 veces y el trabajo que lo llama también. ¿Cuántas peticiones puede haber?",
+          "options": [
+            "6",
+            "9",
+            "27",
+            "3"
+          ],
+          "correct": 1,
+          "explanation": "Los reintentos de cada capa se multiplican. Déjalos en una sola.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 06 Llamar a modelos: flujo, reintentos y salidas validadas"
+        },
+        {
+          "statement": "Venció tu plazo, pero el servidor sí generó la respuesta. ¿Qué evita pagarla dos veces?",
+          "options": [
+            "Reintentar de inmediato",
+            "Abrir otra conexión",
+            "Repetir con una clave nueva",
+            "Repetir con la misma clave"
+          ],
+          "correct": 3,
+          "explanation": "Si el servidor admite idempotencia, devuelve lo ya generado.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 06 Llamar a modelos: flujo, reintentos y salidas validadas"
+        },
+        {
+          "statement": "Un flujo se cierra sin la marca de fin. ¿Cómo tratas el texto recibido?",
+          "options": [
+            "Como si fuera un 400",
+            "Como respuesta definitiva",
+            "Como un dato para caché",
+            "Como respuesta incompleta"
+          ],
+          "correct": 3,
+          "explanation": "Un texto cortado puede parecer completo y decir otra cosa.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 06 Llamar a modelos: flujo, reintentos y salidas validadas"
+        },
+        {
+          "statement": "El JSON del modelo no valida. Vas a pedir corrección. ¿Qué haces con la clave de idempotencia?",
+          "options": [
+            "Reutilizar la misma",
+            "Enviarla vacía",
+            "Crear una nueva",
+            "Derivarla del error"
+          ],
+          "correct": 2,
+          "explanation": "El cuerpo cambió, así que es otra operación.",
+          "difficulty": 3,
+          "source": "Python para backend e IA: guía práctica · Cap. 06 Llamar a modelos: flujo, reintentos y salidas validadas"
+        },
+        {
+          "statement": "Las pruebas pasan desde el código, pero instalado falta un archivo de texto. ¿Qué revisas?",
+          "options": [
+            "Si el equipo tiene memoria",
+            "Si el comando tiene permisos",
+            "Si la rueda lo incluye",
+            "Si cambió la versión de pip"
+          ],
+          "correct": 2,
+          "explanation": "Los archivos de datos deben declararse; instala la rueda y pruébala.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 07 Empaquetar, configurar y publicar"
+        },
+        {
+          "statement": "En Python, ¿cuánto vale bool(\"false\")?",
+          "options": [
+            "None",
+            "Error",
+            "False",
+            "True"
+          ],
+          "correct": 3,
+          "explanation": "Cualquier texto no vacío es verdadero. Convierte las variables de forma explícita.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 07 Empaquetar, configurar y publicar"
+        },
+        {
+          "statement": "Pones un filtro de secretos en el logger principal. ¿Qué mensajes se le escapan?",
+          "options": [
+            "Los de nivel de error",
+            "Los de sus loggers hijos",
+            "Los escritos en español",
+            "Los que llevan argumentos"
+          ],
+          "correct": 1,
+          "explanation": "Los filtros de un logger no se aplican a lo que propagan sus hijos.",
+          "difficulty": 3,
+          "source": "Python para backend e IA: guía práctica · Cap. 07 Empaquetar, configurar y publicar"
+        },
+        {
+          "statement": "¿Cuándo conviene validar la configuración de un servicio?",
+          "options": [
+            "Al arrancar, toda junta",
+            "Solo durante las pruebas",
+            "Al usar cada variable",
+            "En la primera petición"
+          ],
+          "correct": 0,
+          "explanation": "Así el despliegue falla enseguida y con la lista completa de problemas.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 07 Empaquetar, configurar y publicar"
+        },
+        {
+          "statement": "Un token ajeno llega en una petición y lo registras. ¿Lo borra tu lista de secretos?",
+          "options": [
+            "Sí: si usas logging",
+            "No: no lo conoce",
+            "Sí: borra todo token",
+            "Solo en modo debug"
+          ],
+          "correct": 1,
+          "explanation": "Solo se oculta lo conocido o lo que encaja en un patrón. No registres esos datos.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 07 Empaquetar, configurar y publicar"
+        },
+        {
+          "statement": "La versión nueva sube el acierto total y baja el de cobros, que es crítico. ¿Qué haces?",
+          "options": [
+            "Quitar los casos de cobro",
+            "Publicarla por el total",
+            "Bajar el mínimo de cobros",
+            "No publicarla todavía"
+          ],
+          "correct": 3,
+          "explanation": "El promedio puede esconder que empeora justo lo que más pesa.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 08 Proyecto: clasificador de tickets con evaluación"
+        },
+        {
+          "statement": "El modelo no responde y las reglas no reconocen el ticket. ¿Qué es lo seguro?",
+          "options": [
+            "Elegir una al azar",
+            "Descartar el ticket",
+            "Enviarlo a una persona",
+            "Asignarlo a la más común"
+          ],
+          "correct": 2,
+          "explanation": "No saber es una respuesta válida y evita errores que nadie revisa.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 08 Proyecto: clasificador de tickets con evaluación"
+        },
+        {
+          "statement": "¿Cómo hace una puerta de calidad para detener una entrega automática?",
+          "options": [
+            "Guarda un informe en un archivo",
+            "Imprime una advertencia en rojo",
+            "Envía un mensaje al responsable",
+            "Termina con código distinto de 0"
+          ],
+          "correct": 3,
+          "explanation": "La integración continua decide según el código de salida.",
+          "difficulty": 1,
+          "source": "Python para backend e IA: guía práctica · Cap. 08 Proyecto: clasificador de tickets con evaluación"
+        },
+        {
+          "statement": "Una versión arregla un cobro y rompe otro. El porcentaje no cambia. ¿Qué lo detecta?",
+          "options": [
+            "Medir el tiempo medio",
+            "Contar las peticiones",
+            "Mirar el acierto global",
+            "Comparar caso por caso"
+          ],
+          "correct": 3,
+          "explanation": "Compara por identificador los casos que antes pasaban.",
+          "difficulty": 2,
+          "source": "Python para backend e IA: guía práctica · Cap. 08 Proyecto: clasificador de tickets con evaluación"
+        },
+        {
+          "statement": "Tienes 6 casos de cobro y exiges 80 %. ¿Cuántos fallos tolera?",
+          "options": [
+            "Ninguno",
+            "Dos",
+            "Tres",
+            "Uno"
+          ],
+          "correct": 3,
+          "explanation": "5 de 6 es 83 % y pasa; 4 de 6 es 67 % y no.",
+          "difficulty": 3,
+          "source": "Python para backend e IA: guía práctica · Cap. 08 Proyecto: clasificador de tickets con evaluación"
+        }
+      ]
+    }
+  ]
+}

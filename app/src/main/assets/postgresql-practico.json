@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "PostgreSQL y búsqueda vectorial: guía práctica",
+      "questions": [
+        {
+          "statement": "Creas en PostgreSQL CREATE TABLE Clientes sin comillas. ¿Con qué nombre queda?",
+          "options": [
+            "Clientes, tal como lo escribiste",
+            "CLIENTES, en mayúsculas",
+            "El nombre depende del sistema operativo",
+            "clientes, en minúsculas"
+          ],
+          "correct": 3,
+          "explanation": "Los nombres sin comillas se pliegan a minúsculas.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 01 De SQL Server a PostgreSQL: lo que te va a sorprender"
+        },
+        {
+          "statement": "Haces 1.000 upserts sobre una fila que ya existe. ¿Qué pasa con la columna de identidad?",
+          "options": [
+            "Se reinicia en el último id usado",
+            "La secuencia avanza aunque no se creen filas",
+            "No cambia, porque no se insertó ninguna fila nueva",
+            "Falla al llegar al primer conflicto"
+          ],
+          "correct": 1,
+          "explanation": "El número se pide antes de detectar el conflicto y no se devuelve.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 01 De SQL Server a PostgreSQL: lo que te va a sorprender"
+        },
+        {
+          "statement": "Dentro de una transacción una consulta falla. ¿Qué pasa con la siguiente en PostgreSQL?",
+          "options": [
+            "Se ejecuta con normalidad",
+            "Se ejecuta, pero sin guardar sus cambios",
+            "Se deshace todo y empieza otra transacción sola",
+            "Se rechaza hasta deshacer o volver a un SAVEPOINT"
+          ],
+          "correct": 3,
+          "explanation": "La transacción queda abortada; un punto de guardado permite continuar.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 01 De SQL Server a PostgreSQL: lo que te va a sorprender"
+        },
+        {
+          "statement": "Guardas '10:00+01' en una columna timestamp sin zona. ¿Qué queda?",
+          "options": [
+            "Las 10:00, sin rastro del desfase",
+            "Las 10:00 junto con el desfase +01",
+            "Un error por incluir una zona",
+            "Las 09:00 convertidas a UTC"
+          ],
+          "correct": 0,
+          "explanation": "El tipo sin zona descarta el desfase sin avisar.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 01 De SQL Server a PostgreSQL: lo que te va a sorprender"
+        },
+        {
+          "statement": "Necesitas confirmar cada lote dentro de una rutina guardada. ¿Qué creas?",
+          "options": [
+            "Una función marcada como STABLE",
+            "Una vista con una regla",
+            "Un procedimiento y lo llamas con CALL",
+            "Una función normal llamada desde un SELECT"
+          ],
+          "correct": 2,
+          "explanation": "Las funciones no pueden hacer COMMIT; los procedimientos sí, fuera de un BEGIN propio.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 01 De SQL Server a PostgreSQL: lo que te va a sorprender"
+        },
+        {
+          "statement": "Vas a usar EXPLAIN ANALYZE sobre un DELETE. ¿Qué haces?",
+          "options": [
+            "Añades COSTS OFF para que no borre filas",
+            "Lo ejecutas dos veces y miras la segunda",
+            "Nada, porque solo calcula el plan y no ejecuta la sentencia",
+            "Lo envuelves en una transacción y la deshaces"
+          ],
+          "correct": 3,
+          "explanation": "ANALYZE ejecuta la sentencia de verdad.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 02 Índices y planes: leer EXPLAIN ANALYZE"
+        },
+        {
+          "statement": "Filtras por cliente y ordenas por fecha descendente. ¿Qué índice creas?",
+          "options": [
+            "Dos índices, uno por cada columna",
+            "(creado) solamente",
+            "(creado DESC, cliente_id) para evitar ordenar",
+            "(cliente_id, creado DESC)"
+          ],
+          "correct": 3,
+          "explanation": "Primero la igualdad, después el orden: las filas quedan juntas y ordenadas.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 02 Índices y planes: leer EXPLAIN ANALYZE"
+        },
+        {
+          "statement": "Creaste un índice con INCLUDE y sigue yendo a la tabla. ¿Qué falta probablemente?",
+          "options": [
+            "Reiniciar el servidor para cargar el índice",
+            "Declarar la columna incluida como clave primaria",
+            "Un VACUUM que actualice el mapa de visibilidad",
+            "Activar el paralelismo en la sesión"
+          ],
+          "correct": 2,
+          "explanation": "El Index Only Scan necesita saber qué páginas son visibles para todos.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 02 Índices y planes: leer EXPLAIN ANALYZE"
+        },
+        {
+          "statement": "Filtras con date_trunc sobre una columna con índice y lee toda la tabla. ¿Arreglo más simple?",
+          "options": [
+            "Cambiar la columna a tipo texto",
+            "Escribirlo como un rango sobre la columna sola",
+            "Aumentar la memoria de ordenación",
+            "Crear un segundo índice igual al primero"
+          ],
+          "correct": 1,
+          "explanation": "Con la columna sola a un lado, el índice existente sirve.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 02 Índices y planes: leer EXPLAIN ANALYZE"
+        },
+        {
+          "statement": "Estima 400 filas y salen 4.000 al filtrar dos columnas relacionadas. ¿Qué pruebas?",
+          "options": [
+            "CREATE STATISTICS sobre ambas y ANALYZE",
+            "Subir el valor de LIMIT",
+            "Un índice separado por cada una de las columnas",
+            "Forzar un recorrido por el índice"
+          ],
+          "correct": 0,
+          "explanation": "El planificador supone independencia salvo que le indiques la dependencia.",
+          "difficulty": 3,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 02 Índices y planes: leer EXPLAIN ANALYZE"
+        },
+        {
+          "statement": "Una sesión actualizó una fila y no ha confirmado. ¿Qué obtiene otra que la lee en PostgreSQL?",
+          "options": [
+            "El valor nuevo aunque no esté confirmado",
+            "Un error de bloqueo inmediato",
+            "El valor anterior, sin esperar",
+            "Nada hasta que la primera confirme"
+          ],
+          "correct": 2,
+          "explanation": "Se guardan versiones: la lectura ve la última confirmada.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 03 Concurrencia: versiones, bloqueos y vacuum"
+        },
+        {
+          "statement": "Dos ventas leen el stock, restan en la aplicación y escriben. ¿Cuál es el riesgo?",
+          "options": [
+            "Una venta se pierde sin ningún error",
+            "La base rechaza siempre la segunda venta",
+            "La tabla queda bloqueada",
+            "Se produce un interbloqueo seguro"
+          ],
+          "correct": 0,
+          "explanation": "El segundo valor se calculó con un dato viejo y pisa al primero.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 03 Concurrencia: versiones, bloqueos y vacuum"
+        },
+        {
+          "statement": "Con REPEATABLE READ recibes un error de serialización. ¿Qué haces?",
+          "options": [
+            "Repetir toda la transacción desde la lectura",
+            "Repetir únicamente la sentencia que acaba de fallar",
+            "Bajar el aislamiento en ese momento",
+            "Confirmar y corregir el dato después"
+          ],
+          "correct": 0,
+          "explanation": "El cálculo anterior se hizo con una foto que ya no vale.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 03 Concurrencia: versiones, bloqueos y vacuum"
+        },
+        {
+          "statement": "Varios trabajadores toman tareas de una tabla. ¿Qué evita que se esperen entre sí?",
+          "options": [
+            "Un nivel READ UNCOMMITTED",
+            "FOR UPDATE SKIP LOCKED",
+            "Un índice único por cada tarea",
+            "FOR UPDATE sin más opciones"
+          ],
+          "correct": 1,
+          "explanation": "Salta las filas ya tomadas y entrega la siguiente libre.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 03 Concurrencia: versiones, bloqueos y vacuum"
+        },
+        {
+          "statement": "VACUUM corre pero no retira filas muertas. ¿Qué buscas primero?",
+          "options": [
+            "Una transacción abierta desde hace mucho",
+            "Una clave primaria duplicada",
+            "Falta de espacio en la memoria",
+            "Un índice dañado o mal creado en esa tabla"
+          ],
+          "correct": 0,
+          "explanation": "Mientras una foto antigua pueda necesitarlas, las versiones se conservan.",
+          "difficulty": 3,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 03 Concurrencia: versiones, bloqueos y vacuum"
+        },
+        {
+          "statement": "Sacas dos precios con ->> y comparas '9' con '10'. ¿Qué pasa?",
+          "options": [
+            "El resultado siempre es nulo",
+            "Se convierten solos a números y 9 queda como menor",
+            "Se comparan como texto y 9 no resulta menor",
+            "La consulta falla por tipos incompatibles"
+          ],
+          "correct": 2,
+          "explanation": "->> devuelve texto; convierte antes de comparar.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 04 JSONB: flexible sin perder control"
+        },
+        {
+          "statement": "Tienes un índice GIN en el documento y filtras con ->> 'marca' = 'x'. ¿Se usa?",
+          "options": [
+            "No: GIN responde a @> y ?, no a esa comparación",
+            "Sí, siempre que la tabla sea grande",
+            "Sí: cualquier filtro sobre esa columna puede usarlo",
+            "No, porque GIN solo sirve para texto libre"
+          ],
+          "correct": 0,
+          "explanation": "Para esa forma hace falta un índice de expresión o reescribir con @>.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 04 JSONB: flexible sin perder control"
+        },
+        {
+          "statement": "Un CHECK sobre (doc->>'garantia')::int >= 0 recibe {}. ¿Qué ocurre?",
+          "options": [
+            "Falla la conversión a entero",
+            "Se rechaza, porque falta la clave exigida",
+            "Se guarda con la garantía en cero",
+            "Se acepta, porque el resultado es NULL"
+          ],
+          "correct": 3,
+          "explanation": "Un CHECK solo rechaza cuando la expresión es falsa.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 04 JSONB: flexible sin perder control"
+        },
+        {
+          "statement": "Un contador que cambia mucho vive en un JSON grande. ¿Qué haces?",
+          "options": [
+            "Cambiar el tipo a json",
+            "Crear un índice GIN sobre todo",
+            "Pasarlo a una columna propia",
+            "Usar jsonb_set en cada cambio"
+          ],
+          "correct": 2,
+          "explanation": "Cada cambio reescribe el documento entero.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 04 JSONB: flexible sin perder control"
+        },
+        {
+          "statement": "Filtrar una clave del JSON estima 250 filas y son 12.000. ¿Qué haces?",
+          "options": [
+            "Reindexar la clave primaria y los demás índices de la tabla",
+            "CREATE STATISTICS sobre la expresión y ANALYZE",
+            "Convertir toda la columna a texto",
+            "Aumentar el número de conexiones"
+          ],
+          "correct": 1,
+          "explanation": "No hay estadísticas por clave salvo que las pidas.",
+          "difficulty": 3,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 04 JSONB: flexible sin perder control"
+        },
+        {
+          "statement": "Buscas una pregunta completa con plainto_tsquery y casi nada aparece. ¿Por qué?",
+          "options": [
+            "Solo compara la primera palabra de la pregunta",
+            "No admite textos en español",
+            "Exige que estén todas las palabras",
+            "Necesita un índice para funcionar"
+          ],
+          "correct": 2,
+          "explanation": "Une los términos con Y; para preguntas largas suele convenir O.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 05 Búsqueda de texto en español"
+        },
+        {
+          "statement": "Quitas tildes antes de sacar la raíz. ¿Qué puede romperse?",
+          "options": [
+            "Que las palabras cortas se guarden",
+            "Que el índice GIN se pueda crear",
+            "Que un singular encuentre su plural",
+            "Que los números de pedido dejen de indexarse"
+          ],
+          "correct": 2,
+          "explanation": "El reductor de español usa la tilde para reconocer terminaciones como -ción.",
+          "difficulty": 3,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 05 Búsqueda de texto en español"
+        },
+        {
+          "statement": "Un corrector automático de consultas ve 'PAG-402'. ¿Qué debe hacer?",
+          "options": [
+            "Separarlo en dos palabras comunes",
+            "Dejarlo intacto",
+            "Eliminarlo por tener números",
+            "Cambiarlo por la palabra más parecida del vocabulario"
+          ],
+          "correct": 1,
+          "explanation": "Los códigos son datos exactos; corregirlos los destruye.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 05 Búsqueda de texto en español"
+        },
+        {
+          "statement": "¿Qué comparan los trigramas de pg_trgm?",
+          "options": [
+            "Grupos de tres caracteres",
+            "El significado de las frases",
+            "El orden de las oraciones",
+            "Raíces gramaticales"
+          ],
+          "correct": 0,
+          "explanation": "Sirven para errores de escritura, no para sinónimos.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 05 Búsqueda de texto en español"
+        },
+        {
+          "statement": "Un ajuste sube el acierto de 0,50 a 0,55 con 22 casos. ¿Qué concluyes?",
+          "options": [
+            "Es una mejora sólida de un diez por ciento",
+            "Es un caso: faltan datos para afirmar mejora",
+            "El buscador anterior estaba mal configurado",
+            "Ya se puede quitar el resto de las pruebas"
+          ],
+          "correct": 1,
+          "explanation": "Con tan pocos casos, una pregunta explica toda la diferencia.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 05 Búsqueda de texto en español"
+        },
+        {
+          "statement": "Pides 10 vecinos con un filtro que cumple el 1 % y llega menos de uno, sin error. ¿Causa?",
+          "options": [
+            "Los vectores tienen pocas dimensiones",
+            "El filtro se aplica después del índice",
+            "La tabla necesita una clave foránea",
+            "La extensión está mal instalada en esa base"
+          ],
+          "correct": 1,
+          "explanation": "El índice aproximado entrega candidatos y el WHERE descarta casi todos.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 06 pgvector: guardar y buscar por significado"
+        },
+        {
+          "statement": "Un filtro deja 200 filas de 20.000. ¿Cómo buscas los más parecidos?",
+          "options": [
+            "Crear más listas en el índice",
+            "Filtrar primero y ordenar de forma exacta",
+            "Recortar las dimensiones del vector",
+            "Subir ef_search hasta el valor máximo permitido"
+          ],
+          "correct": 1,
+          "explanation": "Ordenar pocas filas es barato y devuelve el resultado correcto.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 06 pgvector: guardar y buscar por significado"
+        },
+        {
+          "statement": "¿Cómo mides el recall de un índice vectorial?",
+          "options": [
+            "Contando las filas que tiene la tabla",
+            "Midiendo cuánto tarda la consulta",
+            "Revisando el tamaño del índice",
+            "Comparándolo con la búsqueda exacta"
+          ],
+          "correct": 3,
+          "explanation": "La búsqueda exacta da los vecinos verdaderos.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 06 pgvector: guardar y buscar por significado"
+        },
+        {
+          "statement": "Un artículo recomienda cierto valor de probes. ¿Qué haces?",
+          "options": [
+            "Ignorar ese parámetro para siempre",
+            "Aplicarlo tal cual en producción",
+            "Usar el doble para ir sobre seguro",
+            "Medirlo con tus datos y consultas"
+          ],
+          "correct": 3,
+          "explanation": "El recall cambia mucho según la estructura de los datos.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 06 pgvector: guardar y buscar por significado"
+        },
+        {
+          "statement": "Cambias de modelo de embeddings. ¿Qué pasa con los vectores ya guardados?",
+          "options": [
+            "Solo se recalculan los más nuevos",
+            "Sirven si tienen la misma dimensión",
+            "El índice los convierte solo",
+            "Hay que volver a calcularlos todos"
+          ],
+          "correct": 3,
+          "explanation": "Vectores de modelos distintos no son comparables.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 06 pgvector: guardar y buscar por significado"
+        },
+        {
+          "statement": "Un ALTER rápido espera a una transacción abierta. ¿Qué pasa con los SELECT que llegan después?",
+          "options": [
+            "Se forman detrás del ALTER y también esperan",
+            "Fallan de inmediato con un error",
+            "Leen la tabla con el esquema nuevo",
+            "Pasan sin problema, porque leer nunca se bloquea"
+          ],
+          "correct": 0,
+          "explanation": "El bloqueo pendiente detiene a los que vienen después.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 07 Migraciones sin caída, respaldos y permisos"
+        },
+        {
+          "statement": "Falló un CREATE UNIQUE INDEX CONCURRENTLY. ¿Qué revisas?",
+          "options": [
+            "Nada, porque todo lo que hizo se deshace solo",
+            "Si quedó un índice inválido y lo eliminas",
+            "Si hay que reiniciar el servidor",
+            "Si la tabla perdió filas"
+          ],
+          "correct": 1,
+          "explanation": "El índice puede quedar marcado como inválido y seguir ocupando recursos.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 07 Migraciones sin caída, respaldos y permisos"
+        },
+        {
+          "statement": "¿Cuál de estos cambios reescribe toda la tabla?",
+          "options": [
+            "Ampliar un varchar de 10 a 20",
+            "Pasar una columna de int a bigint",
+            "Agregar una columna de texto vacía",
+            "Agregar un entero con DEFAULT 0"
+          ],
+          "correct": 1,
+          "explanation": "Cambiar el tamaño del entero obliga a escribir cada fila.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 07 Migraciones sin caída, respaldos y permisos"
+        },
+        {
+          "statement": "¿Cómo sabes que un respaldo sirve?",
+          "options": [
+            "Restaurándolo y comparando los datos",
+            "Revisando que el archivo no esté vacío",
+            "Listando todo su contenido sin ver errores",
+            "Viendo que el proceso terminó de noche"
+          ],
+          "correct": 0,
+          "explanation": "Un archivo cortado puede listarse bien y fallar al restaurar.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 07 Migraciones sin caída, respaldos y permisos"
+        },
+        {
+          "statement": "Restauras en otro servidor y falla porque un rol no existe. ¿Por qué?",
+          "options": [
+            "Los roles se borran al comprimir",
+            "Las tablas se cargan antes que los datos",
+            "La versión del cliente es distinta",
+            "El respaldo de una base no incluye roles"
+          ],
+          "correct": 3,
+          "explanation": "Los roles son globales y se exportan por separado.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 07 Migraciones sin caída, respaldos y permisos"
+        },
+        {
+          "statement": "Activas RLS y pruebas como dueño de la tabla. ¿Qué filas ves sin FORCE?",
+          "options": [
+            "Un error de permiso denegado",
+            "Todas, porque el dueño se salta la política",
+            "Ninguna hasta declarar un cliente",
+            "Solo las del cliente que declares"
+          ],
+          "correct": 1,
+          "explanation": "El dueño queda fuera salvo que uses FORCE ROW LEVEL SECURITY.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 08 Proyecto: búsqueda híbrida con permisos por cliente"
+        },
+        {
+          "statement": "Una vista normal sobre una tabla con RLS muestra datos ajenos. ¿Qué cambias?",
+          "options": [
+            "Agregar un índice a la vista",
+            "Dar más permisos a la aplicación",
+            "Crearla con security_invoker",
+            "Renombrar la columna de cliente"
+          ],
+          "correct": 2,
+          "explanation": "Así la vista usa los permisos y políticas de quien consulta.",
+          "difficulty": 2,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 08 Proyecto: búsqueda híbrida con permisos por cliente"
+        },
+        {
+          "statement": "Usas un pool de conexiones y fijas el cliente para RLS. ¿Cómo?",
+          "options": [
+            "SET una vez al abrir la conexión",
+            "SET LOCAL dentro de la transacción",
+            "Con una variable del sistema operativo",
+            "En un comentario de la consulta"
+          ],
+          "correct": 1,
+          "explanation": "SET LOCAL se revierte al terminar la transacción y no pasa a otra petición.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 08 Proyecto: búsqueda híbrida con permisos por cliente"
+        },
+        {
+          "statement": "Fusionas resultados de texto y vectores por rangos recíprocos. ¿Qué se usa de cada lista?",
+          "options": [
+            "La longitud de cada texto",
+            "El puesto de cada documento",
+            "La fecha de creación",
+            "La puntuación sin normalizar"
+          ],
+          "correct": 1,
+          "explanation": "Las escalas no son comparables; los puestos sí.",
+          "difficulty": 1,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 08 Proyecto: búsqueda híbrida con permisos por cliente"
+        },
+        {
+          "statement": "Con RLS, una búsqueda aproximada devuelve 1 de 10 resultados. ¿Por qué?",
+          "options": [
+            "El índice borra filas de otros clientes",
+            "El límite de la consulta se ignoró",
+            "La política filtra después del índice",
+            "La función de distancia está mal"
+          ],
+          "correct": 2,
+          "explanation": "El índice entrega candidatos de todos y la política descarta casi todos.",
+          "difficulty": 3,
+          "source": "PostgreSQL y búsqueda vectorial: guía práctica · Cap. 08 Proyecto: búsqueda híbrida con permisos por cliente"
+        }
+      ]
+    }
+  ]
+}

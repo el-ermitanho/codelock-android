@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Docker y contenedores: guía práctica",
+      "questions": [
+        {
+          "statement": "¿Qué es, en esencia, un contenedor Linux en ejecución?",
+          "options": [
+            "Un sistema operativo comprimido",
+            "Un proceso aislado y con límites",
+            "Una máquina virtual muy reducida",
+            "Una copia del núcleo del equipo"
+          ],
+          "correct": 1,
+          "explanation": "Usa el núcleo del equipo: los espacios de nombres limitan lo que ve y los cgroups lo que gasta.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 01 Qué es un contenedor: procesos, espacios y límites"
+        },
+        {
+          "statement": "Limitas un contenedor a 128 MB. ¿Qué muestra MemTotal dentro de él?",
+          "options": [
+            "La memoria total del equipo",
+            "Cero hasta que reserve algo",
+            "Exactamente los 128 MB fijados",
+            "La memoria libre del límite"
+          ],
+          "correct": 0,
+          "explanation": "/proc/meminfo no refleja el límite; este se lee en los archivos del cgroup.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 01 Qué es un contenedor: procesos, espacios y límites"
+        },
+        {
+          "statement": "Un contenedor muere sin traza y con código 137. ¿Qué miras para saber si fue la memoria?",
+          "options": [
+            "El historial de capas de la imagen",
+            "La versión de Docker instalada",
+            "El puerto publicado del contenedor",
+            "La marca OOMKilled con inspect"
+          ],
+          "correct": 3,
+          "explanation": "137 es cualquier señal 9; OOMKilled confirma que fue por falta de memoria.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 01 Qué es un contenedor: procesos, espacios y límites"
+        },
+        {
+          "statement": "¿Qué pasa si un contenedor pide más CPU de la que permite --cpus?",
+          "options": [
+            "El núcleo lo frena por momentos",
+            "Recibe una excepción de CPU",
+            "El núcleo lo termina con 137",
+            "Docker lo reinicia enseguida"
+          ],
+          "correct": 0,
+          "explanation": "El exceso de CPU no mata: se nota como lentitud y sube el contador nr_throttled.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 01 Qué es un contenedor: procesos, espacios y límites"
+        },
+        {
+          "statement": "Debes ejecutar código subido por desconocidos. ¿Qué aislamiento eliges?",
+          "options": [
+            "Un contenedor con límite de memoria",
+            "Una máquina virtual aparte",
+            "Un contenedor con nombre propio",
+            "Un proceso con otra carpeta de trabajo"
+          ],
+          "correct": 1,
+          "explanation": "Los contenedores comparten el núcleo; los límites controlan gasto, no sustituyen ese aislamiento.",
+          "difficulty": 3,
+          "source": "Docker y contenedores: guía práctica · Cap. 01 Qué es un contenedor: procesos, espacios y límites"
+        },
+        {
+          "statement": "Cambias una línea de código y la imagen reinstala todas las dependencias. ¿Qué haces?",
+          "options": [
+            "Juntar todo en una sola instrucción",
+            "Cambiar la etiqueta de la imagen",
+            "Poner el código tras instalar",
+            "Borrar la caché antes de construir"
+          ],
+          "correct": 2,
+          "explanation": "Al invalidarse un paso se repiten los siguientes; lo que cambia mucho va al final.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 02 Imágenes: capas, caché y Dockerfile"
+        },
+        {
+          "statement": "Un paso RUN no cambió de texto. ¿Qué hace Docker al reconstruir con caché?",
+          "options": [
+            "Compara con los paquetes nuevos",
+            "Reutiliza el resultado anterior",
+            "Ejecuta el comando otra vez",
+            "Pregunta si debe repetirlo"
+          ],
+          "correct": 1,
+          "explanation": "En RUN se compara el comando, no lo que produciría hoy.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 02 Imágenes: capas, caché y Dockerfile"
+        },
+        {
+          "statement": "Tocas la fecha de un archivo sin cambiar su contenido. ¿Qué pasa con su COPY?",
+          "options": [
+            "Falla la construcción",
+            "Se copia un archivo vacío",
+            "Se ejecuta de nuevo",
+            "Sale de la caché"
+          ],
+          "correct": 3,
+          "explanation": "La fecha de modificación sola no invalida la caché de COPY.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 02 Imágenes: capas, caché y Dockerfile"
+        },
+        {
+          "statement": "Tu carpeta tiene un .env ignorado por git y usas COPY . . ¿Entra en la imagen?",
+          "options": [
+            "Solo si la imagen se publica",
+            "Sí, si .dockerignore no lo excluye",
+            "No, Docker salta archivos con punto",
+            "No, porque git ya lo está ignorando"
+          ],
+          "correct": 1,
+          "explanation": "Docker lee la carpeta del contexto, no las reglas de git.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 02 Imágenes: capas, caché y Dockerfile"
+        },
+        {
+          "statement": "¿Por qué poner apt-get update e install en la misma instrucción RUN?",
+          "options": [
+            "Para evitar una lista vieja",
+            "Para publicar el puerto a la vez",
+            "Para que la imagen arranque antes",
+            "Porque Docker no admite dos RUN"
+          ],
+          "correct": 0,
+          "explanation": "Un update aislado queda en caché y la instalación usaría esa lista antigua.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 02 Imágenes: capas, caché y Dockerfile"
+        },
+        {
+          "statement": "Instalas un compilador en un RUN y lo desinstalas en otro. ¿Qué pasa con el tamaño?",
+          "options": [
+            "Baja solo si luego reinicias Docker",
+            "No baja: sigue en la otra capa",
+            "Baja lo que ocupaba el compilador",
+            "Se reduce al publicar la imagen"
+          ],
+          "correct": 1,
+          "explanation": "Una capa posterior solo oculta los archivos; no los quita de la anterior.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 03 Imágenes pequeñas y repetibles"
+        },
+        {
+          "statement": "En una construcción de varias etapas, ¿qué contiene la imagen final?",
+          "options": [
+            "Solo la primera etapa sin cambios",
+            "La suma de todas las etapas",
+            "El código y el compilador juntos",
+            "La última etapa y lo que copies a ella"
+          ],
+          "correct": 3,
+          "explanation": "Cada FROM empieza limpio; COPY --from trae solo lo que pides.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 03 Imágenes pequeñas y repetibles"
+        },
+        {
+          "statement": "Publicaste 1.0 como latest y luego construyes solo 2.0. ¿Qué entrega la imagen sin etiqueta?",
+          "options": [
+            "La 2.0",
+            "La 1.0",
+            "Ambas",
+            "Un error"
+          ],
+          "correct": 1,
+          "explanation": "latest no significa la más nueva: apunta a donde se puso por última vez.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 03 Imágenes pequeñas y repetibles"
+        },
+        {
+          "statement": "¿Qué referencia garantiza ejecutar siempre el mismo contenido?",
+          "options": [
+            "El nombre del repositorio",
+            "La etiqueta con número de versión",
+            "La huella sha256 de la imagen",
+            "La etiqueta latest del equipo"
+          ],
+          "correct": 2,
+          "explanation": "Las etiquetas se pueden mover; la huella se calcula del contenido.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 03 Imágenes pequeñas y repetibles"
+        },
+        {
+          "statement": "¿Qué pierdes al entregar tu programa en una imagen scratch?",
+          "options": [
+            "El aislamiento de sus procesos",
+            "Consola y utilidades",
+            "La posibilidad de usar la red",
+            "La opción de ponerle etiquetas"
+          ],
+          "correct": 1,
+          "explanation": "scratch está vacía: tampoco trae certificados ni zonas horarias.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 03 Imágenes pequeñas y repetibles"
+        },
+        {
+          "statement": "Borras el contenedor de una base que no tenía volumen. ¿Qué pasa con sus datos?",
+          "options": [
+            "Quedan guardados en la imagen",
+            "Vuelven al crear otro igual",
+            "Pasan a un volumen solos",
+            "Se pierden con su capa"
+          ],
+          "correct": 3,
+          "explanation": "Lo escrito sin volumen ni montaje vive en la capa del contenedor y se borra con él.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 04 Datos, redes y configuración"
+        },
+        {
+          "statement": "Cambias la variable de contraseña de una base cuyo volumen ya tiene datos. ¿Qué ocurre?",
+          "options": [
+            "Valen ambas contraseñas",
+            "La base borra sus datos",
+            "Se mantiene la vieja",
+            "Vale la nueva al arrancar"
+          ],
+          "correct": 2,
+          "explanation": "La variable solo se usa al crear la base; después se cambia con SQL.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 04 Datos, redes y configuración"
+        },
+        {
+          "statement": "Un volumen guarda archivos de la imagen v1 y arrancas la v2 con él. ¿Qué ves?",
+          "options": [
+            "Una mezcla de las dos",
+            "Los archivos de la v1",
+            "Los archivos de la v2",
+            "Una carpeta sin nada"
+          ],
+          "correct": 1,
+          "explanation": "El volumen solo se copia estando vacío; luego tapa lo que traiga la imagen.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 04 Datos, redes y configuración"
+        },
+        {
+          "statement": "La API en un contenedor busca la base en localhost y falla. ¿Qué haces?",
+          "options": [
+            "Publicar más puertos en la API",
+            "Usar el nombre de la base",
+            "Reiniciar el contenedor de la API",
+            "Usar la dirección 127.0.0.1"
+          ],
+          "correct": 1,
+          "explanation": "localhost es el propio contenedor; en una red propia se usa el nombre.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 04 Datos, redes y configuración"
+        },
+        {
+          "statement": "El servidor responde dentro del contenedor, pero no por el puerto publicado. ¿Causa probable?",
+          "options": [
+            "Escucha solo en 127.0.0.1",
+            "Falta la instrucción EXPOSE",
+            "El volumen está casi lleno",
+            "La imagen no tiene etiqueta"
+          ],
+          "correct": 0,
+          "explanation": "El tráfico publicado llega por la red del contenedor; hay que escuchar en 0.0.0.0.",
+          "difficulty": 3,
+          "source": "Docker y contenedores: guía práctica · Cap. 04 Datos, redes y configuración"
+        },
+        {
+          "statement": "Escribes depends_on sin condición. ¿Cuándo arranca la API respecto a la base?",
+          "options": [
+            "Cuando pasa su salud",
+            "Cuando su contenedor ya corre",
+            "Cuando acepta consultas",
+            "Cuando termina de cargar"
+          ],
+          "correct": 1,
+          "explanation": "Arrancado no es listo: la base puede seguir iniciando.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 05 Compose: varias piezas con un comando"
+        },
+        {
+          "statement": "La salud usa pg_isready sin -h y la app falla en el primer arranque. ¿Qué haces?",
+          "options": [
+            "Comprobar por la red, con -h",
+            "Quitar la comprobación",
+            "Usar la contraseña en la URL",
+            "Reiniciar Docker y seguir"
+          ],
+          "correct": 0,
+          "explanation": "Sin -h pregunta por el socket local, donde puede atender un servidor temporal.",
+          "difficulty": 3,
+          "source": "Docker y contenedores: guía práctica · Cap. 05 Compose: varias piezas con un comando"
+        },
+        {
+          "statement": "La base se reinicia horas después del arranque. ¿Qué mantiene viva la app?",
+          "options": [
+            "Sus propios reintentos",
+            "La condición de salud",
+            "El nombre del proyecto",
+            "El orden de depends_on"
+          ],
+          "correct": 0,
+          "explanation": "Compose solo ordena el arranque; lo posterior lo cubre el código.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 05 Compose: varias piezas con un comando"
+        },
+        {
+          "statement": "¿Qué hace docker compose down sin más opciones?",
+          "options": [
+            "Borra contenedores, red y volúmenes",
+            "Quita contenedores y conserva datos",
+            "Borra las imágenes construidas",
+            "Solo pausa todos los servicios"
+          ],
+          "correct": 1,
+          "explanation": "Para borrar también los volúmenes hay que añadir -v.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 05 Compose: varias piezas con un comando"
+        },
+        {
+          "statement": "¿Por qué una app en Compose puede conectarse a una base llamada db?",
+          "options": [
+            "La imagen trae esa dirección fija",
+            "Comparten el mismo sistema de archivos",
+            "La red del proyecto resuelve nombres",
+            "Docker publica el puerto en internet"
+          ],
+          "correct": 2,
+          "explanation": "Cada servicio es alcanzable por su nombre en la red propia del proyecto.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 05 Compose: varias piezas con un comando"
+        },
+        {
+          "statement": "El Dockerfile no declara USER. ¿Con qué usuario corre el programa?",
+          "options": [
+            "Con uno nuevo sin permisos",
+            "Con el dueño de la carpeta",
+            "Con root, el usuario 0",
+            "Con el usuario de tu sesión"
+          ],
+          "correct": 2,
+          "explanation": "Por defecto es el 0, y sin separación de usuarios también lo es para el equipo.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 06 Seguridad: usuario, permisos y secretos"
+        },
+        {
+          "statement": "Copias una clave, la usas y la borras en otra instrucción. ¿Está a salvo?",
+          "options": [
+            "Sí: si la imagen es pequeña",
+            "Sí: ya no aparece al entrar",
+            "Solo si usas la etiqueta latest",
+            "No: sigue en la capa anterior"
+          ],
+          "correct": 3,
+          "explanation": "El borrado solo la oculta; guardando la imagen se puede recuperar.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 06 Seguridad: usuario, permisos y secretos"
+        },
+        {
+          "statement": "¿Cómo usas una clave durante la construcción sin que quede guardada?",
+          "options": [
+            "Con ARG y un valor por defecto",
+            "Con ENV y luego un valor vacío",
+            "Con COPY y un borrado posterior",
+            "Con un secreto montado en el RUN"
+          ],
+          "correct": 3,
+          "explanation": "El secreto existe solo durante ese paso; ARG y ENV persisten.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 06 Seguridad: usuario, permisos y secretos"
+        },
+        {
+          "statement": "¿Qué evita no-new-privileges?",
+          "options": [
+            "Gastar más memoria del límite",
+            "Ganar permisos con un setuid",
+            "Escribir en cualquier carpeta",
+            "Abrir conexiones hacia fuera"
+          ],
+          "correct": 1,
+          "explanation": "Impide que un proceso obtenga más privilegios al ejecutar otro programa.",
+          "difficulty": 3,
+          "source": "Docker y contenedores: guía práctica · Cap. 06 Seguridad: usuario, permisos y secretos"
+        },
+        {
+          "statement": "La app de solo lectura falla al escribir en /tmp. ¿Qué haces?",
+          "options": [
+            "Añadir todas las capacidades",
+            "Volver a correr como root",
+            "Quitar la solo lectura",
+            "Montar /tmp como tmpfs"
+          ],
+          "correct": 3,
+          "explanation": "Un tmpfs da un espacio temporal en memoria sin abrir el resto.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 06 Seguridad: usuario, permisos y secretos"
+        },
+        {
+          "statement": "Una prueba falla junto a las demás y pasa sola. ¿Qué sospechas primero?",
+          "options": [
+            "Que falta memoria en el equipo",
+            "Que la imagen es muy grande",
+            "Que comparte datos con otras",
+            "Que la red es muy lenta"
+          ],
+          "correct": 2,
+          "explanation": "El orden y los datos heredados explican que falle solo en grupo.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 07 Pruebas con contenedores y CI"
+        },
+        {
+          "statement": "Limpias con rollback, pero el código probado hace commit. ¿Qué pasa?",
+          "options": [
+            "Los datos quedan guardados",
+            "El rollback los borra igual",
+            "La prueba se salta sola",
+            "La base rechaza el commit"
+          ],
+          "correct": 0,
+          "explanation": "Lo confirmado no se deshace; hace falta otra forma de aislar.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 07 Pruebas con contenedores y CI"
+        },
+        {
+          "statement": "¿Por qué docker compose up -d devuelve 0 aunque las pruebas fallen?",
+          "options": [
+            "El cero significa que fallaron",
+            "Las pruebas no tienen código",
+            "Compose ignora todos los errores",
+            "Solo responde por el arranque"
+          ],
+          "correct": 3,
+          "explanation": "Para recibir su resultado usa run o up con --exit-code-from.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 07 Pruebas con contenedores y CI"
+        },
+        {
+          "statement": "¿Cuándo registras la limpieza en un guion que levanta una base de pruebas?",
+          "options": [
+            "Después de revisar los registros",
+            "Al final, después de las pruebas",
+            "Solo cuando alguna prueba falle",
+            "Antes de crear cualquier recurso"
+          ],
+          "correct": 3,
+          "explanation": "Un trap al comienzo limpia aunque el guion se corte a la mitad.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 07 Pruebas con contenedores y CI"
+        },
+        {
+          "statement": "Necesitas aislar cientos de pruebas que hacen commit. ¿Qué equilibrio conviene?",
+          "options": [
+            "La base de tu equipo de trabajo",
+            "Un contenedor y bases por plantilla",
+            "Una base compartida sin limpieza",
+            "Un contenedor nuevo en cada prueba"
+          ],
+          "correct": 1,
+          "explanation": "Copiar una plantilla cuesta mucho menos que arrancar otro contenedor.",
+          "difficulty": 3,
+          "source": "Docker y contenedores: guía práctica · Cap. 07 Pruebas con contenedores y CI"
+        },
+        {
+          "statement": "Tu servicio tarda 10 segundos en detenerse y sale con 137. ¿Qué arreglas?",
+          "options": [
+            "Que el proceso atienda SIGTERM",
+            "Que la imagen ocupe menos disco",
+            "Que la base tenga más memoria",
+            "Que el puerto quede publicado"
+          ],
+          "correct": 0,
+          "explanation": "Sin manejar la señal, Docker espera y luego mata el proceso.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 08 Proyecto: empacar y operar una aplicación completa"
+        },
+        {
+          "statement": "Actualizas un servicio que tiene un solo contenedor con Compose. ¿Qué esperas?",
+          "options": [
+            "Las dos versiones atendiendo",
+            "Cero peticiones perdidas siempre",
+            "Un corte breve durante el cambio",
+            "Un cambio sin recrear nada"
+          ],
+          "correct": 2,
+          "explanation": "El viejo se detiene antes de que el nuevo atienda.",
+          "difficulty": 1,
+          "source": "Docker y contenedores: guía práctica · Cap. 08 Proyecto: empacar y operar una aplicación completa"
+        },
+        {
+          "statement": "Un contenedor queda unhealthy con restart: unless-stopped. ¿Qué hace Docker?",
+          "options": [
+            "Vuelve a la imagen anterior",
+            "Lo deja corriendo, marcado",
+            "Lo reinicia inmediatamente",
+            "Lo borra y crea otro igual"
+          ],
+          "correct": 1,
+          "explanation": "El reinicio actúa cuando el proceso termina, no por la salud.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 08 Proyecto: empacar y operar una aplicación completa"
+        },
+        {
+          "statement": "¿Qué cambio de esquema suele permitir volver a la versión anterior del código?",
+          "options": [
+            "Añadir una columna con defecto",
+            "Renombrar una columna en uso",
+            "Borrar una columna que se lee",
+            "Cambiar un número a un texto"
+          ],
+          "correct": 0,
+          "explanation": "El código viejo ignora lo nuevo, pero necesita lo que ya usaba.",
+          "difficulty": 2,
+          "source": "Docker y contenedores: guía práctica · Cap. 08 Proyecto: empacar y operar una aplicación completa"
+        },
+        {
+          "statement": "Un proceso Python muere y faltan sus últimos print en docker logs. ¿Causa probable?",
+          "options": [
+            "Puerto sin publicar afuera",
+            "Etiqueta de imagen repetida",
+            "Volumen montado solo lectura",
+            "Salida retenida en memoria"
+          ],
+          "correct": 3,
+          "explanation": "Sin terminal, stdout se almacena; usa -u para escribir al momento.",
+          "difficulty": 3,
+          "source": "Docker y contenedores: guía práctica · Cap. 08 Proyecto: empacar y operar una aplicación completa"
+        }
+      ]
+    }
+  ]
+}

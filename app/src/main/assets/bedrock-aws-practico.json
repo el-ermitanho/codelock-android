@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "IA en AWS con Amazon Bedrock: guía práctica",
+      "questions": [
+        {
+          "statement": "Los datos no pueden salir del local. ¿Cómo tratas ese requisito al elegir dónde correr el modelo?",
+          "options": [
+            "Como una nota de 1 a 5",
+            "Como un peso muy alto dentro de la tabla",
+            "Como algo a revisar después",
+            "Como condición que descarta opciones"
+          ],
+          "correct": 3,
+          "explanation": "Si fuera un peso, una opción prohibida podría ganar sumando en otros criterios.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 01 Qué es Bedrock y cuándo conviene"
+        },
+        {
+          "statement": "Usas Amazon Bedrock. ¿Qué sigue siendo trabajo de tu aplicación?",
+          "options": [
+            "Actualizar el sistema operativo",
+            "Decidir qué datos puede ver cada usuario",
+            "Instalar los pesos del modelo",
+            "Elegir y escalar los servidores de inferencia"
+          ],
+          "correct": 1,
+          "explanation": "El servicio da acceso al modelo; la autorización sobre tus datos la defines tú.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 01 Qué es Bedrock y cuándo conviene"
+        },
+        {
+          "statement": "Con pesos al azar una opción gana el 54 % de las veces. ¿Qué concluyes?",
+          "options": [
+            "Es la mejor para cualquier proyecto",
+            "Las demás opciones se descartan",
+            "Rinde bien cuando no hay una prioridad clara",
+            "Los pesos al azar quedaron mal calculados en la prueba"
+          ],
+          "correct": 2,
+          "explanation": "Ganar en promedio no dice nada sobre un caso con prioridades definidas.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 01 Qué es Bedrock y cuándo conviene"
+        },
+        {
+          "statement": "¿Qué pasa si tu función de generar no devuelve el motivo de fin?",
+          "options": [
+            "El modelo consume más tokens",
+            "La llamada falla por falta de permisos",
+            "Se desactivan las métricas",
+            "Puedes aceptar una respuesta cortada"
+          ],
+          "correct": 3,
+          "explanation": "Al llegar al límite de tokens hay texto, pero está incompleto.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 01 Qué es Bedrock y cuándo conviene"
+        },
+        {
+          "statement": "Empiezas un agente nuevo en 2026. ¿Qué pasa con Bedrock Agents Classic?",
+          "options": [
+            "No admite clientes nuevos",
+            "Fue eliminado para todos",
+            "Es la opción recomendada",
+            "Solo funciona con modelos propios"
+          ],
+          "correct": 0,
+          "explanation": "Desde el 30 de julio de 2026 está en mantenimiento; AWS remite a AgentCore.",
+          "difficulty": 3,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 01 Qué es Bedrock y cuándo conviene"
+        },
+        {
+          "statement": "Tu rol permite bedrock:InvokeModel. Cambias de Converse a ConverseStream. ¿Qué pasa?",
+          "options": [
+            "Falta el permiso de invocar con flujo",
+            "Solo falla si usas otra región",
+            "Funciona igual sin cambiar nada",
+            "Falta un permiso llamado bedrock:Converse"
+          ],
+          "correct": 0,
+          "explanation": "ConverseStream requiere bedrock:InvokeModelWithResponseStream.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 02 Primera llamada: permisos, regiones y la API Converse"
+        },
+        {
+          "statement": "Envías temperatura 7 con boto3. ¿Qué hace la librería antes de la red?",
+          "options": [
+            "La rechaza por superar el máximo",
+            "La deja salir sin avisar",
+            "La convierte en texto",
+            "La cambia al máximo permitido"
+          ],
+          "correct": 1,
+          "explanation": "botocore revisa tipos y mínimos, pero no los máximos que declara el modelo de la API.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 02 Primera llamada: permisos, regiones y la API Converse"
+        },
+        {
+          "statement": "Usas un perfil de inferencia geográfico. ¿Qué recursos permites además del perfil?",
+          "options": [
+            "El modelo en origen y en cada destino",
+            "Todos los modelos de la cuenta",
+            "El modelo solo en tu región",
+            "Ninguno: el perfil ya los incluye"
+          ],
+          "correct": 0,
+          "explanation": "La petición puede ir a cualquier región del perfil y allí también se autoriza.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 02 Primera llamada: permisos, regiones y la API Converse"
+        },
+        {
+          "statement": "Converse responde 200 con stopReason igual a max_tokens. ¿Qué haces?",
+          "options": [
+            "Reintentar igual hasta que cambie",
+            "Entregar el texto como respuesta final",
+            "Registrar un fallo de permisos",
+            "Tratar la respuesta como incompleta"
+          ],
+          "correct": 3,
+          "explanation": "El texto se cortó al llegar al límite de salida.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 02 Primera llamada: permisos, regiones y la API Converse"
+        },
+        {
+          "statement": "Tu prueba con Stubber pasa. ¿Qué queda sin probar?",
+          "options": [
+            "Los nombres de los parámetros",
+            "Permisos y límites propios del modelo",
+            "Los campos obligatorios de la respuesta",
+            "Los tipos de cada campo"
+          ],
+          "correct": 1,
+          "explanation": "Stubber valida la forma contra el modelo de la API; no evalúa IAM ni el comportamiento del servicio.",
+          "difficulty": 3,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 02 Primera llamada: permisos, regiones y la API Converse"
+        },
+        {
+          "statement": "Lees un flujo de ConverseStream que termina sin excepción y sin messageStop. ¿Qué haces?",
+          "options": [
+            "Darla por buena, ya que no hubo ningún error",
+            "Contarla como error de permisos",
+            "Tratar la respuesta como incompleta",
+            "Esperar más eventos indefinidamente"
+          ],
+          "correct": 2,
+          "explanation": "La iteración puede terminar en silencio; solo messageStop confirma el final.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 03 Flujo, tiempo límite y errores de cuota"
+        },
+        {
+          "statement": "El SDK hace 3 intentos y tú envuelves la llamada en un bucle de 4. ¿Cuántas peticiones pueden salir?",
+          "options": [
+            "12",
+            "3",
+            "7",
+            "4"
+          ],
+          "correct": 0,
+          "explanation": "Cada intento tuyo dispara todos los del SDK: se multiplican.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 03 Flujo, tiempo límite y errores de cuota"
+        },
+        {
+          "statement": "Muchos clientes reciben 429 a la vez. ¿Qué aporta sortear la espera?",
+          "options": [
+            "Evita que vuelvan a chocar juntos",
+            "Elimina la necesidad de un tope",
+            "Hace que cada llamada gaste menos tokens",
+            "Aumenta la cuota de la cuenta"
+          ],
+          "correct": 0,
+          "explanation": "El azar reparte los reintentos en el tiempo.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 03 Flujo, tiempo límite y errores de cuota"
+        },
+        {
+          "statement": "A la Lambda le quedan 4 s y el intento tarda 6 s. Llega un error de cuota. ¿Qué haces?",
+          "options": [
+            "Reintentar de inmediato para ganar tiempo",
+            "Devolver un error controlado sin reintentar",
+            "Subir la memoria de la función mientras se ejecuta",
+            "Dormir 1 s y volver a probar"
+          ],
+          "correct": 1,
+          "explanation": "Si no alcanza, es mejor responder y registrar la causa que morir a medias.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 03 Flujo, tiempo límite y errores de cuota"
+        },
+        {
+          "statement": "Recibes muchos 429 y pides maxTokens 32000 para respuestas de 1000. ¿Qué ajustas primero?",
+          "options": [
+            "Quitar el parámetro maxTokens de todas las peticiones",
+            "Alargar el tiempo de la función",
+            "Bajar maxTokens al tamaño real",
+            "Subir el número de reintentos"
+          ],
+          "correct": 2,
+          "explanation": "La cuota reserva entrada más maxTokens al empezar cada petición.",
+          "difficulty": 3,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 03 Flujo, tiempo límite y errores de cuota"
+        },
+        {
+          "statement": "Una herramienta consulta pedidos. ¿De dónde sacas el identificador del cliente?",
+          "options": [
+            "Del texto del mensaje del usuario",
+            "De la identidad que verificó tu API",
+            "De un argumento que escribe el modelo",
+            "De la descripción de la herramienta"
+          ],
+          "correct": 1,
+          "explanation": "Lo que escribe el modelo se puede manipular; la identidad verificada no pasa por él.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 04 Herramientas: el modelo pide, tu Lambda decide"
+        },
+        {
+          "statement": "¿Qué pasa si usas toolUseId como clave de idempotencia y el cliente reintenta?",
+          "options": [
+            "El servicio rechaza la petición",
+            "La acción se ejecuta otra vez",
+            "La segunda llamada se ignora",
+            "Se reutiliza el mismo resultado"
+          ],
+          "correct": 1,
+          "explanation": "El reintento genera otra conversación con identificadores nuevos.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 04 Herramientas: el modelo pide, tu Lambda decide"
+        },
+        {
+          "statement": "El usuario pide dos tazas. ¿Qué diseño evita confundirlo con un duplicado?",
+          "options": [
+            "Que la herramienta reciba la cantidad",
+            "Quitar la clave de idempotencia",
+            "Pedir en las instrucciones al modelo que no repita",
+            "Usar el toolUseId como única clave"
+          ],
+          "correct": 0,
+          "explanation": "Una sola llamada con cantidad 2 expresa la intención sin ambigüedad.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 04 Herramientas: el modelo pide, tu Lambda decide"
+        },
+        {
+          "statement": "El modelo envía un argumento fuera de rango. ¿Qué haces?",
+          "options": [
+            "Ajustar el valor al máximo permitido",
+            "Devolver un toolResult con estado de error",
+            "Lanzar una excepción y cortar la función",
+            "Ejecutar y registrar una advertencia"
+          ],
+          "correct": 1,
+          "explanation": "Así el modelo puede corregir o explicar, y no se escribe nada inválido.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 04 Herramientas: el modelo pide, tu Lambda decide"
+        },
+        {
+          "statement": "La respuesta trae un bloque toolUse pero stopReason es max_tokens. ¿Qué haces?",
+          "options": [
+            "Completar los argumentos a mano",
+            "Ejecutarla con lo que haya llegado",
+            "No ejecutar la herramienta",
+            "Repetir el resultado de la herramienta anterior"
+          ],
+          "correct": 2,
+          "explanation": "Los argumentos pueden estar cortados.",
+          "difficulty": 3,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 04 Herramientas: el modelo pide, tu Lambda decide"
+        },
+        {
+          "statement": "Usas una base de conocimiento administrada. ¿Quién decide qué documentos ve cada usuario?",
+          "options": [
+            "El servicio, a partir de su identidad IAM",
+            "El modelo que redacta la respuesta",
+            "El puntaje de relevancia de la búsqueda",
+            "Tu código, con filtros sobre metadatos"
+          ],
+          "correct": 3,
+          "explanation": "El servicio aplica el filtro que envíes; los permisos de negocio son tuyos.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 05 RAG en AWS: base de conocimiento o índice propio"
+        },
+        {
+          "statement": "Eliges los 2 mejores fragmentos y luego quitas los no permitidos. ¿Qué puede pasar?",
+          "options": [
+            "Recibes siempre los mismos 2",
+            "La búsqueda devuelve un error",
+            "Recibes menos de 2, o ninguno",
+            "Se muestran documentos ajenos"
+          ],
+          "correct": 2,
+          "explanation": "Lo no permitido ocupa puestos y luego se descarta.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 05 RAG en AWS: base de conocimiento o índice propio"
+        },
+        {
+          "statement": "Borras un documento en la fuente y no sincronizas. ¿Qué hace el asistente?",
+          "options": [
+            "Lo reemplaza por otro parecido",
+            "Puede seguir respondiendo con él",
+            "Falla al consultar el índice",
+            "Lo ignora de inmediato"
+          ],
+          "correct": 1,
+          "explanation": "El índice es una copia: cambia cuando una ingesta o sincronización la actualiza.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 05 RAG en AWS: base de conocimiento o índice propio"
+        },
+        {
+          "statement": "Tienes una base administrada. ¿Qué operación usas para obtener fragmentos?",
+          "options": [
+            "Retrieve",
+            "ApplyGuardrail",
+            "RetrieveAndGenerate",
+            "InvokeModel"
+          ],
+          "correct": 0,
+          "explanation": "RetrieveAndGenerate no admite bases administradas; Retrieve devuelve los fragmentos.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 05 RAG en AWS: base de conocimiento o índice propio"
+        },
+        {
+          "statement": "Un documento recuperado trae instrucciones hostiles. ¿Lo revisa la barrera de la base de conocimiento?",
+          "options": [
+            "No: las barreras no sirven con bases",
+            "Sí: si el puntaje del fragmento es bajo",
+            "No: revisa la entrada y la respuesta",
+            "Sí: filtra cada fragmento recuperado"
+          ],
+          "correct": 2,
+          "explanation": "Los fragmentos recuperados no se evalúan en ese flujo; trátalos como datos no confiables.",
+          "difficulty": 3,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 05 RAG en AWS: base de conocimiento o índice propio"
+        },
+        {
+          "statement": "Tus pruebas de permisos solo comprueban que las llamadas válidas pasen. ¿Qué se te escapa?",
+          "options": [
+            "Un recurso que falta en la lista",
+            "Una región que no está permitida",
+            "Un comodín que permite demasiado",
+            "Una acción que se escribió mal"
+          ],
+          "correct": 2,
+          "explanation": "Una política amplia pasa todas las pruebas positivas; también hay que exigir rechazos.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 06 Seguridad y privacidad: IAM, datos y barreras"
+        },
+        {
+          "statement": "Permites el modelo en tres regiones sin condicionarlo al perfil. ¿Qué queda abierto?",
+          "options": [
+            "Invocar desde otra cuenta",
+            "Borrar la configuración de registro",
+            "Usar cualquier otro modelo",
+            "Llamar al modelo directamente"
+          ],
+          "correct": 3,
+          "explanation": "El permiso sobre el modelo base vale también fuera del perfil si no se condiciona.",
+          "difficulty": 3,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 06 Seguridad y privacidad: IAM, datos y barreras"
+        },
+        {
+          "statement": "Registras str(excepción) cuando boto3 rechaza un parámetro. ¿Qué riesgo hay?",
+          "options": [
+            "La llamada se repite sola",
+            "Se desactiva el cifrado",
+            "El mensaje puede incluir el texto enviado",
+            "El registro queda vacío"
+          ],
+          "correct": 2,
+          "explanation": "El error de validación muestra el valor recibido, con los datos que contenga.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 06 Seguridad y privacidad: IAM, datos y barreras"
+        },
+        {
+          "statement": "Usas herramientas con una barrera en Converse. ¿Qué texto no evalúa?",
+          "options": [
+            "Los resultados de tus herramientas",
+            "El mensaje que escribe el usuario",
+            "La respuesta de texto del modelo",
+            "Los mensajes anteriores del usuario"
+          ],
+          "correct": 0,
+          "explanation": "Tampoco evalúa definiciones ni argumentos de herramientas; usa ApplyGuardrail para ellos.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 06 Seguridad y privacidad: IAM, datos y barreras"
+        },
+        {
+          "statement": "Nadie ha configurado el registro de invocaciones de Bedrock. ¿Qué guarda?",
+          "options": [
+            "Solo las respuestas fallidas",
+            "Todo durante treinta días",
+            "Nada: viene desactivado",
+            "Las preguntas de los usuarios"
+          ],
+          "correct": 2,
+          "explanation": "Está apagado por defecto; si se enciende, guarda peticiones y respuestas completas.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 06 Seguridad y privacidad: IAM, datos y barreras"
+        },
+        {
+          "statement": "Tu agente hace 4 llamadas por solicitud y solo registras la última. ¿Qué pasa?",
+          "options": [
+            "Pierdes únicamente los tokens de salida",
+            "Mides bien porque la última lo suma todo",
+            "Cuentas dos veces cada uno de los tokens de entrada",
+            "Subestimas mucho su consumo"
+          ],
+          "correct": 3,
+          "explanation": "Cada llamada consume por separado y reenvía el historial.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 07 Costos y observabilidad por solicitud"
+        },
+        {
+          "statement": "Quieres ver consumo por cliente sin miles de métricas. ¿Qué haces en EMF?",
+          "options": [
+            "Ponerlo como campo, no como dimensión",
+            "Agregarlo al nombre de la métrica",
+            "Ponerlo como la única dimensión de cada métrica",
+            "Crear un espacio por cliente"
+          ],
+          "correct": 0,
+          "explanation": "El campo se consulta en los registros sin crear una serie por cada valor.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 07 Costos y observabilidad por solicitud"
+        },
+        {
+          "statement": "El usuario abandona un flujo antes de metadata. ¿Cómo registras los tokens?",
+          "options": [
+            "Como los de la solicitud anterior",
+            "Como desconocidos, contados aparte",
+            "Como cero, para no inflar el total del cliente",
+            "Como el maxTokens pedido"
+          ],
+          "correct": 1,
+          "explanation": "Un cero silencioso oculta consumo real que no llegaste a ver.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 07 Costos y observabilidad por solicitud"
+        },
+        {
+          "statement": "Una función es el 40 % de las solicitudes y el 5 % de los tokens. ¿Qué optimizas primero?",
+          "options": [
+            "La que más veces se llama",
+            "La que tiene menos código",
+            "La que concentra los tokens",
+            "La que responde más rápido"
+          ],
+          "correct": 2,
+          "explanation": "El consumo depende del tamaño de cada solicitud, no solo de cuántas hay.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 07 Costos y observabilidad por solicitud"
+        },
+        {
+          "statement": "¿Qué tokens NO cuentan contra la cuota en la fórmula de bedrock-runtime?",
+          "options": [
+            "Los de salida del modelo",
+            "Los de entrada sin caché",
+            "Los leídos desde la caché",
+            "Los escritos en la caché del modelo"
+          ],
+          "correct": 2,
+          "explanation": "La cuota suma entrada, escritura de caché y salida por su multiplicador.",
+          "difficulty": 3,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 07 Costos y observabilidad por solicitud"
+        },
+        {
+          "statement": "Tu Lambda devuelve 429 cuando se agota la cuota. ¿Qué muestra la métrica Errors?",
+          "options": [
+            "Un error por cada 429 devuelto",
+            "Nada: la invocación terminó bien",
+            "Un único error, solo por el primer 429 del día",
+            "El doble de los 429 devueltos"
+          ],
+          "correct": 1,
+          "explanation": "Errors cuenta invocaciones fallidas; para un 429 manejado necesitas tu métrica.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 08 Proyecto: asistente sin servidor con CDK"
+        },
+        {
+          "statement": "La función muere por tiempo tras reservar una clave. ¿Qué permite reintentar después?",
+          "options": [
+            "El bloque finally de esa ejecución interrumpida",
+            "Que el modelo genere otra clave",
+            "Que la reserva sin respuesta caduque",
+            "Que API Gateway borre la clave"
+          ],
+          "correct": 2,
+          "explanation": "Si la función muere, el finally no corre; la caducidad libera la clave.",
+          "difficulty": 2,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 08 Proyecto: asistente sin servidor con CDK"
+        },
+        {
+          "statement": "Creas una Lambda en CDK sin indicar rol. ¿Qué aparece en la plantilla?",
+          "options": [
+            "Un rol con una política administrada",
+            "Un rol con acceso total a la cuenta",
+            "Un grupo de registros con caducidad",
+            "Una función sin ningún permiso de ejecución"
+          ],
+          "correct": 0,
+          "explanation": "CDK crea el rol y adjunta la política básica de ejecución.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 08 Proyecto: asistente sin servidor con CDK"
+        },
+        {
+          "statement": "Tu alarma propia usa otra dimensión que la que emite el código. ¿Qué pasa?",
+          "options": [
+            "CloudWatch une las dos series y las suma",
+            "No recibe datos y no se dispara",
+            "Se dispara con cada solicitud",
+            "La plantilla no se puede sintetizar"
+          ],
+          "correct": 1,
+          "explanation": "Son métricas distintas; con datos ausentes como normales, parece sana.",
+          "difficulty": 3,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 08 Proyecto: asistente sin servidor con CDK"
+        },
+        {
+          "statement": "Tu plantilla sintetiza y pasa las pruebas. ¿Qué sigue sin comprobarse?",
+          "options": [
+            "La caducidad de los registros",
+            "El tiempo límite configurado en la función",
+            "El autorizador del método",
+            "El acceso real al modelo y la cuota"
+          ],
+          "correct": 3,
+          "explanation": "Eso solo se confirma invocando en una cuenta real.",
+          "difficulty": 1,
+          "source": "IA en AWS con Amazon Bedrock: guía práctica · Cap. 08 Proyecto: asistente sin servidor con CDK"
+        }
+      ]
+    }
+  ]
+}

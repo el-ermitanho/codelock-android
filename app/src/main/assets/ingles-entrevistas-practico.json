@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Inglés técnico y entrevistas: guía práctica",
+      "questions": [
+        {
+          "statement": "Te preguntan por Docker y solo has leído sobre él. ¿Qué respondes?",
+          "options": [
+            "Not in production yet.",
+            "Actually I am learning.",
+            "Yes, I know Docker very well.",
+            "Docker is a container tool."
+          ],
+          "correct": 0,
+          "explanation": "Responde lo preguntado sin afirmar experiencia que no tienes.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 01 Leer una vacante y responder lo que piden"
+        },
+        {
+          "statement": "Quieres decir que hoy estás aprendiendo pruebas automatizadas. ¿Qué frase usas?",
+          "options": [
+            "I am actually learning testing.",
+            "I am eventually learning testing.",
+            "I am currently learning testing.",
+            "I learn testing until now."
+          ],
+          "correct": 2,
+          "explanation": "Actually significa en realidad; para actualmente se usa currently.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 01 Leer una vacante y responder lo que piden"
+        },
+        {
+          "statement": "La palabra está en tu currículum pero no lo has usado en trabajo. ¿Qué haces?",
+          "options": [
+            "Evito hablar del tema aunque lo pregunten",
+            "Lo cuento como cumplido, pues está escrito",
+            "Lo marco como estudiado, no como hecho",
+            "Invento un proyecto pequeño que suene creíble"
+          ],
+          "correct": 2,
+          "explanation": "Una palabra presente no es evidencia; el nivel debe reflejar lo que puedes contar.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 01 Leer una vacante y responder lo que piden"
+        },
+        {
+          "statement": "No entendiste qué pide un requisito de la vacante. ¿Qué preguntas?",
+          "options": [
+            "I am agree with the requirement.",
+            "Could you tell me more about it?",
+            "Yes, I have done all of that.",
+            "Can you explain me the thing?"
+          ],
+          "correct": 1,
+          "explanation": "Pedir más detalle es claro y evita responder a ciegas.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 01 Leer una vacante y responder lo que piden"
+        },
+        {
+          "statement": "Hiciste algo parecido a lo que piden, pero no lo mismo. ¿Cómo lo presentas?",
+          "options": [
+            "It is exactly the same thing, I think.",
+            "The closest thing I have done is...",
+            "I will not answer that question.",
+            "I have no experience at all."
+          ],
+          "correct": 1,
+          "explanation": "Ofreces lo más cercano sin presentarlo como equivalente.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 01 Leer una vacante y responder lo que piden"
+        },
+        {
+          "statement": "¿Cómo dices tu oficio al presentarte?",
+          "options": [
+            "I am developer backend.",
+            "I have developer of backend.",
+            "I am a backend developer.",
+            "I am backend developer."
+          ],
+          "correct": 2,
+          "explanation": "Los oficios llevan artículo en inglés.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 02 Presentarte en un minuto"
+        },
+        {
+          "statement": "Trabajas con SQL desde hace diez años y sigues. ¿Qué dices?",
+          "options": [
+            "I am using SQL from ten years ago until now.",
+            "I have been using SQL for ten years.",
+            "I use SQL since ten years.",
+            "I have ten years using SQL."
+          ],
+          "correct": 1,
+          "explanation": "Lo que sigue vigente usa have been; la duración va con for.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 02 Presentarte en un minuto"
+        },
+        {
+          "statement": "Tu presentación de un minuto dura 67 segundos. ¿Qué haces?",
+          "options": [
+            "La dejo así y nadie lo notará",
+            "La digo más rápido hasta que quepa",
+            "Recorto frases y vuelvo a medir",
+            "Quito las pausas entre las ideas"
+          ],
+          "correct": 2,
+          "explanation": "Acelerar empeora la claridad; es mejor decir menos.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 02 Presentarte en un minuto"
+        },
+        {
+          "statement": "¿Qué pieza no debe faltar además de quién eres y por qué estás ahí?",
+          "options": [
+            "Tu edad y tu historia completa",
+            "Un resultado concreto y cierto",
+            "Varios adjetivos sobre ti",
+            "La lista de todas tus tecnologías"
+          ],
+          "correct": 1,
+          "explanation": "Una prueba concreta sostiene lo que dices de ti.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 02 Presentarte en un minuto"
+        },
+        {
+          "statement": "Terminaste de presentarte. ¿Con qué frase devuelves la palabra?",
+          "options": [
+            "I finished, you can speak.",
+            "That is all, I have nothing more.",
+            "Okay, so, well, yes.",
+            "Would you like more detail?"
+          ],
+          "correct": 3,
+          "explanation": "Una pregunta cierra con claridad y muestra que escuchas.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 02 Presentarte en un minuto"
+        },
+        {
+          "statement": "Un proceso pasó de 40 a 6 segundos. ¿Qué frase es correcta y clara?",
+          "options": [
+            "It is 6 times less faster.",
+            "It is now 85 percent more faster.",
+            "It improved a lot of times.",
+            "It went from 40 seconds to 6."
+          ],
+          "correct": 3,
+          "explanation": "Decir antes y después evita confundir menos tiempo con más velocidad.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 03 Contar un proyecto: situación, decisión y resultado"
+        },
+        {
+          "statement": "Tu cifra la recuerdas de memoria. ¿Cómo la presentas?",
+          "options": [
+            "This is an estimate.",
+            "Everybody knows that.",
+            "This was measured exactly.",
+            "The data says so."
+          ],
+          "correct": 0,
+          "explanation": "Marcar la estimación mantiene la cifra honesta.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 03 Contar un proyecto: situación, decisión y resultado"
+        },
+        {
+          "statement": "Usaste IA para un borrador y luego lo probaste. ¿Qué dices?",
+          "options": [
+            "I prefer not to mention testing.",
+            "I wrote every single line all by myself.",
+            "The AI did the whole project.",
+            "I drafted it with AI and tested it."
+          ],
+          "correct": 3,
+          "explanation": "Explica qué hizo el asistente y qué verificaste tú.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 03 Contar un proyecto: situación, decisión y resultado"
+        },
+        {
+          "statement": "Tu historia dedica casi todo al contexto. ¿Qué cambias?",
+          "options": [
+            "Quito el resultado para ahorrar tiempo",
+            "Acorto la situación y amplío la acción",
+            "Agrego más historia sobre el sistema",
+            "Cambio todos los verbos a pasado pasivo"
+          ],
+          "correct": 1,
+          "explanation": "La acción es lo que muestra tu aporte.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 03 Contar un proyecto: situación, decisión y resultado"
+        },
+        {
+          "statement": "En una historia de equipo, ¿cómo aclaras tu parte?",
+          "options": [
+            "We did everything together.",
+            "It was done by someone.",
+            "My part was the database.",
+            "The team is very good."
+          ],
+          "correct": 2,
+          "explanation": "Di qué fue tuyo y reconoce aparte lo de los demás.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 03 Contar un proyecto: situación, decisión y resultado"
+        },
+        {
+          "statement": "Te falta un permiso y no puedes avanzar. ¿Qué dices en la reunión?",
+          "options": [
+            "I am in the permission thing.",
+            "Everything is OK, no problem.",
+            "I am blocked by a permission.",
+            "I have a doubt with it."
+          ],
+          "correct": 2,
+          "explanation": "El bloqueo debe oírse con claridad para que alguien ayude.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 04 Hablar en reuniones: avances, dudas y desacuerdos"
+        },
+        {
+          "statement": "No oíste el final de una pregunta. ¿Qué dices?",
+          "options": [
+            "Sorry, I missed the last part.",
+            "Yes, yes, I fully agree with you.",
+            "Explain me all again.",
+            "I do not know English well."
+          ],
+          "correct": 0,
+          "explanation": "Pide justo la parte que faltó, sin fingir que entendiste.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 04 Hablar en reuniones: avances, dudas y desacuerdos"
+        },
+        {
+          "statement": "No sabes cuándo estará listo. ¿Cómo respondes?",
+          "options": [
+            "I will check and tell you today.",
+            "I have no idea about that.",
+            "Maybe, we will see one day.",
+            "It will be ready tomorrow, sure."
+          ],
+          "correct": 0,
+          "explanation": "Admites que no sabes y te comprometes a averiguarlo.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 04 Hablar en reuniones: avances, dudas y desacuerdos"
+        },
+        {
+          "statement": "Quieres disentir de una publicación el viernes. ¿Qué dices?",
+          "options": [
+            "This is a very bad idea.",
+            "My concern is the rollback plan.",
+            "I am not agree with Friday.",
+            "OK, do as you want, no problem at all."
+          ],
+          "correct": 1,
+          "explanation": "Nombra una preocupación concreta; después propón una alternativa.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 04 Hablar en reuniones: avances, dudas y desacuerdos"
+        },
+        {
+          "statement": "Un corrector acepta frases con 90 % de parecido. ¿Qué riesgo tiene?",
+          "options": [
+            "Aprueba errores de tiempo verbal",
+            "Rechaza cualquier mayúscula",
+            "Solo funciona con números",
+            "Borra todas las respuestas anteriores"
+          ],
+          "correct": 0,
+          "explanation": "Dos letras cambian finished por finish y el parecido sigue alto.",
+          "difficulty": 3,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 04 Hablar en reuniones: avances, dudas y desacuerdos"
+        },
+        {
+          "statement": "Primera línea de un pull request que agrega paginación. ¿Cuál es mejor?",
+          "options": [
+            "This adds pagination to orders.",
+            "Changes in orders, please approve.",
+            "Some work that I did today.",
+            "Please check my code when free."
+          ],
+          "correct": 0,
+          "explanation": "Verbo y objeto dicen de inmediato qué cambia.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 05 Escribir: mensajes, pull requests e incidentes"
+        },
+        {
+          "statement": "Hay un incidente y aún no conoces la causa. ¿Qué escribes?",
+          "options": [
+            "We already found the exact cause.",
+            "There is no problem at all.",
+            "We are solving everything.",
+            "We are investigating the cause."
+          ],
+          "correct": 3,
+          "explanation": "Separa lo que sabes de lo que todavía averiguas.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 05 Escribir: mensajes, pull requests e incidentes"
+        },
+        {
+          "statement": "¿Qué cierra mejor un aviso de incidente en curso?",
+          "options": [
+            "We will see what happens.",
+            "Please do not ask more.",
+            "Thank you for your patience only.",
+            "Next update in thirty minutes."
+          ],
+          "correct": 3,
+          "explanation": "Prometer la siguiente noticia evita que pregunten; cúmplela.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 05 Escribir: mensajes, pull requests e incidentes"
+        },
+        {
+          "statement": "Tu plantilla tiene todas las partes. ¿Significa que el mensaje sirve?",
+          "options": [
+            "Sí: tener todas las partes basta siempre",
+            "Sí: si además es un texto corto",
+            "No: falta revisar que digan algo útil",
+            "No: las plantillas nunca sirven"
+          ],
+          "correct": 2,
+          "explanation": "Una lista detecta olvidos, no comprueba contenido ni verdad.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 05 Escribir: mensajes, pull requests e incidentes"
+        },
+        {
+          "statement": "Quieres adjuntar registros. ¿Qué escribes?",
+          "options": [
+            "Here I am attaching to you.",
+            "I have attached the logs.",
+            "I attach you the logs.",
+            "I send you attach the logs."
+          ],
+          "correct": 1,
+          "explanation": "Attached va sin el pronombre you antes del objeto.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 05 Escribir: mensajes, pull requests e incidentes"
+        },
+        {
+          "statement": "Antes de escribir código en la prueba, ¿qué conviene decir?",
+          "options": [
+            "Finished, it works fine.",
+            "I do not like this problem.",
+            "Let me repeat the problem.",
+            "I will use two loops, OK."
+          ],
+          "correct": 2,
+          "explanation": "Repetir el enunciado confirma que entendiste lo que piden.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 06 Entrevista técnica en voz alta"
+        },
+        {
+          "statement": "Necesitas pensar en silencio. ¿Qué dices antes?",
+          "options": [
+            "How do you say, eh, moment.",
+            "Wait, wait, do not talk.",
+            "I am not here for a minute.",
+            "Give me a moment to think."
+          ],
+          "correct": 3,
+          "explanation": "Avisar hace que el silencio se entienda como trabajo.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 06 Entrevista técnica en voz alta"
+        },
+        {
+          "statement": "Buscas dos pedidos distintos que sumen 50 y hay [25, 60]. ¿Qué prueba tu código?",
+          "options": [
+            "Que sume siempre los dos primeros montos",
+            "Que ordene la lista al terminar",
+            "Que devuelva el monto más grande",
+            "Que no use dos veces el mismo pedido"
+          ],
+          "correct": 3,
+          "explanation": "Con 25 una sola vez no hay par; emparejarlo consigo mismo es un fallo.",
+          "difficulty": 3,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 06 Entrevista técnica en voz alta"
+        },
+        {
+          "statement": "No recuerdas un detalle de una función. ¿Qué respondes?",
+          "options": [
+            "I would look it up in the docs.",
+            "Yes, it works exactly like that.",
+            "I knew it, but I will not say.",
+            "That question is not important."
+          ],
+          "correct": 0,
+          "explanation": "Admitirlo y decir cómo resolverlo es honesto y útil.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 06 Entrevista técnica en voz alta"
+        },
+        {
+          "statement": "¿Qué narras mientras programas?",
+          "options": [
+            "Las decisiones y los casos límite",
+            "Solo el resultado al terminar",
+            "Cada tecla que vas presionando al escribir",
+            "La historia del lenguaje usado"
+          ],
+          "correct": 0,
+          "explanation": "Las decisiones muestran cómo piensas sin llenar todo de ruido.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 06 Entrevista técnica en voz alta"
+        },
+        {
+          "statement": "Preguntan por qué cambias y estás a disgusto. ¿Qué dices, si es cierto?",
+          "options": [
+            "My boss knows nothing.",
+            "I want more cloud work.",
+            "I have no particular reason.",
+            "The company is terrible."
+          ],
+          "correct": 1,
+          "explanation": "Habla de lo que buscas sin inventar ni quejarte.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 07 Preguntas difíciles, salario y tus propias preguntas"
+        },
+        {
+          "statement": "Piden tu cifra y aún no conoces las condiciones. ¿Qué preguntas?",
+          "options": [
+            "What is the salary range?",
+            "I will accept anything.",
+            "Why do you ask about money?",
+            "Whatever you think is OK."
+          ],
+          "correct": 0,
+          "explanation": "Preguntar el rango evita decidir a ciegas.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 07 Preguntas difíciles, salario y tus propias preguntas"
+        },
+        {
+          "statement": "No has liderado un equipo, pero orientaste a dos juniors. ¿Qué dices?",
+          "options": [
+            "I led a big team for years.",
+            "I managed the department.",
+            "I have never worked with people.",
+            "I have mentored two juniors."
+          ],
+          "correct": 3,
+          "explanation": "Afirmas solo lo que hiciste, sin convertirlo en liderazgo.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 07 Preguntas difíciles, salario y tus propias preguntas"
+        },
+        {
+          "statement": "Te hacen una oferta en la llamada. ¿Cómo pides tiempo?",
+          "options": [
+            "I need a couple of days to think.",
+            "I am thinking about it since two days.",
+            "I must say yes right now.",
+            "Call me never, thank you."
+          ],
+          "correct": 0,
+          "explanation": "Pedir un plazo concreto permite revisar las condiciones.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 07 Preguntas difíciles, salario y tus propias preguntas"
+        },
+        {
+          "statement": "Un revisor automático no marca tu respuesta. ¿Qué concluyes?",
+          "options": [
+            "Ya está comprobado que es verdadera",
+            "Puedo agregar cifras más altas",
+            "Aún debo confirmar que sea cierta",
+            "La gramática quedó certificada"
+          ],
+          "correct": 2,
+          "explanation": "El programa busca números y palabras; no conoce todos los hechos.",
+          "difficulty": 3,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 07 Preguntas difíciles, salario y tus propias preguntas"
+        },
+        {
+          "statement": "Notas de un simulacro: 4, 4, 4, 1 y 4, con regla de mínimo 3. ¿Estás listo?",
+          "options": [
+            "No, debo entrenar el criterio bajo",
+            "Sí, porque el promedio pasa bastante de 3",
+            "Sí, porque cuatro notas son altas",
+            "No se puede saber con cinco notas"
+          ],
+          "correct": 0,
+          "explanation": "El promedio esconde un criterio que todavía falla.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 08 Proyecto: tres semanas de simulacros"
+        },
+        {
+          "statement": "Perdiste un día del plan. ¿Qué haces?",
+          "options": [
+            "Hago dos sesiones seguidas",
+            "Empiezo otra vez desde cero",
+            "Salto el simulacro siguiente",
+            "Corro el plan un día"
+          ],
+          "correct": 3,
+          "explanation": "Sesiones dobles cansan y favorecen el abandono.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 08 Proyecto: tres semanas de simulacros"
+        },
+        {
+          "statement": "Te quedas en blanco durante un simulacro. ¿Qué dices?",
+          "options": [
+            "I am blank, sorry, the end.",
+            "I lost my train of thought.",
+            "Eh, eh, how do you say it.",
+            "Please stop, I cannot continue."
+          ],
+          "correct": 1,
+          "explanation": "Nombras lo que pasa y ganas unos segundos para retomar.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 08 Proyecto: tres semanas de simulacros"
+        },
+        {
+          "statement": "Quieres reformular una frase que salió mal. ¿Qué dices?",
+          "options": [
+            "That was wrong, goodbye.",
+            "Let me rephrase that.",
+            "I repeat me again.",
+            "Forget what I told you."
+          ],
+          "correct": 1,
+          "explanation": "Te permite corregirte sin volver al principio.",
+          "difficulty": 1,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 08 Proyecto: tres semanas de simulacros"
+        },
+        {
+          "statement": "El repaso diario ya no cabe en tu tiempo. ¿Qué cambias primero?",
+          "options": [
+            "Agrego menos frases nuevas",
+            "Repaso todo, pero sin hablar",
+            "Duermo menos para completarlo",
+            "Borro las frases que fallo"
+          ],
+          "correct": 0,
+          "explanation": "Menos material nuevo reduce la carga sin perder lo difícil.",
+          "difficulty": 2,
+          "source": "Inglés técnico y entrevistas: guía práctica · Cap. 08 Proyecto: tres semanas de simulacros"
+        }
+      ]
+    }
+  ]
+}

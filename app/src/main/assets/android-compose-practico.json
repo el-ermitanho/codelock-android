@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Android con Kotlin y Compose: guía práctica",
+      "questions": [
+        {
+          "statement": "Una data class tiene una propiedad var en el cuerpo. Dos objetos solo difieren en ella. ¿Qué da ==?",
+          "options": [
+            "false: == compara referencias",
+            "Error de compilación",
+            "false: se comparan todos los campos",
+            "true: el cuerpo no se compara"
+          ],
+          "correct": 3,
+          "explanation": "equals de una data class usa solo las propiedades del constructor principal.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 01 Kotlin para quien viene de C#"
+        },
+        {
+          "statement": "val vista: List<String> = interna. Luego interna.add(\"x\"). ¿Qué ve vista?",
+          "options": [
+            "El elemento nuevo",
+            "Una lista vacía",
+            "La lista como estaba antes",
+            "Una excepción al leerla"
+          ],
+          "correct": 0,
+          "explanation": "List es de solo lectura, no inmutable. Para una foto fija usa toList().",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 01 Kotlin para quien viene de C#"
+        },
+        {
+          "statement": "Sumas precios grandes en Int y el total no cabe. ¿Qué hace Kotlin?",
+          "options": [
+            "Se queda en el máximo de Int",
+            "Da un número erróneo sin avisar",
+            "Pasa solo el total a Long",
+            "Lanza una excepción de desborde"
+          ],
+          "correct": 1,
+          "explanation": "La aritmética de enteros da la vuelta en silencio. Para dinero usa Long o BigDecimal.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 01 Kotlin para quien viene de C#"
+        },
+        {
+          "statement": "Agregas un caso a un tipo sealed. ¿Qué te ayuda a encontrar dónde falta tratarlo?",
+          "options": [
+            "Una cadena de if con is",
+            "when como expresión sin else",
+            "Un try alrededor del when",
+            "when con una rama else final"
+          ],
+          "correct": 1,
+          "explanation": "Sin else, el compilador rechaza cada when que no cubra el caso nuevo.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 01 Kotlin para quien viene de C#"
+        },
+        {
+          "statement": "En una List de 1000 haces map, filter y first. Cumple el décimo. ¿Cuántas veces corre map?",
+          "options": [
+            "1000",
+            "1",
+            "10",
+            "11"
+          ],
+          "correct": 0,
+          "explanation": "List procesa todo en cada paso. Con asSequence() habría parado en 10.",
+          "difficulty": 3,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 01 Kotlin para quien viene de C#"
+        },
+        {
+          "statement": "Cancelas una corrutina que hace un bucle de cálculo sin suspender. ¿Qué pasa?",
+          "options": [
+            "Lanza un error en el hilo principal",
+            "Sigue hasta terminar el bucle",
+            "Se pausa y continúa más tarde",
+            "Se detiene en la línea actual"
+          ],
+          "correct": 1,
+          "explanation": "La cancelación es cooperativa: hay que llamar ensureActive() o suspender.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 02 Corrutinas y Flow: trabajo que se cancela"
+        },
+        {
+          "statement": "Un catch (e: Exception) rodea una llamada suspendida. ¿Qué debes hacer?",
+          "options": [
+            "Mover el try fuera de launch",
+            "Cambiar Exception por Throwable",
+            "Añadir un reintento inmediato",
+            "Relanzar CancellationException"
+          ],
+          "correct": 3,
+          "explanation": "Si no, la cancelación se registra como un fallo y el trabajo no se detiene.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 02 Corrutinas y Flow: trabajo que se cancela"
+        },
+        {
+          "statement": "Tres cargas con un Job() como padre; una falla. ¿Qué ocurre con las otras dos?",
+          "options": [
+            "Se reintentan solas",
+            "Terminan normalmente",
+            "Se cancelan",
+            "Quedan en pausa"
+          ],
+          "correct": 2,
+          "explanation": "El fallo sube al padre y este cancela a los demás. SupervisorJob lo aísla.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 02 Corrutinas y Flow: trabajo que se cancela"
+        },
+        {
+          "statement": "Un StateFlow recibe 1, 2, 3 muy rápido y el colector es lento. ¿Qué puede pasar?",
+          "options": [
+            "Frena al emisor hasta ponerse al día",
+            "Se salta valores intermedios",
+            "Entrega todo en desorden",
+            "Lanza por falta de espacio"
+          ],
+          "correct": 1,
+          "explanation": "StateFlow conserva solo el último valor.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 02 Corrutinas y Flow: trabajo que se cancela"
+        },
+        {
+          "statement": "Tu búsqueda muestra resultados de texto viejo. ¿Qué cambio lo corrige?",
+          "options": [
+            "Guardar cada respuesta en una lista",
+            "Lanzar cada consulta con su propio launch",
+            "Usar mapLatest para cancelar la consulta anterior",
+            "Subir el tiempo límite de la red"
+          ],
+          "correct": 2,
+          "explanation": "debounce ahorra consultas; lo que descarta lo viejo es mapLatest o flatMapLatest.",
+          "difficulty": 3,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 02 Corrutinas y Flow: trabajo que se cancela"
+        },
+        {
+          "statement": "Tu carrito vive solo en el ViewModel. El sistema mata el proceso en segundo plano. ¿Qué pasa?",
+          "options": [
+            "Se restaura al abrir la pantalla",
+            "Se guarda solo en un Bundle",
+            "Se pierde",
+            "Se conserva igual que al girar el teléfono"
+          ],
+          "correct": 2,
+          "explanation": "El ViewModel está en memoria: sobrevive al giro, no a la muerte del proceso.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 03 Estado: ViewModel y un solo flujo de datos"
+        },
+        {
+          "statement": "Lees el estado, haces una llamada suspendida y escribes la copia. ¿Cuál es el riesgo?",
+          "options": [
+            "Bloquear el hilo principal",
+            "Borrar cambios hechos entre medias",
+            "Perder el ViewModel al volver",
+            "Recomponer dos veces la pantalla"
+          ],
+          "correct": 1,
+          "explanation": "Haz primero la llamada y luego update sobre el estado actual.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 03 Estado: ViewModel y un solo flujo de datos"
+        },
+        {
+          "statement": "Un mensaje de éxito reaparece cada vez que giras el teléfono. ¿Qué haces?",
+          "options": [
+            "Limpiarlo cuando la pantalla confirme que lo mostró",
+            "Guardarlo también en la base de datos",
+            "Bloquear la orientación en toda la app",
+            "Aumentar mucho la duración de cada mensaje en pantalla"
+          ],
+          "correct": 0,
+          "explanation": "El mensaje sigue en el estado hasta que alguien lo marca como visto.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 03 Estado: ViewModel y un solo flujo de datos"
+        },
+        {
+          "statement": "¿Qué conviene poner en SavedStateHandle?",
+          "options": [
+            "El repositorio y sus conexiones",
+            "Las imágenes ya descargadas",
+            "El id abierto y el texto buscado",
+            "La lista completa de todos los productos"
+          ],
+          "correct": 2,
+          "explanation": "El estado guardado debe ser pequeño; el resto se vuelve a cargar.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 03 Estado: ViewModel y un solo flujo de datos"
+        },
+        {
+          "statement": "Un SharedFlow sin replay emite un aviso mientras la pantalla se recrea. ¿Qué pasa?",
+          "options": [
+            "La app se cierra con un error",
+            "Se entrega dos veces",
+            "El aviso se pierde",
+            "Llega solo cuando vuelve la pantalla"
+          ],
+          "correct": 2,
+          "explanation": "Sin historial y sin colector, el valor no se guarda.",
+          "difficulty": 3,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 03 Estado: ViewModel y un solo flujo de datos"
+        },
+        {
+          "statement": "Una LazyColumn sin claves recibe un producto arriba. ¿Qué pasa con lo que recordaban las filas?",
+          "options": [
+            "Se copia a la fila nueva y a la antigua",
+            "Se borra por completo de toda la lista",
+            "Sigue siempre a cada producto, sin que hagas nada más",
+            "Se queda en la posición, no en el producto"
+          ],
+          "correct": 3,
+          "explanation": "Sin key, la identidad es la posición. Usa el id del dato.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 04 Compose: redibujar solo lo necesario"
+        },
+        {
+          "statement": "Recibes una List nueva con el mismo contenido. Con strong skipping, ¿se omite el dibujo?",
+          "options": [
+            "No: un tipo inestable se compara con ===",
+            "Sí: el compilador revisa cada elemento",
+            "No: nunca se omite una función",
+            "Sí: cualquier parámetro se compara siempre con equals"
+          ],
+          "correct": 0,
+          "explanation": "List se considera inestable; solo se omite si es el mismo objeto.",
+          "difficulty": 3,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 04 Compose: redibujar solo lo necesario"
+        },
+        {
+          "statement": "Un botón depende de si pasaste la primera fila. ¿Cómo evitas redibujarlo en cada cambio?",
+          "options": [
+            "Leer un valor con derivedStateOf",
+            "Guardar la posición en una base",
+            "Poner una espera fija en cada desplazamiento",
+            "Leer la posición en la pantalla raíz"
+          ],
+          "correct": 0,
+          "explanation": "El lector solo se entera cuando cambia el resultado, no la entrada.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 04 Compose: redibujar solo lo necesario"
+        },
+        {
+          "statement": "Un gris tiene contraste 4,5 sobre blanco. ¿Qué pasa en el tema oscuro?",
+          "options": [
+            "Deja de importar el contraste",
+            "Siempre mejora bastante",
+            "Hay que volver a medirlo",
+            "Se mantiene exactamente el mismo"
+          ],
+          "correct": 2,
+          "explanation": "El contraste depende del par texto y fondo. Se revisan los dos temas.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 04 Compose: redibujar solo lo necesario"
+        },
+        {
+          "statement": "Una fila con texto tiene height(56.dp). El usuario sube la letra al doble. ¿Qué haces?",
+          "options": [
+            "Cambiar dp por píxeles fijos",
+            "Reducir el texto a diez sp",
+            "Impedir que la letra escale",
+            "Usar un alto mínimo"
+          ],
+          "correct": 3,
+          "explanation": "El texto necesita más líneas y más alto; un alto fijo lo recorta.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 04 Compose: redibujar solo lo necesario"
+        },
+        {
+          "statement": "Pasas precios REAL a centavos con CAST(precio*100 AS INTEGER). ¿Qué puede pasar?",
+          "options": [
+            "Se duplican las filas al copiar",
+            "Algunos quedan con un centavo menos",
+            "Todos se redondean hacia arriba",
+            "La migración falla por el tipo"
+          ],
+          "correct": 1,
+          "explanation": "El producto puede quedar apenas por debajo y CAST corta. Usa ROUND antes.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 05 Guardar datos: Room, DataStore y migraciones"
+        },
+        {
+          "statement": "Borras en SQLite una tabla padre con claves foráneas activas y CASCADE. ¿Qué pasa?",
+          "options": [
+            "Las hijas se copian a otra tabla",
+            "También se borran las hijas",
+            "Las hijas quedan apuntando a nulo",
+            "La sentencia se rechaza siempre"
+          ],
+          "correct": 1,
+          "explanation": "El borrado implícito dispara la cascada, sin error. Cuenta las filas antes y después.",
+          "difficulty": 3,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 05 Guardar datos: Room, DataStore y migraciones"
+        },
+        {
+          "statement": "Publicas una versión nueva de la base sin migración. ¿Qué le pasa a quien actualiza?",
+          "options": [
+            "Se descarga otra vez del servidor",
+            "Sigue usando el esquema viejo",
+            "La app no abre la base",
+            "La base se actualiza sola"
+          ],
+          "correct": 2,
+          "explanation": "Sin migración ni modo destructivo, Room no puede abrir la base.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 05 Guardar datos: Room, DataStore y migraciones"
+        },
+        {
+          "statement": "¿Con qué datos pruebas una migración?",
+          "options": [
+            "Una base recién creada y vacía",
+            "Tres filas perfectas a mano",
+            "Solo el esquema, sin filas",
+            "Muchos, con nulos y duplicados"
+          ],
+          "correct": 3,
+          "explanation": "Los fallos aparecen con datos sucios y con volumen.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 05 Guardar datos: Room, DataStore y migraciones"
+        },
+        {
+          "statement": "Dos cambios de ajustes llegan a la vez. ¿Cómo evitas perder uno?",
+          "options": [
+            "Abrir dos instancias del mismo archivo",
+            "Escribir el cambio dos veces seguidas",
+            "Calcular dentro de updateData",
+            "Leer antes y escribir después"
+          ],
+          "correct": 2,
+          "explanation": "La transformación debe partir del valor actual, una a la vez.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 05 Guardar datos: Room, DataStore y migraciones"
+        },
+        {
+          "statement": "Un pedido debe enviarse aunque la persona cierre la app. ¿Qué usas?",
+          "options": [
+            "Un hilo propio",
+            "viewModelScope",
+            "WorkManager",
+            "LaunchedEffect"
+          ],
+          "correct": 2,
+          "explanation": "WorkManager guarda el trabajo y lo ejecuta aunque el proceso muera.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 06 Trabajo en segundo plano y batería"
+        },
+        {
+          "statement": "El servidor responde 400 a tu envío. ¿Qué devuelve el worker?",
+          "options": [
+            "Reintento con espera creciente",
+            "Reintento inmediato una sola vez",
+            "Éxito, para limpiar la cola ya",
+            "Fallo, y avisa"
+          ],
+          "correct": 3,
+          "explanation": "La petición está mal: repetirla dará el mismo resultado.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 06 Trabajo en segundo plano y batería"
+        },
+        {
+          "statement": "Mil teléfonos reintentan con espera exponencial desde el mismo segundo. ¿Qué pasa?",
+          "options": [
+            "Siguen llegando juntos",
+            "Dejan de reintentar al tercero",
+            "El sistema los pone en una fila",
+            "Se reparten solos con el tiempo"
+          ],
+          "correct": 0,
+          "explanation": "La espera exponencial reduce intentos, no los separa. Para eso se añade azar.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 06 Trabajo en segundo plano y batería"
+        },
+        {
+          "statement": "Abandonas tras 5 intentos, empezando en 30 s y doblando. ¿Cuánto aguantas una caída?",
+          "options": [
+            "Cerca de dos horas y media",
+            "Indefinidamente, sin límite",
+            "Alrededor de un día entero",
+            "Unos siete minutos y medio"
+          ],
+          "correct": 3,
+          "explanation": "30+60+120+240 son 450 segundos hasta el quinto intento.",
+          "difficulty": 3,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 06 Trabajo en segundo plano y batería"
+        },
+        {
+          "statement": "Pides trabajo periódico cada 1 minuto con WorkManager. ¿Qué obtienes?",
+          "options": [
+            "Como mínimo 15 minutos entre ejecuciones",
+            "Una ejecución exacta por minuto",
+            "Un servicio en primer plano solo",
+            "Un error al compilar el proyecto"
+          ],
+          "correct": 0,
+          "explanation": "El intervalo periódico mínimo es de 15 minutos.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 06 Trabajo en segundo plano y batería"
+        },
+        {
+          "statement": "Tu prueba verifica que se llamó a guardar(). Se guarda el dato viejo. ¿Qué pasa?",
+          "options": [
+            "La prueba falla",
+            "Pasa igual",
+            "La app no arranca",
+            "El compilador avisa"
+          ],
+          "correct": 1,
+          "explanation": "Afirmar sobre la llamada no mira qué se guardó. Guarda y vuelve a leer.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 07 Pruebas: lógica, pantalla y capturas"
+        },
+        {
+          "statement": "¿Cómo mides si tus pruebas detectan errores de verdad?",
+          "options": [
+            "Mirando cuánto tardan en correr",
+            "Contando las pruebas que hay",
+            "Sumando las líneas de prueba",
+            "Metiendo fallos adrede"
+          ],
+          "correct": 3,
+          "explanation": "Si rompes el código y nada falla, esa regla no está probada.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 07 Pruebas: lógica, pantalla y capturas"
+        },
+        {
+          "statement": "Una captura aprobada no incluye el carrito vacío. ¿Detecta un fallo en ese estado?",
+          "options": [
+            "No: las capturas no ven botones",
+            "Sí: revisa todos los botones",
+            "Sí: compara todos los estados",
+            "No, ese no lo ve"
+          ],
+          "correct": 3,
+          "explanation": "Cada captura cubre un estado concreto; los demás quedan sin mirar.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 07 Pruebas: lógica, pantalla y capturas"
+        },
+        {
+          "statement": "Cambias a propósito el texto de un botón. ¿Qué prueba es más probable que falle?",
+          "options": [
+            "La de lógica del total",
+            "La del repositorio falso",
+            "La de la migración",
+            "La de captura"
+          ],
+          "correct": 3,
+          "explanation": "La captura compara toda la apariencia, también los cambios intencionales.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 07 Pruebas: lógica, pantalla y capturas"
+        },
+        {
+          "statement": "Una prueba de pantalla falla a veces sin cambios en el código. ¿Qué haces?",
+          "options": [
+            "Reintentarla hasta que salga verde",
+            "Aumentar el número de capturas",
+            "Ignorarla mientras pase casi siempre",
+            "Buscar la causa: tiempo, orden o datos"
+          ],
+          "correct": 3,
+          "explanation": "Una prueba inestable termina ignorada y deja pasar fallos reales.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 07 Pruebas: lógica, pantalla y capturas"
+        },
+        {
+          "statement": "El servidor aplica tu cambio pero la respuesta se pierde. Reintentas. ¿Qué evita duplicar?",
+          "options": [
+            "Reusar el id",
+            "Una espera más larga",
+            "La hora del teléfono",
+            "Un id nuevo por intento"
+          ],
+          "correct": 0,
+          "explanation": "El servidor reconoce el id ya aplicado y solo vuelve a confirmar.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 08 Proyecto: una app sin conexión que sincroniza"
+        },
+        {
+          "statement": "Cada teléfono envía su lista completa y gana la última. A agrega pan y B huevos. ¿Qué queda?",
+          "options": [
+            "La lista vacía en ambos lados",
+            "Solo lo último",
+            "Dos copias de cada producto",
+            "El pan y también los huevos"
+          ],
+          "correct": 1,
+          "explanation": "La segunda lista reemplaza a la primera y borra lo que no conocía.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 08 Proyecto: una app sin conexión que sincroniza"
+        },
+        {
+          "statement": "Dos teléfonos terminan viendo la misma lista. ¿Está correcta la sincronización?",
+          "options": [
+            "No: deberían terminar distintos",
+            "Sí, si ninguno mostró un error",
+            "Sí: convergir es la prueba completa",
+            "No se sabe todavía"
+          ],
+          "correct": 3,
+          "explanation": "Hay que comparar con lo que se quiso hacer: nada perdido ni duplicado.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 08 Proyecto: una app sin conexión que sincroniza"
+        },
+        {
+          "statement": "¿Cómo evitas que un cambio atrasado resucite un producto borrado?",
+          "options": [
+            "Ordenar los cambios por nombre",
+            "Dejar una lápida",
+            "Quitar la fila en cuanto alguien lo borra",
+            "Enviar la cola en paralelo al servidor"
+          ],
+          "correct": 1,
+          "explanation": "La marca, o lápida, permite rechazar lo atrasado y avisar a los demás.",
+          "difficulty": 2,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 08 Proyecto: una app sin conexión que sincroniza"
+        },
+        {
+          "statement": "Resuelves conflictos con la hora del teléfono y uno va un día adelantado. ¿Qué pasa?",
+          "options": [
+            "Se duplica cada cambio suyo",
+            "Sus cambios se descartan siempre",
+            "Sus cambios ganan aunque sean viejos",
+            "El servidor corrige su reloj"
+          ],
+          "correct": 2,
+          "explanation": "Usa versión u orden del servidor para decidir.",
+          "difficulty": 1,
+          "source": "Android con Kotlin y Compose: guía práctica · Cap. 08 Proyecto: una app sin conexión que sincroniza"
+        }
+      ]
+    }
+  ]
+}

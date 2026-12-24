@@ -157,6 +157,18 @@ documentación oficial. Son los mismos archivos que usa CodeLock para Windows en
 | `sistemas-distribuidos-desde-cero.json` | Sistemas distribuidos desde cero | Fundamentos · Mensajes y resiliencia · Consistencia y evolución |
 | `typescript-nodejs-desde-cero.json` | TypeScript y Node.js desde cero | Fundamentos · Asincronía y datos · Calidad y producción |
 
+### Bancos de IA, nivel intermedio
+
+Tres libros de la biblioteca, cada uno en su archivo de `assets/`: 50 preguntas por libro (5 por
+capítulo, 10 capítulos), 150 en total. Cada libro es un solo tema y cada pregunta cita su capítulo.
+Se generan en `biblioteca-desde-cero` con `herramientas/empaquetar.py`; los cambios se hacen allá.
+
+| Archivo | Tema |
+| --- | --- |
+| `rag-evaluacion-intermedio.json` | RAG y evaluación: nivel intermedio |
+| `agentes-mcp-intermedio.json` | Agentes y MCP: nivel intermedio |
+| `modelos-locales-intermedio.json` | Modelos locales y en el celular: nivel intermedio |
+
 ## Pruebas automáticas
 
 ```bash

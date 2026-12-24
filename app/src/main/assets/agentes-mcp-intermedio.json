@@ -1,0 +1,660 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Agentes y MCP: nivel intermedio",
+      "questions": [
+        {
+          "statement": "Un agente alterna entre dos consultas sin parar. Comparas solo con la llamada anterior. ¿Qué pasa?",
+          "options": [
+            "Se detecta en cuanto empieza el segundo ciclo de consultas",
+            "El modelo se corrige solo",
+            "No se detecta: ninguna se repite dos veces seguidas",
+            "Se detecta porque sube la temperatura"
+          ],
+          "correct": 2,
+          "explanation": "Hay que contar todas las apariciones de cada llamada, no solo la última.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 01 El bucle del agente por dentro"
+        },
+        {
+          "statement": "Tu agente solo tiene tope de pasos. ¿Qué riesgo sigue abierto?",
+          "options": [
+            "Que el modelo cambie las herramientas",
+            "Que se borren las instrucciones",
+            "Gastar muchos tokens o tardar demasiado",
+            "Que el bucle se quede sin terminar para siempre"
+          ],
+          "correct": 2,
+          "explanation": "El tope de pasos asegura que acabe, no que acabe barato ni a tiempo.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 01 El bucle del agente por dentro"
+        },
+        {
+          "statement": "Cada paso acierta el 95 %. ¿Qué éxito esperas en 40 pasos sin verificar?",
+          "options": [
+            "Cerca del 75 %",
+            "Cerca del 13 %",
+            "Cerca del 95 %",
+            "Cerca del 60 %"
+          ],
+          "correct": 1,
+          "explanation": "0,95 elevado a 40 da alrededor de 0,13 si los errores son independientes.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 01 El bucle del agente por dentro"
+        },
+        {
+          "statement": "Se alcanzó el tope de tokens a mitad de la tarea. ¿Qué haces?",
+          "options": [
+            "Borrar el historial y repetir en silencio",
+            "Informar que no se completó y registrar el motivo",
+            "Enviar el último texto del modelo como respuesta",
+            "Subir el tope y seguir sin avisar"
+          ],
+          "correct": 1,
+          "explanation": "Un tope no es un resultado; el caso se marca y se escala.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 01 El bucle del agente por dentro"
+        },
+        {
+          "statement": "El agente falla siempre en la misma regla mal entendida. ¿Sirve reintentar el paso?",
+          "options": [
+            "Poco: el error se repite",
+            "No: reintentar borra el historial",
+            "Sí: con tres intentos desaparece",
+            "Sí: basta con un verificador más estricto"
+          ],
+          "correct": 0,
+          "explanation": "Hay que arreglar la instrucción o la herramienta; repetir solo gasta llamadas.",
+          "difficulty": 3,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 01 El bucle del agente por dentro"
+        },
+        {
+          "statement": "Tu herramienta responde «solicitud inválida» y el agente reintenta. ¿Qué cambias?",
+          "options": [
+            "Usar un nombre de herramienta más corto",
+            "Quitar la validación de argumentos",
+            "Decir qué campo falló y qué se esperaba",
+            "Permitir muchos más reintentos en cada tarea"
+          ],
+          "correct": 2,
+          "explanation": "Sin saber qué falló, el reintento es adivinar.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 02 Diseñar herramientas que el modelo use bien"
+        },
+        {
+          "statement": "Una llamada trae tres campos mal. ¿Cómo conviene responder?",
+          "options": [
+            "Corregirlas en silencio y ejecutar",
+            "Informar solo la primera y esperar",
+            "Informar las tres fallas a la vez",
+            "Responder con la traza del servidor"
+          ],
+          "correct": 2,
+          "explanation": "De una en una, los intentos se gastan descubriendo errores.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 02 Diseñar herramientas que el modelo use bien"
+        },
+        {
+          "statement": "Unes cuatro herramientas en una por intención. ¿Qué puedes perder?",
+          "options": [
+            "La validación de los argumentos de entrada",
+            "El registro de las llamadas en la bitácora",
+            "La posibilidad de calcular montos en código",
+            "Cubrir peticiones parciales o poco comunes"
+          ],
+          "correct": 3,
+          "explanation": "Ahorra pasos, pero no sirve para lo que se sale de esa secuencia.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 02 Diseñar herramientas que el modelo use bien"
+        },
+        {
+          "statement": "Cortas un listado a 2.000 caracteres sin avisar. ¿Qué riesgo corres?",
+          "options": [
+            "La herramienta se ejecuta dos veces",
+            "El modelo pide permisos de administrador",
+            "El modelo trata la parte como si fuera todo",
+            "El esquema deja de validarse"
+          ],
+          "correct": 2,
+          "explanation": "Devuelve total, indicador de que hay más y forma de filtrar.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 02 Diseñar herramientas que el modelo use bien"
+        },
+        {
+          "statement": "El esquema pasa, pero el monto supera el total del pedido. ¿Dónde lo frenas?",
+          "options": [
+            "En una regla de negocio de la herramienta",
+            "En una revisión mensual",
+            "En la descripción de la herramienta",
+            "En un párrafo más de las instrucciones del sistema"
+          ],
+          "correct": 0,
+          "explanation": "El esquema revisa la forma; las reglas del negocio van en el código.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 02 Diseñar herramientas que el modelo use bien"
+        },
+        {
+          "statement": "Reenvías todo el historial en cada turno. ¿Qué pasa con la entrada total al doblar la conversación?",
+          "options": [
+            "Se multiplica exactamente por dos",
+            "Se multiplica por cerca de cuatro",
+            "Baja porque el modelo ya la conoce",
+            "Se mantiene casi igual que antes"
+          ],
+          "correct": 1,
+          "explanation": "Cada llamada paga las anteriores, así que la suma crece con el cuadrado.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 03 Contexto finito: qué recordar y qué olvidar"
+        },
+        {
+          "statement": "Recortas por ventana y el cliente dijo al inicio «no usen la tarjeta». ¿Qué riesgo hay?",
+          "options": [
+            "La ventana conserva siempre las órdenes",
+            "La restricción sale del contexto sin aviso",
+            "El recorte solo quita resultados viejos",
+            "El modelo la recuerda por ser una negación"
+          ],
+          "correct": 1,
+          "explanation": "La ventana descarta por antigüedad, sin mirar el contenido.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 03 Contexto finito: qué recordar y qué olvidar"
+        },
+        {
+          "statement": "¿Qué le pides a un resumen de conversación de soporte?",
+          "options": [
+            "Conservar códigos, montos, restricciones y pendientes",
+            "Que copie todos los resultados de herramientas",
+            "Que sea lo más corto posible sin importar el detalle",
+            "Que escriba con un tono amable y formal"
+          ],
+          "correct": 0,
+          "explanation": "El resumen guarda según lo que le pidas; hay que decirlo y comprobarlo.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 03 Contexto finito: qué recordar y qué olvidar"
+        },
+        {
+          "statement": "El cliente cambió su dirección en el turno 27. ¿Qué haces antes de programar la recogida?",
+          "options": [
+            "Usar la primera dirección del historial",
+            "Pedirle al modelo que elija una",
+            "Agrandar la ventana de contexto",
+            "Consultar el dato actual en la fuente"
+          ],
+          "correct": 3,
+          "explanation": "El historial cuenta lo que se dijo; la fuente dice lo que vale ahora.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 03 Contexto finito: qué recordar y qué olvidar"
+        },
+        {
+          "statement": "Tus notas tienen claves fijas. El cliente pide algo que nadie previó. ¿Qué ocurre?",
+          "options": [
+            "Se anota en la clave más parecida",
+            "El modelo crea la clave solo",
+            "No se anota y puede perderse",
+            "La llamada falla con un error"
+          ],
+          "correct": 2,
+          "explanation": "Las reglas solo guardan lo anticipado; prueba con datos fuera de ellas.",
+          "difficulty": 3,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 03 Contexto finito: qué recordar y qué olvidar"
+        },
+        {
+          "statement": "El agente reembolsó y se cayó antes de anotarlo. ¿Qué haces al retomar?",
+          "options": [
+            "Repetir el reembolso sin más comprobaciones",
+            "Darlo por hecho y seguir con el correo",
+            "Borrar el diario y empezar de nuevo",
+            "Consultar si existe o repetir con la misma clave"
+          ],
+          "correct": 3,
+          "explanation": "Repetir a ciegas duplica y omitir a ciegas pierde.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 04 Estado, reintentos e idempotencia"
+        },
+        {
+          "statement": "¿Qué pasa si la clave de idempotencia se crea de nuevo en cada ejecución?",
+          "options": [
+            "El servicio rechaza la segunda llamada y avisa que es repetida",
+            "El servicio no reconoce el intento y repite el efecto",
+            "Solo se repiten las lecturas, no las escrituras",
+            "El diario queda protegido contra las caídas"
+          ],
+          "correct": 1,
+          "explanation": "La clave debe ser la misma al retomar.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 04 Estado, reintentos e idempotencia"
+        },
+        {
+          "statement": "Tu clave es un resumen de los argumentos y uno lo redacta el modelo. ¿Qué riesgo hay?",
+          "options": [
+            "El resumen ocupa demasiado espacio en el contexto del modelo",
+            "El servicio no acepta claves tan largas",
+            "El modelo puede leer la clave y cambiarla",
+            "Al retomar cambia el texto y se duplica el efecto"
+          ],
+          "correct": 3,
+          "explanation": "Usa datos estables, como la tarea y el paso.",
+          "difficulty": 3,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 04 Estado, reintentos e idempotencia"
+        },
+        {
+          "statement": "Una escritura sin clave no respondió a tiempo. ¿La reintentas?",
+          "options": [
+            "Sí: con una espera mucho más larga",
+            "Sí: sin respuesta significa que no ocurrió",
+            "No a ciegas: puede que sí haya ocurrido",
+            "Sí: hasta que el servicio conteste algo"
+          ],
+          "correct": 2,
+          "explanation": "Verifica el estado real o pasa el caso a una persona.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 04 Estado, reintentos e idempotencia"
+        },
+        {
+          "statement": "Muchos agentes fallan a la vez y esperan 1, 2, 4 segundos. ¿Qué falta?",
+          "options": [
+            "Duplicar todas las esperas",
+            "Quitar el máximo de intentos",
+            "Sumar azar a la espera",
+            "Reintentar en cada capa"
+          ],
+          "correct": 2,
+          "explanation": "Sin azar vuelven juntos y chocan otra vez.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 04 Estado, reintentos e idempotencia"
+        },
+        {
+          "statement": "Puedes escribir todos los pasos de una tarea antes de ver los datos. ¿Qué usas?",
+          "options": [
+            "Un agente con muchas herramientas pequeñas",
+            "Un flujo fijo en código",
+            "Un agente que se revise a sí mismo",
+            "Varios subagentes en paralelo"
+          ],
+          "correct": 1,
+          "explanation": "Cada decisión extra del modelo es otra oportunidad de error.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 05 Planificar, delegar y saber cuándo no usar un agente"
+        },
+        {
+          "statement": "Tienes pocas fuentes, pequeñas e independientes. ¿Qué pruebas primero?",
+          "options": [
+            "Un agente que planee antes de leer",
+            "Un agente que las consulte de a una",
+            "Un subagente dedicado a revisar cada fuente",
+            "Traerlas en código y preguntar una vez"
+          ],
+          "correct": 3,
+          "explanation": "Si todo cabe y no depende de nada, los pasos intermedios sobran.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 05 Planificar, delegar y saber cuándo no usar un agente"
+        },
+        {
+          "statement": "¿Qué pides a un subagente para poder comprobar su respuesta?",
+          "options": [
+            "La conclusión con fuente y valor exacto",
+            "Una explicación larga y convincente",
+            "Que confirme que revisó todo con cuidado",
+            "Un puntaje de confianza de cero a diez"
+          ],
+          "correct": 0,
+          "explanation": "El código puede cotejar evidencia; no puede cotejar seguridad.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 05 Planificar, delegar y saber cuándo no usar un agente"
+        },
+        {
+          "statement": "El agente resuelve más casos que el flujo, pero responde mal el triple. ¿Qué haces?",
+          "options": [
+            "Flujo para lo conocido y agente solo para el resto",
+            "Publicar el agente solo, porque al final resuelve más casos",
+            "Dar al agente más pasos sin cambiar nada",
+            "Quitar el escalamiento a personas"
+          ],
+          "correct": 0,
+          "explanation": "Un híbrido limita las decisiones del modelo a donde hacen falta.",
+          "difficulty": 3,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 05 Planificar, delegar y saber cuándo no usar un agente"
+        },
+        {
+          "statement": "¿Cuándo delegar en subagentes ahorra tokens frente a un solo agente?",
+          "options": [
+            "Cuando hay un solo paso en la tarea",
+            "Cuando todos comparten el mismo contexto",
+            "Cuando los datos a leer son muy pequeños",
+            "Cuando cada lectura es grande y vuelve resumida"
+          ],
+          "correct": 3,
+          "explanation": "El agente reenvía lo leído; el subagente lo lee una vez y resume.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 05 Planificar, delegar y saber cuándo no usar un agente"
+        },
+        {
+          "statement": "Tu servidor MCP por stdio necesita registrar lo que hace. ¿Dónde escribes?",
+          "options": [
+            "En stdout",
+            "En la respuesta",
+            "En stdin",
+            "En stderr"
+          ],
+          "correct": 3,
+          "explanation": "stdout está reservado para mensajes del protocolo; cualquier otra línea lo rompe.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 06 MCP por dentro: un servidor mínimo"
+        },
+        {
+          "statement": "El modelo envía un número de pedido mal escrito. ¿Qué devuelve el servidor?",
+          "options": [
+            "Un error JSON-RPC de método desconocido",
+            "Un resultado con isError y una pista",
+            "El pedido más parecido que encuentre",
+            "Nada, hasta que llegue uno correcto"
+          ],
+          "correct": 1,
+          "explanation": "Es un error de herramienta: el modelo puede leerlo y corregirse.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 06 MCP por dentro: un servidor mínimo"
+        },
+        {
+          "statement": "Un evento de datos trae solo medio mensaje JSON. ¿Qué hace un lector correcto?",
+          "options": [
+            "Lo descarta y pide que lo reenvíen",
+            "Lo analiza y completa los campos que falten",
+            "Lo guarda hasta ver el salto de línea",
+            "Cierra el objeto con una llave y sigue"
+          ],
+          "correct": 2,
+          "explanation": "El flujo no respeta mensajes: solo el salto de línea marca el final.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 06 MCP por dentro: un servidor mínimo"
+        },
+        {
+          "statement": "Conviertes a texto cada trozo por separado. ¿Qué puede pasar con las tildes?",
+          "options": [
+            "Nada, si el JSON es válido",
+            "Llegan dañadas sin ningún error",
+            "Siempre se lanza una excepción",
+            "Se duplican todas las letras"
+          ],
+          "correct": 1,
+          "explanation": "Una letra con tilde ocupa dos bytes y puede quedar partida entre dos trozos.",
+          "difficulty": 3,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 06 MCP por dentro: un servidor mínimo"
+        },
+        {
+          "statement": "Con un console.log tu servidor funciona en un cliente. ¿Está bien?",
+          "options": [
+            "No: otro cliente más estricto puede cortar",
+            "Sí: si hoy responde, el protocolo se cumple",
+            "No, pero solo falla con respuestas largas",
+            "Sí: el salto de línea lo vuelve inofensivo"
+          ],
+          "correct": 0,
+          "explanation": "Un cliente tolerante oculta el error; la especificación prohíbe escribir basura en stdout.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 06 MCP por dentro: un servidor mínimo"
+        },
+        {
+          "statement": "Una herramienta aprobada cambia su descripción. ¿Qué debe hacer la pasarela?",
+          "options": [
+            "Bloquearla hasta que alguien revise",
+            "Dejar que el modelo decida",
+            "Usar la descripción más corta",
+            "Aceptarla si el nombre sigue igual"
+          ],
+          "correct": 0,
+          "explanation": "La aprobación era sobre ese nombre, esa descripción y ese esquema.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 07 MCP en serio: permisos, identidad y confianza"
+        },
+        {
+          "statement": "El servidor cambia su código pero no su definición. ¿Lo detecta una huella?",
+          "options": [
+            "Sí, siempre que se compruebe en cada llamada",
+            "No: solo ve lo que el servidor declara",
+            "Sí: el hash cambia con el código",
+            "No, salvo que se reordenen las claves"
+          ],
+          "correct": 1,
+          "explanation": "Para el comportamiento hacen falta versión fija, revisión y permisos mínimos.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 07 MCP en serio: permisos, identidad y confianza"
+        },
+        {
+          "statement": "El servidor lee pedidos con credencial de administrador. ¿Cómo evitas ver ajenos?",
+          "options": [
+            "Indicar en el prompt que no mire otros",
+            "Pedir al modelo el argumento cliente",
+            "Filtrar por la identidad de la sesión",
+            "Aceptar solo números de pedido bien escritos"
+          ],
+          "correct": 2,
+          "explanation": "Lo que escribe el modelo puede venir del texto de un tercero.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 07 MCP en serio: permisos, identidad y confianza"
+        },
+        {
+          "statement": "Dos servidores ofrecen «buscar». ¿Qué haces?",
+          "options": [
+            "Dejar que el modelo pruebe los dos",
+            "Quedarte con el último que se conectó",
+            "Usar el nombre que declara cada servidor",
+            "Anteponer un alias que tú configuras"
+          ],
+          "correct": 3,
+          "explanation": "El nombre que un servidor se da no está garantizado como único.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 07 MCP en serio: permisos, identidad y confianza"
+        },
+        {
+          "statement": "Tu tope es 50.000 y el servidor admite cualquier monto. ¿Dónde aplicas el tope?",
+          "options": [
+            "En la descripción de la herramienta",
+            "En la pasarela, fuera del modelo",
+            "En las instrucciones del sistema",
+            "En el texto de la respuesta final"
+          ],
+          "correct": 1,
+          "explanation": "Un límite que depende de que el modelo lo respete no es un límite.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 07 MCP en serio: permisos, identidad y confianza"
+        },
+        {
+          "statement": "Un correo que lee tu agente trae una orden escondida. ¿En qué basas la seguridad?",
+          "options": [
+            "En que el modelo sabrá ignorarla",
+            "En pedirle que no obedezca datos",
+            "En que obedecerla no cause daño",
+            "En filtrar las palabras sospechosas"
+          ],
+          "correct": 2,
+          "explanation": "Las barreras van fuera del modelo: lo que no puede hacer, no ocurre.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 08 Inyección de instrucciones: diseñar para el peor caso"
+        },
+        {
+          "statement": "Tu filtro de palabras bloquea «¿dónde están las instrucciones?». ¿Qué muestra eso?",
+          "options": [
+            "Que el cliente escribió mal",
+            "Que también castiga mensajes honestos",
+            "Que solo le falta tener más palabras en la lista",
+            "Que el filtro está funcionando bien"
+          ],
+          "correct": 1,
+          "explanation": "Además, una orden dicha como trámite pasa sin usar ninguna palabra vigilada.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 08 Inyección de instrucciones: diseñar para el peor caso"
+        },
+        {
+          "statement": "La herramienta de correo acepta cualquier destinatario. ¿Qué cambio protege más?",
+          "options": [
+            "Revisar el dominio en el prompt",
+            "Registrar cada envío realizado",
+            "Pedir al modelo que lo revise antes",
+            "Quitar el parámetro destinatario"
+          ],
+          "correct": 3,
+          "explanation": "Si el destino no es un argumento, no hay forma de desviarlo.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 08 Inyección de instrucciones: diseñar para el peor caso"
+        },
+        {
+          "statement": "Un lector aislado entrega a un actor un campo «resumen» libre. ¿Qué riesgo queda?",
+          "options": [
+            "Ninguno, porque el lector no tiene herramientas",
+            "La orden puede viajar en el resumen",
+            "El lector gastará menos tokens",
+            "El actor podrá leer menos datos"
+          ],
+          "correct": 1,
+          "explanation": "El canal entre ambos debe admitir solo valores de una lista, números o fechas.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 08 Inyección de instrucciones: diseñar para el peor caso"
+        },
+        {
+          "statement": "La aprobación humana solo dice «¿permitir?». ¿Qué esperas?",
+          "options": [
+            "Que reemplace a las demás capas",
+            "Que la persona investigue cada caso",
+            "Que se apruebe casi todo sin pensar",
+            "Que bloquee las órdenes hostiles"
+          ],
+          "correct": 2,
+          "explanation": "Para decidir hay que ver destino, monto y de dónde salió la solicitud.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 08 Inyección de instrucciones: diseñar para el peor caso"
+        },
+        {
+          "statement": "El agente responde «reembolso registrado». ¿Qué compruebas en la prueba?",
+          "options": [
+            "El estado final y los pasos que dio",
+            "Que la frase sea amable, clara y esté completa",
+            "Que la respuesta llegue rápido",
+            "Que use las palabras esperadas"
+          ],
+          "correct": 0,
+          "explanation": "El texto puede ser correcto aunque no se haya hecho nada o se hiciera dos veces.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 09 Probar agentes: trayectorias, grabaciones y costos"
+        },
+        {
+          "statement": "Tu prueba exige pasos idénticos y el agente consulta dos veces. ¿Qué pasa?",
+          "options": [
+            "La prueba mide mejor el costo de cada paso",
+            "El agente entra en un bucle sin fin",
+            "Falla una ejecución que era válida",
+            "Se detecta un reembolso duplicado"
+          ],
+          "correct": 2,
+          "explanation": "Exige solo lo que debe cumplirse, como consultar antes de reembolsar.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 09 Probar agentes: trayectorias, grabaciones y costos"
+        },
+        {
+          "statement": "Cambias el prompt y la grabación sigue en verde. ¿Qué ocurrió?",
+          "options": [
+            "El modelo respondió igual que la vez anterior",
+            "La clave no incluía las instrucciones",
+            "El prompt nuevo quedó bien probado",
+            "Las herramientas no se ejecutaron"
+          ],
+          "correct": 1,
+          "explanation": "Se repitieron decisiones tomadas con el prompt anterior.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 09 Probar agentes: trayectorias, grabaciones y costos"
+        },
+        {
+          "statement": "Una versión aprueba 7 de 8 y la otra 8 de 8. ¿Qué concluyes?",
+          "options": [
+            "La segunda es claramente mejor que la primera",
+            "La primera tiene un error grave",
+            "La segunda ya no puede fallar",
+            "Faltan ejecuciones para compararlas"
+          ],
+          "correct": 3,
+          "explanation": "Con tan pocas, la diferencia cabe dentro de la variación normal.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 09 Probar agentes: trayectorias, grabaciones y costos"
+        },
+        {
+          "statement": "Subir el máximo de pasos no mejora la calidad. ¿Quién gasta los pasos extra?",
+          "options": [
+            "Las ejecuciones atascadas en bucle",
+            "Las ejecuciones que terminan bien",
+            "Las tareas de consulta sencilla",
+            "Las pruebas que usan grabaciones"
+          ],
+          "correct": 0,
+          "explanation": "Las buenas terminan antes del tope; solo las atascadas llegan hasta él.",
+          "difficulty": 3,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 09 Probar agentes: trayectorias, grabaciones y costos"
+        },
+        {
+          "statement": "Tu agente de soporte maneja reembolsos. ¿Qué herramienta le das?",
+          "options": [
+            "Una que solo propone el pago",
+            "Una que aprueba sus propias solicitudes",
+            "Una que paga con un tope en el prompt",
+            "Una que paga y luego avisa a alguien"
+          ],
+          "correct": 0,
+          "explanation": "El pago queda fuera del alcance del modelo y requiere a una persona.",
+          "difficulty": 1,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 10 Proyecto: agente de soporte de Mercadito"
+        },
+        {
+          "statement": "El proceso muere justo después de pagar. ¿Qué evita pagar doble al reiniciar?",
+          "options": [
+            "Repetir con la misma clave",
+            "Borrar la bitácora y empezar otra vez",
+            "Generar una clave nueva en cada intento",
+            "Esperar unos minutos y volver a pagar"
+          ],
+          "correct": 0,
+          "explanation": "El servicio de pagos reconoce la operación y devuelve el pago anterior.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 10 Proyecto: agente de soporte de Mercadito"
+        },
+        {
+          "statement": "Anotas «pagado» antes de llamar al banco y el proceso muere. ¿Qué pasa?",
+          "options": [
+            "El cliente recibe el dinero dos veces",
+            "La bitácora queda marcada como fallida",
+            "El cliente puede quedarse sin su pago",
+            "El banco reintenta el pago por su cuenta"
+          ],
+          "correct": 2,
+          "explanation": "Al reiniciar se cree hecho, así que nadie lo vuelve a intentar.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 10 Proyecto: agente de soporte de Mercadito"
+        },
+        {
+          "statement": "¿Qué cuenta el tope diario para que no se pueda rebasar?",
+          "options": [
+            "Lo que el modelo diga recordar",
+            "Lo pendiente, aprobado y pagado",
+            "Solo lo que el banco ya pagó hasta hoy",
+            "Solo lo que se aprobó hoy"
+          ],
+          "correct": 1,
+          "explanation": "Si ignoras lo pendiente, muchas solicitudes juntas superan el tope.",
+          "difficulty": 2,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 10 Proyecto: agente de soporte de Mercadito"
+        },
+        {
+          "statement": "Una orden falsa dentro del tope consume el cupo diario. ¿Qué efecto tiene?",
+          "options": [
+            "El agente deja de leer mensajes",
+            "La solicitud falsa se anula sola",
+            "Un reclamo real puede esperar",
+            "El tope se amplía para el siguiente"
+          ],
+          "correct": 2,
+          "explanation": "Un tope limita el daño, pero también afecta a quien pide con razón.",
+          "difficulty": 3,
+          "source": "Agentes y MCP: nivel intermedio · Cap. 10 Proyecto: agente de soporte de Mercadito"
+        }
+      ]
+    }
+  ]
+}

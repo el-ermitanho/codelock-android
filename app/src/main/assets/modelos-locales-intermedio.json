@@ -1,0 +1,660 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Modelos locales y en el celular: nivel intermedio",
+      "questions": [
+        {
+          "statement": "Reservas el doble de contexto en un modelo local. ¿Qué pasa con la memoria de la caché KV?",
+          "options": [
+            "No cambia hasta llenar el contexto",
+            "Crece un 10 %",
+            "Se duplica",
+            "Se multiplica por cuatro"
+          ],
+          "correct": 2,
+          "explanation": "La caché reservada es proporcional a la cantidad de tokens del contexto.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 01 ¿Cabe y a qué velocidad? Memoria y ancho de banda"
+        },
+        {
+          "statement": "La memoria entrega 60 GB/s y cada token obliga a leer 4 GB. ¿Cuál es el techo de generación?",
+          "options": [
+            "4 tokens por segundo",
+            "56 tokens por segundo",
+            "240 tokens por segundo",
+            "15 tokens por segundo"
+          ],
+          "correct": 3,
+          "explanation": "Se divide el ancho de banda entre los bytes leídos: 60 / 4. Es un máximo, no una promesa.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 01 ¿Cabe y a qué velocidad? Memoria y ancho de banda"
+        },
+        {
+          "statement": "Generas igual de rápido con 8 hilos que con 16. ¿Qué es lo más probable?",
+          "options": [
+            "La memoria no entrega datos más rápido",
+            "Faltan pesos por cargar en memoria",
+            "La temperatura está demasiado baja",
+            "El modelo ignora los hilos al responder"
+          ],
+          "correct": 0,
+          "explanation": "Al generar suele limitar el ancho de banda: los núcleos extra esperan datos.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 01 ¿Cabe y a qué velocidad? Memoria y ancho de banda"
+        },
+        {
+          "statement": "Tu app tarda mucho en mostrar la primera palabra, pero luego escribe fluido. ¿Qué haces?",
+          "options": [
+            "Subir la temperatura",
+            "Bajar el top-p",
+            "Acortar el prompt",
+            "Acortar la respuesta máxima"
+          ],
+          "correct": 2,
+          "explanation": "Antes de la primera palabra se lee todo el prompt. Acortar la respuesta casi no ayuda.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 01 ¿Cabe y a qué velocidad? Memoria y ancho de banda"
+        },
+        {
+          "statement": "El archivo del modelo pesa 4 GB y tienes 5 GB libres. ¿Está garantizado que corre?",
+          "options": [
+            "No: faltan la caché y el margen",
+            "No: hace falta el triple del archivo",
+            "Sí: sobra 1 GB",
+            "Sí, con cualquier contexto"
+          ],
+          "correct": 0,
+          "explanation": "Memoria es pesos más caché KV más margen, y la caché depende del contexto.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 01 ¿Cabe y a qué velocidad? Memoria y ancho de banda"
+        },
+        {
+          "statement": "¿Qué pasa si una posición puede atender a tokens futuros al entrenar o generar?",
+          "options": [
+            "Cada cabeza queda desactivada",
+            "El programa lanza una excepción y se detiene de inmediato",
+            "Hace trampa al predecir y nada lo avisa",
+            "La caché KV ocupa menos"
+          ],
+          "correct": 2,
+          "explanation": "La máscara causal se prueba cambiando el final del texto: lo anterior no debe cambiar.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 02 Un transformer pequeño, por dentro"
+        },
+        {
+          "statement": "Activas la caché KV y la respuesta cambia mucho con los mismos ajustes. ¿Qué sospechas?",
+          "options": [
+            "Que falta subir la temperatura",
+            "Que el prompt es demasiado corto",
+            "Que la caché es una aproximación normal",
+            "Un error de posición, orden o máscara"
+          ],
+          "correct": 3,
+          "explanation": "La caché guarda resultados que no cambian: no es una aproximación.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 02 Un transformer pequeño, por dentro"
+        },
+        {
+          "statement": "¿Qué guarda la caché KV de cada token ya procesado?",
+          "options": [
+            "Su clave y su valor en cada capa",
+            "Los pesos del modelo que usó",
+            "El texto original sin cambios",
+            "Su consulta y el puntaje que obtuvo en la salida final"
+          ],
+          "correct": 0,
+          "explanation": "La consulta solo sirve para calcular su propia posición, por eso no se guarda.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 02 Un transformer pequeño, por dentro"
+        },
+        {
+          "statement": "Cambias una palabra al inicio de un prompt. ¿Qué parte de la caché puedes reutilizar?",
+          "options": [
+            "Toda, salvo la parte de la palabra que cambiaste",
+            "Solo lo anterior a esa palabra",
+            "Solo la última frase",
+            "Toda si el largo no cambia"
+          ],
+          "correct": 1,
+          "explanation": "Las posiciones posteriores dependen de la palabra cambiada y hay que recalcularlas.",
+          "difficulty": 3,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 02 Un transformer pequeño, por dentro"
+        },
+        {
+          "statement": "Sin caché KV, ¿cómo se comporta el trabajo de cada paso al alargarse el texto?",
+          "options": [
+            "Se mantiene igual",
+            "Crece, porque se recalcula todo",
+            "Solo crece en la última capa",
+            "Baja, porque el modelo se calienta"
+          ],
+          "correct": 1,
+          "explanation": "Sin caché se procesan de nuevo todas las posiciones anteriores en cada token.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 02 Un transformer pequeño, por dentro"
+        },
+        {
+          "statement": "Una matriz usa una sola escala de 4 bits y tiene un peso enorme. ¿Qué pasa?",
+          "options": [
+            "El programa lanza un error",
+            "Solo ese peso se pierde",
+            "Casi todos los demás quedan en cero",
+            "El archivo crece mucho"
+          ],
+          "correct": 2,
+          "explanation": "La escala se estira para cubrir el valor grande y los pequeños se redondean a cero.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 03 Cuantización: menos bits, cuánto se pierde"
+        },
+        {
+          "statement": "¿Para qué se usa una escala por cada bloque de pesos?",
+          "options": [
+            "Para no tener que guardar el signo",
+            "Para limitar el efecto de los valores grandes",
+            "Para que el archivo pese menos",
+            "Para usar números decimales en vez de enteros"
+          ],
+          "correct": 1,
+          "explanation": "Cada bloque se ajusta a su máximo. A cambio, las escalas también ocupan espacio.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 03 Cuantización: menos bits, cuánto se pierde"
+        },
+        {
+          "statement": "Bloques de 32 pesos, enteros de 4 bits y escalas de 32 bits. ¿Cuántos bits por peso son?",
+          "options": [
+            "36",
+            "4",
+            "5",
+            "8"
+          ],
+          "correct": 2,
+          "explanation": "A los 4 bits se suma la escala repartida: 32 / 32 = 1.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 03 Cuantización: menos bits, cuánto se pierde"
+        },
+        {
+          "statement": "Un modelo de 4 bits tiene 10 % de error en los pesos. ¿Cómo sabes si te sirve?",
+          "options": [
+            "Preguntándole si entendió bien",
+            "Probándolo con casos de tu tarea",
+            "Comparando el tamaño de ambos archivos",
+            "Viendo si el error baja del 15 %"
+          ],
+          "correct": 1,
+          "explanation": "El error numérico no dice cuántas respuestas cambian ni si siguen siendo correctas.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 03 Cuantización: menos bits, cuánto se pierde"
+        },
+        {
+          "statement": "En 4 bits con signo, al desempaquetar obtienes 15 donde había -1. ¿Qué falló?",
+          "options": [
+            "Faltaron bloques",
+            "El peso era un atípico",
+            "No se restauró el signo",
+            "La escala era muy grande"
+          ],
+          "correct": 2,
+          "explanation": "Los 4 bits de -1 son 1111: hay que extender el signo al leerlos.",
+          "difficulty": 3,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 03 Cuantización: menos bits, cuánto se pierde"
+        },
+        {
+          "statement": "¿Cómo impide una gramática que salga un token no permitido?",
+          "options": [
+            "Sube la temperatura en ese paso",
+            "Le pone probabilidad cero antes de sortear",
+            "Lo borra del texto cuando la respuesta ya está completa",
+            "Le pide al modelo que no lo use"
+          ],
+          "correct": 1,
+          "explanation": "Se enmascara el puntaje con menos infinito y el sorteo no puede elegirlo.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 04 Muestreo y salidas con formato garantizado"
+        },
+        {
+          "statement": "Tu salida siempre es JSON válido gracias a una gramática. ¿Qué falta revisar?",
+          "options": [
+            "Que los valores sean correctos",
+            "Que se pueda interpretar",
+            "Que tenga llaves balanceadas",
+            "Que las comillas estén cerradas"
+          ],
+          "correct": 0,
+          "explanation": "La forma queda garantizada; el contenido puede estar mal y verse impecable.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 04 Muestreo y salidas con formato garantizado"
+        },
+        {
+          "statement": "Usas gramática, pero a veces el JSON llega sin la llave final. ¿Qué revisas?",
+          "options": [
+            "El valor de top-k y el de top-p",
+            "El límite de tokens y el motivo de parada",
+            "La semilla del sorteo",
+            "El nombre de los campos"
+          ],
+          "correct": 1,
+          "explanation": "La gramática decide qué token sigue, no puede evitar que se acaben.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 04 Muestreo y salidas con formato garantizado"
+        },
+        {
+          "statement": "El esquema exige un producto y el mensaje no pide nada. ¿Qué pasa?",
+          "options": [
+            "El sorteo se detiene y devuelve un error al programa",
+            "La gramática deja el campo vacío",
+            "El programa baja la temperatura",
+            "El modelo se ve obligado a inventar uno"
+          ],
+          "correct": 3,
+          "explanation": "Ofrece una salida honesta, como el valor 'ninguno' o un campo que lo indique.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 04 Muestreo y salidas con formato garantizado"
+        },
+        {
+          "statement": "¿Qué diferencia hay entre top-k y top-p?",
+          "options": [
+            "top-k garantiza JSON; top-p no",
+            "top-k deja una cantidad fija; top-p varía",
+            "top-k ordena; top-p no ordena",
+            "top-k cambia los puntajes; top-p cambia el texto del prompt"
+          ],
+          "correct": 1,
+          "explanation": "top-p toma candidatos hasta sumar cierta probabilidad, así que la cantidad cambia.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 04 Muestreo y salidas con formato garantizado"
+        },
+        {
+          "statement": "Lees un flujo y decodificas cada trozo por separado. ¿Qué puede pasar?",
+          "options": [
+            "Se duplican las líneas",
+            "La respuesta llega más lenta",
+            "El programa siempre falla al leer el primer trozo",
+            "Se dañan tildes sin lanzar ningún error"
+          ],
+          "correct": 3,
+          "explanation": "Un carácter de dos bytes puede quedar partido. Usa la opción de flujo del decodificador.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 05 Ollama desde tu código"
+        },
+        {
+          "statement": "El flujo se cierra sin error, pero nunca llegó done: true. ¿Qué haces?",
+          "options": [
+            "Usarlo sin más si el texto parece una frase entera",
+            "Agregar un punto final",
+            "Esperar en la misma conexión",
+            "Tratarlo como incompleto"
+          ],
+          "correct": 3,
+          "explanation": "Una conexión cerrada limpiamente no garantiza que el modelo haya terminado.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 05 Ollama desde tu código"
+        },
+        {
+          "statement": "La respuesta empezó con código 200 y luego falla el modelo. ¿Cómo te enteras?",
+          "options": [
+            "No hay forma de saberlo",
+            "Por una línea con error dentro del flujo",
+            "Porque fetch rechaza antes de empezar",
+            "Porque el código de estado cambia a 500 a mitad del flujo"
+          ],
+          "correct": 1,
+          "explanation": "El código ya se envió; revisa el campo error en cada objeto recibido.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 05 Ollama desde tu código"
+        },
+        {
+          "statement": "¿Por qué usar un límite de inactividad además de uno total?",
+          "options": [
+            "Porque fetch exige dos relojes",
+            "Para reintentar dos veces seguidas",
+            "Uno detecta el silencio; el otro, que no acaba",
+            "Para duplicar el tiempo de espera de cada petición"
+          ],
+          "correct": 2,
+          "explanation": "El de inactividad se reinicia con cada trozo y el total no.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 05 Ollama desde tu código"
+        },
+        {
+          "statement": "Quieres usar desde el celular el modelo de tu PC. ¿Qué evitas?",
+          "options": [
+            "Pedir autenticación",
+            "Exponer el puerto de Ollama a la red",
+            "Usar una red privada",
+            "Cifrar la conexión"
+          ],
+          "correct": 1,
+          "explanation": "Cualquiera que alcance el puerto podría usar tus modelos.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 05 Ollama desde tu código"
+        },
+        {
+          "statement": "Dos modelos tienen casi la misma exactitud global. ¿Qué miras antes de elegir?",
+          "options": [
+            "La exactitud de cada clase",
+            "Cuál tiene más parámetros",
+            "La fecha en que se publicó",
+            "Qué nombre suena más conocido"
+          ],
+          "correct": 0,
+          "explanation": "Un empate global puede tapar que uno falle en la clase más delicada.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 06 Medir modelos pequeños en tu tarea"
+        },
+        {
+          "statement": "Pides JSON y el modelo contesta «Claro, es pago». ¿Cómo lo cuentas?",
+          "options": [
+            "Como medio acierto",
+            "Como error de formato",
+            "No lo incluyes en la medición",
+            "Como acierto, porque dice pago"
+          ],
+          "correct": 1,
+          "explanation": "Si el programa no puede leer la respuesta, el sistema falló.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 06 Medir modelos pequeños en tu tarea"
+        },
+        {
+          "statement": "El fraude es el 2 % de tu buzón. ¿Cómo armas la prueba?",
+          "options": [
+            "Repites un solo caso muchas veces",
+            "Incluyes decenas de casos de fraude",
+            "Lo dejas fuera por ser raro",
+            "Respetas el 2 % en una prueba de 40 casos"
+          ],
+          "correct": 1,
+          "explanation": "Con muy pocos casos de una clase no puedes ver si el modelo la falla.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 06 Medir modelos pequeños en tu tarea"
+        },
+        {
+          "statement": "La primera llamada tarda ocho veces más que las demás. ¿Qué haces con ella?",
+          "options": [
+            "La sumas al promedio sin avisar",
+            "La reportas aparte como arranque en frío",
+            "Descartas el modelo de inmediato",
+            "La borras de los resultados y no la mencionas"
+          ],
+          "correct": 1,
+          "explanation": "Es una experiencia real, pero distinta de la del modelo ya cargado.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 06 Medir modelos pequeños en tu tarea"
+        },
+        {
+          "statement": "Ningún modelo que cabe en memoria cumple tu mínimo en fraude. ¿Qué concluyes?",
+          "options": [
+            "Eliges el más rápido de todos",
+            "Eliges el de mayor promedio",
+            "Bajas el mínimo hasta que pase uno",
+            "Hace falta otra solución"
+          ],
+          "correct": 3,
+          "explanation": "Un resultado vacío es válido: el mínimo se fija antes de ver quién lo cumple.",
+          "difficulty": 3,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 06 Medir modelos pequeños en tu tarea"
+        },
+        {
+          "statement": "El modelo local duda y el mensaje trae una tarjeta. ¿Qué haces?",
+          "options": [
+            "Sale si la nube promete borrarlo",
+            "Sale a la nube para acertar mejor",
+            "Sale y después se anota la fuga",
+            "No sale: lo revisa una persona"
+          ],
+          "correct": 3,
+          "explanation": "La regla de privacidad manda sobre la calidad de la respuesta.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 07 Exprimir un modelo pequeño: dividir, verificar y escalar"
+        },
+        {
+          "statement": "¿Con qué datos eliges el umbral de confianza?",
+          "options": [
+            "Con el valor que usa otro equipo",
+            "Con un grupo apartado para calibrar",
+            "Con un solo ejemplo bien escogido",
+            "Con los mismos datos de la prueba final"
+          ],
+          "correct": 1,
+          "explanation": "Si eliges mirando la prueba, su nota deja de ser honesta.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 07 Exprimir un modelo pequeño: dividir, verificar y escalar"
+        },
+        {
+          "statement": "Subes el umbral del modelo local. ¿Qué suele pasar?",
+          "options": [
+            "Acepta menos y escala más",
+            "Se vuelve más rápido al responder",
+            "Deja de necesitar calibración",
+            "Acepta más y escala menos"
+          ],
+          "correct": 0,
+          "explanation": "Exigir más confianza deja más mensajes pendientes para el siguiente escalón.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 07 Exprimir un modelo pequeño: dividir, verificar y escalar"
+        },
+        {
+          "statement": "Tu filtro busca números largos. Alguien escribe su tarjeta con palabras. ¿Qué pasa?",
+          "options": [
+            "El dato puede salir sin ser detectado",
+            "El umbral de confianza lo detiene",
+            "La nube lo descarta solo, antes de leerlo",
+            "Se bloquea por ser texto extraño"
+          ],
+          "correct": 0,
+          "explanation": "Una lista de bloqueo solo atrapa las formas que alguien previó.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 07 Exprimir un modelo pequeño: dividir, verificar y escalar"
+        },
+        {
+          "statement": "El número extraído aparece en un texto con dos pedidos. ¿La verificación basta?",
+          "options": [
+            "Sí: los modelos no confunden números",
+            "No: hay que mandarlo siempre a la nube",
+            "Sí: si está en el texto es correcto",
+            "No: puede haber elegido el otro pedido"
+          ],
+          "correct": 3,
+          "explanation": "Comprobar que existe no demuestra que sea el que corresponde.",
+          "difficulty": 3,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 07 Exprimir un modelo pequeño: dividir, verificar y escalar"
+        },
+        {
+          "statement": "Llegan ocho peticiones de sugerencia seguidas. ¿Qué haces para responder antes?",
+          "options": [
+            "Ejecutar las ocho al mismo tiempo",
+            "Cargar ocho copias del modelo",
+            "Atenderlas en fila, una por una",
+            "Descartar y cancelar las viejas"
+          ],
+          "correct": 3,
+          "explanation": "Solo la última petición refleja lo que la persona quiere ahora.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 08 IA en Android: opciones y límites reales"
+        },
+        {
+          "statement": "Cancelas una generación y el motor tarda en parar. ¿Qué haces con la siguiente?",
+          "options": [
+            "La empiezas de inmediato en paralelo",
+            "La das por fallida sin intentarlo",
+            "Reinicias la aplicación completa",
+            "Esperas a que la anterior termine"
+          ],
+          "correct": 3,
+          "explanation": "La cancelación es cooperativa; no conviene tener dos generaciones a la vez.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 08 IA en Android: opciones y límites reales"
+        },
+        {
+          "statement": "Tu app instala en API 26. ¿Puedes asumir que Gemini Nano está disponible?",
+          "options": [
+            "Sí: basta con la versión de Android",
+            "No: solo funciona en el emulador",
+            "Sí: viene en todos los teléfonos",
+            "No: hay que consultar el estado"
+          ],
+          "correct": 3,
+          "explanation": "La disponibilidad depende del equipo, su memoria, el sistema y AICore.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 08 IA en Android: opciones y límites reales"
+        },
+        {
+          "statement": "Sueltas el modelo apenas termina cada respuesta. ¿Qué costo aparece?",
+          "options": [
+            "La memoria queda siempre llena",
+            "El modelo pierde precisión",
+            "Cada petición paga la carga",
+            "La cuota de la app desaparece"
+          ],
+          "correct": 2,
+          "explanation": "Ahorras memoria a cambio de volver a cargar cada vez.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 08 IA en Android: opciones y límites reales"
+        },
+        {
+          "statement": "Quieres procesar texto de noche con la Prompt API y la app cerrada. ¿Qué pasa?",
+          "options": [
+            "Android abre la pantalla solo",
+            "Funciona mejor por haber menos uso",
+            "Se ejecuta sin contar para la cuota",
+            "La llamada puede ser bloqueada"
+          ],
+          "correct": 3,
+          "explanation": "Esas API están pensadas para uso interactivo en primer plano.",
+          "difficulty": 3,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 08 IA en Android: opciones y límites reales"
+        },
+        {
+          "statement": "Pides el resto de un archivo y el servidor responde 200. ¿Qué haces con lo recibido?",
+          "options": [
+            "Lo agregas al final del parcial como si fuera el resto",
+            "Das el archivo por verificado y lo usas",
+            "No lo agregas al final: es el archivo entero",
+            "Borras también la versión que ya funciona"
+          ],
+          "correct": 2,
+          "explanation": "200 es el contenido completo; 206 es solo el rango pedido.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 09 Batería, calor, descarga y actualización del modelo"
+        },
+        {
+          "statement": "La descarga terminó con el tamaño correcto. ¿Qué falta antes de usarla?",
+          "options": [
+            "Confiar, porque usó HTTPS",
+            "Abrirla y mirar los primeros bytes",
+            "Cambiarle el nombre y listo",
+            "Comparar su huella SHA-256"
+          ],
+          "correct": 3,
+          "explanation": "El tamaño puede coincidir aunque el contenido sea otro.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 09 Batería, calor, descarga y actualización del modelo"
+        },
+        {
+          "statement": "El modelo nuevo cierra la app al cargar. ¿Qué diseño te protege?",
+          "options": [
+            "Volver a la anterior si no se confirmó",
+            "Pedir a la persona que reinstale todo",
+            "Reintentar la carga hasta que funcione",
+            "Borrar la anterior apenas baja la nueva"
+          ],
+          "correct": 0,
+          "explanation": "La marca de sin confirmar sobrevive al cierre y permite volver atrás.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 09 Batería, calor, descarga y actualización del modelo"
+        },
+        {
+          "statement": "El equipo prende y apaga la tarea cada minuto cerca del límite de calor. ¿Qué haces?",
+          "options": [
+            "Leer el sensor con mucha más frecuencia",
+            "Quitar el límite de temperatura por completo",
+            "Usar umbrales distintos para arrancar y parar",
+            "Cargar dos copias del modelo en memoria"
+          ],
+          "correct": 2,
+          "explanation": "La histéresis mantiene la decisión en la zona intermedia.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 09 Batería, calor, descarga y actualización del modelo"
+        },
+        {
+          "statement": "WorkManager detiene tu descarga porque dejó de cumplirse una condición. ¿Qué necesitas?",
+          "options": [
+            "Que empiece otra vez de cero",
+            "Que pueda reanudarse donde iba",
+            "Que ignore por completo la condición perdida",
+            "Que la persona no cierre la app"
+          ],
+          "correct": 1,
+          "explanation": "El trabajo se reintenta después; sin reanudación se repite todo.",
+          "difficulty": 3,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 09 Batería, calor, descarga y actualización del modelo"
+        },
+        {
+          "statement": "Vas a clasificar textos cortos en 8 categorías sin internet. ¿Qué pruebas primero?",
+          "options": [
+            "Un servicio en la nube con caché",
+            "Entrenar un transformer desde cero",
+            "El modelo de lenguaje más grande",
+            "Algo pequeño y una línea base"
+          ],
+          "correct": 3,
+          "explanation": "Una tarea acotada puede resolverse con algo de pocos kilobytes; mídelo antes.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 10 Proyecto: una app Android con IA sin internet"
+        },
+        {
+          "statement": "¿Qué gana un clasificador al mirar trozos de letras en vez de palabras enteras?",
+          "options": [
+            "Acierta siempre aunque haya pocos datos",
+            "Entiende sinónimos de cualquier idioma",
+            "Reconoce parecidos en palabras no vistas",
+            "Deja por completo de necesitar datos de ejemplo"
+          ],
+          "correct": 2,
+          "explanation": "Capta parecidos de escritura, no de significado.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 10 Proyecto: una app Android con IA sin internet"
+        },
+        {
+          "statement": "Escriben «martillo» en una lista de supermercado. ¿Qué debe hacer un buen clasificador?",
+          "options": [
+            "Abstenerse y dejarlo sin pasillo",
+            "Elegir el más parecido sin avisar",
+            "Ponerlo en el pasillo más grande",
+            "Borrarlo de la lista de compras"
+          ],
+          "correct": 0,
+          "explanation": "Sin pasillo es mejor que un pasillo equivocado.",
+          "difficulty": 1,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 10 Proyecto: una app Android con IA sin internet"
+        },
+        {
+          "statement": "Elegiste el umbral en validación y ahí da 100 %. ¿Qué número informas?",
+          "options": [
+            "El promedio de los tres grupos",
+            "El 100 % de la validación",
+            "El del entrenamiento del modelo",
+            "El de una reserva que no usaste"
+          ],
+          "correct": 3,
+          "explanation": "El dato con el que eliges el umbral resulta optimista.",
+          "difficulty": 2,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 10 Proyecto: una app Android con IA sin internet"
+        },
+        {
+          "statement": "Publicas un modelo base nuevo. ¿Qué haces con las correcciones guardadas?",
+          "options": [
+            "Mezclarlas en la reserva de pruebas",
+            "Borrarlas todas para empezar mucho más limpio",
+            "Conservarlas y aplicarlas sobre el nuevo",
+            "Enviarlas a un servidor para revisarlas"
+          ],
+          "correct": 2,
+          "explanation": "Son del usuario: conviene guardarlas aparte del modelo base.",
+          "difficulty": 3,
+          "source": "Modelos locales y en el celular: nivel intermedio · Cap. 10 Proyecto: una app Android con IA sin internet"
+        }
+      ]
+    }
+  ]
+}

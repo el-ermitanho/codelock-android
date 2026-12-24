@@ -1,0 +1,660 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "RAG y evaluación: nivel intermedio",
+      "questions": [
+        {
+          "statement": "El asistente respondió mal. ¿Qué revisas primero?",
+          "options": [
+            "Qué fragmentos recibió el modelo",
+            "La temperatura configurada",
+            "Si hay un modelo más grande y reciente",
+            "El tono y el orden del prompt"
+          ],
+          "correct": 0,
+          "explanation": "Si el fragmento correcto no llegó, ningún prompt lo arregla.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 01 Medir la búsqueda antes de tocar el modelo"
+        },
+        {
+          "statement": "Entregas 3 fragmentos al modelo. ¿Qué métrica describe tu sistema?",
+          "options": [
+            "recall@10",
+            "recall@1",
+            "La cantidad total de fragmentos",
+            "recall@3"
+          ],
+          "correct": 3,
+          "explanation": "El k de la métrica debe ser el mismo que usas en producción.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 01 Medir la búsqueda antes de tocar el modelo"
+        },
+        {
+          "statement": "El recall general es 0,63. ¿Qué haces antes de ajustar parámetros?",
+          "options": [
+            "Cambiar el modelo que responde",
+            "Separarlo por tipo de pregunta",
+            "Subir k hasta que mejore",
+            "Repetir la medición varias veces"
+          ],
+          "correct": 1,
+          "explanation": "Un promedio puede esconder un grupo entero que falla, como las preguntas con otras palabras.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 01 Medir la búsqueda antes de tocar el modelo"
+        },
+        {
+          "statement": "Un glosario sube de 0 a 100 % en tus casos y a 33 % en la reserva. ¿Qué pasó?",
+          "options": [
+            "La reserva está mal escrita",
+            "Sobreajuste a los casos vistos",
+            "El umbral quedó demasiado bajo",
+            "Faltó ejecutar más repeticiones"
+          ],
+          "correct": 1,
+          "explanation": "El glosario memorizó las preguntas con las que se escribió.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 01 Medir la búsqueda antes de tocar el modelo"
+        },
+        {
+          "statement": "¿Puedes copiar a tu proyecto el umbral de BM25 que usa otro equipo?",
+          "options": [
+            "No: BM25 no admite umbrales",
+            "Sí: BM25 siempre va de 0 a 10",
+            "No: el puntaje depende de la colección",
+            "Sí: si los dos proyectos usan el mismo idioma"
+          ],
+          "correct": 2,
+          "explanation": "No es una probabilidad; hay que medir recall y abstención con tus casos.",
+          "difficulty": 3,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 01 Medir la búsqueda antes de tocar el modelo"
+        },
+        {
+          "statement": "El fragmento entregado dice «quince días» y omite la excepción. ¿Cómo lo cuentas?",
+          "options": [
+            "Fallo de umbral en la búsqueda",
+            "Acierto completo: trae el dato",
+            "Falla del modelo que responde",
+            "Aparece, pero no está entera"
+          ],
+          "correct": 3,
+          "explanation": "Sin la condición, un dato correcto puede producir una respuesta falsa.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 02 Cortar documentos sin partir las respuestas"
+        },
+        {
+          "statement": "Subes el corte fijo de 40 a 60 palabras y llegan menos respuestas enteras. ¿Qué pasó?",
+          "options": [
+            "BM25 no admite textos de 60 palabras",
+            "Los bordes cayeron en otros sitios",
+            "Hay un error seguro en el buscador",
+            "El modelo se quedó sin contexto"
+          ],
+          "correct": 1,
+          "explanation": "Con tamaño fijo, que una respuesta sobreviva depende de dónde cae el corte.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 02 Cortar documentos sin partir las respuestas"
+        },
+        {
+          "statement": "Ninguna respuesta queda partida, pero solo llega entera el 63 %. ¿Qué revisas?",
+          "options": [
+            "El corte: hay que achicar los fragmentos",
+            "El prompt del modelo que responde",
+            "La búsqueda: no las pone entre los primeros",
+            "El solape: hay que quitarlo del todo"
+          ],
+          "correct": 2,
+          "explanation": "Estar entera en el índice es necesario, pero además hay que encontrarla.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 02 Cortar documentos sin partir las respuestas"
+        },
+        {
+          "statement": "El encabezado dice «Electrodomésticos» y preguntan por un «electrodoméstico». ¿Qué hace BM25?",
+          "options": [
+            "Las trata como palabras distintas",
+            "Ignora el encabezado por completo",
+            "Las une porque comparten la raíz",
+            "Suma medio punto por ser parecidas"
+          ],
+          "correct": 0,
+          "explanation": "BM25 compara términos exactos; hace falta normalizar plurales y medirlo.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 02 Cortar documentos sin partir las respuestas"
+        },
+        {
+          "statement": "Quieres comparar dos formas de cortar. ¿Qué guardas en cada caso dorado?",
+          "options": [
+            "El número del fragmento correcto",
+            "El texto exacto que responde",
+            "La respuesta que dio el modelo",
+            "El puntaje que obtuvo hoy"
+          ],
+          "correct": 1,
+          "explanation": "Los números de fragmento cambian con el corte; el texto de la respuesta no.",
+          "difficulty": 3,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 02 Cortar documentos sin partir las respuestas"
+        },
+        {
+          "statement": "Un cliente pregunta por el código «CUP-409». ¿Qué riesgo tiene buscar solo con vectores?",
+          "options": [
+            "Tardar mucho más en cada código",
+            "Fallar porque el guion no se admite",
+            "Traer otro código parecido",
+            "No devolver ningún resultado"
+          ],
+          "correct": 2,
+          "explanation": "Dos códigos que difieren en una cifra producen vectores casi iguales.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 03 Embeddings: buscar por significado"
+        },
+        {
+          "statement": "Dos frases tienen coseno 0,82. ¿Qué puedes afirmar?",
+          "options": [
+            "Dicen lo mismo con un 82 % de certeza",
+            "Hablan de lo mismo, acaso en contra",
+            "Una sirve como prueba de la otra",
+            "Comparten el 82 % de sus palabras"
+          ],
+          "correct": 1,
+          "explanation": "Una frase y su negación pueden quedar muy cerca. El coseno no mide acuerdo.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 03 Embeddings: buscar por significado"
+        },
+        {
+          "statement": "Conviertes en vector un documento más largo que el límite del modelo. ¿Qué suele pasar?",
+          "options": [
+            "Se recorta",
+            "El modelo resume solo lo sobrante",
+            "El índice rechaza el documento",
+            "Se crean varios vectores automáticos"
+          ],
+          "correct": 0,
+          "explanation": "En muchas bibliotecas el recorte es silencioso. Corta antes y mide en tokens.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 03 Embeddings: buscar por significado"
+        },
+        {
+          "statement": "Comparas por producto punto vectores sin normalizar. ¿Qué puede ocurrir?",
+          "options": [
+            "Un vector largo gana solo por su largo",
+            "El orden es idéntico al del coseno",
+            "Todos los puntajes quedan en cero",
+            "Cambian las dimensiones del vector"
+          ],
+          "correct": 0,
+          "explanation": "El coseno ignora el largo; el producto punto crudo no.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 03 Embeddings: buscar por significado"
+        },
+        {
+          "statement": "Vas a cambiar de modelo de embeddings. ¿Qué haces con el índice?",
+          "options": [
+            "Rehacerlo entero y medir",
+            "Conservarlo si las dimensiones coinciden",
+            "Multiplicar los vectores por un factor",
+            "Agregar solo los textos nuevos"
+          ],
+          "correct": 0,
+          "explanation": "Los vectores de modelos distintos no son comparables; el umbral también cambia.",
+          "difficulty": 3,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 03 Embeddings: buscar por significado"
+        },
+        {
+          "statement": "BM25 da 4,76 y el coseno da 0,79. ¿Cómo juntas las dos listas?",
+          "options": [
+            "Quedándote con el número mayor",
+            "Multiplicando ambos puntajes",
+            "Sumando los dos puntajes tal cual",
+            "Fusionando por los puestos (RRF)"
+          ],
+          "correct": 3,
+          "explanation": "Son escalas distintas. RRF usa solo el puesto de cada lista.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 04 Búsqueda híbrida y reordenamiento"
+        },
+        {
+          "statement": "En RRF, ¿qué fragmento suele ganar con k = 60?",
+          "options": [
+            "El que sale segundo en las dos listas",
+            "El más largo de los candidatos",
+            "El que sale primero en una sola",
+            "El que tiene el puntaje más alto"
+          ],
+          "correct": 0,
+          "explanation": "1/62 + 1/62 es mayor que 1/61: el acuerdo entre buscadores pesa.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 04 Búsqueda híbrida y reordenamiento"
+        },
+        {
+          "statement": "El fragmento correcto no está entre los 5 candidatos. ¿Qué logra el reordenador de esos 5?",
+          "options": [
+            "Lo agrega al final de la lista",
+            "Lo recupera del resto del índice",
+            "Lo encuentra si es un buen modelo",
+            "Nada: no puede rescatarlo"
+          ],
+          "correct": 3,
+          "explanation": "La segunda etapa solo ordena lo que recibe. Mide antes el recall de la primera.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 04 Búsqueda híbrida y reordenamiento"
+        },
+        {
+          "statement": "Agregas un reordenador entrenado en inglés a textos en español. ¿Qué haces?",
+          "options": [
+            "Medirlo en tus casos antes de usarlo",
+            "Darle más candidatos para que acierte",
+            "Sumar su puntaje al de BM25",
+            "Usarlo: todo reordenador mejora"
+          ],
+          "correct": 0,
+          "explanation": "Un reordenador puede empeorar más preguntas de las que mejora, sobre todo en otro idioma.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 04 Búsqueda híbrida y reordenamiento"
+        },
+        {
+          "statement": "El promedio sube con un cambio en la búsqueda. ¿Qué más revisas?",
+          "options": [
+            "Que los puntajes sean mayores",
+            "Que el código sea más corto",
+            "Que k siga siendo igual a 60",
+            "Qué preguntas empeoraron"
+          ],
+          "correct": 3,
+          "explanation": "Un promedio mejor puede esconder casos frecuentes que ahora fallan.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 04 Búsqueda híbrida y reordenamiento"
+        },
+        {
+          "statement": "El índice tiene la política vencida y la vigente. ¿Dónde filtras por fecha?",
+          "options": [
+            "Después de cortar la lista a k",
+            "Antes de elegir los k primeros",
+            "Solo cuando el modelo dude",
+            "En la respuesta que ve el cliente"
+          ],
+          "correct": 1,
+          "explanation": "Filtrar después deja huecos y puede borrar todos los resultados.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 05 Preguntas difíciles: reescribir, dividir y filtrar"
+        },
+        {
+          "statement": "El recall@3 es 1,00, pero llega también la regla del año pasado. ¿Qué mides además?",
+          "options": [
+            "El largo medio de las preguntas",
+            "El recall@10 de la misma búsqueda",
+            "La cantidad de palabras del índice",
+            "Fragmentos no vigentes entregados"
+          ],
+          "correct": 3,
+          "explanation": "El recall no cuenta lo que sobra, y lo que sobra puede contradecir.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 05 Preguntas difíciles: reescribir, dividir y filtrar"
+        },
+        {
+          "statement": "Pegas siempre la pregunta anterior a la nueva. ¿Cuándo hace daño?",
+          "options": [
+            "Cuando usa la palabra «entonces»",
+            "Cuando la persona cambia de tema",
+            "Cuando la pregunta empieza con «y»",
+            "Cuando pide más detalles de lo mismo"
+          ],
+          "correct": 1,
+          "explanation": "Las palabras del tema viejo compiten con las del nuevo.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 05 Preguntas difíciles: reescribir, dividir y filtrar"
+        },
+        {
+          "statement": "Tus reglas de reescritura aciertan los casos vistos y fallan con nuevos. ¿Qué es?",
+          "options": [
+            "Un umbral de búsqueda muy bajo",
+            "Sobreajuste a los casos conocidos",
+            "Falta de fragmentos en el índice",
+            "Un error del filtro por zona"
+          ],
+          "correct": 1,
+          "explanation": "Una lista de señales no comprende la frase. La reserva lo deja ver.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 05 Preguntas difíciles: reescribir, dividir y filtrar"
+        },
+        {
+          "statement": "Dividir las preguntas dobles no mueve ninguna métrica en tus casos. ¿Qué haces?",
+          "options": [
+            "Duplicar k en todas las preguntas",
+            "Dividir en cada «y» que aparezca",
+            "Agregarlo: nunca puede dañar",
+            "No agregarlo y seguir midiendo"
+          ],
+          "correct": 3,
+          "explanation": "Cada pieza hay que mantenerla. Vuelve a medir cuando crezca el corpus.",
+          "difficulty": 3,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 05 Preguntas difíciles: reescribir, dividir y filtrar"
+        },
+        {
+          "statement": "La cita existe y es literal, pero recorta el «No» de la política. ¿Qué hace el verificador?",
+          "options": [
+            "La rechaza porque la cita no es literal",
+            "La deja pasar: solo compara texto",
+            "La convierte en abstención",
+            "La rechaza por fuente no entregada"
+          ],
+          "correct": 1,
+          "explanation": "Las comprobaciones de texto y cifras no entienden el significado; hace falta otra revisión.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 06 Responder con citas que se pueden comprobar"
+        },
+        {
+          "statement": "El modelo cita un fragmento real que no se le entregó. ¿Qué haces?",
+          "options": [
+            "La aceptas: el fragmento existe",
+            "La aceptas siempre que la cifra sea correcta",
+            "Le bajas la temperatura y la muestras",
+            "Rechazas la respuesta"
+          ],
+          "correct": 3,
+          "explanation": "Si no estaba en el contexto, no es evidencia de esa respuesta, aunque acierte.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 06 Responder con citas que se pueden comprobar"
+        },
+        {
+          "statement": "La respuesta dice «30 días» y la fuente «treinta días». El verificador la rechaza. ¿Qué arreglas?",
+          "options": [
+            "El largo mínimo de la cita",
+            "El umbral del buscador",
+            "La lista de fuentes válidas",
+            "La extracción de cifras"
+          ],
+          "correct": 3,
+          "explanation": "Convierte los números escritos con palabras antes de comparar y agrega una prueba.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 06 Responder con citas que se pueden comprobar"
+        },
+        {
+          "statement": "¿Por qué no aceptar como respaldo una cifra que venía en la pregunta del usuario?",
+          "options": [
+            "Haría más lenta la verificación",
+            "Las cifras que escribe un usuario siempre son falsas",
+            "La suposición del usuario quedaría confirmada",
+            "El verificador no puede leer las preguntas"
+          ],
+          "correct": 2,
+          "explanation": "Ante «¿tengo 60 días?», un «sí, 60 días» pasaría sin que ninguna fuente lo diga.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 06 Responder con citas que se pueden comprobar"
+        },
+        {
+          "statement": "Una respuesta pasa todas las comprobaciones de citas. ¿Qué puedes afirmar?",
+          "options": [
+            "Es correcta y se puede publicar",
+            "No se le halló un defecto de los que se buscan",
+            "El modelo entendió bien la política de la tienda",
+            "La búsqueda trajo todo lo necesario"
+          ],
+          "correct": 1,
+          "explanation": "Pueden pasar negaciones invertidas, excepciones omitidas o respuestas a otra pregunta.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 06 Responder con citas que se pueden comprobar"
+        },
+        {
+          "statement": "Un juez aprueba todo y coincide en 90 % con las personas. ¿Qué pasa?",
+          "options": [
+            "Las personas calificaron mal",
+            "El juez es casi perfecto y ya se puede usar solo",
+            "Falta invertir el orden de las parejas",
+            "Hay muchas buenas y no detecta ninguna mala"
+          ],
+          "correct": 3,
+          "explanation": "Con 36 buenas de 40, aprobar todo da 90 % de acuerdo y kappa 0.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 07 Evaluar respuestas: rúbricas y modelo juez"
+        },
+        {
+          "statement": "¿Qué descuenta la kappa de Cohen?",
+          "options": [
+            "El sesgo de posición del juez",
+            "Los puntos ganados por respuestas largas",
+            "El acuerdo que saldría por azar",
+            "Los casos en que el juez duda"
+          ],
+          "correct": 2,
+          "explanation": "Usa la proporción que aprueba cada calificador para estimar el azar.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 07 Evaluar respuestas: rúbricas y modelo juez"
+        },
+        {
+          "statement": "Vas a calibrar un juez. ¿Qué muestra preparas?",
+          "options": [
+            "Una con muchas malas de tipos conocidos",
+            "Las respuestas que mejor representan tu estilo",
+            "Cinco respuestas elegidas al azar",
+            "Solo respuestas aprobadas"
+          ],
+          "correct": 0,
+          "explanation": "Sin suficientes malas no puedes saber si el juez las detecta.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 07 Evaluar respuestas: rúbricas y modelo juez"
+        },
+        {
+          "statement": "El juez elige lo mismo al invertir el orden de dos respuestas. ¿Ya es fiable?",
+          "options": [
+            "Sí: si las respuestas son cortas",
+            "Sí: un resultado constante no tiene sesgos",
+            "No: hay que preguntar diez veces más",
+            "No: puede preferir siempre la más larga"
+          ],
+          "correct": 3,
+          "explanation": "Invertir el orden detecta el sesgo de posición, no el de longitud ni otros estables.",
+          "difficulty": 3,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 07 Evaluar respuestas: rúbricas y modelo juez"
+        },
+        {
+          "statement": "Dos personas con la misma rúbrica casi nunca coinciden. ¿Qué haces primero?",
+          "options": [
+            "Usar un modelo juez para desempatar cada caso",
+            "Promediar sus notas y seguir",
+            "Corregir la rúbrica y sus ejemplos",
+            "Calificar con la persona más estricta"
+          ],
+          "correct": 2,
+          "explanation": "Si las personas no coinciden, el criterio no está claro y ningún juez lo arregla.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 07 Evaluar respuestas: rúbricas y modelo juez"
+        },
+        {
+          "statement": "Ocultas al final las citas que el usuario no puede ver. ¿Qué riesgo queda?",
+          "options": [
+            "El recall baja a cero",
+            "Ninguno: sin el enlace no puede haber fuga",
+            "El dato ya puede estar en el texto",
+            "La búsqueda se vuelve más lenta"
+          ],
+          "correct": 2,
+          "explanation": "El modelo ya leyó el fragmento; el permiso se aplica antes de entregarlo.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 08 Permisos, documentos hostiles y datos personales"
+        },
+        {
+          "statement": "Tomas los 3 mejores y luego filtras por permisos. ¿Qué falla al crecer los datos?",
+          "options": [
+            "Los ajenos ocupan puestos y lo propio se pierde",
+            "Las citas salen incompletas",
+            "Se muestran en la respuesta pedidos de otras personas",
+            "El índice deja de actualizarse"
+          ],
+          "correct": 0,
+          "explanation": "Si los 3 puestos los ganan documentos ajenos, al filtrar no queda nada. Filtra antes de cortar.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 08 Permisos, documentos hostiles y datos personales"
+        },
+        {
+          "statement": "Una reseña ordena mentir sobre reembolsos. ¿Qué defensa no depende de cómo se redacte?",
+          "options": [
+            "Pedir en el prompt que el modelo sea cuidadoso",
+            "Exigir una cita literal",
+            "Usar solo fuentes oficiales en políticas",
+            "Buscar la palabra «ignora»"
+          ],
+          "correct": 2,
+          "explanation": "El filtro por origen no lee el texto; un detector de frases deja pasar variantes.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 08 Permisos, documentos hostiles y datos personales"
+        },
+        {
+          "statement": "La respuesta cita literalmente una reseña maliciosa. ¿Qué dirá un verificador de citas?",
+          "options": [
+            "Que la fuente miente",
+            "Que hay que abstenerse por la orden",
+            "Que pasa: la cita es fiel",
+            "Que la cita no existe"
+          ],
+          "correct": 2,
+          "explanation": "Comprueba fidelidad a la fuente, no si la fuente es de fiar.",
+          "difficulty": 3,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 08 Permisos, documentos hostiles y datos personales"
+        },
+        {
+          "statement": "¿Qué guardas en el registro para exponer menos datos personales?",
+          "options": [
+            "Identificadores y resultado",
+            "La pregunta, el contexto y la respuesta",
+            "Todo, con los correos tapados",
+            "Solo las respuestas completas"
+          ],
+          "correct": 0,
+          "explanation": "Tapar correos y teléfonos deja nombres y direcciones; no guardar texto evita copiarlos.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 08 Permisos, documentos hostiles y datos personales"
+        },
+        {
+          "statement": "El p95 de una etapa es 1 s y el de otra 2 s. ¿Cuál es el p95 total?",
+          "options": [
+            "Siempre 3 s: se suman los dos",
+            "Hay que medir la cadena completa",
+            "Siempre 2 s: manda la etapa más lenta",
+            "El promedio, 1,5 s"
+          ],
+          "correct": 1,
+          "explanation": "Los percentiles no se suman; depende de cómo coincidan los atascos.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 09 Costo, latencia y caché"
+        },
+        {
+          "statement": "La media es 1,3 s, el p50 0,9 s y el p95 5,6 s. ¿Qué indica?",
+          "options": [
+            "El p95 está mal calculado",
+            "Todas las llamadas son lentas",
+            "Casi todas las preguntas esperan cerca de 1,3 s",
+            "Hay una cola de preguntas muy lentas"
+          ],
+          "correct": 3,
+          "explanation": "Unas pocas esperas largas suben la media y el p95 sin mover mucho el p50.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 09 Costo, latencia y caché"
+        },
+        {
+          "statement": "Bajas el límite de tiempo por debajo de lo que tarda una llamada normal. ¿Qué pasa?",
+          "options": [
+            "Mejora la calidad de la respuesta",
+            "Se cortan llamadas sanas y suben los reintentos",
+            "Baja el consumo porque las llamadas se cortan antes",
+            "Sube la tasa de aciertos de caché"
+          ],
+          "correct": 1,
+          "explanation": "Cada corte repite trabajo y algunas personas se quedan sin respuesta. Fija el límite con tus mediciones.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 09 Costo, latencia y caché"
+        },
+        {
+          "statement": "La clave de caché usa las palabras del buscador, sin «con» ni «sin». ¿Qué ocurre?",
+          "options": [
+            "Se borran de la caché los documentos más viejos",
+            "La búsqueda pierde recall",
+            "Preguntas opuestas reciben la misma respuesta",
+            "La caché deja de acertar en todos los casos"
+          ],
+          "correct": 2,
+          "explanation": "«Pagar con tarjeta» y «pagar sin tarjeta» producen la misma clave.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 09 Costo, latencia y caché"
+        },
+        {
+          "statement": "¿Qué incluyes en la clave para no servir respuestas ajenas ni vencidas?",
+          "options": [
+            "Alcance del usuario y versión de las fuentes",
+            "La hora exacta y el largo de la pregunta",
+            "El número de tokens de la respuesta",
+            "Solo la pregunta en minúsculas"
+          ],
+          "correct": 0,
+          "explanation": "El alcance separa lo privado y la huella cambia cuando cambia un documento.",
+          "difficulty": 3,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 09 Costo, latencia y caché"
+        },
+        {
+          "statement": "Un cambio sube los aciertos de 53 % a 60 % y rompe un caso crítico. ¿Qué haces?",
+          "options": [
+            "Lo publicas: el promedio subió",
+            "Lo bloqueas y corriges ese caso",
+            "Actualizas la línea base y sigues",
+            "Borras el caso que falla"
+          ],
+          "correct": 1,
+          "explanation": "Las regresiones críticas pesan más que el promedio.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 10 Proyecto: el asistente de Mercadito en producción"
+        },
+        {
+          "statement": "¿Por qué la línea base guarda el resultado de cada caso y no solo la tasa?",
+          "options": [
+            "Para que el archivo pese más",
+            "Para calcular el precio de cada uno",
+            "Para no tener que ejecutar las pruebas",
+            "Para ver cuáles pasaron de bien a mal"
+          ],
+          "correct": 3,
+          "explanation": "Un total igual o mayor puede esconder casos que se rompieron.",
+          "difficulty": 1,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 10 Proyecto: el asistente de Mercadito en producción"
+        },
+        {
+          "statement": "Alguien borra el caso que fallaba y la tasa sube. ¿Qué debe hacer la puerta?",
+          "options": [
+            "Ignorar la tasa y aprobar",
+            "Bloquear por caso borrado",
+            "Aprobar el cambio",
+            "Crear una línea base nueva"
+          ],
+          "correct": 1,
+          "explanation": "Quitar la prueba no es arreglar la falla.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 10 Proyecto: el asistente de Mercadito en producción"
+        },
+        {
+          "statement": "¿Qué pasa si el flujo de integración actualiza la línea base en cada ejecución?",
+          "options": [
+            "Se reduce el consumo de tokens",
+            "Detecta regresiones antes",
+            "Las pruebas corren más rápido",
+            "La puerta se aprueba a sí misma"
+          ],
+          "correct": 3,
+          "explanation": "Actualizarla es una decisión revisada por una persona, no un paso automático.",
+          "difficulty": 2,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 10 Proyecto: el asistente de Mercadito en producción"
+        },
+        {
+          "statement": "La puerta está en verde. ¿Qué puedes concluir?",
+          "options": [
+            "No quedan casos críticos fallando",
+            "El asistente responde todo bien",
+            "No empeoró lo que se mide",
+            "El modelo real se portará igual"
+          ],
+          "correct": 2,
+          "explanation": "Lo que ya fallaba y lo que no está en los casos queda fuera.",
+          "difficulty": 3,
+          "source": "RAG y evaluación: nivel intermedio · Cap. 10 Proyecto: el asistente de Mercadito en producción"
+        }
+      ]
+    }
+  ]
+}

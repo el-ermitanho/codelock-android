@@ -13,10 +13,16 @@ import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RoomDatabase
+import androidx.room.Transaction
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import io.github.el_ermitanho.codelock.app.domain.Book
+import io.github.el_ermitanho.codelock.app.domain.ChapterRow
+import io.github.el_ermitanho.codelock.app.domain.Level
+import io.github.el_ermitanho.codelock.app.domain.RepeatedQuestion
+import io.github.el_ermitanho.codelock.app.domain.TopicRow
 import kotlinx.coroutines.flow.Flow
 import org.json.JSONArray
 
@@ -78,14 +84,26 @@ data class AnswerLogEntity(
     val answeredAt: Long,
 )
 
-// ------------------------------------------------------- filas de consultas
+/** Libros apagados. El libro no tiene tabla propia: es lo que va antes de " · " en el nombre del tema. */
+@Entity(tableName = "disabled_books")
+data class DisabledBookEntity(@PrimaryKey val name: String)
 
-data class CategoryWithCount(
-    val id: Long,
-    val name: String,
-    val enabled: Boolean,
-    val questionCount: Int,
+/** Capítulos apagados de un tema; el capítulo se reconoce por la fuente de sus preguntas. */
+@Entity(
+    tableName = "disabled_chapters",
+    primaryKeys = ["topicId", "source"],
+    foreignKeys = [
+        ForeignKey(
+            entity = CategoryEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["topicId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
 )
+data class DisabledChapterEntity(val topicId: Long, val source: String)
+
+// ------------------------------------------------------- filas de consultas
 
 data class QuestionStatsRow(
     val questionId: Long,
@@ -127,7 +145,57 @@ interface QuestionDao {
         GROUP BY c.id ORDER BY c.name COLLATE NOCASE
         """,
     )
-    fun observeCategories(): Flow<List<CategoryWithCount>>
+    fun observeCategories(): Flow<List<TopicRow>>
+
+    @Query(
+        """
+        SELECT q.categoryId AS topicId, q.source AS source, COUNT(*) AS questionCount,
+               NOT EXISTS (
+                   SELECT 1 FROM disabled_chapters d WHERE d.topicId = q.categoryId AND d.source = q.source
+               ) AS enabled
+        FROM questions q
+        WHERE q.source LIKE '% · Cap. %'
+        GROUP BY q.categoryId, q.source
+        """,
+    )
+    fun observeChapters(): Flow<List<ChapterRow>>
+
+    @Query("SELECT name FROM disabled_books")
+    fun observeDisabledBooks(): Flow<List<String>>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun disableBook(book: DisabledBookEntity)
+
+    @Query("DELETE FROM disabled_books WHERE name = :name")
+    suspend fun enableBook(name: String)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun disableChapter(chapter: DisabledChapterEntity)
+
+    @Query("DELETE FROM disabled_chapters WHERE topicId = :topicId AND source = :source")
+    suspend fun enableChapter(topicId: Long, source: String)
+
+    @Query("DELETE FROM disabled_chapters WHERE topicId = :topicId")
+    suspend fun enableAllChapters(topicId: Long)
+
+    /** Enciende el libro; si por dentro estaba todo apagado, lo enciende completo (si no, no preguntaría nada). */
+    @Transaction
+    suspend fun turnOnBook(book: Book) {
+        enableBook(book.name)
+        if (book.copy(enabled = true).activeQuestions == 0) {
+            book.levels.forEach {
+                setCategoryEnabled(it.id, true)
+                enableAllChapters(it.id)
+            }
+        }
+    }
+
+    /** Igual que [turnOnBook], para un nivel. */
+    @Transaction
+    suspend fun turnOnLevel(level: Level) {
+        setCategoryEnabled(level.id, true)
+        if (level.copy(enabled = true).activeQuestions == 0) enableAllChapters(level.id)
+    }
 
     @Query("SELECT * FROM categories WHERE name = :name LIMIT 1")
     suspend fun findCategory(name: String): CategoryEntity?
@@ -159,6 +227,31 @@ interface QuestionDao {
     @Query("DELETE FROM questions WHERE id = :id")
     suspend fun deleteQuestionById(id: Long)
 
+    @Query(
+        """
+        SELECT q.id FROM questions q JOIN categories c ON c.id = q.categoryId
+        WHERE c.name = :topic AND q.statement = :statement
+        """,
+    )
+    suspend fun findQuestion(topic: String, statement: String): Long?
+
+    @Query("SELECT id FROM questions WHERE statement = :statement AND source LIKE '% · Cap. %' LIMIT 1")
+    suspend fun findBookQuestion(statement: String): Long?
+
+    @Query("UPDATE answer_log SET questionId = :to WHERE questionId = :from")
+    suspend fun moveAnswers(from: Long, to: Long)
+
+    /** Borra las repetidas y pasa su historial a la del libro. Si la del libro no está, no toca nada. */
+    @Transaction
+    suspend fun mergeRepeated(repeated: List<RepeatedQuestion>) {
+        repeated.forEach {
+            val old = findQuestion(it.topic, it.statement) ?: return@forEach
+            val book = findBookQuestion(it.bookStatement) ?: return@forEach
+            moveAnswers(from = old, to = book)
+            deleteQuestionById(old)
+        }
+    }
+
     @Query("SELECT COUNT(*) FROM questions")
     suspend fun questionCount(): Int
 
@@ -172,6 +265,13 @@ interface QuestionDao {
         JOIN categories c ON c.id = q.categoryId
         LEFT JOIN answer_log l ON l.questionId = q.id
         WHERE c.enabled = 1
+          AND NOT EXISTS (
+              SELECT 1 FROM disabled_books b
+              WHERE c.name = b.name OR substr(c.name, 1, length(b.name) + 3) = b.name || ' · '
+          )
+          AND NOT EXISTS (
+              SELECT 1 FROM disabled_chapters d WHERE d.topicId = q.categoryId AND d.source = q.source
+          )
         GROUP BY q.id
         """,
     )
@@ -234,8 +334,14 @@ class Converters {
 }
 
 @Database(
-    entities = [CategoryEntity::class, QuestionEntity::class, AnswerLogEntity::class],
-    version = 2,
+    entities = [
+        CategoryEntity::class,
+        QuestionEntity::class,
+        AnswerLogEntity::class,
+        DisabledBookEntity::class,
+        DisabledChapterEntity::class,
+    ],
+    version = 3,
     exportSchema = false,
 )
 @TypeConverters(Converters::class)
@@ -248,6 +354,23 @@ abstract class AppDatabase : RoomDatabase() {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE questions ADD COLUMN source TEXT")
                 db.execSQL("ALTER TABLE questions ADD COLUMN sourceUrl TEXT")
+            }
+        }
+
+        /** v3: libros y capítulos que se pueden apagar, y los temas del banco inicial unidos en «Preguntas generales». */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `disabled_books` (`name` TEXT NOT NULL, PRIMARY KEY(`name`))")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `disabled_chapters` (`topicId` INTEGER NOT NULL, " +
+                        "`source` TEXT NOT NULL, PRIMARY KEY(`topicId`, `source`), " +
+                        "FOREIGN KEY(`topicId`) REFERENCES `categories`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+                )
+                db.execSQL(
+                    "UPDATE OR IGNORE categories SET name = 'Preguntas generales · ' || " +
+                        "CASE name WHEN 'Programación general' THEN 'Programación' ELSE name END " +
+                        "WHERE name IN ('Programación general', 'Kotlin', 'Python', 'SQL', 'Git', 'HTTP y APIs')",
+                )
             }
         }
     }

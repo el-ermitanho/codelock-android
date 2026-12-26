@@ -333,7 +333,7 @@ private fun LazyListScope.bookSection(
         SelectionRow(
             name = book.name,
             detail = questionsLabel(book.activeQuestions, book.questionCount),
-            checked = book.enabled,
+            checked = book.isOn,
             onToggle = { onToggle(book, it) },
             onOpen = { onOpen(book.name) },
         )

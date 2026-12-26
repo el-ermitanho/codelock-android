@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -39,6 +40,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -48,18 +53,66 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.el_ermitanho.codelock.app.R
 import io.github.el_ermitanho.codelock.app.buey.BueyStatus
-import io.github.el_ermitanho.codelock.app.data.db.CategoryWithCount
+import io.github.el_ermitanho.codelock.app.domain.Book
 import io.github.el_ermitanho.codelock.app.ui.question.QuestionActivity
 import io.github.el_ermitanho.codelock.app.ui.tema.AnswerColors
 
 private val INTERVALS = listOf(0 to "Siempre", 5 to "5 min", 15 to "15 min", 30 to "30 min", 60 to "1 hora")
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** Pantalla principal → libro → nivel (los libros sin niveles abren directo sus capítulos). Al volver, cada una conserva por dónde iba la lista. */
 @Composable
 fun HomeScreen(viewModel: HomeViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val buey by viewModel.bueyStatus.collectAsStateWithLifecycle()
     val offered by viewModel.offered.collectAsStateWithLifecycle()
+    var openBook by rememberSaveable { mutableStateOf<String?>(null) }
+    var openLevel by rememberSaveable { mutableStateOf<Long?>(null) }
+    val book = state.library.books.find { it.name == openBook }
+    val level = if (book?.single == true) book.levels.single() else book?.levels?.find { it.id == openLevel }
+
+    // Se pregunta siempre: cualquier página podría abrir un enlace para conectar.
+    offered?.let { c ->
+        AlertDialog(
+            onDismissRequest = { viewModel.answerOffer(false) },
+            confirmButton = { TextButton(onClick = { viewModel.answerOffer(true) }) { Text("Conectar") } },
+            dismissButton = { TextButton(onClick = { viewModel.answerOffer(false) }) { Text("Cancelar") } },
+            title = { Text("¿Conectar con El Buey?") },
+            text = { Text("Tu PC: ${c.address.removePrefix("https://")}\n\nEnvía cuántas acertaste en cada capítulo, para saber cuáles dominas.") },
+        )
+    }
+
+    val screens = rememberSaveableStateHolder()
+    screens.SaveableStateProvider(listOfNotNull("home", book?.name, level?.id).joinToString("/")) {
+        when {
+            book == null -> MainScreen(
+                state = state,
+                viewModel = viewModel,
+                onOpenBook = {
+                    openLevel = null
+                    openBook = it
+                },
+            )
+            level == null -> BookScreen(
+                book = book,
+                onBack = { openBook = null },
+                onToggleBook = { viewModel.setBookEnabled(book, it) },
+                onToggleLevel = viewModel::setLevelEnabled,
+                onOpenLevel = { openLevel = it.id },
+            )
+            else -> LevelScreen(
+                book = book,
+                level = level,
+                onBack = { if (book.single) openBook = null else openLevel = null },
+                onToggleLevel = { viewModel.setLevelEnabled(level, it) },
+                onToggleChapter = { chapter, on -> viewModel.setChapterEnabled(level, chapter, on) },
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun MainScreen(state: HomeUiState, viewModel: HomeViewModel, onOpenBook: (String) -> Unit) {
+    val buey by viewModel.bueyStatus.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     // Al volver de los ajustes del sistema, se revisa de nuevo qué permisos hay.
@@ -81,17 +134,6 @@ fun HomeScreen(viewModel: HomeViewModel) {
             confirmButton = { TextButton(onClick = viewModel::dismissMessage) { Text("Entendido") } },
             title = { Text("Importar preguntas") },
             text = { Text(message) },
-        )
-    }
-
-    // Se pregunta siempre: cualquier página podría abrir un enlace para conectar.
-    offered?.let { c ->
-        AlertDialog(
-            onDismissRequest = { viewModel.answerOffer(false) },
-            confirmButton = { TextButton(onClick = { viewModel.answerOffer(true) }) { Text("Conectar") } },
-            dismissButton = { TextButton(onClick = { viewModel.answerOffer(false) }) { Text("Cancelar") } },
-            title = { Text("¿Conectar con El Buey?") },
-            text = { Text("Tu PC: ${c.address.removePrefix("https://")}\n\nEnvía cuántas acertaste en cada capítulo, para saber cuáles dominas.") },
         )
     }
 
@@ -128,11 +170,21 @@ fun HomeScreen(viewModel: HomeViewModel) {
             item {
                 FrequencyCard(selected = state.settings.minIntervalMinutes, onSelect = viewModel::setInterval)
             }
-            item {
-                SectionTitle("Temas")
+            val (books, general) = state.library.books.partition { it.hasChapters }
+            bookSection("Libros", books, viewModel::setBookEnabled, onOpenBook)
+            bookSection("Otras preguntas", general, viewModel::setBookEnabled, onOpenBook)
+            if (general.isEmpty() && state.library.topics.isNotEmpty()) {
+                item {
+                    SectionTitle("Otras preguntas")
+                }
             }
-            items(state.categories, key = { it.id }) { category ->
-                CategoryRow(category, onToggle = { viewModel.setCategoryEnabled(category.id, it) })
+            items(state.library.topics, key = { it.id }) { topic ->
+                SelectionRow(
+                    name = topic.name,
+                    detail = "${topic.questionCount} preguntas",
+                    checked = topic.enabled,
+                    onToggle = { viewModel.setTopicEnabled(topic.id, it) },
+                )
             }
             item {
                 StatsCard(answered = state.answered, accuracy = state.accuracy)
@@ -267,31 +319,30 @@ private fun FrequencyCard(selected: Int, onSelect: (Int) -> Unit) {
     }
 }
 
-@Composable
-private fun SectionTitle(text: String) {
-    Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 4.dp))
+private fun LazyListScope.bookSection(
+    title: String,
+    books: List<Book>,
+    onToggle: (Book, Boolean) -> Unit,
+    onOpen: (String) -> Unit,
+) {
+    if (books.isEmpty()) return
+    item {
+        SectionTitle(title)
+    }
+    items(books, key = { "libro ${it.name}" }) { book ->
+        SelectionRow(
+            name = book.name,
+            detail = questionsLabel(book.activeQuestions, book.questionCount),
+            checked = book.enabled,
+            onToggle = { onToggle(book, it) },
+            onOpen = { onOpen(book.name) },
+        )
+    }
 }
 
 @Composable
-private fun CategoryRow(category: CategoryWithCount, onToggle: (Boolean) -> Unit) {
-    Card {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(category.name, style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    "${category.questionCount} preguntas",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Switch(checked = category.enabled, onCheckedChange = onToggle)
-        }
-    }
+private fun SectionTitle(text: String) {
+    Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 4.dp))
 }
 
 @Composable

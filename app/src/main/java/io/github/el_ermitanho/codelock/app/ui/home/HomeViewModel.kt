@@ -17,11 +17,14 @@ import io.github.el_ermitanho.codelock.app.data.CodeLockSettings
 import io.github.el_ermitanho.codelock.app.data.QuestionImporter
 import io.github.el_ermitanho.codelock.app.data.QuestionRepository
 import io.github.el_ermitanho.codelock.app.data.SettingsRepository
-import io.github.el_ermitanho.codelock.app.data.db.CategoryWithCount
 import io.github.el_ermitanho.codelock.app.domain.BueyConnection
 import io.github.el_ermitanho.codelock.app.domain.BueyLink
+import io.github.el_ermitanho.codelock.app.domain.Book
+import io.github.el_ermitanho.codelock.app.domain.BookChapter
 import io.github.el_ermitanho.codelock.app.domain.ImportLimitException
 import io.github.el_ermitanho.codelock.app.domain.ImportLimits
+import io.github.el_ermitanho.codelock.app.domain.Level
+import io.github.el_ermitanho.codelock.app.domain.Library
 import io.github.el_ermitanho.codelock.app.unlock.UnlockService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -47,13 +50,13 @@ data class PermissionsState(
 data class HomeUiState(
     val settings: CodeLockSettings = CodeLockSettings(),
     val permissions: PermissionsState = PermissionsState(),
-    val categories: List<CategoryWithCount> = emptyList(),
+    val library: Library = Library(),
     val answered: Int = 0,
     val correct: Int = 0,
     val message: String? = null,
 ) {
     val accuracy: Int get() = if (answered == 0) 0 else correct * 100 / answered
-    val activeQuestions: Int get() = categories.filter { it.enabled }.sumOf { it.questionCount }
+    val activeQuestions: Int get() = library.activeQuestions
 }
 
 @HiltViewModel
@@ -91,11 +94,11 @@ class HomeViewModel @Inject constructor(
     val state: StateFlow<HomeUiState> = combine(
         settings.state,
         permissions,
-        repository.observeCategories(),
+        repository.observeLibrary(),
         repository.observeStats(),
         message,
-    ) { s, p, categories, stats, msg ->
-        HomeUiState(s, p, categories, stats.answered, stats.correct, msg)
+    ) { s, p, library, stats, msg ->
+        HomeUiState(s, p, library, stats.answered, stats.correct, msg)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState(settings = settings.state.value))
 
     init {
@@ -114,8 +117,20 @@ class HomeViewModel @Inject constructor(
 
     fun setInterval(minutes: Int) = settings.setMinInterval(minutes)
 
-    fun setCategoryEnabled(id: Long, enabled: Boolean) {
-        viewModelScope.launch { repository.setCategoryEnabled(id, enabled) }
+    fun setTopicEnabled(id: Long, enabled: Boolean) {
+        viewModelScope.launch { repository.setTopicEnabled(id, enabled) }
+    }
+
+    fun setBookEnabled(book: Book, enabled: Boolean) {
+        viewModelScope.launch { repository.setBookEnabled(book, enabled) }
+    }
+
+    fun setLevelEnabled(level: Level, enabled: Boolean) {
+        viewModelScope.launch { repository.setLevelEnabled(level, enabled) }
+    }
+
+    fun setChapterEnabled(level: Level, chapter: BookChapter, enabled: Boolean) {
+        viewModelScope.launch { repository.setChapterEnabled(level.id, chapter.source, enabled) }
     }
 
     fun importFrom(uri: Uri) {

@@ -1,7 +1,8 @@
 package io.github.el_ermitanho.codelock.app.data
 
 import io.github.el_ermitanho.codelock.app.data.db.AnswerLogEntity
-import io.github.el_ermitanho.codelock.app.data.db.CategoryWithCount
+import io.github.el_ermitanho.codelock.app.data.db.DisabledBookEntity
+import io.github.el_ermitanho.codelock.app.data.db.DisabledChapterEntity
 import io.github.el_ermitanho.codelock.app.data.db.QuestionDao
 import io.github.el_ermitanho.codelock.app.data.db.QuestionEntity
 import io.github.el_ermitanho.codelock.app.data.db.QuestionWithCategory
@@ -12,8 +13,12 @@ import io.github.el_ermitanho.codelock.app.domain.ChapterRules
 import io.github.el_ermitanho.codelock.app.domain.ChapterScore
 import io.github.el_ermitanho.codelock.app.domain.ChapterSource
 import io.github.el_ermitanho.codelock.app.domain.LastAnswer
+import io.github.el_ermitanho.codelock.app.domain.Book
+import io.github.el_ermitanho.codelock.app.domain.Level
+import io.github.el_ermitanho.codelock.app.domain.Library
 import io.github.el_ermitanho.codelock.app.domain.QuestionPicker
 import io.github.el_ermitanho.codelock.app.domain.QuestionStats
+import io.github.el_ermitanho.codelock.app.domain.RepeatedQuestions
 import javax.inject.Inject
 import javax.inject.Singleton
 import io.github.el_ermitanho.codelock.app.registro.Registro
@@ -21,6 +26,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.combine
 
 @Singleton
 class QuestionRepository @Inject constructor(
@@ -52,11 +58,26 @@ class QuestionRepository @Inject constructor(
         )
     }
 
-    fun observeCategories(): Flow<List<CategoryWithCount>> = dao.observeCategories()
+    fun observeLibrary(): Flow<Library> =
+        combine(dao.observeCategories(), dao.observeChapters(), dao.observeDisabledBooks()) { topics, chapters, disabled ->
+            Library.build(topics, chapters, disabled.toSet())
+        }
 
     fun observeStats(): Flow<StatsRow> = dao.observeStats()
 
-    suspend fun setCategoryEnabled(id: Long, enabled: Boolean) = dao.setCategoryEnabled(id, enabled)
+    suspend fun setTopicEnabled(id: Long, enabled: Boolean) = dao.setCategoryEnabled(id, enabled)
+
+    suspend fun setBookEnabled(book: Book, enabled: Boolean) = when {
+        book.single -> setLevelEnabled(book.levels.single(), enabled)
+        enabled -> dao.turnOnBook(book)
+        else -> dao.disableBook(DisabledBookEntity(book.name))
+    }
+
+    suspend fun setLevelEnabled(level: Level, enabled: Boolean) =
+        if (enabled) dao.turnOnLevel(level) else dao.setCategoryEnabled(level.id, false)
+
+    suspend fun setChapterEnabled(levelId: Long, source: String, enabled: Boolean) =
+        if (enabled) dao.enableChapter(levelId, source) else dao.disableChapter(DisabledChapterEntity(levelId, source))
 
     /** La siguiente pregunta de los temas activos, o null si no hay ninguna. */
     suspend fun nextQuestion(now: Long = System.currentTimeMillis()): QuestionWithCategory? {
@@ -82,6 +103,9 @@ class QuestionRepository @Inject constructor(
         }
         return null
     }
+
+    /** Quita las preguntas sueltas que ya están en un libro. Se puede repetir sin efecto. */
+    suspend fun mergeRepeated() = dao.mergeRepeated(RepeatedQuestions.ALL)
 
     /** Borra una pregunta (y su historial). */
     suspend fun deleteQuestion(question: QuestionEntity) = dao.deleteQuestion(question)

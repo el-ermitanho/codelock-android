@@ -10,8 +10,11 @@ el celular. Respondes, ves si acertaste y por qué, y sigues con lo tuyo.
 
 - **Detecta el desbloqueo** y abre una pregunta de opción múltiple.
 - **Frecuencia configurable:** en cada desbloqueo, o como mínimo cada 5, 15, 30 o 60 minutos.
-- **Temas activables:** viene con 32 preguntas propias en 6 temas (Programación general,
-  Kotlin, Python, SQL, Git, HTTP y APIs). Puedes apagar los temas que no quieras.
+- **Temas activables:** además de los libros, trae «Preguntas generales»: 20 preguntas que no están en
+  ningún libro (Programación, Kotlin, Python, SQL, Git, HTTP y APIs). Puedes apagar lo que no quieras.
+- **Libros por partes:** en la pantalla principal sale el título de cada libro; al entrar, sus niveles,
+  y dentro de cada nivel, sus capítulos. Cada paso tiene su interruptor, y apagar el libro conserva
+  lo que elegiste por dentro.
 - **Ampliable a cualquier tema** importando un archivo JSON (Historia, Inglés, Matemáticas…),
   sin tocar el código.
 - **Elige preguntas con inteligencia:** prioriza las que nunca viste, repite más las que fallas,
@@ -97,13 +100,13 @@ actualizado varias veces.
 
 | Campo | Obligatorio | Detalle |
 | --- | --- | --- |
-| `name` | Sí | Nombre del tema. Si ya existe, las preguntas se agregan a ese tema. |
+| `name` | Sí | Nombre del tema. Si ya existe, las preguntas se agregan a ese tema. Con la forma `Libro · Nivel`, se agrupa bajo el libro. |
 | `statement` | Sí | El enunciado. |
 | `options` | Sí | Entre 2 y 6 opciones. |
 | `correct` | Sí | Posición de la opción correcta, **contando desde 0** (la primera es 0). |
 | `explanation` | No | Se muestra después de responder. |
 | `difficulty` | No | 1 (fácil) a 3 (difícil). Por ahora se guarda para usarla más adelante. |
-| `source` | No | De dónde sale la pregunta (nombre de la documentación). Se muestra en «De dónde sale». |
+| `source` | No | De dónde sale la pregunta (nombre de la documentación). Se muestra en «De dónde sale». Con la forma `Libro · Cap. 01 Título`, el capítulo se puede apagar. |
 | `sourceUrl` | No | Enlace `https://` a esa documentación: botón **Ver documentación**. Sin enlace, el botón es **Buscar en la web** (busca la pregunta). |
 
 Si importas otra vez un archivo con preguntas que ya tenías, a las que no tenían fuente se les agrega.
@@ -111,7 +114,7 @@ Si importas otra vez un archivo con preguntas que ya tenías, a las que no tení
 ### «No sé» y «De dónde sale»
 
 - **No sé**: debajo de las opciones. Muestra la respuesta y la explicación sin contarla como error en tu porcentaje; la pregunta vuelve pronto, igual que una fallada.
-- **De dónde sale**: después de responder, la fuente de la pregunta y el botón para abrir la documentación en el navegador. Las 32 preguntas del banco inicial ya traen su fuente (documentación oficial de Kotlin, Python, PostgreSQL, el libro Pro Git, MDN o Wikipedia).
+- **De dónde sale**: después de responder, la fuente de la pregunta y el botón para abrir la documentación en el navegador. Las 20 preguntas generales ya traen su fuente (documentación oficial de Kotlin, Python, PostgreSQL, el libro Pro Git, MDN o Wikipedia).
 
 El banco inicial está en `app/src/main/assets/questions_seed.json` y usa este mismo formato;
 sirve de ejemplo. Al abrir la app se cargan **todos** los `.json` de `assets/` (las repetidas se

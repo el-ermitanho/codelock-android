@@ -16,9 +16,11 @@ data class QuestionStats(
  * - Prioriza las que nunca se han preguntado.
  * - Repite más las que fallaste.
  * - Las que no ves hace días vuelven a ganar peso.
+ * - Las de un capítulo que estudiaste y te falta dominar pesan mucho más.
  */
 object QuestionPicker {
     const val RECENT_WINDOW = 10
+    private const val PRIORITY = 20.0
     private const val DAY_MS = 24 * 60 * 60 * 1000L
 
     fun weight(stats: QuestionStats, now: Long): Double {
@@ -33,6 +35,7 @@ object QuestionPicker {
         recentIds: List<Long>,
         now: Long,
         random: Random = Random.Default,
+        priority: Set<Long> = emptySet(),
     ): Long? {
         if (candidates.isEmpty()) return null
         val recent = recentIds.toSet()
@@ -40,7 +43,7 @@ object QuestionPicker {
             // Hay pocas preguntas: al menos no repetir la última.
             candidates.filter { it.questionId != recentIds.firstOrNull() }.ifEmpty { candidates }
         }
-        val weights = pool.map { weight(it, now) }
+        val weights = pool.map { weight(it, now) * if (it.questionId in priority) PRIORITY else 1.0 }
         var target = random.nextDouble() * weights.sum()
         for ((index, w) in weights.withIndex()) {
             target -= w

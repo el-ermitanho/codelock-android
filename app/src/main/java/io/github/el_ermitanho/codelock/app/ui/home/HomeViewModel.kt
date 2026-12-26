@@ -11,11 +11,15 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.el_ermitanho.codelock.app.buey.BueyStatus
+import io.github.el_ermitanho.codelock.app.buey.BueySync
 import io.github.el_ermitanho.codelock.app.data.CodeLockSettings
 import io.github.el_ermitanho.codelock.app.data.QuestionImporter
 import io.github.el_ermitanho.codelock.app.data.QuestionRepository
 import io.github.el_ermitanho.codelock.app.data.SettingsRepository
 import io.github.el_ermitanho.codelock.app.data.db.CategoryWithCount
+import io.github.el_ermitanho.codelock.app.domain.BueyConnection
+import io.github.el_ermitanho.codelock.app.domain.BueyLink
 import io.github.el_ermitanho.codelock.app.domain.ImportLimitException
 import io.github.el_ermitanho.codelock.app.domain.ImportLimits
 import io.github.el_ermitanho.codelock.app.unlock.UnlockService
@@ -26,6 +30,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -57,7 +62,28 @@ class HomeViewModel @Inject constructor(
     private val settings: SettingsRepository,
     private val repository: QuestionRepository,
     private val importer: QuestionImporter,
+    private val buey: BueySync,
 ) : ViewModel() {
+
+    val bueyStatus: StateFlow<BueyStatus> = buey.status
+
+    /** Enlace de El Buey que espera confirmación. */
+    private val _offered = MutableStateFlow<BueyConnection?>(null)
+    val offered: StateFlow<BueyConnection?> = _offered.asStateFlow()
+
+    fun offerBuey(address: String?, key: String?) {
+        _offered.value = BueyLink.parse(address, key)
+    }
+
+    fun answerOffer(yes: Boolean) {
+        val c = _offered.value ?: return
+        _offered.value = null
+        if (yes) buey.connect(c)
+    }
+
+    fun syncBuey() = buey.syncSoon(0)
+
+    fun disconnectBuey() = buey.disconnect()
 
     private val permissions = MutableStateFlow(readPermissions())
     private val message = MutableStateFlow<String?>(null)

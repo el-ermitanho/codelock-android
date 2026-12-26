@@ -2,6 +2,7 @@ package io.github.el_ermitanho.codelock.app
 
 import android.app.Application
 import android.util.Log
+import io.github.el_ermitanho.codelock.app.buey.BueySync
 import io.github.el_ermitanho.codelock.app.data.QuestionImporter
 import io.github.el_ermitanho.codelock.app.di.ApplicationScope
 import io.github.el_ermitanho.codelock.app.registro.Registro
@@ -15,6 +16,8 @@ import kotlinx.coroutines.launch
 class CodeLockApp : Application() {
 
     @Inject lateinit var importer: QuestionImporter
+
+    @Inject lateinit var buey: BueySync
 
     @Inject
     @field:ApplicationScope
@@ -44,6 +47,8 @@ class CodeLockApp : Application() {
                 }.onSuccess { Log.i("CodeLock", "Banco $bank: ${it.summary}"); Registro.evento("CODELOCK", "info", "detalle" to "Banco $bank: ${it.summary}") }
                     .onFailure { Log.w("CodeLock", "No se pudo cargar $bank", it); Registro.error("CODELOCK", it, "detalle" to "No se pudo cargar $bank") }
             }
+            // Después de los bancos: necesita las preguntas de cada capítulo.
+            buey.start()
         }
     }
 }

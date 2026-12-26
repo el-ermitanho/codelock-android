@@ -10,12 +10,18 @@
     <!-- "Mostrar sobre otras apps": permite abrir la pregunta justo al desbloquear -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
+    <!-- Solo para El Buey, en el PC de la casa, y solo si lo conectas (ver res/xml/red.xml). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Que el envío de cada hora espere a tener Wi-Fi. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application
         android:name=".CodeLockApp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/red"
         android:supportsRtl="true"
         android:theme="@style/Theme.CodeLock">
 
@@ -26,6 +32,15 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Botones de El Buey: conectar (se pregunta antes) y practicar un capítulo. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="codelock" />
+                <data android:host="conectar" />
+                <data android:host="practicar" />
             </intent-filter>
             <!-- Mantener presionado el ícono → «Enviar registro». -->
             <meta-data
@@ -40,6 +55,11 @@
             android:excludeFromRecents="true"
             android:launchMode="singleTask"
             android:taskAffinity="io.github.el_ermitanho.codelock.app.question" />
+
+        <service
+            android:name=".buey.BueyJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <service
             android:name=".unlock.UnlockService"

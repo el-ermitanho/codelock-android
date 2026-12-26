@@ -99,6 +99,17 @@ data class QuestionWithCategory(
     @ColumnInfo(name = "categoryName") val categoryName: String,
 )
 
+data class LastAnswerRow(
+    val source: String,
+    val result: Int,
+    val answeredAt: Long,
+)
+
+data class SourceCount(
+    val source: String,
+    val total: Int,
+)
+
 data class StatsRow(
     val answered: Int,
     val correct: Int,
@@ -177,6 +188,24 @@ interface QuestionDao {
         """,
     )
     suspend fun questionWithCategory(id: Long): QuestionWithCategory?
+
+    /** La última respuesta a cada pregunta de un libro. Con MAX, SQLite toma [LastAnswerRow.result] de esa misma fila. */
+    @Query(
+        """
+        SELECT q.source AS source, l.result AS result, MAX(l.answeredAt) AS answeredAt
+        FROM answer_log l JOIN questions q ON q.id = l.questionId
+        WHERE l.result != -1 AND q.source LIKE '% · Cap. %'
+        GROUP BY q.id
+        """,
+    )
+    suspend fun lastAnswers(): List<LastAnswerRow>
+
+    @Query("SELECT source AS source, COUNT(*) AS total FROM questions WHERE source LIKE '% · Cap. %' GROUP BY source")
+    suspend fun questionsBySource(): List<SourceCount>
+
+    /** Las preguntas cuya fuente empieza por [prefix]: las de un capítulo. */
+    @Query("SELECT id FROM questions WHERE substr(source, 1, length(:prefix)) = :prefix")
+    suspend fun questionIdsBySource(prefix: String): List<Long>
 
     @Insert
     suspend fun insertAnswer(answer: AnswerLogEntity)

@@ -20,6 +20,16 @@ el celular. Respondes, ves si acertaste y por qué, y sigues con lo tuyo.
 - **Estadísticas:** respondidas y porcentaje de aciertos.
 - Se vuelve a activar sola al reiniciar el celular.
 
+## Conectar con El Buey
+
+[El Buey](https://github.com/el-ermitanho/el-buey) lleva el plan de estudio en el PC de la casa. Conectado:
+
+- **Practicar un capítulo**: desde El Buey, «Practicar en CodeLock» abre sus 5 preguntas seguidas. Con 4 aciertos queda **dominado**.
+- También cuenta lo que respondes al desbloquear: valen las últimas 5 preguntas distintas de cada capítulo.
+- Los capítulos que ya viste y te falta dominar **salen más** al desbloquear.
+
+Se conecta en el celular desde El Buey: **Ajustar → CodeLock → Conectar CodeLock**. La app pregunta antes. Usa el mismo certificado que instalaste para El Buey y no puede hablar con páginas de internet (`res/xml/red.xml`). Solo envía el código del capítulo, los aciertos y la hora.
+
 ## Cómo funciona por dentro
 
 1. `UnlockService` es un servicio en primer plano (con una notificación discreta) que escucha

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La app solo habla con El Buey, en el PC de la casa. Por eso no confía en las autoridades de internet, sino únicamente en
+     el certificado que instalaste en el celular; y nunca sin cifrar. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

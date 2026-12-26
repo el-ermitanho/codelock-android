@@ -38,16 +38,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.el_ermitanho.codelock.app.data.db.QuestionWithCategory
+import io.github.el_ermitanho.codelock.app.domain.ChapterRules
 import io.github.el_ermitanho.codelock.app.domain.SourceLinks
 import io.github.el_ermitanho.codelock.app.ui.tema.AnswerColors
 
 private val LETTERS = listOf("A", "B", "C", "D", "E", "F")
 
 @Composable
-fun QuestionScreen(onClose: () -> Unit, viewModel: QuestionViewModel = hiltViewModel()) {
+fun QuestionScreen(onClose: () -> Unit, viewModel: QuestionViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     val close = {
@@ -65,13 +65,15 @@ fun QuestionScreen(onClose: () -> Unit, viewModel: QuestionViewModel = hiltViewM
         ) {
             when {
                 state.loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                state.empty -> EmptyState(onClose)
+                state.practice?.finished == true -> state.practice?.let { PracticeResult(it, onAgain = { viewModel.practice(it.chapter) }, onClose = onClose) }
+                state.empty -> EmptyState(state.practice != null, onClose)
                 else -> state.question?.let { question ->
                     QuestionContent(
                         question = question,
                         selected = state.selected,
                         dontKnow = state.dontKnow,
                         correct = state.correct,
+                        practice = state.practice,
                         onAnswer = viewModel::answer,
                         onDontKnow = viewModel::dontKnow,
                         onSkip = close,
@@ -91,6 +93,7 @@ private fun QuestionContent(
     selected: Int?,
     dontKnow: Boolean,
     correct: Boolean,
+    practice: Practice?,
     onAnswer: (Int) -> Unit,
     onDontKnow: () -> Unit,
     onSkip: () -> Unit,
@@ -108,9 +111,9 @@ private fun QuestionContent(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            AssistChip(onClick = {}, label = { Text(question.categoryName) })
+            AssistChip(onClick = {}, label = { Text(if (practice == null) question.categoryName else "Pregunta ${practice.position + 1} de ${practice.ids.size}") })
             Spacer(Modifier.weight(1f))
-            if (!answered) TextButton(onClick = onSkip) { Text("Saltar") }
+            if (!answered) TextButton(onClick = onSkip) { Text(if (practice == null) "Saltar" else "Salir") }
         }
 
         Text(
@@ -151,7 +154,9 @@ private fun QuestionContent(
             TextButton(onClick = { confirmDelete = true }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                 Text("Borrar esta pregunta", color = MaterialTheme.colorScheme.error)
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (practice != null) {
+                Button(onClick = onAnother, modifier = Modifier.fillMaxWidth()) { Text(if (practice.last) "Ver resultado" else "Siguiente") }
+            } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedButton(onClick = onAnother, modifier = Modifier.weight(1f)) { Text("Otra pregunta") }
                 Button(onClick = onDone, modifier = Modifier.weight(1f)) { Text("Listo") }
             }
@@ -280,8 +285,37 @@ private fun SourceCard(question: QuestionWithCategory) {
     }
 }
 
+/** Al terminar un capítulo: cuántas acertaste y si quedó dominado. */
 @Composable
-private fun EmptyState(onClose: () -> Unit) {
+private fun PracticeResult(practice: Practice, onAgain: () -> Unit, onClose: () -> Unit) {
+    Column(
+        Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            "${practice.correct} de ${practice.ids.size}",
+            style = MaterialTheme.typography.headlineLarge,
+            color = if (practice.mastered) AnswerColors.correct else MaterialTheme.colorScheme.primary,
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            if (practice.mastered) "Capítulo dominado" else "Todavía no: se domina con ${ChapterRules.TO_MASTER}",
+            style = MaterialTheme.typography.titleLarge,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(24.dp))
+        if (practice.mastered) {
+            Button(onClick = onClose) { Text("Listo") }
+        } else {
+            Button(onClick = onAgain) { Text("Practicar otra vez") }
+            TextButton(onClick = onClose) { Text("Listo") }
+        }
+    }
+}
+
+@Composable
+private fun EmptyState(practice: Boolean, onClose: () -> Unit) {
     Column(
         Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
@@ -290,7 +324,8 @@ private fun EmptyState(onClose: () -> Unit) {
         Text("No hay preguntas disponibles", style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Activa al menos un tema con preguntas en CodeLock, o importa un archivo de preguntas.",
+            if (practice) "CodeLock no trae preguntas de ese capítulo. Revisa si hay una actualización."
+            else "Activa al menos un tema con preguntas en CodeLock, o importa un archivo de preguntas.",
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
         )

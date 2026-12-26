@@ -44,10 +44,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.el_ermitanho.codelock.app.R
+import io.github.el_ermitanho.codelock.app.buey.BueyStatus
 import io.github.el_ermitanho.codelock.app.data.db.CategoryWithCount
 import io.github.el_ermitanho.codelock.app.ui.question.QuestionActivity
 import io.github.el_ermitanho.codelock.app.ui.tema.AnswerColors
@@ -56,8 +56,10 @@ private val INTERVALS = listOf(0 to "Siempre", 5 to "5 min", 15 to "15 min", 30 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
+fun HomeScreen(viewModel: HomeViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val buey by viewModel.bueyStatus.collectAsStateWithLifecycle()
+    val offered by viewModel.offered.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     // Al volver de los ajustes del sistema, se revisa de nuevo qué permisos hay.
@@ -79,6 +81,17 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
             confirmButton = { TextButton(onClick = viewModel::dismissMessage) { Text("Entendido") } },
             title = { Text("Importar preguntas") },
             text = { Text(message) },
+        )
+    }
+
+    // Se pregunta siempre: cualquier página podría abrir un enlace para conectar.
+    offered?.let { c ->
+        AlertDialog(
+            onDismissRequest = { viewModel.answerOffer(false) },
+            confirmButton = { TextButton(onClick = { viewModel.answerOffer(true) }) { Text("Conectar") } },
+            dismissButton = { TextButton(onClick = { viewModel.answerOffer(false) }) { Text("Cancelar") } },
+            title = { Text("¿Conectar con El Buey?") },
+            text = { Text("Tu PC: ${c.address.removePrefix("https://")}\n\nEnvía cuántas acertaste en cada capítulo, para saber cuáles dominas.") },
         )
     }
 
@@ -123,6 +136,9 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
             }
             item {
                 StatsCard(answered = state.answered, accuracy = state.accuracy)
+            }
+            item {
+                BueyCard(buey, onSync = viewModel::syncBuey, onDisconnect = viewModel::disconnectBuey)
             }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -288,6 +304,23 @@ private fun StatsCard(answered: Int, accuracy: Int) {
                 if (answered == 0) "Todavía no has respondido preguntas." else "$answered respondidas · $accuracy % de aciertos",
                 style = MaterialTheme.typography.bodyMedium,
             )
+        }
+    }
+}
+
+@Composable
+private fun BueyCard(status: BueyStatus, onSync: () -> Unit, onDisconnect: () -> Unit) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp)) {
+            Text("El Buey", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(4.dp))
+            Text(status.text, style = MaterialTheme.typography.bodyMedium)
+            if (status != BueyStatus.OFF) {
+                Row {
+                    TextButton(onClick = onSync, enabled = status != BueyStatus.SEARCHING) { Text("Enviar ahora") }
+                    TextButton(onClick = onDisconnect) { Text("Desconectar") }
+                }
+            }
         }
     }
 }

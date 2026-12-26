@@ -7,18 +7,51 @@ import io.github.el_ermitanho.codelock.app.data.db.QuestionEntity
 import io.github.el_ermitanho.codelock.app.data.db.QuestionWithCategory
 import io.github.el_ermitanho.codelock.app.data.db.StatsRow
 import io.github.el_ermitanho.codelock.app.domain.AnswerResult
+import io.github.el_ermitanho.codelock.app.domain.Chapter
+import io.github.el_ermitanho.codelock.app.domain.ChapterRules
+import io.github.el_ermitanho.codelock.app.domain.ChapterScore
+import io.github.el_ermitanho.codelock.app.domain.ChapterSource
+import io.github.el_ermitanho.codelock.app.domain.LastAnswer
 import io.github.el_ermitanho.codelock.app.domain.QuestionPicker
 import io.github.el_ermitanho.codelock.app.domain.QuestionStats
 import javax.inject.Inject
 import javax.inject.Singleton
 import io.github.el_ermitanho.codelock.app.registro.Registro
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.withContext
 
 @Singleton
 class QuestionRepository @Inject constructor(
     private val dao: QuestionDao,
+    private val books: BookIndex,
 ) {
+    /** Preguntas de capítulos que ya viste y te falta dominar (lo dice El Buey): salen más. */
+    @Volatile
+    private var priority: Set<Long> = emptySet()
+
+    suspend fun setPriorityChapters(codes: Set<String>) {
+        priority = codes.mapNotNull(Chapter::parse).flatMap { questionsOf(it) }.toSet()
+    }
+
+    /** Las preguntas de un capítulo, o ninguna si la app no trae ese libro. */
+    suspend fun questionsOf(chapter: Chapter): List<Long> = withContext(Dispatchers.IO) {
+        val title = books.titleByBook[chapter.book] ?: return@withContext emptyList()
+        dao.questionIdsBySource(ChapterSource.prefix(title, chapter.number))
+    }
+
+    suspend fun question(id: Long): QuestionWithCategory? = dao.questionWithCategory(id)
+
+    /** Cómo vas en cada capítulo que ya respondiste completo. */
+    suspend fun chapterScores(): List<ChapterScore> = withContext(Dispatchers.IO) {
+        ChapterRules.scores(
+            dao.lastAnswers().map { LastAnswer(it.source, it.result == AnswerResult.CORRECT.code, it.answeredAt) },
+            dao.questionsBySource().associate { it.source to it.total },
+            books.bookByTitle,
+        )
+    }
+
     fun observeCategories(): Flow<List<CategoryWithCount>> = dao.observeCategories()
 
     fun observeStats(): Flow<StatsRow> = dao.observeStats()
@@ -34,7 +67,7 @@ class QuestionRepository @Inject constructor(
         // Si una pregunta no se puede leer (fila dañada), se salta y se prueba con otra.
         val danadas = mutableSetOf<Long>()
         repeat(MAX_READ_ATTEMPTS) {
-            val id = QuestionPicker.pick(candidates.filter { it.questionId !in danadas }, recent, now) ?: return null
+            val id = QuestionPicker.pick(candidates.filter { it.questionId !in danadas }, recent, now, priority = priority) ?: return null
             try {
                 dao.questionWithCategory(id)?.let { return it }
             } catch (e: CancellationException) {

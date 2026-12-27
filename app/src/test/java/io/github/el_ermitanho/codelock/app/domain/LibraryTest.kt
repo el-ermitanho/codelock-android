@@ -55,6 +55,17 @@ class LibraryTest {
     }
 
     @Test
+    fun `sin preguntas activas el interruptor sale apagado`() {
+        val sinNiveles = build(topics = topics.map { it.copy(enabled = false) }).books[0]
+        assertTrue(sinNiveles.enabled)
+        assertFalse(sinNiveles.isOn)
+
+        val sinCapitulos = build(chapters = chapters.map { it.copy(enabled = false) }).books[0]
+        assertFalse(sinCapitulos.levels[0].isOn)
+        assertTrue("queda el nivel 2", sinCapitulos.isOn)
+    }
+
+    @Test
     fun `todo encendido cuenta todas las preguntas`() {
         assertEquals(31, build().activeQuestions)
     }

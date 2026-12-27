@@ -46,7 +46,7 @@ fun BookScreen(
             SelectionRow(
                 name = "Incluir en las preguntas",
                 detail = questionsLabel(book.activeQuestions, book.questionCount),
-                checked = book.enabled,
+                checked = book.isOn,
                 onToggle = onToggleBook,
             )
         }
@@ -54,7 +54,7 @@ fun BookScreen(
             SelectionRow(
                 name = level.name,
                 detail = questionsLabel(level.activeQuestions, level.questionCount),
-                checked = level.enabled,
+                checked = level.isOn,
                 onToggle = { onToggleLevel(level, it) },
                 toggleEnabled = book.enabled,
                 onOpen = if (level.chapters.isEmpty()) null else ({ onOpenLevel(level) }),
@@ -83,7 +83,7 @@ fun LevelScreen(
                 } else {
                     "El libro está apagado"
                 },
-                checked = level.enabled,
+                checked = level.isOn,
                 onToggle = onToggleLevel,
                 toggleEnabled = canToggle,
             )

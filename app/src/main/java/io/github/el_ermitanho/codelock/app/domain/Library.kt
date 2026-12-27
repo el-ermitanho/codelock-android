@@ -18,6 +18,9 @@ data class Level(
     /** Las que pueden salir: apagar un capítulo solo resta las suyas. */
     val activeQuestions: Int
         get() = if (enabled) questionCount - chapters.filterNot { it.enabled }.sumOf { it.questionCount } else 0
+
+    /** Lo que muestra su interruptor: sin preguntas activas sale apagado, y al encenderlo se enciende completo. */
+    val isOn: Boolean get() = activeQuestions > 0
 }
 
 /** [single]: el libro es un solo tema, sin niveles; su interruptor es el de ese tema. */
@@ -26,6 +29,9 @@ data class Book(val name: String, val enabled: Boolean, val levels: List<Level>,
     val hasChapters: Boolean get() = levels.any { it.chapters.isNotEmpty() }
     val questionCount: Int get() = levels.sumOf { it.questionCount }
     val activeQuestions: Int get() = if (enabled) levels.sumOf { it.activeQuestions } else 0
+
+    /** Igual que [Level.isOn]. */
+    val isOn: Boolean get() = activeQuestions > 0
 }
 
 /**

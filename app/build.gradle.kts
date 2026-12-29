@@ -12,7 +12,11 @@ val releaseKeystore = System.getenv("RELEASE_KEYSTORE_PATH")?.takeIf { file(it).
 
 android {
     namespace = "io.github.el_ermitanho.codelock.app"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "io.github.el_ermitanho.codelock.app"
@@ -90,6 +94,8 @@ dependencies {
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    // Hilt 2.61 trae uno que no entiende Kotlin 2.5; se puede quitar cuando Hilt lo actualice.
+    ksp(libs.kotlin.metadata.jvm)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
 
     testImplementation(libs.junit)
